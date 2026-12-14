@@ -1,8 +1,8 @@
 {
-  "versionCode": 25,
-  "versionName": "1.0.24",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Palmare-v1.0.24.apk",
+  "versionCode": 33,
+  "versionName": "1.0.32",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Palmare-v1.0.32.apk",
   "mandatory": false,
   "releaseDate": "2026-12-14",
-  "changelog": "• App Scontry Palmare v1.0.24 collegata al server aggiornamenti automatici Ri.Tec Cloud"
+  "changelog": "• App Scontry Palmare v1.0.32 sincronizzata con Cassa Server v1.0.32"
 }
