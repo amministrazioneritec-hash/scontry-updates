@@ -1,8 +1,8 @@
 {
-  "versionCode": 90,
-  "versionName": "1.0.89",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.89.apk",
+  "versionCode": 96,
+  "versionName": "1.0.95",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.95.apk",
   "mandatory": false,
   "releaseDate": "2026-12-14",
-  "changelog": "• Aggiunto tasto TK (Preconto) nella maschera principale accanto a Contanti e Carta / POS (3 tasti affiancati)"
+  "changelog": "• Menu Funzioni: toccando Archivi si apre il menu a tendina con accesso diretto a Rubrica, Gift Card e Fidelity Card"
 }
