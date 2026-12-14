@@ -1,8 +1,8 @@
 {
-  "versionCode": 33,
-  "versionName": "1.0.32",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.32.apk",
+  "versionCode": 77,
+  "versionName": "1.0.76",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.76.apk",
   "mandatory": false,
   "releaseDate": "2026-12-14",
-  "changelog": "• Carrello: swipe verso sinistra su un articolo per eliminarlo subito con animazione; pressione prolungata su un articolo nel carrello per aprire la lista varianti; nuova casella di ricerca rapida con suggerimenti in tempo reale e creazione al volo dentro la lista varianti"
+  "changelog": "• Download diretto APK dal tablet: server OTA LAN locale (/updates/) + tasto Apri nel Browser su popup e parametri"
 }
