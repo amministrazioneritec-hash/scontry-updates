@@ -1,0 +1,8 @@
+{
+  "versionCode": 88,
+  "versionName": "1.0.87",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.87.apk",
+  "mandatory": false,
+  "releaseDate": "2026-12-14",
+  "changelog": "• Comanda Asporto ESC/POS stile pizzeria con banner invertito CONSEGNA HH:MM/HH:MM, prezzi riga, NUMERO PIZZE, TOTALE, box PAGAMENTO, CLIENTE in basso, QR Code sito opzionale, saluto finale e COMANDA N."
+}
