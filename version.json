@@ -1,8 +1,8 @@
 {
-  "versionCode": 96,
-  "versionName": "1.0.95",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.95.apk",
+  "versionCode": 102,
+  "versionName": "1.0.101",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.101.apk",
   "mandatory": false,
   "releaseDate": "2026-12-14",
-  "changelog": "• Menu Funzioni: toccando Archivi si apre il menu a tendina con accesso diretto a Rubrica, Gift Card e Fidelity Card"
+  "changelog": "• Gestione Asporto: i tasti Apri in Cassa e Salva Prenotazione sono ora fissi nella barra inferiore insieme a Chiudi e Torna alla Cassa"
 }
