@@ -1,8 +1,8 @@
 {
-  "versionCode": 102,
-  "versionName": "1.0.101",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.101.apk",
+  "versionCode": 109,
+  "versionName": "1.0.108",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.108.apk",
   "mandatory": false,
   "releaseDate": "2026-12-14",
-  "changelog": "• Gestione Asporto: i tasti Apri in Cassa e Salva Prenotazione sono ora fissi nella barra inferiore insieme a Chiudi e Torna alla Cassa"
+  "changelog": "• Gestione Asporto: aggiunto il pulsante Svuota nella barra Nuova Prenotazione / Chiamata per azzerare rapidamente i campi anagrafici del cliente"
 }
