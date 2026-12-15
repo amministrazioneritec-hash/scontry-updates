@@ -1,8 +1,8 @@
-﻿{
-    "versionCode":  153,
-    "versionName":  "1.0.152",
-    "apkUrl":  "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.152.apk",
-    "mandatory":  false,
-    "releaseDate":  "2026-12-15",
-    "changelog":  "â€¢ v1.0.148: Tendina Zona Consegna personalizzata anti-barra Android in Gestione Asporto, rimosso tasto TK dalla barra inferiore e tasti header Asporto ingranditi Â· Scontry Shield v2"
+{
+  "versionCode": 153,
+  "versionName": "1.0.152",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.152.apk",
+  "mandatory": false,
+  "releaseDate": "2026-12-15",
+  "changelog": "• v1.0.152: Nuovo logo Scontrì animato all'avvio, rebrand Ri.Tec S.r.l., barra Asporto su una sola riga con freccia indietro, tasto Cliente con scheda anagrafica centrata e Salva, icona Cliente e Fascia Oraria ingrandite senza spazi vuoti · Scontrì Shield v2"
 }

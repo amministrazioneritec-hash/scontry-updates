@@ -16,7 +16,7 @@
             var VAULT_META_KEY = 'scontry_vault_meta_v1';
             var LAST_BUILD_KEY = 'scontry_last_installed_build_v1';
             var CHUNK_SIZE = 350000;
-            var APP_FALLBACK_VER = '1.0.151';
+            var APP_FALLBACK_VER = '1.0.152';
             var APP_FALLBACK_BUILD = 135;
 
             var origSetItem = null;
@@ -887,7 +887,7 @@
                 </div>
                 <div class="text-xs font-bold tracking-wider uppercase text-sky-100/95">Avvio gestionale Scontrì...</div>
                 <div id="splashVersionLabel" class="inline-block px-4 py-1 rounded-full bg-white/20 border border-white/30 text-xs sm:text-sm font-mono font-extrabold tracking-wide text-white shadow-sm">
-                    Versione v1.0.151 (Build 152)
+                    Versione v1.0.152 (Build 153)
                 </div>
                 <div class="text-[11px] font-semibold text-sky-100/95 tracking-wide">
                     Codice Sorgente Protetto · © Ri.Tec S.r.l.
@@ -6035,7 +6035,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.151 · Build 152</span>
+                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.152 · Build 153</span>
                                     <i id="genAccChevron-aggiornamenti" class="fa-solid fa-chevron-down text-sky-700 text-sm transition-transform duration-200"></i>
                                 </div>
                             </button>
@@ -6363,7 +6363,7 @@
                         <p class="text-xs text-slate-300 truncate">Verifica, scarica e installa l'ultima versione di Scontrì</p>
                     </div>
                 </div>
-                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.151</span>
+                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.152</span>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50 flex items-center justify-center">
@@ -6527,7 +6527,8 @@
                 <div class="px-2.5 py-2 flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar">
                     <div class="flex items-center gap-2 shrink-0">
                         <button type="button" onclick="closeAsportoModal()" title="Indietro" aria-label="Indietro"
-                            class="w-11 h-11 bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-400 text-white rounded-xl flex items-center justify-center shadow-md transition active:scale-95 shrink-0">
+                            style="width:46px; height:44px; min-width:46px;"
+                            class="bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-400 text-white rounded-xl flex items-center justify-center shadow-md transition active:scale-95 shrink-0">
                             <i class="fa-solid fa-arrow-left text-lg"></i>
                         </button>
                         <div class="bg-orange-500 text-white w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
@@ -6582,8 +6583,8 @@
             <div id="asportoPanel-prenotazioni" class="flex-1 min-h-0 overflow-y-auto md:overflow-hidden p-2 grid grid-cols-1 md:grid-cols-12 gap-2 bg-slate-100">
                 <!-- Colonna Sinistra (7/12 allargata): Form Nuova Prenotazione + Dock Fascia Oraria FISSA -->
                 <div class="md:col-span-7 md:h-full min-h-0 flex flex-col overflow-hidden bg-white border-2 border-slate-200 rounded-2xl p-3 gap-2 shadow-sm">
-                    <!-- Area Superiore Form Compattata -->
-                    <div id="aspBookingFormScrollArea" class="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-0.5">
+                    <!-- Area Superiore Form Ottimizzata (nessuno spazio vuoto) -->
+                    <div id="aspBookingFormScrollArea" class="shrink-0 max-h-[54%] overflow-y-auto space-y-2.5 pr-0.5">
                         <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-1.5">
                             <h4 class="font-black text-sm sm:text-base text-slate-900 truncate flex items-center gap-1.5">
                                 <i class="fa-solid fa-phone-volume text-orange-500"></i>
@@ -6625,34 +6626,34 @@
                             <div id="aspReadyCartList" class="max-h-24 overflow-y-auto space-y-1 pr-0.5 text-xs font-bold"></div>
                         </div>
 
-                        <!-- Flag Modalità Asporto Compatto: Ritiro in Pizzeria vs Consegna a Domicilio -->
-                        <div class="grid grid-cols-2 gap-1.5">
+                        <!-- Flag Modalità Asporto: Ritiro in Pizzeria vs Consegna a Domicilio -->
+                        <div class="grid grid-cols-2 gap-2">
                             <button type="button" id="btnAspModeRitiro" onclick="setAsportoFulfillmentType('RITIRO')"
-                                class="min-h-[36px] px-2.5 py-1 rounded-xl border-2 border-slate-300 bg-slate-50 text-slate-800 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95">
-                                <i class="fa-solid fa-bag-shopping"></i>
+                                class="min-h-[44px] px-3 py-2 rounded-xl border-2 border-slate-300 bg-slate-50 text-slate-800 font-black text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                                <i class="fa-solid fa-bag-shopping text-base"></i>
                                 <span>RITIRO PIZZERIA</span>
                             </button>
                             <button type="button" id="btnAspModeConsegna" onclick="setAsportoFulfillmentType('CONSEGNA')"
-                                class="min-h-[36px] px-2.5 py-1 rounded-xl border-2 border-orange-600 bg-orange-600 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
-                                <i class="fa-solid fa-motorcycle"></i>
+                                class="min-h-[44px] px-3 py-2 rounded-xl border-2 border-orange-600 bg-orange-600 text-white font-black text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-95">
+                                <i class="fa-solid fa-motorcycle text-base"></i>
                                 <span>CONSEGNA DOMICILIO</span>
                             </button>
                         </div>
 
-                        <!-- Tasto Cliente (apre scheda anagrafica centrata sul monitor) -->
+                        <!-- Tasto Cliente Ingrandito (apre scheda anagrafica centrata sul monitor) -->
                         <div>
                             <button type="button" id="btnAsportoOpenCustomerSheet" onclick="openAsportoCustomerSheetModal()"
-                                class="w-full min-h-[60px] px-4 py-3 rounded-2xl border-2 border-indigo-500 bg-indigo-50 hover:bg-indigo-100 text-indigo-950 shadow-sm transition active:scale-[0.99] flex items-center justify-between gap-3 text-left">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <span id="aspCustomerBtnIcon" class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow">
-                                        <i class="fa-solid fa-user-pen text-lg"></i>
+                                class="w-full min-h-[78px] px-4 py-3 rounded-2xl border-2 border-indigo-500 bg-indigo-50 hover:bg-indigo-100 text-indigo-950 shadow-sm transition active:scale-[0.99] flex items-center justify-between gap-3.5 text-left">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <span id="aspCustomerBtnIcon" style="width:60px; height:60px; min-width:60px;" class="rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                                        <i class="fa-solid fa-user-pen text-2xl"></i>
                                     </span>
                                     <div class="min-w-0">
-                                        <div id="aspCustomerBtnTitle" class="text-base sm:text-lg font-black text-indigo-950 truncate leading-tight">Cliente</div>
-                                        <div id="aspCustomerBtnSubtitle" class="text-xs sm:text-sm font-bold text-indigo-700 truncate">Tocca per compilare anagrafica cliente</div>
+                                        <div id="aspCustomerBtnTitle" class="text-lg sm:text-xl font-black text-indigo-950 truncate leading-tight">Cliente</div>
+                                        <div id="aspCustomerBtnSubtitle" class="text-xs sm:text-sm font-bold text-indigo-700 truncate mt-0.5">Tocca per compilare anagrafica cliente</div>
                                     </div>
                                 </div>
-                                <span id="aspCustomerBtnBadge" class="shrink-0 px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-black shadow-sm flex items-center gap-1.5">
+                                <span id="aspCustomerBtnBadge" class="shrink-0 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm sm:text-base font-black shadow-sm flex items-center gap-2">
                                     <i class="fa-solid fa-address-card"></i>
                                     <span>Apri Scheda</span>
                                 </span>
@@ -6672,23 +6673,23 @@
                             <div id="callerLastOrderPreview" class="text-[11px] font-semibold text-indigo-800 leading-tight truncate"></div>
                         </div>
 
-                        <!-- Riga 3 Unificata Compatta: Data, Ora, Pagamento e Costo Consegna -->
+                        <!-- Riga 3 Unificata: Data, Ora, Pagamento e Costo Consegna -->
                         <div class="grid grid-cols-2 sm:grid-cols-12 gap-2">
                             <div class="sm:col-span-3">
-                                <label id="aspDateLabel" class="block text-xs font-extrabold text-slate-800 mb-0.5">Data Consegna*</label>
+                                <label id="aspDateLabel" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-0.5">Data Consegna*</label>
                                 <input type="date" id="aspDate" onchange="onAsportoDateChange()"
-                                    class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs sm:text-sm font-mono font-extrabold bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500">
+                                    class="w-full min-h-[42px] border border-slate-300 rounded-xl px-2.5 py-2 text-sm font-mono font-extrabold bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500">
                             </div>
                             <div class="sm:col-span-3">
-                                <label id="aspTimeLabel" class="block text-xs font-extrabold text-slate-800 mb-0.5">Ora Consegna*</label>
-                                <input type="time" id="aspTimeFree" class="hidden w-full border border-slate-300 rounded-lg px-2 py-1 text-xs sm:text-sm font-mono font-extrabold bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500">
-                                <div id="aspTimeSlotDisplay" class="min-h-[34px] flex items-center justify-center w-full border-2 border-orange-500 bg-orange-100 text-orange-950 rounded-lg px-2 py-1 text-xs sm:text-sm font-mono font-black text-center whitespace-nowrap shadow-sm">
+                                <label id="aspTimeLabel" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-0.5">Ora Consegna*</label>
+                                <input type="time" id="aspTimeFree" class="hidden w-full min-h-[42px] border border-slate-300 rounded-xl px-2.5 py-2 text-sm font-mono font-extrabold bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500">
+                                <div id="aspTimeSlotDisplay" class="min-h-[42px] flex items-center justify-center w-full border-2 border-orange-500 bg-orange-100 text-orange-950 rounded-xl px-2.5 py-2 text-sm font-mono font-black text-center whitespace-nowrap shadow-sm">
                                     19:30 - 19:45
                                 </div>
                             </div>
                             <div class="sm:col-span-4">
-                                <label class="block text-xs font-extrabold text-slate-800 mb-0.5">Pagamento</label>
-                                <select id="aspPaymentMethod" class="w-full border border-slate-300 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-extrabold bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500">
+                                <label class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-0.5">Pagamento</label>
+                                <select id="aspPaymentMethod" class="w-full min-h-[42px] border border-slate-300 rounded-xl px-2.5 py-2 text-sm font-extrabold bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500">
                                     <option value="CONTANTI">CONTANTI</option>
                                     <option value="POS / CARTA">POS / CARTA</option>
                                     <option value="PAGATO ONLINE">PAGATO ONLINE</option>
@@ -6698,31 +6699,31 @@
                                 </select>
                             </div>
                             <div id="aspDeliveryFeeWrapper" class="sm:col-span-2">
-                                <label class="block text-xs font-extrabold text-slate-800 mb-0.5">Cons. €</label>
+                                <label class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-0.5">Cons. €</label>
                                 <input type="number" id="aspDeliveryFee" min="0" step="0.50" value="1.50"
-                                    class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs sm:text-sm font-mono font-black bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500">
+                                    class="w-full min-h-[42px] border border-slate-300 rounded-xl px-2.5 py-2 text-sm font-mono font-black bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500">
                             </div>
                         </div>
 
-                        <!-- Riga 4: Note Ordine Compatte -->
+                        <!-- Riga 4: Note Ordine -->
                         <div>
-                            <label class="block text-xs font-extrabold text-slate-800 mb-0.5">Note / Dettagli Ordine</label>
+                            <label class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-0.5">Note / Dettagli Ordine</label>
                             <input type="text" id="aspNotes" placeholder="Es. 2 Margherita ben cotte, 1 Diavola..."
-                                class="w-full border border-slate-300 rounded-lg px-2.5 py-1 text-sm font-semibold bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500">
+                                class="w-full min-h-[42px] border border-slate-300 rounded-xl px-3 py-2 text-sm sm:text-base font-semibold bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500">
                         </div>
                     </div>
 
-                    <!-- ZONA FASCIA ORARIA SEMPRE FISSA (ANCORATA IN BASSO NELLA COLONNA SINISTRA, MAI SCORREVOLE ESTERNAMENTE) -->
-                    <div id="aspSlotGridWrapper" class="shrink-0 h-[205px] lg:h-[235px] xl:h-[260px] sticky bottom-0 z-10 flex flex-col overflow-hidden bg-orange-50/95 border-2 border-orange-300 rounded-xl p-2 shadow-sm">
-                        <div class="shrink-0 flex items-center justify-between gap-2 text-xs sm:text-sm text-orange-950 pb-1 px-0.5">
-                            <span class="font-black flex items-center gap-1.5">
+                    <!-- ZONA FASCIA ORARIA FISSA ESPANSA (RIEMPIE TUTTO LO SPAZIO RIMANENTE SENZA VUOTI) -->
+                    <div id="aspSlotGridWrapper" class="flex-1 min-h-[240px] flex flex-col overflow-hidden bg-orange-50/95 border-2 border-orange-400 rounded-2xl p-2.5 shadow-sm">
+                        <div class="shrink-0 flex items-center justify-between gap-2 text-sm sm:text-base text-orange-950 pb-2 px-1">
+                            <span class="font-black flex items-center gap-2">
                                 <i class="fa-solid fa-thumbtack text-orange-600"></i>
                                 <i class="fa-solid fa-clock text-orange-600"></i>
                                 <span>Fascia Oraria Fissa (15 min)</span>
                             </span>
-                            <span id="aspSlotHeaderCurrentBadge" class="bg-orange-600 text-white font-mono font-black text-xs px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap">19:30 - 19:45</span>
+                            <span id="aspSlotHeaderCurrentBadge" class="bg-orange-600 text-white font-mono font-black text-sm px-3 py-1 rounded-lg shadow-sm whitespace-nowrap">19:30 - 19:45</span>
                         </div>
-                        <div id="aspSlotGrid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-3 sm:grid-cols-4 gap-1.5 p-1.5 bg-white border border-orange-200 rounded-lg content-start">
+                        <div id="aspSlotGrid" style="grid-auto-rows: minmax(52px, 1fr);" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-3 sm:grid-cols-4 gap-2 p-2 bg-white border border-orange-200 rounded-xl">
                         </div>
                     </div>
                 </div>
@@ -7397,7 +7398,7 @@
                                 <img id="riderAppQrImg" alt="QR App Rider" class="w-28 h-28 rounded-xl border border-slate-200 bg-white p-1 shrink-0">
                                 <div class="space-y-1.5 text-[11px] text-slate-600">
                                     <div class="font-bold text-slate-800">Consegna sincronizzata in tempo reale</div>
-                                    <div>Installa l'APK <strong>Scontry-Rider-v1.0.151.apk</strong> sullo smartphone del portapizze oppure inquadra il QR: vede subito tutte le sue consegne, avvia Google Maps, invia l'avviso <strong>"Ci siamo quasi! La tua pizza è in arrivo!"</strong> al cliente e segnala la <strong>Consegna Avvenuta</strong> su Scontrì Asporto.</div>
+                                    <div>Installa l'APK <strong>Scontry-Rider-v1.0.152.apk</strong> sullo smartphone del portapizze oppure inquadra il QR: vede subito tutte le sue consegne, avvia Google Maps, invia l'avviso <strong>"Ci siamo quasi! La tua pizza è in arrivo!"</strong> al cliente e segnala la <strong>Consegna Avvenuta</strong> su Scontrì Asporto.</div>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
@@ -10202,7 +10203,7 @@
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-extrabold text-base text-white truncate">Menù Segreto · Console Tecnica Scontrì</h3>
-                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.151 · Build 152</span>
+                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.152 · Build 153</span>
                         </div>
                         <p class="text-[11px] text-slate-300 truncate">Diagnostica live, scorciatoie amministrative, backup completo JSON e manutenzione Ri.Tec</p>
                     </div>
@@ -26026,13 +26027,13 @@
             const btnC = document.getElementById('btnAspModeConsegna');
             if (btnR) {
                 btnR.className = isRitiro
-                    ? 'min-h-[36px] px-2.5 py-1 rounded-xl border-2 border-sky-600 bg-sky-600 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95'
-                    : 'min-h-[36px] px-2.5 py-1 rounded-xl border-2 border-slate-300 bg-slate-50 text-slate-800 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95';
+                    ? 'min-h-[44px] px-3 py-2 rounded-xl border-2 border-sky-600 bg-sky-600 text-white font-black text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-95'
+                    : 'min-h-[44px] px-3 py-2 rounded-xl border-2 border-slate-300 bg-slate-50 text-slate-800 font-black text-sm flex items-center justify-center gap-2 transition active:scale-95';
             }
             if (btnC) {
                 btnC.className = !isRitiro
-                    ? 'min-h-[36px] px-2.5 py-1 rounded-xl border-2 border-orange-600 bg-orange-600 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95'
-                    : 'min-h-[36px] px-2.5 py-1 rounded-xl border-2 border-slate-300 bg-slate-50 text-slate-800 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95';
+                    ? 'min-h-[44px] px-3 py-2 rounded-xl border-2 border-orange-600 bg-orange-600 text-white font-black text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-95'
+                    : 'min-h-[44px] px-3 py-2 rounded-xl border-2 border-slate-300 bg-slate-50 text-slate-800 font-black text-sm flex items-center justify-center gap-2 transition active:scale-95';
             }
 
             const dateLbl = document.getElementById('aspDateLabel');
@@ -26354,10 +26355,10 @@
             const isRitiro = (state.asportoFulfillmentType === 'RITIRO');
 
             if (name || phone || (!isRitiro && address)) {
-                btn.className = 'w-full min-h-[60px] px-4 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 shadow-sm transition active:scale-[0.99] flex items-center justify-between gap-3 text-left';
-                if (iconEl) iconEl.className = 'w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow';
-                titleEl.className = 'text-base sm:text-lg font-black text-emerald-950 truncate leading-tight';
-                subEl.className = 'text-xs sm:text-sm font-bold text-emerald-800 truncate';
+                btn.className = 'w-full min-h-[78px] px-4 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 shadow-sm transition active:scale-[0.99] flex items-center justify-between gap-3.5 text-left';
+                if (iconEl) iconEl.className = 'rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md';
+                titleEl.className = 'text-lg sm:text-xl font-black text-emerald-950 truncate leading-tight';
+                subEl.className = 'text-xs sm:text-sm font-bold text-emerald-800 truncate mt-0.5';
                 titleEl.textContent = name || phone || 'Cliente selezionato';
                 const parts = [];
                 if (phone) parts.push('Tel. ' + phone);
@@ -26365,18 +26366,18 @@
                 if (!isRitiro && intercom) parts.push('Cit. ' + intercom);
                 subEl.textContent = parts.length > 0 ? parts.join(' · ') : 'Anagrafica salvata · Tocca per modificare';
                 if (badgeEl) {
-                    badgeEl.className = 'shrink-0 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-black shadow-sm flex items-center gap-1.5';
+                    badgeEl.className = 'shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm sm:text-base font-black shadow-sm flex items-center gap-2';
                     badgeEl.innerHTML = '<i class="fa-solid fa-pen-to-square"></i><span>Modifica</span>';
                 }
             } else {
-                btn.className = 'w-full min-h-[60px] px-4 py-3 rounded-2xl border-2 border-indigo-500 bg-indigo-50 hover:bg-indigo-100 text-indigo-950 shadow-sm transition active:scale-[0.99] flex items-center justify-between gap-3 text-left';
-                if (iconEl) iconEl.className = 'w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow';
-                titleEl.className = 'text-base sm:text-lg font-black text-indigo-950 truncate leading-tight';
-                subEl.className = 'text-xs sm:text-sm font-bold text-indigo-700 truncate';
+                btn.className = 'w-full min-h-[78px] px-4 py-3 rounded-2xl border-2 border-indigo-500 bg-indigo-50 hover:bg-indigo-100 text-indigo-950 shadow-sm transition active:scale-[0.99] flex items-center justify-between gap-3.5 text-left';
+                if (iconEl) iconEl.className = 'rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md';
+                titleEl.className = 'text-lg sm:text-xl font-black text-indigo-950 truncate leading-tight';
+                subEl.className = 'text-xs sm:text-sm font-bold text-indigo-700 truncate mt-0.5';
                 titleEl.textContent = 'Cliente';
                 subEl.textContent = 'Tocca per compilare anagrafica cliente';
                 if (badgeEl) {
-                    badgeEl.className = 'shrink-0 px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-black shadow-sm flex items-center gap-1.5';
+                    badgeEl.className = 'shrink-0 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm sm:text-base font-black shadow-sm flex items-center gap-2';
                     badgeEl.innerHTML = '<i class="fa-solid fa-address-card"></i><span>Apri Scheda</span>';
                 }
             }
@@ -26763,9 +26764,9 @@
                 const isFilteredSlot = state.asportoViewMode === 'slot' && state.asportoFilterSlot === slot;
                 return `
                     <button type="button" onclick="selectTimeSlot('${slot}')"
-                        class="min-h-[38px] py-1 px-1 rounded-lg text-xs sm:text-[13px] font-mono font-black border-2 transition active:scale-95 flex flex-col items-center justify-center leading-tight ${isFilteredSlot ? 'bg-orange-600 text-white border-orange-700 shadow ring-2 ring-orange-300' : (active ? 'bg-orange-500 text-white border-orange-600 shadow-sm' : (count > 0 ? 'bg-amber-50 hover:bg-orange-100 text-orange-950 border-orange-400' : 'bg-slate-50 hover:bg-orange-50 text-slate-800 border-slate-200'))}">
+                        class="h-full min-h-[52px] py-2 px-1.5 rounded-xl text-sm sm:text-base font-mono font-black border-2 transition active:scale-95 flex flex-col items-center justify-center leading-tight ${isFilteredSlot ? 'bg-orange-600 text-white border-orange-700 shadow ring-2 ring-orange-300' : (active ? 'bg-orange-500 text-white border-orange-600 shadow-sm' : (count > 0 ? 'bg-amber-50 hover:bg-orange-100 text-orange-950 border-orange-400' : 'bg-slate-50 hover:bg-orange-50 text-slate-800 border-slate-200'))}">
                         <span class="whitespace-nowrap tracking-tight">${compactRange}</span>
-                        ${count > 0 ? `<span class="text-[10px] mt-0.5 font-sans font-extrabold px-1.5 py-0 rounded-full ${active || isFilteredSlot ? 'bg-white/25 text-white' : 'bg-orange-200 text-orange-950'}">${count} ord.</span>` : ''}
+                        ${count > 0 ? `<span class="text-xs mt-0.5 font-sans font-extrabold px-2 py-0 rounded-full ${active || isFilteredSlot ? 'bg-white/25 text-white' : 'bg-orange-200 text-orange-950'}">${count} ord.</span>` : ''}
                     </button>
                 `;
             }).join('');
@@ -32173,7 +32174,7 @@
         }
 
         function copyOnlineAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.151.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.152.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link download APK Smartphone Scontrì Ordina copiato!'));
             } else {
@@ -32185,7 +32186,7 @@
             pushOnlineOrderContextToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./ordina.html?server=' + encodeURIComponent(window.location.origin))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.151.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.152.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -32471,7 +32472,7 @@
         }
 
         function copyRiderAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.151.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.152.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link APK Scontrì Rider copiato!'));
             } else {
@@ -32483,7 +32484,7 @@
             pushRiderDeliveriesToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./rider.html?server=' + encodeURIComponent(window.location.origin) + (riderName ? ('&rider=' + encodeURIComponent(riderName)) : ''))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.151.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.152.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -33380,7 +33381,7 @@
         // =========================================================================
         // AGGIORNAMENTI AUTOMATICI DA REMOTO (WWW.RITEC.BIZ + ANDROID NATIVE OTA)
         // =========================================================================
-        const APP_FALLBACK_VERSION = { versionCode: 152, versionName: '1.0.151', native: false };
+        const APP_FALLBACK_VERSION = { versionCode: 153, versionName: '1.0.152', native: false };
         const REMOTE_UPDATE_DEFAULT_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/version.json';
         const REMOTE_UPDATE_STORAGE_KEY = 'scontry_3i_remote_update_cfg';
 
@@ -39316,7 +39317,7 @@
             }
             const verInfo = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.151', versionCode: 152, native: false };
+                : { versionName: '1.0.152', versionCode: 153, native: false };
             const devId = (typeof getPosDeviceId === 'function') ? getPosDeviceId() : 'N/D';
             const rtLabel = (typeof getRtBrandLabel === 'function') ? getRtBrandLabel() : (state.rtConfig.protocol || '3I');
             const langMeta = (window.ScontryI18n && window.ScontryI18n.getLanguageMeta)
