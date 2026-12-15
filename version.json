@@ -1,8 +1,8 @@
 {
-  "versionCode": 146,
-  "versionName": "1.0.145",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.145.apk",
+  "versionCode": 149,
+  "versionName": "1.0.148",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.148.apk",
   "mandatory": false,
   "releaseDate": "2026-12-15",
-  "changelog": "• v1.0.145: Rimossa barra sconto/svuota in cassa, Barcode solo Tessera Sanitaria, Scheda Prodotti ingrandita a 1 riga, Asporto click ordine auto-compila dati+prodotti, tasto Svuota grande, TK in Asporto e fix ECR17/NAK POS Protocollo 17 · Scontry Shield v2"
+  "changelog": "• v1.0.148: Tendina Zona Consegna personalizzata anti-barra Android in Gestione Asporto, rimosso tasto TK dalla barra inferiore e tasti header Asporto ingranditi · Scontry Shield v2"
 }
