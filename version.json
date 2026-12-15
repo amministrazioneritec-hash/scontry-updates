@@ -1,8 +1,8 @@
 {
-  "versionCode": 143,
-  "versionName": "1.0.142",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.142.apk",
+  "versionCode": 146,
+  "versionName": "1.0.145",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.145.apk",
   "mandatory": false,
   "releaseDate": "2026-12-15",
-  "changelog": "• Spostato il tasto Satispay dalla barra a scomparsa sinistra nella Configurazione Registratore Telematico (RT) come sezione a scomparsa (accordion) · Scontry Shield v2"
+  "changelog": "• v1.0.145: Rimossa barra sconto/svuota in cassa, Barcode solo Tessera Sanitaria, Scheda Prodotti ingrandita a 1 riga, Asporto click ordine auto-compila dati+prodotti, tasto Svuota grande, TK in Asporto e fix ECR17/NAK POS Protocollo 17 · Scontry Shield v2"
 }
