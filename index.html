@@ -16,7 +16,7 @@
             var VAULT_META_KEY = 'scontry_vault_meta_v1';
             var LAST_BUILD_KEY = 'scontry_last_installed_build_v1';
             var CHUNK_SIZE = 350000;
-            var APP_FALLBACK_VER = '1.0.152';
+            var APP_FALLBACK_VER = '1.0.160';
             var APP_FALLBACK_BUILD = 135;
 
             var origSetItem = null;
@@ -887,7 +887,7 @@
                 </div>
                 <div class="text-xs font-bold tracking-wider uppercase text-sky-100/95">Avvio gestionale Scontrì...</div>
                 <div id="splashVersionLabel" class="inline-block px-4 py-1 rounded-full bg-white/20 border border-white/30 text-xs sm:text-sm font-mono font-extrabold tracking-wide text-white shadow-sm">
-                    Versione v1.0.152 (Build 153)
+                    Versione v1.0.160 (Build 161)
                 </div>
                 <div class="text-[11px] font-semibold text-sky-100/95 tracking-wide">
                     Codice Sorgente Protetto · © Ri.Tec S.r.l.
@@ -6035,7 +6035,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.152 · Build 153</span>
+                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.160 · Build 161</span>
                                     <i id="genAccChevron-aggiornamenti" class="fa-solid fa-chevron-down text-sky-700 text-sm transition-transform duration-200"></i>
                                 </div>
                             </button>
@@ -6363,7 +6363,7 @@
                         <p class="text-xs text-slate-300 truncate">Verifica, scarica e installa l'ultima versione di Scontrì</p>
                     </div>
                 </div>
-                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.152</span>
+                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.160</span>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50 flex items-center justify-center">
@@ -6526,7 +6526,7 @@
             <div class="bg-slate-900 text-white shrink-0 shadow-md border-b-2 border-slate-800">
                 <div class="px-2.5 py-2 flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar">
                     <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" onclick="closeAsportoModal()" title="Indietro" aria-label="Indietro"
+                        <button type="button" onclick="closeAsportoAndSendComanda()" title="Indietro" aria-label="Indietro"
                             style="width:46px; height:44px; min-width:46px;"
                             class="bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-400 text-white rounded-xl flex items-center justify-center shadow-md transition active:scale-95 shrink-0">
                             <i class="fa-solid fa-arrow-left text-lg"></i>
@@ -6538,6 +6538,12 @@
                     </div>
 
                     <div class="flex-1 flex flex-nowrap items-center justify-end gap-1.5 min-w-max">
+                        <button type="button" id="btnAsportoGoBanco" onclick="closeAsportoAndSendComanda()" title="Torna alla Vendita al Banco"
+                            style="background:#16a34a; border-color:#4ade80;"
+                            class="min-h-[44px] px-3.5 py-1.5 rounded-xl border-2 text-white text-xs sm:text-sm font-black tracking-wide shadow-md transition active:scale-95 whitespace-nowrap flex items-center gap-1.5">
+                            <i class="fa-solid fa-cash-register"></i>
+                            <span>BANCO</span>
+                        </button>
                         <button type="button" onclick="switchAsportoTab('prenotazioni')" id="asportoTabBtn-prenotazioni" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition whitespace-nowrap">
                             <i class="fa-solid fa-calendar-days mr-1"></i>Prenotazioni
                         </button>
@@ -6648,8 +6654,15 @@
                                     <span id="aspCustomerBtnIcon" style="width:60px; height:60px; min-width:60px;" class="rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
                                         <i class="fa-solid fa-user-pen text-2xl"></i>
                                     </span>
-                                    <div class="min-w-0">
-                                        <div id="aspCustomerBtnTitle" class="text-lg sm:text-xl font-black text-indigo-950 truncate leading-tight">Cliente</div>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex flex-wrap items-center gap-2 leading-tight">
+                                            <span id="aspCustomerBtnTitle" class="text-lg sm:text-xl font-black text-indigo-950 shrink-0">Cliente</span>
+                                            <span id="aspCustomerBtnNameBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-600 text-white text-sm sm:text-base font-black shadow-sm max-w-full truncate">
+                                                <span class="w-2 h-2 rounded-full bg-lime-300 animate-pulse shrink-0"></span>
+                                                <span id="aspCustomerBtnNameText" class="truncate"></span>
+                                            </span>
+                                            <span id="aspCustomerBtnStatusPill" class="hidden text-[11px] font-black uppercase tracking-wide px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 shrink-0">In prenotazione</span>
+                                        </div>
                                         <div id="aspCustomerBtnSubtitle" class="text-xs sm:text-sm font-bold text-indigo-700 truncate mt-0.5">Tocca per compilare anagrafica cliente</div>
                                     </div>
                                 </div>
@@ -6745,6 +6758,11 @@
                                     <i class="fa-solid fa-list-ul"></i>
                                     <span>Tutte</span>
                                     <span id="asportoAllCountBadge" class="bg-white/25 text-white text-[11px] font-mono font-black px-1.5 py-0.5 rounded-full">0</span>
+                                </button>
+                                <button type="button" id="btnAsportoOpenHistoryModal" onclick="openAsportoBookingsHistoryModal()" title="Apri maschera Storico Prenotazioni con filtro range di date"
+                                    class="min-h-[32px] text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-2.5 py-1 rounded-lg transition shadow-sm flex items-center gap-1 active:scale-95">
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                    <span>Storico</span>
                                 </button>
                             </div>
                         </div>
@@ -6907,8 +6925,54 @@
                     </div>
                 </div>
 
-                <!-- Colonna Destra: Editor Zona & Elenco Zone Configurate -->
-                <div class="lg:col-span-4 flex flex-col gap-3">
+                <!-- Colonna Destra: Configurazione Rapida Raggi km + Editor Zona & Elenco Zone Configurate -->
+                <div class="lg:col-span-4 flex flex-col gap-2.5 overflow-y-auto">
+                    <!-- Configurazione Rapida Sede & Zone per Raggio Chilometrico (Zona 1 / 2 / 3 / 4) -->
+                    <div id="aspQuickRadiusZonesCard" class="bg-emerald-50/90 border-2 border-emerald-400 rounded-2xl p-3 shadow-sm space-y-2 text-xs">
+                        <div class="flex items-center justify-between gap-2 border-b border-emerald-200 pb-1.5">
+                            <h4 class="font-black text-sm text-emerald-950 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bullseye text-emerald-600"></i>
+                                <span>Sede &amp; Zone per Raggio (km)</span>
+                            </h4>
+                            <span class="text-[10px] font-black text-emerald-800 bg-white px-2 py-0.5 rounded-full border border-emerald-300">Auto-Rilevamento</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <input type="text" id="aspShopAddressInput" placeholder="Via Pizzeria e Comune (es. Viale Stazione 26, S.M. Maddalena)"
+                                class="flex-1 border border-emerald-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white focus:outline-none focus:border-emerald-600">
+                            <button type="button" id="btnAspSetShopAddr" onclick="setAsportoShopByAddress()"
+                                class="min-h-[34px] px-2.5 py-1 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-black text-xs whitespace-nowrap shadow-sm transition active:scale-95">
+                                <i class="fa-solid fa-store mr-1"></i>Sede
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5 text-[11px] font-extrabold text-slate-700">
+                            <div class="bg-white border border-emerald-300 rounded-xl p-1.5 space-y-1">
+                                <div class="flex items-center gap-1 text-emerald-800 font-black"><span class="w-2.5 h-2.5 rounded-full" style="background:#10b981"></span>ZONA 1</div>
+                                <input type="number" id="aspQuickKm1" step="0.5" min="0" max="50" value="1.5" placeholder="km" title="Raggio massimo Zona 1 in km" class="w-full border border-slate-300 rounded px-1.5 py-1 font-mono font-black text-xs text-slate-900">
+                                <input type="number" id="aspQuickFee1" step="0.5" min="0" value="1.50" placeholder="€" title="Costo consegna Zona 1 €" class="w-full border border-slate-200 rounded px-1.5 py-0.5 font-mono font-bold text-[11px] text-slate-700">
+                            </div>
+                            <div class="bg-white border border-blue-300 rounded-xl p-1.5 space-y-1">
+                                <div class="flex items-center gap-1 text-blue-800 font-black"><span class="w-2.5 h-2.5 rounded-full" style="background:#3b82f6"></span>ZONA 2</div>
+                                <input type="number" id="aspQuickKm2" step="0.5" min="0" max="50" value="3.5" placeholder="km" title="Raggio massimo Zona 2 in km" class="w-full border border-slate-300 rounded px-1.5 py-1 font-mono font-black text-xs text-slate-900">
+                                <input type="number" id="aspQuickFee2" step="0.5" min="0" value="2.50" placeholder="€" title="Costo consegna Zona 2 €" class="w-full border border-slate-200 rounded px-1.5 py-0.5 font-mono font-bold text-[11px] text-slate-700">
+                            </div>
+                            <div class="bg-white border border-orange-300 rounded-xl p-1.5 space-y-1">
+                                <div class="flex items-center gap-1 text-orange-800 font-black"><span class="w-2.5 h-2.5 rounded-full" style="background:#f97316"></span>ZONA 3</div>
+                                <input type="number" id="aspQuickKm3" step="0.5" min="0" max="50" value="6.0" placeholder="km" title="Raggio massimo Zona 3 in km" class="w-full border border-slate-300 rounded px-1.5 py-1 font-mono font-black text-xs text-slate-900">
+                                <input type="number" id="aspQuickFee3" step="0.5" min="0" value="3.50" placeholder="€" title="Costo consegna Zona 3 €" class="w-full border border-slate-200 rounded px-1.5 py-0.5 font-mono font-bold text-[11px] text-slate-700">
+                            </div>
+                            <div class="bg-white border border-purple-300 rounded-xl p-1.5 space-y-1">
+                                <div class="flex items-center gap-1 text-purple-800 font-black"><span class="w-2.5 h-2.5 rounded-full" style="background:#a855f7"></span>ZONA 4</div>
+                                <input type="number" id="aspQuickKm4" step="0.5" min="0" max="50" value="0" placeholder="0=off" title="Raggio Zona 4 in km (0 per disattivare)" class="w-full border border-slate-300 rounded px-1.5 py-1 font-mono font-black text-xs text-slate-900">
+                                <input type="number" id="aspQuickFee4" step="0.5" min="0" value="5.00" placeholder="€" title="Costo consegna Zona 4 €" class="w-full border border-slate-200 rounded px-1.5 py-0.5 font-mono font-bold text-[11px] text-slate-700">
+                            </div>
+                        </div>
+                        <button type="button" onclick="applyCustomRadiusZonesFromKm()"
+                            class="w-full min-h-[38px] bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl px-3 py-1.5 text-xs shadow transition active:scale-95 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-circle-dot"></i>
+                            <span>Applica Zone per Raggio km (Riga 1 = km · Riga 2 = €)</span>
+                        </button>
+                    </div>
+
                     <!-- Form Crea / Modifica Zona -->
                     <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm space-y-2.5 text-xs">
                         <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
@@ -7398,7 +7462,7 @@
                                 <img id="riderAppQrImg" alt="QR App Rider" class="w-28 h-28 rounded-xl border border-slate-200 bg-white p-1 shrink-0">
                                 <div class="space-y-1.5 text-[11px] text-slate-600">
                                     <div class="font-bold text-slate-800">Consegna sincronizzata in tempo reale</div>
-                                    <div>Installa l'APK <strong>Scontry-Rider-v1.0.152.apk</strong> sullo smartphone del portapizze oppure inquadra il QR: vede subito tutte le sue consegne, avvia Google Maps, invia l'avviso <strong>"Ci siamo quasi! La tua pizza è in arrivo!"</strong> al cliente e segnala la <strong>Consegna Avvenuta</strong> su Scontrì Asporto.</div>
+                                    <div>Installa l'APK <strong>Scontry-Rider-v1.0.160.apk</strong> sullo smartphone del portapizze oppure inquadra il QR: vede subito tutte le sue consegne, avvia Google Maps, invia l'avviso <strong>"Ci siamo quasi! La tua pizza è in arrivo!"</strong> al cliente e segnala la <strong>Consegna Avvenuta</strong> su Scontrì Asporto.</div>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
@@ -7653,13 +7717,9 @@
 
             <div class="relative z-20 px-3 pt-1.5 pb-2.5 bg-white border-t-2 border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0 shadow-[0_-2px_10px_rgba(15,23,42,0.07)]">
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="createTakeawayBooking(true)" class="min-h-[40px] bg-orange-600 hover:bg-orange-500 active:scale-95 text-white font-black px-4 py-1.5 rounded-xl text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-cash-register"></i>
-                        <span>Apri in Cassa</span>
-                    </button>
                     <button type="button" onclick="createTakeawayBooking(false)" class="min-h-[42px] bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-black px-4 py-1.5 rounded-xl text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-calendar-check"></i>
-                        <span id="btnSaveAsportoBookingLabel">Salva Prenotazione</span>
+                        <i class="fa-solid fa-print"></i>
+                        <span id="btnSaveAsportoBookingLabel">Invia Comanda</span>
                     </button>
                     <!-- Zona di Consegna accanto a Salva Prenotazione con tendina HTML interna (non apre il dialog/barra di sistema Android!) -->
                     <div id="aspZoneRow" class="relative z-30 min-h-[42px] bg-emerald-50 border-2 border-emerald-400 rounded-xl px-2.5 py-1 flex items-center gap-1.5 shadow-sm transition">
@@ -7681,10 +7741,6 @@
                         <span id="aspZoneBadgeInfo" class="hidden text-xs font-extrabold px-2 py-0.5 rounded-lg border whitespace-nowrap"></span>
                     </div>
                 </div>
-                <button type="button" onclick="closeAsportoAndSendComanda()" class="min-h-[40px] bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-black px-4 py-1.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow transition ml-auto">
-                    <i class="fa-solid fa-print"></i>
-                    <span>Chiudi e Torna alla Cassa</span>
-                </button>
             </div>
         </div>
     </div>
@@ -7770,21 +7826,39 @@
                     </div>
                 </div>
 
-                <div id="aspAddressRow" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    <div class="sm:col-span-8">
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1">
-                            <i class="fa-solid fa-location-dot text-orange-500 mr-1"></i>Indirizzo Consegna
-                        </label>
-                        <input type="text" id="aspAddress" placeholder="Via Roma 12, Occhiobello"
-                            oninput="autoDetectAsportoZoneFromAddressText()"
-                            class="w-full border-2 border-slate-300 rounded-xl px-3.5 py-2.5 text-base font-bold bg-white focus:outline-none focus:border-orange-500">
+                <div id="aspAddressRow" class="space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-8">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <label class="block text-sm font-extrabold text-slate-800">
+                                    <i class="fa-solid fa-location-dot text-orange-500 mr-1"></i>Indirizzo Consegna
+                                </label>
+                                <button type="button" id="btnAspSheetDetectZone" onclick="autoDetectAsportoZoneFromAddressText(true)"
+                                    class="text-xs font-black text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-0.5 rounded-lg transition active:scale-95 flex items-center gap-1">
+                                    <i class="fa-solid fa-location-crosshairs"></i>
+                                    <span>Calcola Zona</span>
+                                </button>
+                            </div>
+                            <input type="text" id="aspAddress" placeholder="Via Roma 12, Occhiobello"
+                                oninput="autoDetectAsportoZoneFromAddressText(false)"
+                                onblur="autoDetectAsportoZoneFromAddressText(true)"
+                                class="w-full border-2 border-slate-300 rounded-xl px-3.5 py-2.5 text-base font-bold bg-white focus:outline-none focus:border-orange-500">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-sm font-extrabold text-slate-800 mb-1">
+                                <i class="fa-solid fa-bell text-orange-500 mr-1"></i>Citofono
+                            </label>
+                            <input type="text" id="aspIntercom" placeholder="Rossi / Int. 3"
+                                class="w-full border-2 border-slate-300 rounded-xl px-3.5 py-2.5 text-base font-bold bg-white focus:outline-none focus:border-orange-500">
+                        </div>
                     </div>
-                    <div class="sm:col-span-4">
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1">
-                            <i class="fa-solid fa-bell text-orange-500 mr-1"></i>Citofono
-                        </label>
-                        <input type="text" id="aspIntercom" placeholder="Rossi / Int. 3"
-                            class="w-full border-2 border-slate-300 rounded-xl px-3.5 py-2.5 text-base font-bold bg-white focus:outline-none focus:border-orange-500">
+                    <!-- Riquadro Rilevamento Automatico Zona (Zona 1 / 2 / 3 / 4 in base a mappa e km) -->
+                    <div id="aspSheetAutoZoneBox" class="rounded-2xl border-2 border-slate-200 bg-white px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-600">
+                        <span id="aspSheetAutoZoneText" class="flex items-center gap-2 min-w-0">
+                            <i class="fa-solid fa-map-pin text-slate-400"></i>
+                            <span class="truncate">Inserisci la via per assegnare automaticamente la zona (Zona 1, 2, 3...)</span>
+                        </span>
+                        <span id="aspSheetAutoZoneDist" class="hidden shrink-0 font-mono text-xs font-black px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800"></span>
                     </div>
                 </div>
             </div>
@@ -7800,12 +7874,113 @@
                         class="min-h-[48px] px-5 py-2 rounded-xl border-2 border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm sm:text-base transition active:scale-95">
                         Annulla
                     </button>
-                    <button type="button" id="btnAsportoCustomerSheetSave" onclick="saveAsportoCustomerSheetModal()"
-                        class="min-h-[50px] px-7 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-400 font-black text-base sm:text-lg shadow-lg flex items-center gap-2 transition active:scale-95">
-                        <i class="fa-solid fa-floppy-disk"></i>
-                        <span>Salva</span>
+                    <button type="button" id="btnAsportoCustomerSheetSave" onclick="saveAsportoCustomerSheetModal()" title="Salva" aria-label="Salva"
+                        style="width:58px; height:52px; min-width:58px;"
+                        class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-400 font-black shadow-lg flex items-center justify-center transition active:scale-95">
+                        <i class="fa-solid fa-floppy-disk text-2xl"></i>
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCHERMATA FULL-SCREEN: STORICO PRENOTAZIONI ASPORTO CON RANGE DI DATE -->
+    <div id="asportoBookingsHistoryModal" style="z-index: 72;" class="pos-fullscreen fixed inset-0 w-screen h-screen bg-slate-100 hidden flex-col overflow-hidden">
+        <div class="bg-white w-full h-full flex flex-col overflow-hidden">
+            <!-- Header Singola Riga: Freccia Indietro + Titolo + Preset Rapidi Date -->
+            <div class="px-3 py-2.5 bg-slate-900 text-white flex flex-nowrap items-center justify-between gap-2 shrink-0 shadow-md overflow-x-auto no-scrollbar">
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <button type="button" onclick="closeAsportoBookingsHistoryModal()" title="Indietro" aria-label="Indietro"
+                        style="width:46px; height:44px; min-width:46px;"
+                        class="bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-400 text-white rounded-xl flex items-center justify-center shadow-md transition active:scale-95 shrink-0">
+                        <i class="fa-solid fa-arrow-left text-lg"></i>
+                    </button>
+                    <div class="bg-amber-500 text-slate-950 w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow">
+                        <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                    </div>
+                    <div class="whitespace-nowrap">
+                        <h3 class="font-black text-base sm:text-xl leading-tight">Storico Prenotazioni</h3>
+                        <p id="aspHistHeaderSubtitle" class="text-xs text-slate-300 font-semibold">Tutte le prenotazioni per intervallo di date</p>
+                    </div>
+                </div>
+                <div class="flex flex-nowrap items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="setAsportoHistoryPreset('today')" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-black whitespace-nowrap transition active:scale-95">Oggi</button>
+                    <button type="button" onclick="setAsportoHistoryPreset('7d')" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-black whitespace-nowrap transition active:scale-95">Ultimi 7 gg</button>
+                    <button type="button" onclick="setAsportoHistoryPreset('30d')" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-black whitespace-nowrap transition active:scale-95">Ultimi 30 gg</button>
+                    <button type="button" onclick="setAsportoHistoryPreset('month')" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-black whitespace-nowrap transition active:scale-95">Mese Corrente</button>
+                    <button type="button" onclick="setAsportoHistoryPreset('all')" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black whitespace-nowrap shadow transition active:scale-95">Tutte le Date</button>
+                </div>
+            </div>
+
+            <!-- Barra Filtri Range Date + Ricerca + Stato + Tipo -->
+            <div class="p-3 bg-slate-50 border-b-2 border-slate-200 shrink-0 space-y-2.5">
+                <div class="grid grid-cols-2 sm:grid-cols-12 gap-2 items-end">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1"><i class="fa-solid fa-calendar-arrow-down text-orange-500 mr-1"></i>Dal</label>
+                        <input type="date" id="aspHistDateFrom" onchange="renderAsportoBookingsHistoryList()"
+                            class="w-full min-h-[42px] border-2 border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-mono font-extrabold bg-white focus:outline-none focus:border-orange-500">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1"><i class="fa-solid fa-calendar-check text-orange-500 mr-1"></i>Al</label>
+                        <input type="date" id="aspHistDateTo" onchange="renderAsportoBookingsHistoryList()"
+                            class="w-full min-h-[42px] border-2 border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-mono font-extrabold bg-white focus:outline-none focus:border-orange-500">
+                    </div>
+                    <div class="col-span-2 sm:col-span-3">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1"><i class="fa-solid fa-magnifying-glass text-indigo-500 mr-1"></i>Cerca Cliente / Tel / Prodotto</label>
+                        <input type="text" id="aspHistSearch" oninput="renderAsportoBookingsHistoryList()" placeholder="Nome, telefono, indirizzo, pizza..."
+                            class="w-full min-h-[42px] border-2 border-slate-300 rounded-xl px-3 py-1.5 text-sm font-bold bg-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">Stato</label>
+                        <select id="aspHistStatus" onchange="renderAsportoBookingsHistoryList()"
+                            class="w-full min-h-[42px] border-2 border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-extrabold bg-white focus:outline-none focus:border-orange-500">
+                            <option value="all">Tutte</option>
+                            <option value="open">Aperte / In corso</option>
+                            <option value="closed">Chiuse</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">Modalità / Canale</label>
+                        <select id="aspHistType" onchange="renderAsportoBookingsHistoryList()"
+                            class="w-full min-h-[42px] border-2 border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-extrabold bg-white focus:outline-none focus:border-orange-500">
+                            <option value="all">Tutti</option>
+                            <option value="CONSEGNA">Consegna Domicilio</option>
+                            <option value="RITIRO">Ritiro Pizzeria</option>
+                            <option value="DELIVEROO">Deliveroo</option>
+                        </select>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <button type="button" onclick="resetAsportoBookingsHistoryFilters()" title="Azzera tutti i filtri"
+                            class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-black shadow transition active:scale-95 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 KPI Compatti del Periodo Selezionato -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div class="bg-white border-2 border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-slate-600 uppercase">Prenotazioni</span>
+                        <span id="aspHistKpiCount" class="text-lg font-mono font-black text-slate-900">0</span>
+                    </div>
+                    <div class="bg-white border-2 border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-emerald-800 uppercase">Aperte / Chiuse</span>
+                        <span id="aspHistKpiOpenClosed" class="text-base font-mono font-black text-emerald-900">0 / 0</span>
+                    </div>
+                    <div class="bg-white border-2 border-orange-200 rounded-xl px-3 py-2 flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-orange-800 uppercase">Consegne / Ritiri</span>
+                        <span id="aspHistKpiFulfill" class="text-base font-mono font-black text-orange-900">0 / 0</span>
+                    </div>
+                    <div class="bg-white border-2 border-indigo-200 rounded-xl px-3 py-2 flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-indigo-800 uppercase">Totale Periodo</span>
+                        <span id="aspHistKpiTotal" class="text-lg font-mono font-black text-indigo-900">€ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Elenco Completo Prenotazioni Filtrate per Range di Date -->
+            <div id="aspHistOrdersList" class="flex-1 min-h-0 overflow-y-auto p-3 space-y-2.5 bg-slate-100">
             </div>
         </div>
     </div>
@@ -10203,7 +10378,7 @@
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-extrabold text-base text-white truncate">Menù Segreto · Console Tecnica Scontrì</h3>
-                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.152 · Build 153</span>
+                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.160 · Build 161</span>
                         </div>
                         <p class="text-[11px] text-slate-300 truncate">Diagnostica live, scorciatoie amministrative, backup completo JSON e manutenzione Ri.Tec</p>
                     </div>
@@ -25886,6 +26061,12 @@
                 showToast(`Prenotazione di "${order.customerName}" riaperta`);
             } else {
                 order.status = 'CHIUSA';
+                // Una volta chiuso l'ordine, rimuove subito il nome cliente dal pulsante Cliente (non più in fase di prenotazione)
+                const curName = (_elVal('aspName') || '').trim().toLowerCase();
+                const ordName = String(order.customerName || '').trim().toLowerCase();
+                if (Number(state.editingTakeawayOrderId) === Number(order.id) || (curName && ordName && curName === ordName)) {
+                    if (typeof resetAsportoBookingCustomerDraft === 'function') resetAsportoBookingCustomerDraft();
+                }
                 showToast(`Prenotazione di "${order.customerName}" chiusa`);
             }
             saveTakeawayOrdersToStorage();
@@ -25942,7 +26123,7 @@
                     : 'Nuova Prenotazione';
             }
             if (saveLblEl) {
-                saveLblEl.textContent = editingOrder ? 'Salva Modifiche' : 'Salva Prenotazione';
+                saveLblEl.textContent = 'Invia Comanda';
             }
         }
 
@@ -26077,11 +26258,21 @@
             if (aspDateEl && !aspDateEl.value) aspDateEl.value = todayIso;
             const aspFilterDateEl = document.getElementById('aspFilterDate');
             if (aspFilterDateEl && !aspFilterDateEl.value) aspFilterDateEl.value = todayIso;
-            state.editingTakeawayOrderId = null;
-            if (isBarCounterMode() && state.cart.length > 0) {
-                state.asportoDraftItems = state.cart.map(cloneCartItem);
+            const activeOrdOnOpen = (state.activeTakeawayId !== null && state.activeTakeawayId !== undefined)
+                ? takeawayOrders.find(o => Number(o.id) === Number(state.activeTakeawayId))
+                : null;
+            if (activeOrdOnOpen) {
+                activeOrdOnOpen.items = state.cart.map(cloneCartItem);
+                saveTakeawayOrdersToStorage();
+                state.editingTakeawayOrderId = activeOrdOnOpen.id;
+                state.asportoDraftItems = activeOrdOnOpen.items.map(cloneCartItem);
             } else {
-                state.asportoDraftItems = [];
+                state.editingTakeawayOrderId = null;
+                if (isBarCounterMode() && state.cart.length > 0) {
+                    state.asportoDraftItems = state.cart.map(cloneCartItem);
+                } else {
+                    state.asportoDraftItems = [];
+                }
             }
             state.asportoPendingPrintOrderIds = [];
             syncAsportoEditingFormHeader();
@@ -26101,13 +26292,11 @@
             if (payEl) payEl.value = asportoConfig.defaultPaymentLabel || 'CONTANTI';
             setAsportoFulfillmentType(state.asportoFulfillmentType || 'CONSEGNA');
 
-            if (state.asportoDraftItems.length > 0) {
+            if (activeOrdOnOpen) {
+                loadTakeawayOrderIntoAsportoForm(activeOrdOnOpen.id);
+            } else if (state.asportoDraftItems.length > 0) {
                 const qty = state.asportoDraftItems.filter(i => i.price > 0).reduce((s, i) => s + i.qty, 0);
                 showToast(`Asporto pronto con ${qty} ${qty === 1 ? 'prodotto' : 'prodotti'} dal carrello Bar`);
-                setTimeout(() => {
-                    const nameEl = document.getElementById('aspName');
-                    if (nameEl) nameEl.focus();
-                }, 60);
             }
         }
 
@@ -26267,6 +26456,7 @@
             }
             if (t === 'zone') {
                 initAsportoZonesMapIfNeeded();
+                if (typeof syncQuickRadiusZonesInputs === 'function') syncQuickRadiusZonesInputs();
                 renderAsportoZonesList();
                 setTimeout(() => renderAsportoZonesMap(), 40);
             } else if (t === 'deliveroo') {
@@ -26310,6 +26500,7 @@
             if (addrRow) addrRow.classList.toggle('hidden', isRitiro);
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            if (typeof syncAspSheetAutoZoneFromSelection === 'function') syncAspSheetAutoZoneFromSelection();
             setTimeout(() => {
                 const nameEl = document.getElementById('aspName');
                 const phoneEl = document.getElementById('aspPhone');
@@ -26335,6 +26526,10 @@
             });
             clearAspNameSuggestions();
             showRecognizedCallerBox(null);
+            state.asportoLastGeocoded = null;
+            const zSel = document.getElementById('aspZoneSelect');
+            if (zSel) { zSel.value = ''; onAsportoZoneSelectChange(true); }
+            if (typeof renderAspSheetAutoZoneStatus === 'function') renderAspSheetAutoZoneStatus(null, null, '', false);
             updateAsportoCustomerBtnSummary();
             const nameEl = document.getElementById('aspName');
             if (nameEl) nameEl.focus();
@@ -26343,6 +26538,9 @@
         function updateAsportoCustomerBtnSummary() {
             const btn = document.getElementById('btnAsportoOpenCustomerSheet');
             const titleEl = document.getElementById('aspCustomerBtnTitle');
+            const nameBadgeEl = document.getElementById('aspCustomerBtnNameBadge');
+            const nameTextEl = document.getElementById('aspCustomerBtnNameText');
+            const statusPillEl = document.getElementById('aspCustomerBtnStatusPill');
             const subEl = document.getElementById('aspCustomerBtnSubtitle');
             const badgeEl = document.getElementById('aspCustomerBtnBadge');
             const iconEl = document.getElementById('aspCustomerBtnIcon');
@@ -26357,14 +26555,21 @@
             if (name || phone || (!isRitiro && address)) {
                 btn.className = 'w-full min-h-[78px] px-4 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 shadow-sm transition active:scale-[0.99] flex items-center justify-between gap-3.5 text-left';
                 if (iconEl) iconEl.className = 'rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md';
-                titleEl.className = 'text-lg sm:text-xl font-black text-emerald-950 truncate leading-tight';
+                titleEl.className = 'text-lg sm:text-xl font-black text-emerald-950 shrink-0';
+                titleEl.textContent = 'Cliente:';
+                if (nameBadgeEl && nameTextEl) {
+                    nameTextEl.textContent = name || phone || 'Cliente';
+                    nameBadgeEl.classList.remove('hidden');
+                }
+                if (statusPillEl) statusPillEl.classList.remove('hidden');
                 subEl.className = 'text-xs sm:text-sm font-bold text-emerald-800 truncate mt-0.5';
-                titleEl.textContent = name || phone || 'Cliente selezionato';
                 const parts = [];
                 if (phone) parts.push('Tel. ' + phone);
                 if (!isRitiro && address) parts.push(address);
                 if (!isRitiro && intercom) parts.push('Cit. ' + intercom);
-                subEl.textContent = parts.length > 0 ? parts.join(' · ') : 'Anagrafica salvata · Tocca per modificare';
+                const activeZone = (!isRitiro && typeof getSelectedAsportoZoneObj === 'function') ? getSelectedAsportoZoneObj() : null;
+                if (activeZone) parts.push('📍 ' + activeZone.name);
+                subEl.textContent = parts.length > 0 ? parts.join(' · ') : 'Prenotazione in corso · Tocca per modificare';
                 if (badgeEl) {
                     badgeEl.className = 'shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm sm:text-base font-black shadow-sm flex items-center gap-2';
                     badgeEl.innerHTML = '<i class="fa-solid fa-pen-to-square"></i><span>Modifica</span>';
@@ -26372,15 +26577,38 @@
             } else {
                 btn.className = 'w-full min-h-[78px] px-4 py-3 rounded-2xl border-2 border-indigo-500 bg-indigo-50 hover:bg-indigo-100 text-indigo-950 shadow-sm transition active:scale-[0.99] flex items-center justify-between gap-3.5 text-left';
                 if (iconEl) iconEl.className = 'rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md';
-                titleEl.className = 'text-lg sm:text-xl font-black text-indigo-950 truncate leading-tight';
-                subEl.className = 'text-xs sm:text-sm font-bold text-indigo-700 truncate mt-0.5';
+                titleEl.className = 'text-lg sm:text-xl font-black text-indigo-950 shrink-0';
                 titleEl.textContent = 'Cliente';
+                if (nameBadgeEl && nameTextEl) {
+                    nameTextEl.textContent = '';
+                    nameBadgeEl.classList.add('hidden');
+                }
+                if (statusPillEl) statusPillEl.classList.add('hidden');
+                subEl.className = 'text-xs sm:text-sm font-bold text-indigo-700 truncate mt-0.5';
                 subEl.textContent = 'Tocca per compilare anagrafica cliente';
                 if (badgeEl) {
                     badgeEl.className = 'shrink-0 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm sm:text-base font-black shadow-sm flex items-center gap-2';
                     badgeEl.innerHTML = '<i class="fa-solid fa-address-card"></i><span>Apri Scheda</span>';
                 }
             }
+        }
+
+        function resetAsportoBookingCustomerDraft() {
+            ['aspPhone', 'aspName', 'aspAddress', 'aspIntercom', 'aspNotes'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            state.editingTakeawayOrderId = null;
+            state.asportoDraftItems = [];
+            state.asportoLastGeocoded = null;
+            const zSel = document.getElementById('aspZoneSelect');
+            if (zSel) { zSel.value = ''; onAsportoZoneSelectChange(true); }
+            clearAspNameSuggestions();
+            showRecognizedCallerBox(null);
+            if (typeof renderAspSheetAutoZoneStatus === 'function') renderAspSheetAutoZoneStatus(null, null, '', false);
+            updateAsportoCustomerBtnSummary();
+            syncAsportoEditingFormHeader();
+            renderAsportoDraftCart();
         }
 
         function saveAsportoCustomerSheetModal() {
@@ -26408,7 +26636,13 @@
             if (!isRitiro && address && typeof autoDetectAsportoZoneFromAddressText === 'function') {
                 autoDetectAsportoZoneFromAddressText();
             }
+            const hasCounterProducts = Array.isArray(state.asportoDraftItems) && state.asportoDraftItems.length > 0;
             closeAsportoCustomerSheetModal();
+            if (!hasCounterProducts) {
+                // La scelta dei prodotti non è avvenuta dal banco: reindirizza subito in cassa per scegliere i prodotti
+                createTakeawayBooking(true);
+                return;
+            }
             showToast(`Anagrafica "${name}" salvata`);
         }
 
@@ -26424,6 +26658,7 @@
             if (zSel) { zSel.value = ''; onAsportoZoneSelectChange(true); }
             clearAspNameSuggestions();
             showRecognizedCallerBox(null);
+            if (typeof renderAspSheetAutoZoneStatus === 'function') renderAspSheetAutoZoneStatus(null, null, '', false);
             updateAsportoCustomerBtnSummary();
             syncAsportoEditingFormHeader();
             renderAsportoDraftCart();
@@ -26930,21 +27165,27 @@
             renderTakeawayList();
             renderCustomersList();
 
-            if (openInCartNow) {
+            const shouldRedirectToCart = Boolean(openInCartNow) || draftItems.length === 0;
+            if (shouldRedirectToCart) {
                 openTakeawayInCart(order.id);
+                showToast(`Prenotazione di "${order.customerName}" aperta in cassa · Scegli i prodotti`);
             } else {
                 if (draftItems.length > 0) {
-                    if (!Array.isArray(state.asportoPendingPrintOrderIds)) {
-                        state.asportoPendingPrintOrderIds = [];
-                    }
-                    state.asportoPendingPrintOrderIds.push(order.id);
-                    if (isBarCounterMode()) {
+                    if (state.activeTakeawayId !== null && Number(state.activeTakeawayId) === Number(order.id)) {
+                        detachActiveTakeaway(true);
+                        clearCart();
+                    } else if (isBarCounterMode()) {
                         clearCart();
                     }
+                    const isUpdatePrint = (order.printCount || 0) > 0;
+                    const deltaItems = computeOrderItemsDelta(order.lastPrintedItems || [], order.items || []);
+                    printEscPosKitchenComanda(order, isUpdatePrint, deltaItems, 'ASPORTO').then(() => {
+                        renderTakeawayList();
+                    });
                 }
                 const qty = draftItems.filter(i => i.price > 0).reduce((s, i) => s + i.qty, 0);
-                const prodSuffix = qty > 0 ? ` con ${qty} ${qty === 1 ? 'prodotto' : 'prodotti'}` : '';
-                showToast(`Prenotazione (${isRitiro ? 'Ritiro' : 'Consegna'}) di ${order.customerName} salvata${prodSuffix} per le ${order.time}`);
+                const prodSuffix = qty > 0 ? ` (${qty} ${qty === 1 ? 'prodotto' : 'prodotti'})` : '';
+                showToast(`Comanda inviata (${isRitiro ? 'Ritiro' : 'Consegna'}) · ${order.customerName}${prodSuffix} per le ${order.time}`);
             }
         }
 
@@ -27188,6 +27429,9 @@
             state.activeTakeawayId = null;
             document.getElementById('activeAsportoBanner').classList.add('hidden');
             updateBarModeIndicator();
+            if (typeof resetAsportoBookingCustomerDraft === 'function') {
+                resetAsportoBookingCustomerDraft();
+            }
             if (!silent) {
                 state.cart = [];
                 renderCart();
@@ -27224,6 +27468,12 @@
             if (wasActive) {
                 detachActiveTakeaway(true);
                 clearCart();
+            } else if (order) {
+                const curName = (_elVal('aspName') || '').trim().toLowerCase();
+                const ordName = String(order.customerName || '').trim().toLowerCase();
+                if (Number(state.editingTakeawayOrderId) === Number(order.id) || (curName && ordName && curName === ordName)) {
+                    if (typeof resetAsportoBookingCustomerDraft === 'function') resetAsportoBookingCustomerDraft();
+                }
             }
             renderAsportoTimeControl();
             renderTakeawayList();
@@ -27265,6 +27515,232 @@
                 .replace(/\{ORA\}/g, order.time)
                 .replace(/\{TOTALE\}/g, formatEuro(total));
             openWhatsAppMessage(order.phone, msg);
+        }
+
+        function openAsportoBookingsHistoryModal() {
+            const modal = document.getElementById('asportoBookingsHistoryModal');
+            if (!modal) return;
+            const fromEl = document.getElementById('aspHistDateFrom');
+            const toEl = document.getElementById('aspHistDateTo');
+            const searchEl = document.getElementById('aspHistSearch');
+            const statusEl = document.getElementById('aspHistStatus');
+            const typeEl = document.getElementById('aspHistType');
+            // Di default all'apertura mostra tutte le date (o range libero compilabile dall'utente)
+            if (fromEl && !fromEl.value && toEl && !toEl.value) {
+                fromEl.value = '';
+                toEl.value = '';
+            }
+            if (searchEl) searchEl.value = '';
+            if (statusEl) statusEl.value = 'all';
+            if (typeEl) typeEl.value = 'all';
+            renderAsportoBookingsHistoryList();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAsportoBookingsHistoryModal() {
+            const modal = document.getElementById('asportoBookingsHistoryModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setAsportoHistoryPreset(preset) {
+            const fromEl = document.getElementById('aspHistDateFrom');
+            const toEl = document.getElementById('aspHistDateTo');
+            if (!fromEl || !toEl) return;
+            const now = new Date();
+            const todayIso = getLocalIsoDate(now);
+            if (preset === 'today') {
+                fromEl.value = todayIso;
+                toEl.value = todayIso;
+            } else if (preset === '7d') {
+                const d = new Date(now);
+                d.setDate(d.getDate() - 6);
+                fromEl.value = getLocalIsoDate(d);
+                toEl.value = todayIso;
+            } else if (preset === '30d') {
+                const d = new Date(now);
+                d.setDate(d.getDate() - 29);
+                fromEl.value = getLocalIsoDate(d);
+                toEl.value = todayIso;
+            } else if (preset === 'month') {
+                const first = new Date(now.getFullYear(), now.getMonth(), 1);
+                fromEl.value = getLocalIsoDate(first);
+                toEl.value = todayIso;
+            } else {
+                fromEl.value = '';
+                toEl.value = '';
+            }
+            renderAsportoBookingsHistoryList();
+        }
+
+        function resetAsportoBookingsHistoryFilters() {
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            setVal('aspHistDateFrom', '');
+            setVal('aspHistDateTo', '');
+            setVal('aspHistSearch', '');
+            setVal('aspHistStatus', 'all');
+            setVal('aspHistType', 'all');
+            renderAsportoBookingsHistoryList();
+        }
+
+        function openBookingFromHistoryInAsporto(orderId) {
+            closeAsportoBookingsHistoryModal();
+            if (typeof loadTakeawayOrderIntoAsportoForm === 'function') {
+                loadTakeawayOrderIntoAsportoForm(orderId);
+            }
+        }
+
+        function renderAsportoBookingsHistoryList() {
+            const listEl = document.getElementById('aspHistOrdersList');
+            if (!listEl) return;
+            const dateFrom = (_elVal('aspHistDateFrom') || '').trim();
+            const dateTo = (_elVal('aspHistDateTo') || '').trim();
+            const q = (_elVal('aspHistSearch') || '').trim().toLowerCase();
+            const stFilter = _elVal('aspHistStatus') || 'all';
+            const typeFilter = _elVal('aspHistType') || 'all';
+
+            const safeOrders = Array.isArray(takeawayOrders) ? takeawayOrders.filter(o => o && typeof o === 'object') : [];
+            const filtered = safeOrders.filter(o => {
+                const d = String(o.date || '').trim();
+                if (dateFrom && d && d < dateFrom) return false;
+                if (dateTo && d && d > dateTo) return false;
+                if (dateFrom && !d) return false;
+                if (dateTo && !d) return false;
+
+                const closed = isTakeawayClosed(o);
+                if (stFilter === 'open' && closed) return false;
+                if (stFilter === 'closed' && !closed) return false;
+
+                const isDeliv = isDeliverooTakeawayOrder(o);
+                const isRitiro = (o.fulfillmentType === 'RITIRO');
+                if (typeFilter === 'DELIVEROO' && !isDeliv) return false;
+                if (typeFilter === 'RITIRO' && !isRitiro) return false;
+                if (typeFilter === 'CONSEGNA' && isRitiro) return false;
+
+                if (q) {
+                    const itemsStr = (Array.isArray(o.items) ? o.items : []).map(i => `${i.qty || 1}x ${i.name || ''}`).join(' ');
+                    const hay = [
+                        o.customerName, o.phone, o.address, o.intercom, o.notes, o.zoneName,
+                        o.assignedRider, o.comandaNumber ? String(o.comandaNumber) : '', itemsStr
+                    ].join(' ').toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            }).sort((a, b) => {
+                const da = String(a.date || '');
+                const db = String(b.date || '');
+                if (da !== db) return db.localeCompare(da);
+                return String(b.time || '').localeCompare(String(a.time || ''));
+            });
+
+            // Aggiorna sottotitolo e 4 KPI del periodo
+            const subEl = document.getElementById('aspHistHeaderSubtitle');
+            if (subEl) {
+                if (dateFrom && dateTo) subEl.textContent = `Periodo: dal ${formatDateIt(dateFrom)} al ${formatDateIt(dateTo)}`;
+                else if (dateFrom) subEl.textContent = `Periodo: dal ${formatDateIt(dateFrom)} in poi`;
+                else if (dateTo) subEl.textContent = `Periodo: fino al ${formatDateIt(dateTo)}`;
+                else subEl.textContent = `Tutte le prenotazioni registrate (${safeOrders.length} totali)`;
+            }
+
+            let openCnt = 0, closedCnt = 0, delivCnt = 0, ritiroCnt = 0, grandTotal = 0;
+            filtered.forEach(o => {
+                if (isTakeawayClosed(o)) closedCnt++; else openCnt++;
+                if (o.fulfillmentType === 'RITIRO') ritiroCnt++; else delivCnt++;
+                const itemsSum = (Array.isArray(o.items) ? o.items : []).reduce((s, i) => s + Number((i && i.price) || 0) * Number((i && i.qty) || 1), 0);
+                const fee = (o.fulfillmentType === 'RITIRO') ? 0 : Math.max(0, Number(o.deliveryFee || 0));
+                grandTotal += itemsSum + fee;
+            });
+
+            const setText = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+            setText('aspHistKpiCount', String(filtered.length));
+            setText('aspHistKpiOpenClosed', `${openCnt} / ${closedCnt}`);
+            setText('aspHistKpiFulfill', `${delivCnt} / ${ritiroCnt}`);
+            setText('aspHistKpiTotal', formatEuro(grandTotal));
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-10 text-center text-slate-500">
+                        <i class="fa-solid fa-calendar-xmark text-4xl mb-2 opacity-40"></i>
+                        <div class="text-base font-black text-slate-700">Nessuna prenotazione trovata nel periodo selezionato</div>
+                        <div class="text-xs sm:text-sm font-semibold mt-1">Prova ad ampliare il range di date oppure premi <strong>Tutte le Date</strong>.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(order => {
+                const items = Array.isArray(order.items) ? order.items : [];
+                const itemsTotal = items.reduce((s, i) => s + Number((i && i.price) || 0) * Number((i && i.qty) || 1), 0);
+                const isRitiro = (order.fulfillmentType === 'RITIRO');
+                const fee = isRitiro ? 0 : Math.max(0, Number(order.deliveryFee || 0));
+                const orderGrandTotal = itemsTotal + fee;
+                const closed = isTakeawayClosed(order);
+                const isDeliv = isDeliverooTakeawayOrder(order);
+                const itemsText = items.length > 0
+                    ? items.map(i => `${Number(i.qty || 1)}x ${escapeHtml(String(i.name || 'Articolo'))}`).join(' · ')
+                    : 'Nessun prodotto inserito';
+                const safeId = String(order.id).replace(/'/g, "\\'");
+
+                const cardStyle = isDeliv
+                    ? 'background:#fef08a; border-color:#eab308;'
+                    : (closed ? 'background:#ffffff; border-color:#fca5a5;' : 'background:#ffffff; border-color:#86efac;');
+
+                const statusBadge = closed
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-rose-100 text-rose-800 border border-rose-300">CHIUSA</span>'
+                    : (order.status === 'PRONTO'
+                        ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-sky-100 text-sky-900 border border-sky-300">PRONTA</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-900 border border-emerald-300">APERTA</span>');
+
+                const typeBadge = isDeliv
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-teal-600 text-white"><i class="fa-solid fa-motorcycle mr-1"></i>DELIVEROO</span>'
+                    : (isRitiro
+                        ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-sky-100 text-sky-900 border border-sky-300"><i class="fa-solid fa-bag-shopping mr-1"></i>RITIRO</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-orange-100 text-orange-900 border border-orange-300"><i class="fa-solid fa-motorcycle mr-1"></i>CONSEGNA</span>');
+
+                return `
+                    <div style="${cardStyle}" class="border-2 rounded-2xl p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-mono text-xs sm:text-sm font-black">${formatDateIt(order.date || '')}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-orange-500 text-white font-mono text-xs sm:text-sm font-black">${escapeHtml(String(order.time || '--:--'))}</span>
+                                ${order.comandaNumber ? `<span class="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-800 font-mono text-xs font-black">Com. #${order.comandaNumber}</span>` : ''}
+                                ${statusBadge}
+                                ${typeBadge}
+                                ${order.paymentMethod ? `<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-300 text-xs font-extrabold">${escapeHtml(String(order.paymentMethod))}</span>` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm sm:text-base font-black text-slate-900">
+                                <span><i class="fa-solid fa-user text-indigo-600 mr-1.5"></i>${escapeHtml(String(order.customerName || 'Cliente'))}</span>
+                                ${order.phone ? `<span class="text-xs sm:text-sm font-mono font-bold text-slate-600"><i class="fa-solid fa-phone mr-1 text-slate-400"></i>${escapeHtml(String(order.phone))}</span>` : ''}
+                                ${(!isRitiro && order.address) ? `<span class="text-xs sm:text-sm font-bold text-slate-700"><i class="fa-solid fa-location-dot mr-1 text-orange-500"></i>${escapeHtml(String(order.address))}${order.intercom ? ' · Cit. ' + escapeHtml(String(order.intercom)) : ''}</span>` : ''}
+                                ${order.assignedRider ? `<span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full"><i class="fa-solid fa-helmet-safety mr-1"></i>${escapeHtml(String(order.assignedRider))}</span>` : ''}
+                            </div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-700 bg-white/80 border border-slate-200 rounded-xl px-3 py-1.5">
+                                <span class="text-slate-500 font-extrabold uppercase mr-1">Ordine:</span>${itemsText}
+                                ${order.notes ? `<div class="text-xs text-amber-900 font-semibold mt-0.5"><i class="fa-solid fa-note-sticky mr-1"></i>${escapeHtml(String(order.notes))}</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                            <div class="text-right">
+                                <div class="text-lg sm:text-xl font-mono font-black text-slate-900">${formatEuro(orderGrandTotal)}</div>
+                                ${fee > 0 ? `<div class="text-[11px] font-bold text-slate-500">incl. cons. ${formatEuro(fee)}</div>` : ''}
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="openBookingFromHistoryInAsporto('${safeId}')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black shadow-sm transition active:scale-95">
+                                    <i class="fa-solid fa-pen-to-square mr-1"></i>Apri
+                                </button>
+                                <button type="button" onclick="printAsportoTkPreconto('${safeId}')" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shadow-sm transition active:scale-95">
+                                    <i class="fa-solid fa-receipt mr-1"></i>TK
+                                </button>
+                                <button type="button" onclick="reprintTakeawayComanda('${safeId}')" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black shadow-sm transition active:scale-95">
+                                    <i class="fa-solid fa-print mr-1"></i>Comanda
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderTakeawayList() {
@@ -27373,14 +27849,18 @@
                 const emptyMsg = mode === 'slot' && slotFilter
                     ? `Nessuna prenotazione${stEmpty} nella fascia ${formatSlotRange(slotFilter)} (${formatDateIt(filterDate)})`
                     : (mode === 'all' ? `Nessuna prenotazione${stEmpty} registrata` : `Nessuna prenotazione${stEmpty} per il ${formatDateIt(filterDate)}`);
-                const showAllAction = (safeOrders.length > 0 && (mode !== 'all' || statusFilter !== 'all'))
-                    ? `<button type="button" onclick="showAllTakeawayOrders()" class="mt-2 inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow transition active:scale-95"><i class="fa-solid fa-list-ul"></i><span>Mostra tutte le prenotazioni (${safeOrders.length})</span></button>`
+                const showAllBtn = (safeOrders.length > 0 && (mode !== 'all' || statusFilter !== 'all'))
+                    ? `<button type="button" onclick="showAllTakeawayOrders()" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition active:scale-95"><i class="fa-solid fa-list-ul"></i><span>Mostra tutte le prenotazioni (${safeOrders.length})</span></button>`
                     : '';
+                const showHistoryBtn = `<button type="button" onclick="openAsportoBookingsHistoryModal()" class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition active:scale-95"><i class="fa-solid fa-clock-rotate-left"></i><span>Mostra Storico Prenotazioni</span></button>`;
                 container.innerHTML = `
                     <div class="bg-white border-2 border-dashed border-slate-300 rounded-xl p-5 text-center text-slate-500 text-xs sm:text-sm font-bold">
                         <i class="fa-solid fa-calendar-xmark text-2xl mb-1.5 opacity-40"></i>
                         <div>${emptyMsg}</div>
-                        ${showAllAction}
+                        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                            ${showAllBtn}
+                            ${showHistoryBtn}
+                        </div>
                     </div>
                 `;
                 return;
@@ -27537,9 +28017,6 @@
                             <button onclick="event.stopPropagation(); reprintTakeawayComanda(${order.id})" class="min-h-[32px] bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg transition">
                                 <i class="fa-solid fa-print mr-1"></i>Comanda
                             </button>
-                            <button onclick="event.stopPropagation(); sendWhatsAppForOrder(${order.id})" class="min-h-[32px] bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg transition">
-                                <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
-                            </button>
                             ${!closed ? `
                                 <button onclick="event.stopPropagation(); toggleTakeawayReady(${order.id})" class="min-h-[32px] bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-xs font-extrabold px-2.5 py-1 rounded-lg transition">
                                     <i class="fa-solid fa-bell-concierge mr-1"></i>${order.status === 'PRONTO' ? 'In prep.' : 'Pronta'}
@@ -27624,6 +28101,8 @@
             shopLat: 44.8961,
             shopLng: 11.6085,
             shopLabel: 'Pizzeria / Sede',
+            shopAddress: '',
+            shopCity: '',
             zoom: 13,
             zones: []
         };
@@ -27912,14 +28391,286 @@
             }
         }
 
-        function autoDetectAsportoZoneFromAddressText() {
-            const addr = _elVal('aspAddress').trim();
-            const matched = resolveAsportoZoneFromAddressKeywords(addr);
-            if (!matched) return;
-            const sel = document.getElementById('aspZoneSelect');
-            if (sel && String(sel.value) !== String(matched.id)) {
-                sel.value = String(matched.id);
-                onAsportoZoneSelectChange(true);
+        let aspAutoGeoTimer = null;
+        let aspAutoGeoSeq = 0;
+
+        function renderAspSheetAutoZoneStatus(zoneObj, distKm, customMsg, isSearching) {
+            const box = document.getElementById('aspSheetAutoZoneBox');
+            const txt = document.getElementById('aspSheetAutoZoneText');
+            const distEl = document.getElementById('aspSheetAutoZoneDist');
+            if (!box || !txt) return;
+
+            if (isSearching) {
+                box.style.background = '#f0f9ff';
+                box.style.borderColor = '#38bdf8';
+                box.style.color = '#0c4a6e';
+                txt.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-sky-600"></i><span class="truncate">Calcolo zona sulla mappa in corso...</span>';
+                if (distEl) distEl.classList.add('hidden');
+                return;
+            }
+
+            if (zoneObj) {
+                const isOff = zoneObj.active === false;
+                const col = isOff ? '#ef4444' : (zoneObj.color || '#10b981');
+                box.style.background = isOff ? '#fef2f2' : (col + '18');
+                box.style.borderColor = col;
+                box.style.color = isOff ? '#991b1b' : '#0f172a';
+                const feeTxt = isOff ? 'NON COPERTA' : ('Consegna ' + formatEuro(Number(zoneObj.fee || 0)));
+                txt.innerHTML = '<span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15" style="background:' + escapeAttrVal(col) + '"></span>' +
+                    '<span class="font-black truncate">' + escapeHtml(zoneObj.name) + '</span>' +
+                    '<span class="text-xs font-extrabold opacity-80 whitespace-nowrap">· ' + escapeHtml(feeTxt) + '</span>';
+                if (distEl) {
+                    if (typeof distKm === 'number' && !isNaN(distKm)) {
+                        distEl.textContent = distKm.toFixed(1) + ' km';
+                        distEl.classList.remove('hidden');
+                    } else {
+                        distEl.classList.add('hidden');
+                    }
+                }
+                return;
+            }
+
+            if (customMsg) {
+                box.style.background = '#fffbeb';
+                box.style.borderColor = '#f59e0b';
+                box.style.color = '#92400e';
+                txt.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-600 shrink-0"></i><span class="truncate">' + escapeHtml(customMsg) + '</span>';
+                if (distEl) {
+                    if (typeof distKm === 'number' && !isNaN(distKm)) {
+                        distEl.textContent = distKm.toFixed(1) + ' km';
+                        distEl.classList.remove('hidden');
+                    } else {
+                        distEl.classList.add('hidden');
+                    }
+                }
+                return;
+            }
+
+            box.style.background = '#ffffff';
+            box.style.borderColor = '#e2e8f0';
+            box.style.color = '#475569';
+            const hasZones = Array.isArray(asportoZonesConfig.zones) && asportoZonesConfig.zones.length > 0;
+            txt.innerHTML = hasZones
+                ? '<i class="fa-solid fa-map-pin text-emerald-500"></i><span class="truncate">Inserisci la via: il gestionale assegnerà automaticamente la zona (Zona 1, 2, 3...)</span>'
+                : '<i class="fa-solid fa-circle-info text-amber-500"></i><span class="truncate">Configura i raggi km in "Zone &amp; Mappa" per il calcolo automatico</span>';
+            if (distEl) distEl.classList.add('hidden');
+        }
+
+        function syncAspSheetAutoZoneFromSelection() {
+            const z = getSelectedAsportoZoneObj();
+            let dist = null;
+            if (state.asportoLastGeocoded && typeof state.asportoLastGeocoded.lat === 'number') {
+                dist = haversineKm(asportoZonesConfig.shopLat, asportoZonesConfig.shopLng, state.asportoLastGeocoded.lat, state.asportoLastGeocoded.lng);
+            }
+            renderAspSheetAutoZoneStatus(z, dist, '', false);
+        }
+
+        function extractCityFromDisplayName(displayName) {
+            const parts = String(displayName || '').split(',').map(s => s.trim()).filter(Boolean);
+            if (parts.length >= 3) {
+                // Cerca un nome comune non numerico (evita CAP e 'Italia')
+                for (let i = 1; i < parts.length; i++) {
+                    const p = parts[i];
+                    if (/^\d{4,6}$/.test(p) || /^italia$/i.test(p)) continue;
+                    return p;
+                }
+            }
+            return parts[parts.length - 1] || '';
+        }
+
+        function syncQuickRadiusZonesInputs() {
+            const addrEl = document.getElementById('aspShopAddressInput');
+            if (addrEl) addrEl.value = asportoZonesConfig.shopAddress || '';
+            const circles = (asportoZonesConfig.zones || [])
+                .filter(z => z.shape === 'circle' && Number(z.radiusKm) > 0)
+                .slice()
+                .sort((a, b) => Number(a.radiusKm) - Number(b.radiusKm));
+            const defKm = [1.5, 3.5, 6.0, 0];
+            const defFee = [1.5, 2.5, 3.5, 5.0];
+            for (let i = 0; i < 4; i++) {
+                const kmEl = document.getElementById('aspQuickKm' + (i + 1));
+                const feeEl = document.getElementById('aspQuickFee' + (i + 1));
+                const z = circles[i];
+                if (kmEl) kmEl.value = z ? Number(z.radiusKm) : defKm[i];
+                if (feeEl) feeEl.value = (z ? Number(z.fee || 0) : defFee[i]).toFixed(2);
+            }
+        }
+
+        function setAsportoShopByAddress() {
+            const addr = (_elVal('aspShopAddressInput') || '').trim();
+            if (addr.length < 3) return showToast('Inserisci la via e il comune della tua pizzeria');
+            const btn = document.getElementById('btnAspSetShopAddr');
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>'; }
+            geocodeAsportoAddressQuery(addr).then(res => {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-store mr-1"></i>Sede'; }
+                if (!res || !res.ok || !Array.isArray(res.results) || res.results.length === 0) {
+                    return showToast('Indirizzo pizzeria non trovato sulla mappa (aggiungi il comune)');
+                }
+                const first = res.results[0];
+                asportoZonesConfig.shopLat = Number(first.lat.toFixed(6));
+                asportoZonesConfig.shopLng = Number(first.lng.toFixed(6));
+                asportoZonesConfig.shopAddress = addr;
+                // Estrai il comune dal testo inserito (dopo l'ultima virgola) o dal displayName OSM
+                const commaParts = addr.split(',').map(s => s.trim()).filter(Boolean);
+                asportoZonesConfig.shopCity = commaParts.length >= 2
+                    ? commaParts[commaParts.length - 1]
+                    : extractCityFromDisplayName(first.displayName);
+                // Riallinea il centro di tutte le zone a raggio alla nuova sede
+                (asportoZonesConfig.zones || []).forEach(z => {
+                    if (z.shape === 'circle') {
+                        z.centerLat = asportoZonesConfig.shopLat;
+                        z.centerLng = asportoZonesConfig.shopLng;
+                    }
+                });
+                saveAsportoZonesConfig();
+                aspMapState.centerLat = asportoZonesConfig.shopLat;
+                aspMapState.centerLng = asportoZonesConfig.shopLng;
+                aspMapState.zoom = 13;
+                renderAsportoZonesList();
+                renderAsportoZonesMap();
+                showToast('Sede pizzeria impostata: ' + addr + (asportoZonesConfig.shopCity ? ' (' + asportoZonesConfig.shopCity + ')' : ''));
+            });
+        }
+
+        function applyCustomRadiusZonesFromKm() {
+            const sLat = asportoZonesConfig.shopLat;
+            const sLng = asportoZonesConfig.shopLng;
+            const palette = ['#10b981', '#3b82f6', '#f97316', '#a855f7'];
+            const rawSpecs = [];
+            for (let i = 1; i <= 4; i++) {
+                const km = parseFloat(_elVal('aspQuickKm' + i));
+                const fee = parseFloat(_elVal('aspQuickFee' + i));
+                if (!isNaN(km) && km > 0) {
+                    rawSpecs.push({
+                        idx: i,
+                        radiusKm: Number(km.toFixed(2)),
+                        fee: isNaN(fee) ? 0 : Math.max(0, Number(fee.toFixed(2))),
+                        color: palette[i - 1]
+                    });
+                }
+            }
+            if (rawSpecs.length === 0) {
+                return showToast('Inserisci almeno un raggio chilometrico maggiore di 0');
+            }
+            rawSpecs.sort((a, b) => a.radiusKm - b.radiusKm);
+            const nowId = Date.now();
+            // Mantiene eventuali poligoni personalizzati già disegnati, sostituendo solo gli anelli a raggio
+            const existingPolys = (asportoZonesConfig.zones || []).filter(z => z.shape === 'polygon');
+            const newCircles = rawSpecs.map((sp, i) => {
+                const prevKm = i === 0 ? 0 : rawSpecs[i - 1].radiusKm;
+                const label = `ZONA ${i + 1} (${prevKm}-${sp.radiusKm} KM)`;
+                return {
+                    id: nowId + i + 1,
+                    name: label,
+                    color: sp.color,
+                    shape: 'circle',
+                    radiusKm: sp.radiusKm,
+                    centerLat: sLat,
+                    centerLng: sLng,
+                    points: [],
+                    fee: sp.fee,
+                    minOrder: 0,
+                    extraMin: i * 5,
+                    rider: '',
+                    keywords: '',
+                    active: true
+                };
+            });
+            asportoZonesConfig.zones = [...newCircles, ...existingPolys];
+            saveAsportoZonesConfig();
+            aspMapState.centerLat = sLat;
+            aspMapState.centerLng = sLng;
+            aspMapState.zoom = rawSpecs[rawSpecs.length - 1].radiusKm > 7 ? 11 : 12;
+            syncQuickRadiusZonesInputs();
+            renderAsportoZonesList();
+            renderAsportoZonesMap();
+            populateAsportoZoneDropdown();
+            showToast('Configurate ' + newCircles.length + ' zone per raggio km: ' + newCircles.map(z => z.name).join(' · '));
+        }
+
+        function autoDetectAsportoZoneFromAddressText(immediate) {
+            if (state.asportoFulfillmentType === 'RITIRO') return;
+            const addr = (_elVal('aspAddress') || '').trim();
+            if (aspAutoGeoTimer) { clearTimeout(aspAutoGeoTimer); aspAutoGeoTimer = null; }
+
+            if (addr.length < 3) {
+                renderAspSheetAutoZoneStatus(null, null, '', false);
+                return;
+            }
+
+            // 1. Match istantaneo offline tramite parole chiave / vie configurate
+            const kwMatch = resolveAsportoZoneFromAddressKeywords(addr);
+            if (kwMatch) {
+                const sel = document.getElementById('aspZoneSelect');
+                if (sel && String(sel.value) !== String(kwMatch.id)) {
+                    sel.value = String(kwMatch.id);
+                    onAsportoZoneSelectChange(true);
+                }
+                renderAspSheetAutoZoneStatus(kwMatch, null, '', false);
+                updateAsportoCustomerBtnSummary();
+                return;
+            }
+
+            const hasZones = Array.isArray(asportoZonesConfig.zones) && asportoZonesConfig.zones.length > 0;
+            if (!hasZones) {
+                renderAspSheetAutoZoneStatus(null, null, 'Configura Zona 1, 2, 3 in "Zone & Mappa" per il calcolo automatico', false);
+                return;
+            }
+
+            // 2. Geocodifica automatica su mappa + calcolo distanza km dalla sede -> Zona 1 / 2 / 3 / 4
+            const runGeocode = () => {
+                const seq = ++aspAutoGeoSeq;
+                renderAspSheetAutoZoneStatus(null, null, '', true);
+                const shopCity = String(asportoZonesConfig.shopCity || '').trim();
+                const hasComma = addr.indexOf(',') !== -1;
+                const primaryQuery = (!hasComma && shopCity && addr.toLowerCase().indexOf(shopCity.toLowerCase()) === -1)
+                    ? (addr + ', ' + shopCity)
+                    : addr;
+
+                geocodeAsportoAddressQuery(primaryQuery).then(res => {
+                    if (seq !== aspAutoGeoSeq) return null;
+                    if (res && res.ok && Array.isArray(res.results) && res.results.length > 0) {
+                        return res;
+                    }
+                    if (primaryQuery !== addr) {
+                        return geocodeAsportoAddressQuery(addr);
+                    }
+                    return res;
+                }).then(res => {
+                    if (!res || seq !== aspAutoGeoSeq) return;
+                    if (!res.ok || !Array.isArray(res.results) || res.results.length === 0) {
+                        renderAspSheetAutoZoneStatus(null, null, 'Via non trovata su mappa: aggiungi il comune (es. Via Roma 12, Occhiobello)', false);
+                        return;
+                    }
+                    // Sceglie il risultato geografico più vicino alla pizzeria
+                    const sorted = res.results.slice().sort((a, b) =>
+                        haversineKm(asportoZonesConfig.shopLat, asportoZonesConfig.shopLng, a.lat, a.lng) -
+                        haversineKm(asportoZonesConfig.shopLat, asportoZonesConfig.shopLng, b.lat, b.lng)
+                    );
+                    const best = sorted[0];
+                    const distKm = haversineKm(asportoZonesConfig.shopLat, asportoZonesConfig.shopLng, best.lat, best.lng);
+                    const zone = resolveAsportoZoneForCoordinates(best.lat, best.lng);
+                    state.asportoLastGeocoded = { lat: best.lat, lng: best.lng, label: best.displayName || addr };
+                    aspMapState.searchPin = { lat: best.lat, lng: best.lng, label: addr, zone: zone };
+
+                    const sel = document.getElementById('aspZoneSelect');
+                    if (zone && sel) {
+                        sel.value = String(zone.id);
+                        onAsportoZoneSelectChange(true);
+                        renderAspSheetAutoZoneStatus(zone, distKm, '', false);
+                        updateAsportoCustomerBtnSummary();
+                    } else {
+                        if (sel) { sel.value = ''; onAsportoZoneSelectChange(true); }
+                        renderAspSheetAutoZoneStatus(null, distKm, 'Fuori dalle zone configurate (' + distKm.toFixed(1) + ' km dalla sede)', false);
+                        updateAsportoCustomerBtnSummary();
+                    }
+                });
+            };
+
+            if (immediate) {
+                runGeocode();
+            } else {
+                aspAutoGeoTimer = setTimeout(runGeocode, 650);
             }
         }
 
@@ -29372,21 +30123,33 @@
                 body.innerHTML = `<div class="text-center text-slate-400 text-xs py-8">Nessuna prenotazione registrata per questo cliente.</div>`;
             } else {
                 body.innerHTML = history.map((h, idx) => {
-                    const itemsStr = (h.items || []).length
-                        ? h.items.map(i => `${i.qty}x ${i.name}`).join(', ')
-                        : (h.notes || 'Nessun articolo registrato');
+                    const hasItems = Array.isArray(h.items) && h.items.length > 0;
+                    const hasNotes = Boolean(String(h.notes || '').trim());
+                    const itemsStr = hasItems
+                        ? h.items.map(i => `${i.qty}x ${escapeHtml(String(i.name || 'Articolo'))}`).join(', ')
+                        : (hasNotes ? escapeHtml(String(h.notes)) : 'Nessun articolo registrato');
+                    const canAddOrder = hasItems || hasNotes;
                     return `
-                        <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5 shadow-sm">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-extrabold text-indigo-900">#${idx + 1} · ${formatDateIt(h.date)} ore ${h.time}</span>
-                                <span class="text-xs font-extrabold text-emerald-700">${formatEuro(h.total)}</span>
+                        <div class="bg-white border-2 border-slate-200 rounded-2xl p-3.5 space-y-2 shadow-sm">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-black text-indigo-950">#${idx + 1} · ${formatDateIt(h.date)} ore ${escapeHtml(String(h.time || '--:--'))}</span>
+                                <span class="text-sm font-mono font-black text-emerald-700">${formatEuro(h.total)}</span>
                             </div>
-                            <div class="text-xs text-slate-600">${itemsStr}</div>
-                            ${(h.items || []).length > 0 ? `
-                                <div class="pt-1 text-right">
-                                    <button onclick="repeatHistoryOrder(${cust.id}, ${idx})" class="bg-orange-500 hover:bg-orange-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
-                                        <i class="fa-solid fa-rotate-right mr-1"></i>Ripeti in Cassa
+                            <div class="text-xs sm:text-sm font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">${itemsStr}</div>
+                            ${canAddOrder ? `
+                                <div class="pt-1 flex flex-wrap items-center justify-end gap-2">
+                                    <button type="button" onclick="addHistoryOrderToAsportoBooking(${cust.id}, ${idx})"
+                                        class="min-h-[40px] bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-black px-4 py-2 rounded-xl shadow transition active:scale-95 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-cart-plus"></i>
+                                        <span>Aggiungi Ordine</span>
                                     </button>
+                                    ${hasItems ? `
+                                        <button type="button" onclick="repeatHistoryOrder(${cust.id}, ${idx})"
+                                            class="min-h-[40px] bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl shadow transition active:scale-95 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-rotate-right"></i>
+                                            <span>Ripeti in Cassa</span>
+                                        </button>
+                                    ` : ''}
                                 </div>
                             ` : ''}
                         </div>
@@ -29403,6 +30166,105 @@
             const m = document.getElementById('customerHistoryModal');
             m.classList.add('hidden');
             m.classList.remove('flex');
+        }
+
+        function addHistoryOrderToAsportoBooking(customerId, historyIdx) {
+            const cust = customers.find(c => Number(c.id) === Number(customerId));
+            const h = (cust && Array.isArray(cust.history) ? cust.history[historyIdx] : null);
+            if (!cust || !h) return;
+
+            if (!Array.isArray(state.asportoDraftItems)) state.asportoDraftItems = [];
+            const catalog = Array.isArray(products) ? products : [];
+            const pushDraftItem = (itemObj) => {
+                const existing = state.asportoDraftItems.find(x =>
+                    x && String(x.name || '').toLowerCase() === String(itemObj.name || '').toLowerCase() &&
+                    Number(x.price || 0) === Number(itemObj.price || 0) &&
+                    (!x.variants || x.variants.length === 0)
+                );
+                if (existing) {
+                    existing.qty = Number(existing.qty || 1) + Number(itemObj.qty || 1);
+                } else {
+                    state.asportoDraftItems.push(cloneCartItem(itemObj));
+                }
+            };
+
+            let addedCount = 0;
+            const unmatchedNotes = [];
+            if (Array.isArray(h.items) && h.items.length > 0) {
+                h.items.forEach(it => {
+                    const matchedProd = catalog.find(p => p && String(p.name || '').toLowerCase() === String(it.name || '').toLowerCase());
+                    const qty = Math.max(1, Number(it.qty || 1));
+                    pushDraftItem({
+                        id: matchedProd ? matchedProd.id : (it.id || Date.now() + Math.floor(Math.random() * 1000)),
+                        name: matchedProd ? matchedProd.name : String(it.name || 'Articolo'),
+                        price: (it.price !== undefined && it.price !== null) ? Number(it.price) : (matchedProd ? Number(matchedProd.price || 0) : 0),
+                        qty: qty,
+                        vat: it.vat || (matchedProd ? matchedProd.vat : 2),
+                        category: matchedProd ? matchedProd.category : (it.category || ''),
+                        printerId: matchedProd ? (matchedProd.printerId || '') : (it.printerId || ''),
+                        variants: Array.isArray(it.variants) ? it.variants : []
+                    });
+                    addedCount += qty;
+                });
+            } else if (String(h.notes || '').trim()) {
+                // Prova a riconoscere eventuali prodotti scritti nelle note storiche (es. "1 Capricciosa, 2 Margherita")
+                const chunks = String(h.notes).split(/[,;\n·]+/).map(s => s.trim()).filter(Boolean);
+                chunks.forEach(chunk => {
+                    const m = chunk.match(/^(\d+)\s*[xX*]?\s+(.+)$/);
+                    const qty = m ? Math.max(1, parseInt(m[1], 10)) : 1;
+                    const label = (m ? m[2] : chunk).trim();
+                    const low = label.toLowerCase();
+                    const prod = catalog.find(p => p && String(p.name || '').toLowerCase() === low)
+                        || catalog.find(p => p && String(p.name || '').toLowerCase().includes(low) && low.length >= 3);
+                    if (prod) {
+                        pushDraftItem({
+                            id: prod.id,
+                            name: prod.name,
+                            price: Number(prod.price || 0),
+                            qty: qty,
+                            vat: prod.vat || 2,
+                            category: prod.category || '',
+                            printerId: prod.printerId || '',
+                            variants: []
+                        });
+                        addedCount += qty;
+                    } else {
+                        unmatchedNotes.push(chunk);
+                    }
+                });
+            }
+
+            if (unmatchedNotes.length > 0) {
+                const notesEl = document.getElementById('aspNotes');
+                if (notesEl) {
+                    const cur = notesEl.value.trim();
+                    const extra = unmatchedNotes.join(', ');
+                    notesEl.value = cur ? (cur + ' · ' + extra) : extra;
+                }
+            }
+
+            // Assicura che la maschera Asporto sia aperta su Prenotazioni con il cliente caricato e il carrello aggiornato
+            const aspModal = document.getElementById('asportoModal');
+            if (aspModal && aspModal.classList.contains('hidden')) {
+                const savedDraft = state.asportoDraftItems.map(cloneCartItem);
+                openAsportoModal('prenotazioni');
+                state.asportoDraftItems = savedDraft;
+            } else {
+                switchAsportoTab('prenotazioni');
+            }
+            if (!(_elVal('aspName') || '').trim()) {
+                applyCustomerSuggestion(cust.id);
+            } else {
+                updateAsportoCustomerBtnSummary();
+            }
+            renderAsportoDraftCart();
+            closeCustomerHistoryModal();
+
+            if (addedCount > 0) {
+                showToast(`Aggiunti ${addedCount} ${addedCount === 1 ? 'prodotto' : 'prodotti'} al carrello prenotazione Asporto`);
+            } else if (unmatchedNotes.length > 0) {
+                showToast('Dettagli ordine storico aggiunti alle note della prenotazione');
+            }
         }
 
         function repeatHistoryOrder(customerId, historyIdx) {
@@ -32174,7 +33036,7 @@
         }
 
         function copyOnlineAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.152.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.160.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link download APK Smartphone Scontrì Ordina copiato!'));
             } else {
@@ -32186,7 +33048,7 @@
             pushOnlineOrderContextToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./ordina.html?server=' + encodeURIComponent(window.location.origin))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.152.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.160.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -32472,7 +33334,7 @@
         }
 
         function copyRiderAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.152.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.160.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link APK Scontrì Rider copiato!'));
             } else {
@@ -32484,7 +33346,7 @@
             pushRiderDeliveriesToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./rider.html?server=' + encodeURIComponent(window.location.origin) + (riderName ? ('&rider=' + encodeURIComponent(riderName)) : ''))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.152.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.160.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -33381,7 +34243,7 @@
         // =========================================================================
         // AGGIORNAMENTI AUTOMATICI DA REMOTO (WWW.RITEC.BIZ + ANDROID NATIVE OTA)
         // =========================================================================
-        const APP_FALLBACK_VERSION = { versionCode: 153, versionName: '1.0.152', native: false };
+        const APP_FALLBACK_VERSION = { versionCode: 161, versionName: '1.0.160', native: false };
         const REMOTE_UPDATE_DEFAULT_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/version.json';
         const REMOTE_UPDATE_STORAGE_KEY = 'scontry_3i_remote_update_cfg';
 
@@ -39317,7 +40179,7 @@
             }
             const verInfo = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.152', versionCode: 153, native: false };
+                : { versionName: '1.0.160', versionCode: 161, native: false };
             const devId = (typeof getPosDeviceId === 'function') ? getPosDeviceId() : 'N/D';
             const rtLabel = (typeof getRtBrandLabel === 'function') ? getRtBrandLabel() : (state.rtConfig.protocol || '3I');
             const langMeta = (window.ScontryI18n && window.ScontryI18n.getLanguageMeta)

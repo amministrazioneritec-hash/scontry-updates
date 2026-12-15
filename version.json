@@ -1,8 +1,8 @@
 {
-  "versionCode": 153,
-  "versionName": "1.0.152",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.152.apk",
+  "versionCode": 161,
+  "versionName": "1.0.160",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.160.apk",
   "mandatory": false,
   "releaseDate": "2026-12-15",
-  "changelog": "• v1.0.152: Nuovo logo Scontrì animato all'avvio, rebrand Ri.Tec S.r.l., barra Asporto su una sola riga con freccia indietro, tasto Cliente con scheda anagrafica centrata e Salva, icona Cliente e Fascia Oraria ingrandite senza spazi vuoti · Scontrì Shield v2"
+  "changelog": "• v1.0.160: Rimosso tasto WhatsApp dall'elenco prenotazioni Asporto e aggiunto tasto Aggiungi Ordine nello Storico Ultime 5 Prenotazioni cliente per caricare l'ordine direttamente nel carrello Asporto · Scontrì Shield v2"
 }
