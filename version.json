@@ -1,8 +1,8 @@
-{
-  "versionCode": 149,
-  "versionName": "1.0.148",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.148.apk",
-  "mandatory": false,
-  "releaseDate": "2026-12-15",
-  "changelog": "• v1.0.148: Tendina Zona Consegna personalizzata anti-barra Android in Gestione Asporto, rimosso tasto TK dalla barra inferiore e tasti header Asporto ingranditi · Scontry Shield v2"
+﻿{
+    "versionCode":  152,
+    "versionName":  "1.0.151",
+    "apkUrl":  "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.151.apk",
+    "mandatory":  false,
+    "releaseDate":  "2026-12-15",
+    "changelog":  "â€¢ v1.0.148: Tendina Zona Consegna personalizzata anti-barra Android in Gestione Asporto, rimosso tasto TK dalla barra inferiore e tasti header Asporto ingranditi Â· Scontry Shield v2"
 }
