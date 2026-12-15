@@ -1,8 +1,8 @@
 {
-  "versionCode": 109,
-  "versionName": "1.0.108",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.108.apk",
+  "versionCode": 131,
+  "versionName": "1.0.130",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.130.apk",
   "mandatory": false,
-  "releaseDate": "2026-12-14",
-  "changelog": "• Gestione Asporto: aggiunto il pulsante Svuota nella barra Nuova Prenotazione / Chiamata per azzerare rapidamente i campi anagrafici del cliente"
+  "releaseDate": "2026-12-15",
+  "changelog": "• Mappatura Zone Asporto 100% Modificabile dall'Utente su Mappa: trascina i vertici numerati dei poligoni, aggiungi nuovi punti con i '+' sui lati, elimina singoli vertici (doppio tocco / tasto), sposta l'intera zona o la sede Pizzeria, ridimensiona i cerchi dal bordo ↔ km, converti qualsiasi cerchio in poligono modificabile (anche le 3 Zone Auto) con salvataggio live e Annulla (Undo)"
 }
