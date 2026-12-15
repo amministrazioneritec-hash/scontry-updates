@@ -1,8 +1,8 @@
 {
-  "versionCode": 135,
-  "versionName": "1.0.134",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.134.apk",
+  "versionCode": 143,
+  "versionName": "1.0.142",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.142.apk",
   "mandatory": false,
   "releaseDate": "2026-12-15",
-  "changelog": "• Nuova App Smartphone Clienti Scontry Ordina (APK Android Scontry-Ordina-v1.0.134.apk + Web /ordina.html) per ordinazione online asporto/consegna diretta in cassa + nuova scheda App Online in Gestione Asporto con QR Code cliente, sync menù/zone/fasce orarie e tracciamento stato ordine in tempo reale"
+  "changelog": "• Spostato il tasto Satispay dalla barra a scomparsa sinistra nella Configurazione Registratore Telematico (RT) come sezione a scomparsa (accordion) · Scontry Shield v2"
 }
