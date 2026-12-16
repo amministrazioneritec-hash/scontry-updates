@@ -1,8 +1,8 @@
 {
-  "versionCode": 169,
-  "versionName": "1.0.168",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.168.apk",
+  "versionCode": 171,
+  "versionName": "1.0.170",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.170.apk",
   "mandatory": false,
   "releaseDate": "2026-12-16",
-  "changelog": "• Allineamento Scontrì Rider v1.0.168 (Build 169) con Shield v2"
+  "changelog": "• v1.0.170: App Scontrì Rider: aggiunto nella checklist consegne, direttamente accanto al nome del cliente, il tasto \"MAPPA\" che apre la mappa stradale interattiva centrata sull'indirizzo esatto di consegna della pizza (con pin sulla via, distanza dalla pizzeria e avvio diretto del navigatore Google Maps o Waze).; Server Scontrì POS: quando il rider preme \"CONSEGNA AVVENUTA\", il Server riceve in tempo reale una notifica visiva e sonora (\"La consegna al cliente [Nome] in [Via] è stata consegnata!\") visibile su qualsiasi schermata della cassa e salvata nello storico notifiche di Asporto -> Rider.; Sincronizzazione multi-postazione potenziata senza perdita di eventi tra più schede o dispositivi collegati. · Scontrì Shield v2"
 }

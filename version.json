@@ -1,9 +1,9 @@
 {
-  "versionCode": 169,
-  "versionName": "1.0.168",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.168.apk",
+  "versionCode": 171,
+  "versionName": "1.0.170",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.170.apk",
   "mandatory": false,
   "releaseDate": "2026-12-16",
-  "changelog": "• v1.0.168: Creata la nuova applicazione Android standalone installabile su Tablet Android \"Scontrì Stampante\" (Scontry-Stampante-v1.0.168.apk · pacchetto it.scontry.stampante) per trasformare qualsiasi tablet Android in una vera stampante di comande virtuale di rete.; Server nativo Java TCP ESC/POS (porta standard 9100 configurabile) con WifiLock, WakeLock e schermo sempre attivo (FLAG_KEEP_SCREEN_ON): la Cassa Scontrì invia le comande via Wi-Fi/LAN esattamente come a una stampante termica di rete.; Interfaccia Tablet KDS / Scontrino Termico completamente configurabile: nome reparto (Cucina, Forno Pizze, Bar, Griglia, Pasticceria), griglia 2/3/4 colonne o vista singola con coda, zoom caratteri (100%/120%/140%), 5 colori carta termica, spunta singoli piatti al tocco, allarme ritardo, melodie acustiche, avvio automatico Android e aggiornamento OTA (version-stampante.json).; Pacchetto GitHub completo con tutte le 6 App Android protette da Scontrì Shield v2 + Installer Windows Scontri-Setup-v1.0.168.exe (< 25 MB) + 6 manifest OTA + Manuale e Log PDF. · Scontrì Shield v2",
-  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.168.exe"
+  "changelog": "• v1.0.170: App Scontrì Rider: aggiunto nella checklist consegne, direttamente accanto al nome del cliente, il tasto \"MAPPA\" che apre la mappa stradale interattiva centrata sull'indirizzo esatto di consegna della pizza (con pin sulla via, distanza dalla pizzeria e avvio diretto del navigatore Google Maps o Waze).; Server Scontrì POS: quando il rider preme \"CONSEGNA AVVENUTA\", il Server riceve in tempo reale una notifica visiva e sonora (\"La consegna al cliente [Nome] in [Via] è stata consegnata!\") visibile su qualsiasi schermata della cassa e salvata nello storico notifiche di Asporto -> Rider.; Sincronizzazione multi-postazione potenziata senza perdita di eventi tra più schede o dispositivi collegati. · Scontrì Shield v2",
+  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.170.exe"
 }
