@@ -1,0 +1,9 @@
+{
+  "versionCode": 177,
+  "versionName": "1.0.176",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.176.apk",
+  "mandatory": false,
+  "releaseDate": "2026-12-16",
+  "changelog": "• v1.0.176: Aggiunto il ponte Cloud serverless gratuito su Cloudflare Workers (cartella cloudflare_rider_cloud + script PUBBLICA_CLOUD_CLOUDFLARE.bat con Durable Objects SQLite) per sincronizzare Scontrì Asporto (Android e Windows ScontriPOS.exe) con l'app Scontrì Rider anche fuori dal locale sotto rete mobile 4G/5G, senza aprire porte sul router e senza alcun tracciamento GPS.; Generazione automatica in Asporto -> Rider del Codice Pizzeria univoco (es. SCONTRI-XXXX), Token di sicurezza SHA-256, QR Code personalizzabile per Rider e Codice Cloud compatto (SCR1:...) copiabile con un clic.; App Scontrì Rider aggiornata con modalità ibrida Cloud 4G/5G + Wi-Fi Locale, scanner QR Code integrato, apertura automatica da fotocamera tramite Deep Link scontririder://pair e invio istantaneo in cassa degli stati \"In Consegna\" e \"Consegna Avvenuta\" con avviso sonoro e banner live. · Scontrì Shield v2",
+  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.176.exe"
+}
