@@ -1,9 +1,0 @@
-{
-  "versionCode": 174,
-  "versionName": "1.0.173",
-  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.173.exe",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.173.exe",
-  "mandatory": false,
-  "releaseDate": "2026-12-16",
-  "changelog": "• v1.0.173: Riscritta interamente l'applicazione Windows ScontriPOS.exe come eseguibile desktop 100% nativo C# x64 single-engine: eliminati completamente qualsiasi apertura o fallback su browser esterni (Chrome/Edge), qualsiasi URL localhost nella UI (origine virtuale interna in memoria https://app.scontri.native/) e qualsiasi dipendenza da runtime Node.js o file .js/.html esterni.; Implementati direttamente in C# nativo tutti i moduli hardware e di rete: socket TCP Win32 per Registratori Telematici 3i (1723), Axon Micrelec G100/Hydra II (80), Stampanti Comande ESC/POS (9100), POS Bancario Protocollo 17 auto-LRC (9100), Stampante Virtuale TCP (9100), Satispay RSA-2048/SHA256, Deliveroo, VIES P.IVA, Sistema TS, Server Wi-Fi LAN per Palmari/App (con blocco esplicito dell'accesso da browser web) e finestre figlie WinForms native per tutti i moduli secondari.; Incorporati gli archivi cifrati Scontrì Shield v2 (AES-256 + HMAC-SHA256 + PBKDF2-SHA256 a 3 shard XOR) direttamente come risorse compilate dentro ScontriPOS.exe, riducendo il peso dell'installer Scontri-Setup-v1.0.173.exe da 16,75 MB a ~1,5 MB. · Scontrì Shield v2"
-}
