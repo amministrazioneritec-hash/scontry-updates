@@ -16,8 +16,8 @@
             var VAULT_META_KEY = 'scontry_vault_meta_v1';
             var LAST_BUILD_KEY = 'scontry_last_installed_build_v1';
             var CHUNK_SIZE = 350000;
-            var APP_FALLBACK_VER = '1.0.165';
-            var APP_FALLBACK_BUILD = 135;
+            var APP_FALLBACK_VER = '1.0.168';
+            var APP_FALLBACK_BUILD = 169;
 
             var origSetItem = null;
             var origRemoveItem = null;
@@ -442,6 +442,51 @@
             border-radius: 0 !important;
             overflow: hidden !important;
             box-sizing: border-box !important;
+        }
+        .z-30 { z-index: 30; }
+        .z-40 { z-index: 40; }
+        .z-\[52\] { z-index: 52; }
+        .z-\[58\] { z-index: 58; }
+        .z-\[85\] { z-index: 85; }
+        .z-\[88\] { z-index: 88; }
+        .z-\[90\] { z-index: 90; }
+        .z-\[92\] { z-index: 92; }
+        .z-\[93\] { z-index: 93; }
+        .z-\[94\] { z-index: 94; }
+        .z-\[96\] { z-index: 96; }
+        .z-\[98\] { z-index: 98; }
+        .z-\[99\] { z-index: 99; }
+        .z-\[105\] { z-index: 105; }
+        .z-\[112\] { z-index: 112; }
+        .z-\[118\] { z-index: 118; }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.72); }
+        .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.62); }
+        .vprt-paper-ticket {
+            font-family: "Consolas", "Courier New", ui-monospace, monospace;
+            position: relative;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.24);
+            border-left: 1px solid rgba(148, 163, 184, 0.45);
+            border-right: 1px solid rgba(148, 163, 184, 0.45);
+        }
+        .vprt-paper-white { background: #ffffff; color: #0f172a; }
+        .vprt-paper-yellow { background: #fefce8; color: #1c1917; }
+        .vprt-paper-cyan { background: #ecfeff; color: #083344; }
+        .vprt-paper-green { background: #f0fdf4; color: #052e16; }
+        .vprt-zig-top {
+            height: 10px;
+            background: linear-gradient(135deg, #334155 5px, transparent 0) 0 5px,
+                        linear-gradient(-135deg, #334155 5px, transparent 0) 0 5px;
+            background-position: left top;
+            background-repeat: repeat-x;
+            background-size: 10px 10px;
+        }
+        .vprt-zig-bottom {
+            height: 10px;
+            background: linear-gradient(45deg, #334155 5px, transparent 0) 0 -5px,
+                        linear-gradient(-45deg, #334155 5px, transparent 0) 0 -5px;
+            background-position: left bottom;
+            background-repeat: repeat-x;
+            background-size: 10px 10px;
         }
 
         /* === ADATTAMENTO AUTOMATICO RISOLUZIONE TABLET / POS (ANDROID 7.0+ COMPATIBILE) === */
@@ -1076,7 +1121,7 @@
                 </div>
                 <div class="text-xs font-bold tracking-wider uppercase text-sky-100/95">Avvio gestionale Scontrì...</div>
                 <div id="splashVersionLabel" class="inline-block px-4 py-1 rounded-full bg-white/20 border border-white/30 text-xs sm:text-sm font-mono font-extrabold tracking-wide text-white shadow-sm">
-                    Versione v1.0.165 (Build 166)
+                    Versione v1.0.168 (Build 169)
                 </div>
                 <div class="text-[11px] font-semibold text-sky-100/95 tracking-wide">
                     Codice Sorgente Protetto · © Ri.Tec S.r.l.
@@ -1138,6 +1183,15 @@
                 aria-label="Apri Cassetto"
                 class="shrink-0 min-w-[48px] sm:min-w-[52px] min-h-[46px] sm:min-h-[50px] bg-emerald-600 hover:bg-emerald-500 active:scale-95 border-2 border-emerald-400 px-3 py-2.5 rounded-xl text-white font-extrabold flex items-center justify-center shadow-md transition">
                 <i class="fa-solid fa-box-open text-lg sm:text-xl"></i>
+            </button>
+
+            <button type="button" id="btnVirtualPrinterTop" onclick="openVirtualPrinterMonitorModal('monitor')"
+                style="display:none"
+                title="Monitor Stampante di Comande Virtuale"
+                aria-label="Stampante Comande Virtuale"
+                class="hidden relative shrink-0 min-w-[48px] sm:min-w-[52px] min-h-[46px] sm:min-h-[50px] bg-cyan-600 hover:bg-cyan-500 active:scale-95 border-2 border-cyan-300 px-3 py-2.5 rounded-xl text-white font-extrabold flex items-center justify-center gap-1.5 shadow-md transition">
+                <i class="fa-solid fa-receipt text-lg sm:text-xl"></i>
+                <span id="virtualPrinterTopBadge" class="hidden bg-slate-950 text-cyan-300 text-xs font-mono font-black px-1.5 py-0.5 rounded-full">0</span>
             </button>
 
             <!-- Selettore Rapido a Tendina Listino A / B / C allineato agli altri tasti -->
@@ -1379,6 +1433,14 @@
                     class="w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-left bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 shadow-sm transition active:scale-95">
                     <i class="fa-solid fa-boxes-stacked w-5 text-center text-indigo-600"></i>
                     <span>Prodotti</span>
+                </button>
+                <button type="button" onclick="closeFunctionsDrawer(); openVirtualPrinterMonitorModal('monitor')"
+                    class="w-full min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-left bg-cyan-50 hover:bg-cyan-100 text-cyan-950 border border-cyan-300 shadow-sm transition active:scale-95">
+                    <span class="flex items-center gap-3 min-w-0">
+                        <i class="fa-solid fa-receipt w-5 text-center text-cyan-600"></i>
+                        <span class="truncate">Stampante Comande Virtuale</span>
+                    </span>
+                    <span id="drawerVirtPrtBadge" class="hidden bg-cyan-700 text-white text-[11px] font-mono font-black px-2 py-0.5 rounded-full shrink-0">0</span>
                 </button>
                 <button type="button" onclick="closeFunctionsDrawer(); openFunctionsModal('statistiche')"
                     class="w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-left bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 shadow-sm transition active:scale-95">
@@ -3480,8 +3542,8 @@
         </div>
     </div>
 
-    <!-- SCHERMATA FULL-SCREEN: SCHEDA PRODOTTI (SOLO ELENCO PRODOTTI + TENDINA MODIFICA / ELIMINA / DUPLICA) -->
-    <div id="productManagerModal" onclick="handleProductCatalogBackdropClick(event)" class="pos-fullscreen fixed inset-0 w-screen h-screen bg-slate-100 hidden flex-col z-50 overflow-hidden">
+    <!-- SCHERMATA FULL-SCREEN: SCHEDA PRODOTTI (ELENCO PRODOTTI + POPUP AZIONI AL TOCCO) -->
+    <div id="productManagerModal" class="pos-fullscreen fixed inset-0 w-screen h-screen bg-slate-100 hidden flex-col z-50 overflow-hidden" style="z-index: 50;">
         <div class="bg-white w-full h-full flex flex-col overflow-hidden">
             <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap justify-between items-center gap-3 shrink-0 shadow-md">
                 <div class="flex items-center gap-3 min-w-0">
@@ -3495,7 +3557,7 @@
                         </div>
                         <div class="min-w-0">
                             <h3 class="font-black text-lg sm:text-2xl truncate">Scheda Prodotti (<span id="catalogCount">0</span>)</h3>
-                            <p class="text-xs sm:text-sm text-slate-300 truncate">Tocca una riga prodotto per aprire Modifica · Elimina · Duplica</p>
+                            <p class="text-xs sm:text-sm text-slate-300 truncate">Tocca un prodotto per aprire il popup Azioni: Modifica · Duplica · Elimina</p>
                         </div>
                     </div>
                 </div>
@@ -3538,7 +3600,7 @@
             </div>
 
             <div class="px-5 py-3 bg-white border-t-2 border-slate-200 flex items-center justify-between gap-3 shrink-0">
-                <span class="text-sm text-slate-600 font-bold hidden sm:inline">Tocca qualsiasi riga prodotto per Modifica, Elimina o Duplica</span>
+                <span class="text-sm text-slate-600 font-bold hidden sm:inline">Tocca un prodotto per scegliere Modifica, Duplica o Elimina</span>
                 <button type="button" onclick="closeProductManagerModal()" class="min-h-[48px] ml-auto bg-slate-900 hover:bg-slate-800 text-white font-black px-6 py-2.5 rounded-xl text-sm sm:text-base shadow">
                     Chiudi e Torna alla Cassa
                 </button>
@@ -3547,7 +3609,7 @@
     </div>
 
     <!-- MASCHERA DEL PRODOTTO (CREAZIONE / MODIFICA COMPLETA SCHEDA PRODOTTO) -->
-    <div id="productDetailMaskModal" class="pos-fullscreen fixed inset-0 w-screen h-screen bg-slate-950/70 hidden flex-col z-[58] overflow-hidden">
+    <div id="productDetailMaskModal" style="z-index: 90; display: none;" class="pos-fullscreen fixed inset-0 w-screen h-screen bg-slate-950/70 hidden flex-col z-[90] overflow-hidden">
         <div class="bg-slate-50 w-full h-full flex flex-col overflow-hidden">
             <!-- Header Maschera del Prodotto -->
             <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-md">
@@ -3926,6 +3988,101 @@
                     <i class="fa-solid fa-floppy-disk"></i>
                     <span>Salva Prodotto</span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP CENTRATO AZIONI PRODOTTO (SI APRE AL TOCCO DEL PRODOTTO NELLA SCHEDA PRODOTTI) -->
+    <div id="productCatalogActionsModal" onclick="if(event.target===this){closeProductCatalogActionsModal();}" style="z-index: 85; display: none;" class="fixed inset-0 bg-slate-950/70 hidden items-center justify-center z-[85] p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border-2 border-slate-300 overflow-hidden">
+            <div class="px-4 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="pcaProdBadge" class="w-12 h-12 rounded-xl border-2 border-slate-600 flex items-center justify-center font-mono font-black text-xs shrink-0" style="background-color:#eef2ff;color:#0f172a;">P0001</div>
+                    <div class="min-w-0">
+                        <div id="pcaProdTitle" class="font-black text-base sm:text-lg uppercase leading-tight truncate">PRODOTTO</div>
+                        <div id="pcaProdMeta" class="text-xs font-bold text-sky-300 truncate mt-0.5">CATEGORIA · € 0,00</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeProductCatalogActionsModal()" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center shrink-0 transition active:scale-95">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <div class="p-4 space-y-2.5 bg-slate-50">
+                <div id="pcaMainButtonsBox" class="space-y-2.5">
+                    <button type="button" id="btnPcaEdit" onclick="triggerCatalogActionEdit()"
+                        class="w-full min-h-[54px] bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white rounded-xl px-4 py-3 text-left text-base font-black flex items-center justify-between shadow-md transition">
+                        <span class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-pen-to-square"></i></span>
+                            <span>Modifica Prodotto</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-80"></i>
+                    </button>
+
+                    <button type="button" id="btnPcaDuplicate" onclick="triggerCatalogActionDuplicate()"
+                        class="w-full min-h-[54px] bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white rounded-xl px-4 py-3 text-left text-base font-black flex items-center justify-between shadow-md transition">
+                        <span class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-copy"></i></span>
+                            <span>Duplica Prodotto</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-80"></i>
+                    </button>
+
+                    <button type="button" id="btnPcaDelete" onclick="showCatalogActionDeleteConfirm()"
+                        class="w-full min-h-[54px] bg-rose-600 hover:bg-rose-500 active:scale-95 text-white rounded-xl px-4 py-3 text-left text-base font-black flex items-center justify-between shadow-md transition">
+                        <span class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-trash-can"></i></span>
+                            <span>Elimina Prodotto</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-80"></i>
+                    </button>
+                </div>
+
+                <!-- Conferma Eliminazione Touch Integrata (senza window.confirm) -->
+                <div id="pcaDeleteConfirmBox" style="display: none;" class="hidden bg-rose-50 border-2 border-rose-400 rounded-xl p-3.5 space-y-3">
+                    <div class="flex items-start gap-2.5 text-rose-950">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-600 text-lg mt-0.5"></i>
+                        <div class="text-xs sm:text-sm font-extrabold leading-snug">
+                            Eliminare definitivamente <span id="pcaDeleteConfirmName" class="underline uppercase">questo prodotto</span> dall'archivio?
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="hideCatalogActionDeleteConfirm()"
+                            class="min-h-[46px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-extrabold rounded-xl text-sm transition active:scale-95">
+                            Indietro
+                        </button>
+                        <button type="button" id="btnPcaConfirmDeleteYes" onclick="confirmCatalogActionDelete()"
+                            class="min-h-[46px] bg-rose-600 hover:bg-rose-500 text-white font-black rounded-xl text-sm shadow transition active:scale-95">
+                            <i class="fa-solid fa-trash-can mr-1.5"></i>Sì, Elimina
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" onclick="closeProductCatalogActionsModal()"
+                    class="w-full min-h-[44px] bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold rounded-xl text-sm transition active:scale-95 mt-1">
+                    Annulla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP INPUT TOUCH RAPIDO (PREZZO PERSONALIZZATO / NUOVA CATEGORIA IN MASCHERA PRODOTTO) -->
+    <div id="productInlineInputModal" onclick="if(event.target===this){closeProductInlineInputModal(false);}" style="z-index: 112; display: none;" class="fixed inset-0 bg-slate-950/70 hidden items-center justify-center z-[112] p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border-2 border-slate-300 overflow-hidden">
+            <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
+                <h4 id="prodInlineModalTitle" class="font-extrabold text-sm sm:text-base truncate">Inserisci valore</h4>
+                <button type="button" onclick="closeProductInlineInputModal(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <div class="p-4 space-y-3 bg-slate-50">
+                <label id="prodInlineModalLabel" for="prodInlineModalInput" class="block text-xs font-extrabold text-slate-700">Valore</label>
+                <input type="text" id="prodInlineModalInput" onkeydown="if(event.key==='Enter'){event.preventDefault();closeProductInlineInputModal(true);}"
+                    class="w-full min-h-[46px] border-2 border-indigo-400 rounded-xl px-3.5 py-2 text-base font-extrabold text-slate-900 bg-white focus:outline-none focus:border-indigo-600">
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" onclick="closeProductInlineInputModal(false)" class="min-h-[44px] bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold rounded-xl text-xs sm:text-sm">Annulla</button>
+                    <button type="button" onclick="closeProductInlineInputModal(true)" class="min-h-[44px] bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl text-xs sm:text-sm shadow">Conferma</button>
+                </div>
             </div>
         </div>
     </div>
@@ -4956,16 +5113,25 @@
                                 </div>
                             </div>
 
-                            <!-- Barra Centri di Produzione (1 & 2) + Aggiunta Rapida 2° Centro -->
+                            <!-- Barra Centri di Produzione (1 & 2) + Stampante Comande Virtuale + Aggiunta Rapida 2° Centro -->
                             <div id="escposCentersSummaryBar" class="bg-white border border-indigo-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
                                 <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                                     <span class="text-[11px] font-extrabold text-slate-700 mr-1"><i class="fa-solid fa-industry text-indigo-600 mr-1"></i>Centri Produzione:</span>
                                     <span id="escposCenter1Badge" class="text-[10px] font-extrabold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">Centro 1: 1 attiva</span>
                                     <span id="escposCenter2Badge" class="text-[10px] font-extrabold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Centro 2: 0 attive</span>
+                                    <span id="escposVirtualCountBadge" class="text-[10px] font-extrabold bg-cyan-100 text-cyan-900 px-2 py-0.5 rounded-full">Virtuali: 0</span>
                                 </div>
-                                <button type="button" id="btnQuickAddCenter2" onclick="quickAddSecondProductionCenter()" class="bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-plus mr-1"></i>Aggiungi 2° Centro Produzione
-                                </button>
+                                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="quickAddVirtualEscPosPrinter()" class="bg-cyan-600 hover:bg-cyan-700 active:scale-95 text-white font-extrabold px-2.5 py-1.5 rounded-lg text-[11px] transition shrink-0 shadow-sm">
+                                        <i class="fa-solid fa-desktop mr-1"></i>+ Stampante Virtuale
+                                    </button>
+                                    <button type="button" onclick="openVirtualPrinterMonitorModal('monitor')" class="bg-slate-900 hover:bg-slate-800 active:scale-95 text-cyan-300 border border-cyan-500/40 font-extrabold px-2.5 py-1.5 rounded-lg text-[11px] transition shrink-0 shadow-sm">
+                                        <i class="fa-solid fa-receipt mr-1"></i>Monitor Virtuale (<span id="escposVirtualJobsBtnCount">0</span>)
+                                    </button>
+                                    <button type="button" id="btnQuickAddCenter2" onclick="quickAddSecondProductionCenter()" class="bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition shrink-0 shadow-sm">
+                                        <i class="fa-solid fa-plus mr-1"></i>Aggiungi 2° Centro Produzione
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- Esito live Test Stampa ESC/POS -->
@@ -4989,11 +5155,20 @@
                                     <i id="escposAccChev-add" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform shrink-0"></i>
                                 </button>
                                 <div id="escposAccBody-add" style="display:none" class="hidden border-t border-emerald-100 p-3.5 bg-emerald-50/30 space-y-3">
-                                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                                        <div class="sm:col-span-2">
-                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nome Stampante</label>
-                                            <input type="text" id="newEscPosName" placeholder="Cucina" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-semibold bg-white">
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                        <div class="sm:col-span-5">
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Tipo di Stampante</label>
+                                            <select id="newEscPosType" onchange="onNewEscPosTypeChange()" class="w-full border border-indigo-300 rounded-lg px-2.5 py-2 text-xs font-extrabold bg-white text-slate-900">
+                                                <option value="LAN">Stampante Termica LAN (TCP/IP)</option>
+                                                <option value="VIRTUAL">Stampante di Comande Virtuale (A Schermo)</option>
+                                            </select>
                                         </div>
+                                        <div class="sm:col-span-7">
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nome Stampante</label>
+                                            <input type="text" id="newEscPosName" placeholder="Cucina / Virtuale Cucina" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-semibold bg-white">
+                                        </div>
+                                    </div>
+                                    <div id="newEscPosLanFieldsBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                         <div>
                                             <label class="block text-[11px] font-bold text-slate-700 mb-1">Indirizzo IP LAN</label>
                                             <input type="text" id="newEscPosIp" value="192.168.0.201" placeholder="192.168.0.201" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-mono bg-white">
@@ -5001,6 +5176,41 @@
                                         <div>
                                             <label class="block text-[11px] font-bold text-slate-700 mb-1">Porta TCP</label>
                                             <input type="number" id="newEscPosPort" value="9100" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-mono bg-white">
+                                        </div>
+                                    </div>
+                                    <div id="newEscPosVirtFieldsBox" style="display:none" class="hidden bg-cyan-50/80 border border-cyan-300 rounded-xl p-3 space-y-2.5">
+                                        <div class="text-[11px] font-extrabold text-cyan-950 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-desktop text-cyan-600"></i>
+                                            <span>Parametri Stampante di Comande Virtuale</span>
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                            <label class="flex items-center justify-between gap-2 bg-white border border-cyan-200 rounded-lg px-2.5 py-2 text-xs font-bold text-slate-800 cursor-pointer">
+                                                <span>Apri comanda a schermo all'arrivo</span>
+                                                <input type="checkbox" id="newEscPosVirtPopup" checked class="w-4 h-4 accent-cyan-600 rounded">
+                                            </label>
+                                            <label class="flex items-center justify-between gap-2 bg-white border border-cyan-200 rounded-lg px-2.5 py-2 text-xs font-bold text-slate-800 cursor-pointer">
+                                                <span>Segnale acustico (BIP cucina)</span>
+                                                <input type="checkbox" id="newEscPosVirtBeep" checked class="w-4 h-4 accent-cyan-600 rounded">
+                                            </label>
+                                            <div>
+                                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Chiusura automatica popup</label>
+                                                <select id="newEscPosVirtAutoClose" class="w-full border border-cyan-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">
+                                                    <option value="0">Manuale (resta aperta)</option>
+                                                    <option value="5">Dopo 5 secondi</option>
+                                                    <option value="10">Dopo 10 secondi</option>
+                                                    <option value="15">Dopo 15 secondi</option>
+                                                    <option value="30">Dopo 30 secondi</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Colore Carta Termica</label>
+                                                <select id="newEscPosVirtTheme" class="w-full border border-cyan-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">
+                                                    <option value="white">Bianco Termico Classico</option>
+                                                    <option value="yellow">Giallo Cucina / Evidenziato</option>
+                                                    <option value="cyan">Azzurro Bar</option>
+                                                    <option value="green">Verde Asporto</option>
+                                                </select>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -6457,7 +6667,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.165 · Build 166</span>
+                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.168 · Build 169</span>
                                     <i id="genAccChevron-aggiornamenti" class="fa-solid fa-chevron-down text-sky-700 text-sm transition-transform duration-200"></i>
                                 </div>
                             </button>
@@ -6785,7 +6995,7 @@
                         <p class="text-xs text-slate-300 truncate">Verifica, scarica e installa l'ultima versione di Scontrì</p>
                     </div>
                 </div>
-                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.165</span>
+                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.168</span>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50 flex items-center justify-center">
@@ -7736,7 +7946,7 @@
                                 <img id="riderAppQrImg" alt="QR App Rider" class="w-28 h-28 rounded-xl border border-slate-200 bg-white p-1 shrink-0">
                                 <div class="space-y-1.5 text-[11px] text-slate-600">
                                     <div class="font-bold text-slate-800">Consegna sincronizzata in tempo reale</div>
-                                    <div>Installa l'APK <strong>Scontry-Rider-v1.0.165.apk</strong> sullo smartphone del portapizze oppure inquadra il QR: vede subito tutte le sue consegne, avvia Google Maps, invia l'avviso <strong>"Ci siamo quasi! La tua pizza è in arrivo!"</strong> al cliente e segnala la <strong>Consegna Avvenuta</strong> su Scontrì Asporto.</div>
+                                    <div>Installa l'APK <strong>Scontry-Rider-v1.0.168.apk</strong> sullo smartphone del portapizze oppure inquadra il QR: vede subito tutte le sue consegne, avvia Google Maps, invia l'avviso <strong>"Ci siamo quasi! La tua pizza è in arrivo!"</strong> al cliente e segnala la <strong>Consegna Avvenuta</strong> su Scontrì Asporto.</div>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
@@ -10639,7 +10849,7 @@
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-extrabold text-base text-white truncate">Menù Segreto · Console Tecnica Scontrì</h3>
-                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.165 · Build 166</span>
+                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.168 · Build 169</span>
                         </div>
                         <p class="text-[11px] text-slate-300 truncate">Diagnostica live, scorciatoie amministrative, backup completo JSON e manutenzione Ri.Tec</p>
                     </div>
@@ -11330,7 +11540,7 @@
     </div>
 
     <!-- PICCOLA FINESTRA AZIONI RAPIDE PRODOTTO (LONG PRESS IN VENDITA) -->
-    <div id="productQuickActionModal" onclick="if(event.target===this){closeProductQuickActionModal();}" style="display:none" class="hidden fixed inset-0 z-[105] bg-slate-900/60 items-center justify-center p-4">
+    <div id="productQuickActionModal" onclick="if(event.target===this){closeProductQuickActionModal();}" style="z-index: 105; display: none;" class="hidden fixed inset-0 z-[105] bg-slate-900/60 items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-xs w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
                 <div class="min-w-0">
@@ -11358,6 +11568,108 @@
                     <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-trash-can"></i></span>
                     <span>Elimina prodotto</span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MONITOR & CONFIGURAZIONE STAMPANTE DI COMANDE VIRTUALE -->
+    <div id="virtualPrinterModal" onclick="if(event.target===this){closeVirtualPrinterMonitorModal();}" style="z-index: 118; display: none;" class="fixed inset-0 bg-slate-950/70 hidden items-center justify-center z-[118] p-3 sm:p-4">
+        <div onclick="cancelVirtualPrinterAutoClose()" style="width: 96vw; max-width: 1060px; height: 90vh; max-height: 780px;" class="bg-slate-100 rounded-2xl shadow-2xl border-2 border-slate-700 flex flex-col overflow-hidden">
+            <!-- Header Monitor Stampante Virtuale -->
+            <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-600 text-white flex items-center justify-center shrink-0 shadow">
+                        <i class="fa-solid fa-receipt text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="font-black text-base sm:text-lg truncate">Stampante di Comande Virtuale</h3>
+                            <span id="vprtHeaderQueueBadge" class="text-[11px] font-mono font-black bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 px-2 py-0.5 rounded-full">0 comande</span>
+                            <span id="vprtAutoCloseBanner" style="display:none" class="hidden text-[11px] font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">Chiusura auto</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 truncate">Ricezione comande a schermo senza stampante fisica · Scontrino termico ESC/POS fedele e configurabile</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 ml-auto shrink-0">
+                    <button type="button" id="vprtTabBtn-monitor" onclick="switchVirtualPrinterModalTab('monitor')"
+                        class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-cyan-600 text-white border border-cyan-400 shadow transition active:scale-95">
+                        <i class="fa-solid fa-receipt mr-1"></i>Scontrini &amp; Coda
+                    </button>
+                    <button type="button" id="vprtTabBtn-config" onclick="switchVirtualPrinterModalTab('config')"
+                        class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition active:scale-95">
+                        <i class="fa-solid fa-sliders mr-1"></i>Configura Stampanti
+                    </button>
+                    <button type="button" onclick="closeVirtualPrinterMonitorModal()"
+                        class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-rose-600 hover:bg-rose-500 text-white shadow transition active:scale-95">
+                        <i class="fa-solid fa-xmark mr-1"></i>Chiudi
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: MONITOR SCONTRINO VIRTUALE & CODA COMANDE -->
+            <div id="vprtTabPanel-monitor" class="flex-1 min-h-0 flex flex-col overflow-hidden">
+                <!-- Barra filtri stampanti virtuali & azioni rapide -->
+                <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="vprtFilterPrinterSelect" onchange="renderVirtualPrinterMonitor()" class="min-h-[38px] border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-extrabold text-slate-800 bg-slate-50">
+                            <option value="">Tutte le Stampanti Virtuali</option>
+                        </select>
+                        <select id="vprtFilterStatusSelect" onchange="renderVirtualPrinterMonitor()" class="min-h-[38px] border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-extrabold text-slate-800 bg-slate-50">
+                            <option value="ALL">Tutte le comande</option>
+                            <option value="PENDING">Da preparare</option>
+                            <option value="DONE">Evase ✓</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="triggerQuickVirtualTestComanda()" class="min-h-[38px] bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs shadow-sm transition">
+                            <i class="fa-solid fa-vial mr-1"></i>Stampa Comanda Test
+                        </button>
+                        <button type="button" onclick="clearAllVirtualPrinterJobs()" class="min-h-[38px] bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-700 border border-rose-200 font-extrabold px-3 py-1.5 rounded-xl text-xs transition">
+                            <i class="fa-solid fa-trash-can mr-1"></i>Svuota Coda
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Corpo 2 Colonne: Elenco Coda (Sinistra) + Scontrino Termico Live (Destra) -->
+                <div class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12 overflow-hidden" style="min-height: 0;">
+                    <!-- Colonna Coda Comande -->
+                    <div class="md:col-span-5 border-b md:border-b-0 md:border-r border-slate-200 bg-white overflow-y-auto p-3 space-y-2" style="min-height: 0; overflow-y: auto;" id="vprtJobsQueueList">
+                    </div>
+
+                    <!-- Colonna Scontrino Termico Virtuale -->
+                    <div class="md:col-span-7 bg-slate-800 overflow-y-auto p-4 flex flex-col items-center" style="min-height: 0; overflow-y: auto; background-color: #1e293b;">
+                        <div id="vprtSelectedActionsBar" style="max-width: 396px;" class="w-full mb-3 flex flex-wrap items-center justify-between gap-2 shrink-0"></div>
+                        <div id="vprtTicketPaperContainer" class="w-full flex flex-col items-center justify-start pb-4"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: CONFIGURAZIONE DIRETTA STAMPANTI DI COMANDE VIRTUALI -->
+            <div id="vprtTabPanel-config" style="display:none" class="hidden flex-1 min-h-0 overflow-y-auto p-4 space-y-4 bg-slate-100">
+                <div class="bg-sky-950 text-white border border-cyan-500/50 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs sm:text-sm font-black text-cyan-300 flex items-center gap-2">
+                            <i class="fa-solid fa-tablet-screen-button"></i>
+                            <span>App Dedicata per Tablet Android: "Scontrì Stampante" (APK)</span>
+                        </div>
+                        <p class="text-xs text-slate-200 mt-1 leading-relaxed">Per usare un <strong>Tablet Android esterno</strong> in Cucina, Forno Pizze o Bar come stampante di comande virtuale: installa sul tablet l'app <strong>Scontry-Stampante.apk</strong>. Il tablet mostrerà in alto il proprio <strong>Indirizzo IP : 9100</strong>; ti basterà inserirlo come normale stampante LAN in <strong>Funzioni → Ristorante → Stampanti Comande</strong> per inviare le comande via Wi-Fi direttamente sul tablet!</p>
+                    </div>
+                </div>
+                <div class="bg-white border border-cyan-300 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-sm font-black text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-desktop text-cyan-600"></i>
+                            <span>Gestione &amp; Configurazione Stampanti Comande Virtuali</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-0.5">Crea una o più stampanti virtuali (es. Virtuale Cucina, Virtuale Pizzeria, Virtuale Bar), assegna reparti, larghezza carta, popup automatico, segnale acustico e colore scontrino. Tutte le stampanti virtuali sono selezionabili anche in Scheda Prodotti, Preconto/TK e Riepilogo Comande.</p>
+                    </div>
+                    <button type="button" onclick="quickAddVirtualEscPosPrinter(true)"
+                        class="min-h-[44px] bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black px-4 py-2 rounded-xl text-xs sm:text-sm shadow transition shrink-0">
+                        <i class="fa-solid fa-plus-circle mr-1.5"></i>Nuova Stampante Virtuale
+                    </button>
+                </div>
+
+                <div id="vprtConfigCardsContainer" class="space-y-3"></div>
             </div>
         </div>
     </div>
@@ -11463,18 +11775,38 @@
             JSON.parse(localStorage.getItem('scontry_3i_asporto_cfg') || 'null') || {}
         );
 
-        // --- MULTI-STAMPANTE COMANDE ESC/POS (Cucina, Forno, Bar...) ---
+        // --- MULTI-STAMPANTE COMANDE ESC/POS (LAN TCP/IP + STAMPANTE COMANDE VIRTUALE CONFIGURABILE) ---
         const ESCPOS_PRINTERS_STORAGE_KEY = 'scontry_3i_escpos_printers';
+
+        function isVirtualEscPosPrinter(pOrIp) {
+            if (!pOrIp) return false;
+            if (typeof pOrIp === 'object') {
+                if (pOrIp.isVirtual === true) return true;
+                return /^VIRTUAL(?::|$)/i.test(String(pOrIp.ip || '').trim());
+            }
+            return /^VIRTUAL(?::|$)/i.test(String(pOrIp || '').trim());
+        }
+
+        function formatEscPosPrinterEndpoint(p) {
+            if (!p) return '';
+            if (isVirtualEscPosPrinter(p)) return 'VIRTUALE (A Schermo)';
+            return String(p.ip || '192.168.0.200') + ':' + (Number(p.port) || 9100);
+        }
+
         function loadEscPosPrinters() {
             try {
                 const raw = JSON.parse(localStorage.getItem(ESCPOS_PRINTERS_STORAGE_KEY) || 'null');
                 if (Array.isArray(raw) && raw.length > 0) {
                     let migrated = false;
                     const mapped = raw.map((p, idx) => {
+                        const idVal = (p && p.id) || ('prt_' + (idx + 1));
+                        const isVirt = isVirtualEscPosPrinter(p);
                         const rawName = String(p && p.name ? p.name : '').trim();
                         const lowerName = rawName.toLowerCase();
                         let finalName = rawName;
-                        if (!rawName || lowerName === 'cucina / forno' || lowerName.indexOf('stampante comande') === 0 || lowerName.indexOf('stampante ') === 0) {
+                        if (isVirt) {
+                            if (!finalName) finalName = 'Stampante Virtuale';
+                        } else if (!rawName || lowerName === 'cucina / forno' || lowerName.indexOf('stampante comande') === 0 || (lowerName.indexOf('stampante ') === 0 && lowerName.indexOf('virtual') === -1)) {
                             finalName = 'Cucina';
                             if (rawName !== 'Cucina') migrated = true;
                         }
@@ -11482,17 +11814,27 @@
                             ? p.productionCenter
                             : (idx === 0 ? 'CP1' : 'CP2');
                         if (!p || !p.productionCenter) migrated = true;
+                        const rawIp = String((p && p.ip) || '192.168.0.200').trim();
+                        const savedRealIp = String((p && p.realIp) || (!/^VIRTUAL/i.test(rawIp) ? rawIp : '192.168.0.201')).trim() || '192.168.0.201';
+                        const validThemes = ['white', 'yellow', 'cyan', 'green'];
+                        const themeVal = (p && validThemes.indexOf(p.virtualPaperTheme) !== -1) ? p.virtualPaperTheme : 'white';
                         return {
-                            id: (p && p.id) || ('prt_' + (idx + 1)),
+                            id: idVal,
                             name: finalName,
-                            ip: String((p && p.ip) || '192.168.0.200').trim(),
+                            isVirtual: isVirt,
+                            realIp: savedRealIp,
+                            ip: isVirt ? ('VIRTUAL:' + idVal) : savedRealIp,
                             port: Math.max(1, Math.min(65535, Number(p && p.port) || 9100)),
                             enabled: !p || p.enabled !== false,
                             paperWidth: Number(p && p.paperWidth) === 32 ? 32 : 42,
                             copies: Math.max(1, Math.min(5, Number(p && p.copies) || 1)),
                             cutMode: (p && p.cutMode) || 'partial_feed',
                             productionCenter: finalCenter,
-                            categories: (p && Array.isArray(p.categories)) ? p.categories.filter(Boolean) : []
+                            categories: (p && Array.isArray(p.categories)) ? p.categories.filter(Boolean) : [],
+                            virtualAutoPopup: (!p || p.virtualAutoPopup !== false),
+                            virtualSoundBeep: (!p || p.virtualSoundBeep !== false),
+                            virtualAutoCloseSec: Math.max(0, parseInt(p && p.virtualAutoCloseSec, 10) || 0),
+                            virtualPaperTheme: themeVal
                         };
                     });
                     if (migrated) {
@@ -11504,6 +11846,8 @@
             return [{
                 id: 'prt_cucina_1',
                 name: 'Cucina',
+                isVirtual: false,
+                realIp: asportoConfig.kitchenIp || '192.168.0.200',
                 ip: asportoConfig.kitchenIp || '192.168.0.200',
                 port: Number(asportoConfig.kitchenPort) || 9100,
                 enabled: true,
@@ -11511,7 +11855,11 @@
                 copies: Math.max(1, Math.min(5, Number(asportoConfig.comandaCopies) || 1)),
                 cutMode: 'partial_feed',
                 productionCenter: 'CP1',
-                categories: []
+                categories: [],
+                virtualAutoPopup: true,
+                virtualSoundBeep: true,
+                virtualAutoCloseSec: 0,
+                virtualPaperTheme: 'white'
             }];
         }
 
@@ -11527,6 +11875,7 @@
                 localStorage.setItem('scontry_3i_asporto_cfg', JSON.stringify(asportoConfig));
             }
             if (typeof populatePrecontoPrinterForms === 'function') populatePrecontoPrinterForms();
+            if (typeof updateVirtualPrinterBadges === 'function') updateVirtualPrinterBadges();
         }
 
         // --- SETTAGGIO STAMPANTE PRECONTO (SCONTRINO NON FISCALE SU STAMPANTE COMANDE IP) ---
@@ -11577,7 +11926,7 @@
                     const opts = ['<option value="__CUSTOM_IP__">Indirizzo IP personalizzato (manuale)</option>'];
                     escposPrinters.forEach(p => {
                         const stateTag = p.enabled ? '' : ' [Disattiva]';
-                        opts.push(`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.ip)}:${p.port})${stateTag}</option>`);
+                        opts.push(`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(formatEscPosPrinterEndpoint(p))})${stateTag}</option>`);
                     });
                     sel.innerHTML = opts.join('');
                     sel.value = effectiveId;
@@ -13007,30 +13356,18 @@
         function quickActionEditProduct() {
             const id = quickActionProductId;
             closeProductQuickActionModal();
-            if (id !== null) openProductManagerModal(id);
+            if (id !== null && id !== undefined) openProductManagerModal(id);
         }
 
         function quickActionDuplicateProduct() {
             const id = quickActionProductId;
-            const orig = products.find(p => p.id === id);
             closeProductQuickActionModal();
-            if (!orig) return;
-            const clone = Object.assign({}, orig, {
-                id: Date.now() + Math.floor(Math.random() * 1000),
-                name: orig.name + ' (Copia)',
-                barcode: String(Math.floor(8000 + Math.random() * 1999))
-            });
-            products.push(clone);
-            saveProductsToStorage();
-            renderCatalogTable();
-            renderCategories();
-            renderProducts(_elVal('barcodeInput').trim() || '');
-            showToast('Prodotto duplicato: ' + clone.name);
+            if (id !== null && id !== undefined) duplicateCatalogProductById(id);
         }
 
         function quickActionToggleFavoriteProduct() {
             const id = quickActionProductId;
-            const prod = products.find(p => p.id === id);
+            const prod = products.find(p => p && String(p.id) === String(id));
             closeProductQuickActionModal();
             if (!prod) return;
             prod.favorite = !Boolean(prod.favorite);
@@ -13045,11 +13382,10 @@
 
         function quickActionDeleteProduct() {
             const id = quickActionProductId;
-            const prod = products.find(p => p.id === id);
             closeProductQuickActionModal();
-            if (!prod) return;
-            if (!confirm('Eliminare definitivamente il prodotto "' + prod.name + '"?')) return;
-            deleteProduct(id);
+            if (id !== null && id !== undefined) {
+                openProductCatalogActionsModal(id, true);
+            }
         }
 
         function isBarCounterMode() {
@@ -14005,9 +14341,18 @@
             return btoa(clean);
         }
 
-        // Invio binario RAW ESC/POS via Base64 (evita corruzione byte NUL 0x00 su Android 7.0 WebView JNI)
+        // Invio binario RAW ESC/POS via Base64 (o intercettazione nativa Stampante di Comande Virtuale)
         function dispatchEscPosHardware(rawBinaryPayload, ip, port) {
             const cleanIp = String(ip || '').trim() || '192.168.0.200';
+            if (isVirtualEscPosPrinter(cleanIp)) {
+                const virtRes = receiveVirtualEscPosPrintJob(rawBinaryPayload, cleanIp);
+                return Promise.resolve({
+                    isNative: true,
+                    isVirtual: true,
+                    success: true,
+                    message: virtRes.message
+                });
+            }
             const cleanPort = Number(port) || 9100;
             const b64 = binaryStringToBase64(rawBinaryPayload);
 
@@ -16968,21 +17313,68 @@
             picker.value = matched;
         }
 
+        let productInlineInputCallback = null;
+
+        function openProductInlineInputModal(title, label, initialVal, placeholder, onResult) {
+            productInlineInputCallback = typeof onResult === 'function' ? onResult : null;
+            const m = document.getElementById('productInlineInputModal');
+            const tEl = document.getElementById('prodInlineModalTitle');
+            const lEl = document.getElementById('prodInlineModalLabel');
+            const inp = document.getElementById('prodInlineModalInput');
+            if (tEl) tEl.textContent = title || 'Inserisci valore';
+            if (lEl) lEl.textContent = label || 'Valore';
+            if (inp) {
+                inp.value = initialVal !== undefined && initialVal !== null ? String(initialVal) : '';
+                inp.placeholder = placeholder || '';
+            }
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+                m.style.display = 'flex';
+            }
+            setTimeout(() => {
+                if (inp) {
+                    try { inp.focus(); inp.select(); } catch (_) {}
+                }
+            }, 40);
+        }
+
+        function closeProductInlineInputModal(confirmed) {
+            const m = document.getElementById('productInlineInputModal');
+            const inp = document.getElementById('prodInlineModalInput');
+            const val = inp ? inp.value : '';
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+                m.style.display = 'none';
+            }
+            const cb = productInlineInputCallback;
+            productInlineInputCallback = null;
+            if (cb) cb(confirmed ? val : null);
+        }
+
         function onProductCategoryPickerChange(val) {
             const clean = String(val || '').trim();
             const inp = document.getElementById('newProdCat');
             if (clean === '__NEW_CAT__') {
-                const entered = prompt('Inserisci il nome della nuova categoria:');
-                const newCat = String(entered || '').trim().toUpperCase();
-                if (newCat) {
-                    ensureCustomCategoryExists(newCat);
-                    saveCustomCategories();
-                    if (inp) inp.value = newCat;
-                    updateCategoriesDatalist();
-                    onProductCategoryInputChange();
-                } else {
-                    syncProductCatPickerWithInput(_elVal('newProdCat'));
-                }
+                openProductInlineInputModal(
+                    'Nuova Categoria Prodotto',
+                    'Nome della nuova categoria:',
+                    '',
+                    'Es. DOLCI, PRIMI, BIBITE...',
+                    function(entered) {
+                        const newCat = String(entered || '').trim().toUpperCase();
+                        if (newCat) {
+                            ensureCustomCategoryExists(newCat);
+                            saveCustomCategories();
+                            if (inp) inp.value = newCat;
+                            updateCategoriesDatalist();
+                            onProductCategoryInputChange();
+                        } else {
+                            syncProductCatPickerWithInput(_elVal('newProdCat'));
+                        }
+                    }
+                );
                 return;
             }
             if (inp) {
@@ -17373,7 +17765,7 @@
             list.forEach(pr => {
                 if (!pr) return;
                 const st = pr.enabled ? '' : ' [Disattivata]';
-                html += `<option value="${escapeAttrVal(String(pr.id))}">${escapeHtml(pr.name || 'Stampante')} (${escapeHtml(pr.ip || '')}:${pr.port || 9100})${st}</option>`;
+                html += `<option value="${escapeAttrVal(String(pr.id))}">${escapeHtml(pr.name || 'Stampante')} (${escapeHtml(formatEscPosPrinterEndpoint(pr))})${st}</option>`;
             });
             sel.innerHTML = html;
             if (cur && sel.querySelector(`option[value="${CSS && CSS.escape ? CSS.escape(cur) : cur}"]`)) {
@@ -17465,31 +17857,38 @@
             const lk = prodFormActiveListino || 'A';
             const hiddenId = lk === 'B' ? 'newProdPriceB' : (lk === 'C' ? 'newProdPriceC' : 'newProdPrice');
             const curRaw = _elVal(hiddenId) || '';
-            const entered = prompt(`Inserisci il prezzo in Euro per il Listino ${lk} (es. 6.50):`, curRaw);
-            if (entered === null) {
-                populateProductPriceDropdownForList(lk);
-                return;
-            }
-            const parsed = parseFloat(String(entered).replace(',', '.').trim());
-            if (isNaN(parsed) || parsed <= 0) {
-                if (lk !== 'A' && String(entered).trim() === '') {
+            openProductInlineInputModal(
+                `Prezzo Personalizzato — Listino ${lk}`,
+                `Inserisci il prezzo in Euro per il Listino ${lk} (es. 6,50):`,
+                curRaw,
+                'Es. 6.50',
+                function(entered) {
+                    if (entered === null) {
+                        populateProductPriceDropdownForList(lk);
+                        return;
+                    }
+                    const parsed = parseFloat(String(entered).replace(',', '.').trim());
+                    if (isNaN(parsed) || parsed <= 0) {
+                        if (lk !== 'A' && String(entered).trim() === '') {
+                            const hid = document.getElementById(hiddenId);
+                            if (hid) hid.value = '';
+                            populateProductPriceDropdownForList(lk);
+                            return;
+                        }
+                        showToast('Inserisci un prezzo valido maggiore di zero (es. 4.50)');
+                        populateProductPriceDropdownForList(lk);
+                        return;
+                    }
+                    const cleanPrice = Number(parsed.toFixed(2));
                     const hid = document.getElementById(hiddenId);
-                    if (hid) hid.value = '';
-                    populateProductPriceDropdownForList(lk);
-                    return;
+                    if (hid) hid.value = cleanPrice.toFixed(2);
+                    if (lk !== 'A' && !(parseFloat(_elVal('newProdPrice')) > 0)) {
+                        const hidA = document.getElementById('newProdPrice');
+                        if (hidA) hidA.value = cleanPrice.toFixed(2);
+                    }
+                    populateProductPriceDropdownForList(lk, cleanPrice);
                 }
-                showToast('Inserisci un prezzo valido maggiore di zero (es. 4.50)');
-                populateProductPriceDropdownForList(lk);
-                return;
-            }
-            const cleanPrice = Number(parsed.toFixed(2));
-            const hid = document.getElementById(hiddenId);
-            if (hid) hid.value = cleanPrice.toFixed(2);
-            if (lk !== 'A' && !(parseFloat(_elVal('newProdPrice')) > 0)) {
-                const hidA = document.getElementById('newProdPrice');
-                if (hidA) hidA.value = cleanPrice.toFixed(2);
-            }
-            populateProductPriceDropdownForList(lk, cleanPrice);
+            );
         }
 
         function onNewProdNameInput() {
@@ -17637,8 +18036,10 @@
             showToast('Ultimo tema pulsante applicato');
         }
 
+        let activeCatalogActionsProductId = null;
+
         function openProductManagerModal(editId = null) {
-            openProductCatalogDropdownId = null;
+            closeProductCatalogActionsModal();
             updateCategoriesDatalist();
             syncProductFormTsTipoSpesaVisibility();
             renderCatalogTable();
@@ -17646,8 +18047,9 @@
             if (m) {
                 m.classList.remove('hidden');
                 m.classList.add('flex');
+                m.style.display = 'flex';
             }
-            if (editId !== null && editId !== undefined) {
+            if (editId !== null && editId !== undefined && editId !== '') {
                 openProductDetailMask(editId);
             } else {
                 closeProductDetailMask();
@@ -17655,22 +18057,22 @@
         }
 
         function closeProductManagerModal() {
-            openProductCatalogDropdownId = null;
+            closeProductCatalogActionsModal();
             closeProductDetailMask();
             const m = document.getElementById('productManagerModal');
             if (m) {
                 m.classList.add('hidden');
                 m.classList.remove('flex');
+                m.style.display = 'none';
             }
         }
 
         function openProductDetailMask(editId = null) {
-            openProductCatalogDropdownId = null;
-            renderCatalogTable();
+            closeProductCatalogActionsModal();
             updateCategoriesDatalist();
             populateProductComandaPrintersSelect('');
             syncProductFormTsTipoSpesaVisibility();
-            if (editId !== null && editId !== undefined) {
+            if (editId !== null && editId !== undefined && editId !== '') {
                 loadProductForEdit(editId);
             } else {
                 resetProductForm(true);
@@ -17679,20 +18081,24 @@
             if (dm) {
                 dm.classList.remove('hidden');
                 dm.classList.add('flex');
+                dm.style.display = 'flex';
+                dm.style.zIndex = '90';
             }
             setTimeout(() => {
                 const nameEl = document.getElementById('newProdName');
-                if (nameEl && editId === null) {
+                if (nameEl && (editId === null || editId === undefined || editId === '')) {
                     try { nameEl.focus(); } catch (_) {}
                 }
             }, 60);
         }
 
         function closeProductDetailMask() {
+            closeProductInlineInputModal(false);
             const dm = document.getElementById('productDetailMaskModal');
             if (dm) {
                 dm.classList.add('hidden');
                 dm.classList.remove('flex');
+                dm.style.display = 'none';
             }
         }
 
@@ -17832,7 +18238,7 @@
         }
 
         function loadProductForEdit(id) {
-            const pIndex = products.findIndex(item => item.id === id);
+            const pIndex = products.findIndex(item => item && String(item.id) === String(id));
             const p = pIndex >= 0 ? products[pIndex] : null;
             if (!p) return;
             state.editingProductId = p.id;
@@ -18015,8 +18421,8 @@
                 image: state.uploadedProductImage || undefined
             };
 
-            if (state.editingProductId !== null) {
-                const idx = products.findIndex(p => p.id === state.editingProductId);
+            if (state.editingProductId !== null && state.editingProductId !== undefined) {
+                const idx = products.findIndex(p => p && String(p.id) === String(state.editingProductId));
                 if (idx >= 0) {
                     const nextTsTipo = tsModActive ? (rawTsTipoSpesa || undefined) : products[idx].tsTipoSpesa;
                     products[idx] = Object.assign({}, products[idx], prodPayload, { tsTipoSpesa: nextTsTipo });
@@ -18055,35 +18461,21 @@
         }
 
         function deleteProduct(id) {
-            products = products.filter(p => p.id !== id);
-            openProductCatalogDropdownId = null;
+            products = products.filter(p => p && String(p.id) !== String(id));
+            activeCatalogActionsProductId = null;
             saveProductsToStorage();
             renderCatalogTable();
             updateCategoriesDatalist();
             renderCategoriesManagerList();
             renderCategories();
-            renderProducts();
+            renderProducts((_elVal('barcodeInput') || '').trim());
             if (typeof pushServerSyncSnapshot === 'function') pushServerSyncSnapshot();
             showToast('Prodotto eliminato');
         }
 
-        function deleteProductFromDropdown(id, ev) {
-            if (ev) ev.stopPropagation();
-            openProductCatalogDropdownId = null;
-            const prod = products.find(p => p.id === id);
-            if (!prod) return;
-            if (!confirm('Eliminare definitivamente il prodotto "' + prod.name + '"?')) {
-                renderCatalogTable();
-                return;
-            }
-            deleteProduct(id);
-        }
-
-        function duplicateProductFromDropdown(id, ev) {
-            if (ev) ev.stopPropagation();
-            openProductCatalogDropdownId = null;
-            const orig = products.find(p => p.id === id);
-            if (!orig) return;
+        function duplicateCatalogProductById(id) {
+            const orig = products.find(p => p && String(p.id) === String(id));
+            if (!orig) return null;
             const newCode = generateNextProductCode();
             const clone = Object.assign({}, orig, {
                 id: Date.now() + Math.floor(Math.random() * 1000),
@@ -18096,27 +18488,117 @@
             saveProductsToStorage();
             renderCatalogTable();
             renderCategories();
-            renderProducts(_elVal('barcodeInput').trim() || '');
+            renderProducts((_elVal('barcodeInput') || '').trim());
             if (typeof pushServerSyncSnapshot === 'function') pushServerSyncSnapshot();
             showToast('Prodotto duplicato: ' + clone.name);
+            return clone;
         }
 
-        function toggleProductCatalogDropdown(id, ev) {
-            if (ev) ev.stopPropagation();
-            openProductCatalogDropdownId = (openProductCatalogDropdownId === id) ? null : id;
-            renderCatalogTable();
+        function openProductCatalogActionsModal(id, startInDeleteConfirm = false) {
+            const pIndex = products.findIndex(item => item && String(item.id) === String(id));
+            const prod = pIndex >= 0 ? products[pIndex] : null;
+            if (!prod) return;
+            activeCatalogActionsProductId = prod.id;
+
+            const hex = resolveProductHexColor(prod.color);
+            const dark = isColorDark(hex);
+            const textHex = prod.textColor || (dark ? '#ffffff' : '#0f172a');
+            const codeVal = ensureProductCodeValue(prod, pIndex);
+            const vatInfo = VAT_MAP[prod.vat] || VAT_MAP[1];
+
+            const badgeEl = document.getElementById('pcaProdBadge');
+            const titleEl = document.getElementById('pcaProdTitle');
+            const metaEl = document.getElementById('pcaProdMeta');
+            const delNameEl = document.getElementById('pcaDeleteConfirmName');
+
+            if (badgeEl) {
+                badgeEl.textContent = codeVal;
+                badgeEl.style.backgroundColor = hex;
+                badgeEl.style.color = textHex;
+            }
+            if (titleEl) titleEl.textContent = prod.name || 'PRODOTTO';
+            if (metaEl) metaEl.textContent = `${String(prod.cat || 'GENERICO').toUpperCase()} · ${formatEuro(prod.price)} · IVA ${vatInfo.short}`;
+            if (delNameEl) delNameEl.textContent = prod.name || 'questo prodotto';
+
+            if (startInDeleteConfirm) {
+                showCatalogActionDeleteConfirm();
+            } else {
+                hideCatalogActionDeleteConfirm();
+            }
+
+            const modal = document.getElementById('productCatalogActionsModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                modal.style.display = 'flex';
+                modal.style.zIndex = '85';
+            }
         }
 
-        function handleProductCatalogBackdropClick(ev) {
-            if (!ev || openProductCatalogDropdownId === null) return;
-            if (ev.target && ev.target.closest && ev.target.closest('[data-prod-card-wrap="1"]')) return;
-            openProductCatalogDropdownId = null;
-            renderCatalogTable();
+        function closeProductCatalogActionsModal() {
+            activeCatalogActionsProductId = null;
+            hideCatalogActionDeleteConfirm();
+            const modal = document.getElementById('productCatalogActionsModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                modal.style.display = 'none';
+            }
+        }
+
+        function triggerCatalogActionEdit() {
+            const targetId = activeCatalogActionsProductId;
+            closeProductCatalogActionsModal();
+            if (targetId !== null && targetId !== undefined) {
+                openProductDetailMask(targetId);
+            }
+        }
+
+        function triggerCatalogActionDuplicate() {
+            const targetId = activeCatalogActionsProductId;
+            closeProductCatalogActionsModal();
+            if (targetId !== null && targetId !== undefined) {
+                duplicateCatalogProductById(targetId);
+            }
+        }
+
+        function showCatalogActionDeleteConfirm() {
+            const mainBox = document.getElementById('pcaMainButtonsBox');
+            const delBox = document.getElementById('pcaDeleteConfirmBox');
+            if (mainBox) {
+                mainBox.classList.add('hidden');
+                mainBox.style.display = 'none';
+            }
+            if (delBox) {
+                delBox.classList.remove('hidden');
+                delBox.style.display = 'block';
+            }
+        }
+
+        function hideCatalogActionDeleteConfirm() {
+            const mainBox = document.getElementById('pcaMainButtonsBox');
+            const delBox = document.getElementById('pcaDeleteConfirmBox');
+            if (mainBox) {
+                mainBox.classList.remove('hidden');
+                mainBox.style.display = '';
+            }
+            if (delBox) {
+                delBox.classList.add('hidden');
+                delBox.style.display = 'none';
+            }
+        }
+
+        function confirmCatalogActionDelete() {
+            const targetId = activeCatalogActionsProductId;
+            closeProductCatalogActionsModal();
+            if (targetId !== null && targetId !== undefined) {
+                deleteProduct(targetId);
+            }
         }
 
         function resetDefaultProducts() {
             products = [...DEFAULT_PRODUCTS];
-            openProductCatalogDropdownId = null;
+            closeProductCatalogActionsModal();
             saveProductsToStorage();
             renderCatalogTable();
             updateCategoriesDatalist();
@@ -18153,16 +18635,19 @@
                 return;
             }
 
-            container.innerHTML = list.map((p, idx) => {
+            container.innerHTML = list.map((p) => {
                 const hex = resolveProductHexColor(p.color);
                 const dark = isColorDark(hex);
                 const textHex = p.textColor || (dark ? '#ffffff' : '#0f172a');
                 const codeVal = ensureProductCodeValue(p, products.indexOf(p));
                 const vatInfo = VAT_MAP[p.vat] || VAT_MAP[1];
                 const resolvedDept = resolveRtDeptForProduct(p);
-                const deptBadgeTxt = resolvedDept ? `Rep. RT #${resolvedDept.num} (${resolvedDept.name})` : `Rep. RT #${p.rtDept || 1}`;
-                const isOpen = (openProductCatalogDropdownId === p.id);
+                const deptDesc = resolvedDept ? String(resolvedDept.desc || resolvedDept.name || '').trim() : '';
+                const deptBadgeTxt = resolvedDept
+                    ? (deptDesc ? `Rep. RT #${resolvedDept.num} (${deptDesc})` : `Rep. RT #${resolvedDept.num}`)
+                    : `Rep. RT #${p.rtDept || 1}`;
                 const disabledSale = (p.enabledForSale === false);
+                const safeIdAttr = escapeAttrVal(String(p.id));
 
                 const flags = [];
                 if (p.favorite) flags.push('<span class="bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-lg font-extrabold"><i class="fa-solid fa-star mr-1"></i>Preferito</span>');
@@ -18188,55 +18673,30 @@
                 ].filter(Boolean).join(' · ');
 
                 return `
-                    <div data-prod-card-wrap="1" class="relative w-full">
-                        <div onclick="toggleProductCatalogDropdown(${p.id}, event)"
-                            class="w-full cursor-pointer select-none bg-white hover:border-indigo-500 border-2 ${isOpen ? 'border-indigo-600 ring-4 ring-indigo-200' : 'border-slate-200'} ${disabledSale ? 'opacity-65' : ''} rounded-2xl p-4 sm:px-5 sm:py-4 shadow-sm hover:shadow-md transition flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
-                            <div class="flex items-center gap-4 min-w-0 flex-1">
-                                ${thumb}
-                                <div class="min-w-0 flex-1 space-y-1.5">
-                                    <div class="font-black text-lg sm:text-xl text-slate-950 leading-tight uppercase tracking-tight truncate">${escapeHtml(p.name || '')}</div>
-                                    <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-700">
-                                        <span class="bg-slate-100 text-slate-900 border border-slate-300 font-mono px-2.5 py-0.5 rounded-lg">${escapeHtml(codeVal)}</span>
-                                        <span class="bg-indigo-50 text-indigo-900 border border-indigo-200 px-2.5 py-0.5 rounded-lg uppercase">${escapeHtml(String(p.cat || 'GENERICO').toUpperCase())}</span>
-                                        <span class="bg-sky-50 text-sky-900 border border-sky-200 px-2.5 py-0.5 rounded-lg">IVA ${vatInfo.short}</span>
-                                        <span class="bg-violet-50 text-violet-900 border border-violet-200 px-2.5 py-0.5 rounded-lg">${escapeHtml(deptBadgeTxt)}</span>
-                                        ${p.barcode ? `<span class="text-slate-500 font-mono"><i class="fa-solid fa-barcode mr-1"></i>${escapeHtml(String(p.barcode))}</span>` : ''}
-                                        <span class="text-slate-600 font-mono">${escapeHtml(priceListExtras)}</span>
-                                    </div>
-                                    <div class="flex flex-wrap items-center gap-1.5 text-xs">${flags.join('')}</div>
+                    <div data-prod-card-wrap="1" onclick="openProductCatalogActionsModal('${safeIdAttr}')"
+                        class="w-full cursor-pointer select-none bg-white hover:border-indigo-500 active:scale-[0.99] border-2 border-slate-200 ${disabledSale ? 'opacity-65' : ''} rounded-2xl p-4 sm:px-5 sm:py-4 shadow-sm hover:shadow-md transition flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0 flex-1">
+                            ${thumb}
+                            <div class="min-w-0 flex-1 space-y-1.5">
+                                <div class="font-black text-lg sm:text-xl text-slate-950 leading-tight uppercase tracking-tight truncate">${escapeHtml(p.name || '')}</div>
+                                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-700">
+                                    <span class="bg-slate-100 text-slate-900 border border-slate-300 font-mono px-2.5 py-0.5 rounded-lg">${escapeHtml(codeVal)}</span>
+                                    <span class="bg-indigo-50 text-indigo-900 border border-indigo-200 px-2.5 py-0.5 rounded-lg uppercase">${escapeHtml(String(p.cat || 'GENERICO').toUpperCase())}</span>
+                                    <span class="bg-sky-50 text-sky-900 border border-sky-200 px-2.5 py-0.5 rounded-lg">IVA ${vatInfo.short}</span>
+                                    <span class="bg-violet-50 text-violet-900 border border-violet-200 px-2.5 py-0.5 rounded-lg">${escapeHtml(deptBadgeTxt)}</span>
+                                    ${p.barcode ? `<span class="text-slate-500 font-mono"><i class="fa-solid fa-barcode mr-1"></i>${escapeHtml(String(p.barcode))}</span>` : ''}
+                                    <span class="text-slate-600 font-mono">${escapeHtml(priceListExtras)}</span>
                                 </div>
-                            </div>
-                            <div class="flex items-center gap-4 shrink-0 ml-auto">
-                                <div class="text-right">
-                                    <div class="font-mono font-black text-xl sm:text-2xl text-indigo-700">${formatEuro(p.price)}</div>
-                                    <div class="text-xs sm:text-sm font-extrabold text-slate-500">${vatInfo.short}</div>
-                                </div>
-                                <div class="min-h-[44px] px-3.5 py-2 rounded-xl border-2 ${isOpen ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-100 text-slate-800 border-slate-300'} font-black text-xs sm:text-sm flex items-center gap-1.5">
-                                    <span>Azioni</span>
-                                    <i class="fa-solid fa-chevron-down text-xs ${isOpen ? 'rotate-180' : ''} transition-transform"></i>
-                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5 text-xs">${flags.join('')}</div>
                             </div>
                         </div>
-
-                        ${isOpen ? `
-                            <div onclick="event.stopPropagation()" class="absolute right-4 top-full mt-2 w-60 bg-white border-2 border-slate-800 rounded-2xl shadow-2xl z-30 overflow-hidden divide-y divide-slate-100">
-                                <button type="button" onclick="openProductDetailMask(${p.id})"
-                                    class="w-full px-5 py-3.5 text-left text-sm sm:text-base font-black text-slate-900 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-3 transition">
-                                    <i class="fa-solid fa-pen-to-square text-indigo-600 w-5 text-center text-base"></i>
-                                    <span>Modifica</span>
-                                </button>
-                                <button type="button" onclick="deleteProductFromDropdown(${p.id}, event)"
-                                    class="w-full px-5 py-3.5 text-left text-sm sm:text-base font-black text-rose-700 hover:bg-rose-50 flex items-center gap-3 transition">
-                                    <i class="fa-solid fa-trash-can text-rose-600 w-5 text-center text-base"></i>
-                                    <span>Elimina</span>
-                                </button>
-                                <button type="button" onclick="duplicateProductFromDropdown(${p.id}, event)"
-                                    class="w-full px-5 py-3.5 text-left text-sm sm:text-base font-black text-slate-900 hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-3 transition">
-                                    <i class="fa-solid fa-copy text-emerald-600 w-5 text-center text-base"></i>
-                                    <span>Duplica</span>
-                                </button>
+                        <div class="flex items-center gap-3 shrink-0 ml-auto">
+                            <div class="text-right">
+                                <div class="font-mono font-black text-xl sm:text-2xl text-indigo-700">${formatEuro(p.price)}</div>
+                                <div class="text-xs sm:text-sm font-extrabold text-slate-500">${vatInfo.short}</div>
                             </div>
-                        ` : ''}
+                            <i class="fa-solid fa-chevron-right text-slate-400 text-sm"></i>
+                        </div>
                     </div>
                 `;
             }).join('');
@@ -25227,18 +25687,22 @@
                 let prtLabel = 'Disattivata';
                 if (selId !== '__NONE__') {
                     const prt = resolveSummaryEscPosPrinter();
-                    prtLabel = prt ? (prt.name + ' (' + prt.ip + ')') : 'Nessuna attiva';
+                    prtLabel = prt ? (prt.name + ' (' + formatEscPosPrinterEndpoint(prt) + ')') : 'Nessuna attiva';
                 }
                 sumLine.textContent = 'Stampante: ' + prtLabel + ' · ' + entries.length + (entries.length === 1 ? ' comanda' : ' comande') + ' oggi (' + totalItems + ' pz)';
             }
 
-            // Aggiorna contatori Centri Produzione in testata
+            // Aggiorna contatori Centri Produzione & Stampanti Virtuali in testata
             const activeCp1 = escposPrinters.filter(p => p.enabled && (p.productionCenter === 'CP1' || p.productionCenter === 'BOTH' || !p.productionCenter)).length;
             const activeCp2 = escposPrinters.filter(p => p.enabled && (p.productionCenter === 'CP2' || p.productionCenter === 'BOTH')).length;
+            const virtCount = escposPrinters.filter(p => isVirtualEscPosPrinter(p)).length;
             const c1Badge = document.getElementById('escposCenter1Badge');
             if (c1Badge) c1Badge.textContent = 'Centro 1: ' + activeCp1 + (activeCp1 === 1 ? ' attiva' : ' attive');
             const c2Badge = document.getElementById('escposCenter2Badge');
             if (c2Badge) c2Badge.textContent = 'Centro 2: ' + activeCp2 + (activeCp2 === 1 ? ' attiva' : ' attive');
+            const vBadge = document.getElementById('escposVirtualCountBadge');
+            if (vBadge) vBadge.textContent = 'Virtuali: ' + virtCount;
+            if (typeof updateVirtualPrinterBadges === 'function') updateVirtualPrinterBadges();
             const btnQ2 = document.getElementById('btnQuickAddCenter2');
             if (btnQ2) {
                 const hasAnyCp2 = escposPrinters.some(p => p.productionCenter === 'CP2' || p.productionCenter === 'BOTH');
@@ -25260,7 +25724,7 @@
             if (!silent) {
                 const prt = resolveSummaryEscPosPrinter();
                 showToast(prt
-                    ? ('Stampante riepilogo salvata: ' + prt.name + ' (' + prt.ip + ':' + prt.port + ')')
+                    ? ('Stampante riepilogo salvata: ' + prt.name + ' (' + formatEscPosPrinterEndpoint(prt) + ')')
                     : 'Stampa riepilogo comande disattivata');
             }
         }
@@ -25299,6 +25763,39 @@
             return 'Taglio Parziale';
         }
 
+        function onNewEscPosTypeChange() {
+            const isVirt = (_elVal('newEscPosType') === 'VIRTUAL');
+            const lanBox = document.getElementById('newEscPosLanFieldsBox');
+            const virtBox = document.getElementById('newEscPosVirtFieldsBox');
+            const nameInp = document.getElementById('newEscPosName');
+            if (lanBox) {
+                lanBox.classList.toggle('hidden', isVirt);
+                lanBox.style.display = isVirt ? 'none' : '';
+            }
+            if (virtBox) {
+                virtBox.classList.toggle('hidden', !isVirt);
+                virtBox.style.display = isVirt ? '' : 'none';
+            }
+            if (nameInp && isVirt && !nameInp.value.trim()) {
+                nameInp.value = 'Stampante Virtuale Cucina';
+            }
+        }
+
+        function onEditEscPosTypeChange(printerId) {
+            const sel = document.getElementById('prtType-' + printerId);
+            const isVirt = Boolean(sel && sel.value === 'VIRTUAL');
+            const lanBox = document.getElementById('prtLanFields-' + printerId);
+            const virtBox = document.getElementById('prtVirtFields-' + printerId);
+            if (lanBox) {
+                lanBox.classList.toggle('hidden', isVirt);
+                lanBox.style.display = isVirt ? 'none' : '';
+            }
+            if (virtBox) {
+                virtBox.classList.toggle('hidden', !isVirt);
+                virtBox.style.display = isVirt ? '' : 'none';
+            }
+        }
+
         function renderEscPosPrintersUI() {
             const newCatsBox = document.getElementById('newEscPosCatsBox');
             if (newCatsBox) {
@@ -25308,39 +25805,49 @@
             const listEl = document.getElementById('escposPrintersAccordionList');
             if (listEl) {
                 if (!escposPrinters.length) {
-                    listEl.innerHTML = '<div class="bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center text-xs text-slate-500">Nessuna stampante configurata. Apri <strong>Aggiungi Nuova Stampante Comande</strong> sopra per crearne una.</div>';
+                    listEl.innerHTML = '<div class="bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center text-xs text-slate-500">Nessuna stampante configurata. Usa <strong>+ Stampante Virtuale</strong> oppure apri <strong>Aggiungi Nuova Stampante Comande</strong> sopra.</div>';
                 } else {
                     listEl.innerHTML = escposPrinters.map(p => {
                         const accKey = 'prt-' + p.id;
                         const isOpen = Boolean(escposOpenAccordions[accKey]);
+                        const isVirt = isVirtualEscPosPrinter(p);
                         const catsLabel = (Array.isArray(p.categories) && p.categories.length > 0)
                             ? p.categories.join(', ')
                             : 'Tutti i reparti';
                         const statusPill = p.enabled
                             ? '<span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full">Attiva</span>'
                             : '<span class="text-[10px] font-extrabold bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded-full">Disattiva</span>';
+                        const endpointPill = isVirt
+                            ? '<span class="text-[10px] font-extrabold bg-cyan-100 text-cyan-900 border border-cyan-300 px-2 py-0.5 rounded-full"><i class="fa-solid fa-desktop mr-1"></i>VIRTUALE A SCHERMO</span>'
+                            : '<span class="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">' + escapeHtml(p.ip) + ':' + p.port + '</span>';
                         const safeId = escapeAttrVal(p.id);
+                        const realIpVal = escapeAttrVal(p.realIp || (!isVirt ? p.ip : '192.168.0.201'));
+                        const autoCloseVal = Number(p.virtualAutoCloseSec) || 0;
+                        const themeVal = p.virtualPaperTheme || 'white';
                         return '' +
-                            '<div class="bg-white border ' + (p.enabled ? 'border-indigo-200' : 'border-slate-200 opacity-85') + ' rounded-xl overflow-hidden shadow-sm">' +
+                            '<div class="bg-white border ' + (isVirt ? (p.enabled ? 'border-cyan-400' : 'border-slate-200 opacity-85') : (p.enabled ? 'border-indigo-200' : 'border-slate-200 opacity-85')) + ' rounded-xl overflow-hidden shadow-sm">' +
                                 '<div onclick="toggleEscPosAccordion(\'' + accKey + '\')" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 cursor-pointer hover:bg-slate-50 transition">' +
                                     '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
-                                        '<span class="w-8 h-8 rounded-lg ' + (p.enabled ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-400') + ' flex items-center justify-center shrink-0">' +
-                                            '<i class="fa-solid fa-print text-sm"></i>' +
+                                        '<span class="w-8 h-8 rounded-lg ' + (p.enabled ? (isVirt ? 'bg-cyan-100 text-cyan-700' : 'bg-indigo-100 text-indigo-700') : 'bg-slate-100 text-slate-400') + ' flex items-center justify-center shrink-0">' +
+                                            '<i class="fa-solid ' + (isVirt ? 'fa-receipt' : 'fa-print') + ' text-sm"></i>' +
                                         '</span>' +
                                         '<div class="min-w-0 flex-1">' +
                                             '<div class="flex items-center gap-1.5 flex-wrap">' +
                                                 '<span class="text-xs font-extrabold text-slate-800 truncate">' + escapeHtml(p.name) + '</span>' +
                                                 getEscPosCenterBadgeHtml(p.productionCenter) +
                                                 statusPill +
-                                                '<span class="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">' + escapeHtml(p.ip) + ':' + p.port + '</span>' +
+                                                endpointPill +
                                             '</div>' +
                                             '<div class="text-[11px] text-slate-500 truncate mt-0.5">' +
                                                 'Reparti: <strong class="text-slate-700">' + escapeHtml(catsLabel) + '</strong> · ' +
-                                                (p.paperWidth === 32 ? '58mm' : '80mm') + ' · ' + getEscPosCutLabel(p.cutMode) + ' · ' + (p.copies || 1) + ' cop.' +
+                                                (p.paperWidth === 32 ? '58mm' : '80mm') + ' · ' +
+                                                (isVirt ? ((p.virtualAutoPopup !== false ? 'Popup Auto' : 'Coda Silenziosa') + (p.virtualSoundBeep !== false ? ' + BIP' : '')) : getEscPosCutLabel(p.cutMode)) +
+                                                ' · ' + (p.copies || 1) + ' cop.' +
                                             '</div>' +
                                         '</div>' +
                                     '</div>' +
                                     '<div class="flex items-center gap-1.5 shrink-0">' +
+                                        (isVirt ? '<button type="button" onclick="event.stopPropagation(); openVirtualPrinterMonitorModal(\'monitor\', \'' + safeId + '\')" class="bg-cyan-600 hover:bg-cyan-500 active:scale-95 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition shadow-sm"><i class="fa-solid fa-eye mr-1"></i>Monitor</button>' : '') +
                                         '<button type="button" onclick="event.stopPropagation(); testEscPosKitchenPrinter(\'' + safeId + '\')" class="bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition shadow-sm">' +
                                             '<i class="fa-solid fa-vial mr-1 text-emerald-400"></i>Test' +
                                         '</button>' +
@@ -25348,22 +25855,65 @@
                                     '</div>' +
                                 '</div>' +
                                 '<div id="escposAccBody-' + accKey + '" style="display:' + (isOpen ? '' : 'none') + '" class="' + (isOpen ? '' : 'hidden ') + 'border-t border-slate-100 p-3.5 bg-slate-50/70 space-y-3">' +
-                                    '<label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">' +
-                                        '<input type="checkbox" id="prtEn-' + safeId + '" class="w-4 h-4 accent-emerald-600 rounded" ' + (p.enabled ? 'checked' : '') + '>' +
-                                        '<span>Stampante attiva per l\'invio comande</span>' +
-                                    '</label>' +
-                                    '<div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">' +
-                                        '<div class="sm:col-span-2">' +
+                                    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                                        '<label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">' +
+                                            '<input type="checkbox" id="prtEn-' + safeId + '" class="w-4 h-4 accent-emerald-600 rounded" ' + (p.enabled ? 'checked' : '') + '>' +
+                                            '<span>Stampante attiva per l\'invio comande</span>' +
+                                        '</label>' +
+                                    '</div>' +
+                                    '<div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">' +
+                                        '<div class="sm:col-span-5">' +
+                                            '<label class="block text-[11px] font-bold text-slate-700 mb-1">Tipo Stampante</label>' +
+                                            '<select id="prtType-' + safeId + '" onchange="onEditEscPosTypeChange(\'' + safeId + '\')" class="w-full border border-indigo-300 rounded-lg px-2.5 py-1.5 text-xs font-extrabold bg-white">' +
+                                                '<option value="LAN"' + (!isVirt ? ' selected' : '') + '>Termica LAN (TCP/IP)</option>' +
+                                                '<option value="VIRTUAL"' + (isVirt ? ' selected' : '') + '>Virtuale a Schermo (Configurabile)</option>' +
+                                            '</select>' +
+                                        '</div>' +
+                                        '<div class="sm:col-span-7">' +
                                             '<label class="block text-[11px] font-bold text-slate-700 mb-1">Nome Stampante</label>' +
                                             '<input type="text" id="prtName-' + safeId + '" value="' + escapeAttrVal(p.name) + '" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-white">' +
                                         '</div>' +
+                                    '</div>' +
+                                    '<div id="prtLanFields-' + safeId + '" style="display:' + (isVirt ? 'none' : '') + '" class="' + (isVirt ? 'hidden ' : '') + 'grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
                                         '<div>' +
                                             '<label class="block text-[11px] font-bold text-slate-700 mb-1">IP Termica LAN</label>' +
-                                            '<input type="text" id="prtIp-' + safeId + '" value="' + escapeAttrVal(p.ip) + '" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono bg-white">' +
+                                            '<input type="text" id="prtIp-' + safeId + '" value="' + realIpVal + '" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono bg-white">' +
                                         '</div>' +
                                         '<div>' +
                                             '<label class="block text-[11px] font-bold text-slate-700 mb-1">Porta TCP</label>' +
-                                            '<input type="number" id="prtPort-' + safeId + '" value="' + p.port + '" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono bg-white">' +
+                                            '<input type="number" id="prtPort-' + safeId + '" value="' + (p.port || 9100) + '" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono bg-white">' +
+                                        '</div>' +
+                                    '</div>' +
+                                    '<div id="prtVirtFields-' + safeId + '" style="display:' + (isVirt ? '' : 'none') + '" class="' + (isVirt ? '' : 'hidden ') + 'bg-cyan-50/80 border border-cyan-300 rounded-xl p-3 space-y-2.5">' +
+                                        '<div class="text-[11px] font-extrabold text-cyan-950 flex items-center gap-1.5"><i class="fa-solid fa-desktop text-cyan-600"></i><span>Impostazioni Stampante Virtuale</span></div>' +
+                                        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+                                            '<label class="flex items-center justify-between gap-2 bg-white border border-cyan-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 cursor-pointer">' +
+                                                '<span>Apri comanda a schermo all\'arrivo</span>' +
+                                                '<input type="checkbox" id="prtVirtPopup-' + safeId + '" class="w-4 h-4 accent-cyan-600 rounded" ' + (p.virtualAutoPopup !== false ? 'checked' : '') + '>' +
+                                            '</label>' +
+                                            '<label class="flex items-center justify-between gap-2 bg-white border border-cyan-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 cursor-pointer">' +
+                                                '<span>Segnale acustico (BIP cucina)</span>' +
+                                                '<input type="checkbox" id="prtVirtBeep-' + safeId + '" class="w-4 h-4 accent-cyan-600 rounded" ' + (p.virtualSoundBeep !== false ? 'checked' : '') + '>' +
+                                            '</label>' +
+                                            '<div>' +
+                                                '<label class="block text-[11px] font-bold text-slate-700 mb-1">Chiusura automatica popup</label>' +
+                                                '<select id="prtVirtAutoClose-' + safeId + '" class="w-full border border-cyan-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">' +
+                                                    '<option value="0"' + (autoCloseVal === 0 ? ' selected' : '') + '>Manuale (resta aperta)</option>' +
+                                                    '<option value="5"' + (autoCloseVal === 5 ? ' selected' : '') + '>Dopo 5 secondi</option>' +
+                                                    '<option value="10"' + (autoCloseVal === 10 ? ' selected' : '') + '>Dopo 10 secondi</option>' +
+                                                    '<option value="15"' + (autoCloseVal === 15 ? ' selected' : '') + '>Dopo 15 secondi</option>' +
+                                                    '<option value="30"' + (autoCloseVal === 30 ? ' selected' : '') + '>Dopo 30 secondi</option>' +
+                                                '</select>' +
+                                            '</div>' +
+                                            '<div>' +
+                                                '<label class="block text-[11px] font-bold text-slate-700 mb-1">Colore Carta Termica</label>' +
+                                                '<select id="prtVirtTheme-' + safeId + '" class="w-full border border-cyan-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">' +
+                                                    '<option value="white"' + (themeVal === 'white' ? ' selected' : '') + '>Bianco Termico Classico</option>' +
+                                                    '<option value="yellow"' + (themeVal === 'yellow' ? ' selected' : '') + '>Giallo Cucina / Evidenziato</option>' +
+                                                    '<option value="cyan"' + (themeVal === 'cyan' ? ' selected' : '') + '>Azzurro Bar</option>' +
+                                                    '<option value="green"' + (themeVal === 'green' ? ' selected' : '') + '>Verde Asporto</option>' +
+                                                '</select>' +
+                                            '</div>' +
                                         '</div>' +
                                     '</div>' +
                                     '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
@@ -25426,7 +25976,7 @@
                 escposPrinters.forEach(p => {
                     const cLabel = getEscPosCenterShortLabel(p.productionCenter);
                     const stateTag = p.enabled ? '' : ' [Disattiva]';
-                    opts.push('<option value="' + escapeAttrVal(p.id) + '">' + escapeHtml(p.name + ' (' + p.ip + ':' + p.port + ') · ' + cLabel + stateTag) + '</option>');
+                    opts.push('<option value="' + escapeAttrVal(p.id) + '">' + escapeHtml(p.name + ' (' + formatEscPosPrinterEndpoint(p) + ') · ' + cLabel + stateTag) + '</option>');
                 });
                 opts.push('<option value="__NONE__">Nessuna (Disattiva stampa riepilogo)</option>');
                 sumSel.innerHTML = opts.join('');
@@ -25440,11 +25990,54 @@
             }
 
             updateEscPosCollapsedSummaries();
+            if (typeof renderVirtualPrinterConfigPanel === 'function') renderVirtualPrinterConfigPanel();
+        }
+
+        function quickAddVirtualEscPosPrinter(fromMonitorModal) {
+            const virtIdx = escposPrinters.filter(p => isVirtualEscPosPrinter(p)).length + 1;
+            const newId = 'prt_virt_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 999);
+            const name = virtIdx === 1 ? 'Stampante Virtuale Cucina' : ('Stampante Virtuale ' + virtIdx);
+            // Se esiste solo la stampante LAN predefinita non configurata (192.168.0.200) e l'utente crea una virtuale, disattiva l'IP fittizio così non va in timeout!
+            escposPrinters.forEach(p => {
+                if (p && !isVirtualEscPosPrinter(p) && p.id === 'prt_cucina_1' && p.ip === '192.168.0.200') {
+                    p.enabled = false;
+                }
+            });
+            escposPrinters.push({
+                id: newId,
+                name: name,
+                isVirtual: true,
+                realIp: '192.168.0.201',
+                ip: 'VIRTUAL:' + newId,
+                port: 9100,
+                enabled: true,
+                paperWidth: Number(asportoConfig.paperWidth) === 32 ? 32 : 42,
+                copies: Math.max(1, Math.min(5, Number(asportoConfig.comandaCopies) || 1)),
+                cutMode: 'partial_feed',
+                productionCenter: 'CP1',
+                categories: [],
+                virtualAutoPopup: true,
+                virtualSoundBeep: true,
+                virtualAutoCloseSec: 0,
+                virtualPaperTheme: 'white'
+            });
+            saveEscPosPrintersToStorage();
+            escposOpenAccordions['prt-' + newId] = true;
+            renderEscPosPrintersUI();
+            if (fromMonitorModal) {
+                switchVirtualPrinterModalTab('config');
+                renderVirtualPrinterConfigPanel();
+            }
+            showToast('Stampante Virtuale "' + name + '" creata e attivata!');
+            return newId;
         }
 
         function addEscPosPrinter() {
-            const name = _elVal('newEscPosName').trim() || 'Cucina';
-            const ip = _elVal('newEscPosIp').trim() || '192.168.0.201';
+            const isVirt = (_elVal('newEscPosType') === 'VIRTUAL');
+            const newId = (isVirt ? 'prt_virt_' : 'prt_') + Date.now().toString(36) + '_' + Math.floor(Math.random() * 999);
+            const name = _elVal('newEscPosName').trim() || (isVirt ? 'Stampante Virtuale Cucina' : 'Cucina');
+            const realIp = _elVal('newEscPosIp').trim() || '192.168.0.201';
+            const ip = isVirt ? ('VIRTUAL:' + newId) : realIp;
             const port = Math.max(1, Math.min(65535, parseInt(_elVal('newEscPosPort'), 10) || 9100));
             const rawCenter = _elVal('newEscPosCenter');
             const productionCenter = (rawCenter === 'CP2' || rawCenter === 'BOTH') ? rawCenter : 'CP1';
@@ -25453,10 +26046,19 @@
             const copies = Math.max(1, Math.min(5, parseInt(_elVal('newEscPosCopies'), 10) || 1));
             const categories = readEscPosSelectedCats('newprt');
 
-            const newId = 'prt_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 999);
+            if (isVirt) {
+                escposPrinters.forEach(p => {
+                    if (p && !isVirtualEscPosPrinter(p) && p.id === 'prt_cucina_1' && p.ip === '192.168.0.200') {
+                        p.enabled = false;
+                    }
+                });
+            }
+
             escposPrinters.push({
                 id: newId,
                 name: name,
+                isVirtual: isVirt,
+                realIp: realIp,
                 ip: ip,
                 port: port,
                 enabled: true,
@@ -25464,29 +26066,37 @@
                 copies: copies,
                 cutMode: cutMode,
                 productionCenter: productionCenter,
-                categories: categories
+                categories: categories,
+                virtualAutoPopup: isVirt ? Boolean(_elChk('newEscPosVirtPopup')) : true,
+                virtualSoundBeep: isVirt ? Boolean(_elChk('newEscPosVirtBeep')) : true,
+                virtualAutoCloseSec: isVirt ? (Math.max(0, parseInt(_elVal('newEscPosVirtAutoClose'), 10) || 0)) : 0,
+                virtualPaperTheme: isVirt ? (_elVal('newEscPosVirtTheme') || 'white') : 'white'
             });
             saveEscPosPrintersToStorage();
 
-            // Resetta form aggiunta e comprimi box "Aggiungi", apri la nuova stampante
             const nEl = document.getElementById('newEscPosName');
             if (nEl) nEl.value = '';
             setEscPosAccordionState('add', false);
             escposOpenAccordions['prt-' + newId] = true;
             renderEscPosPrintersUI();
-            showToast('Stampante "' + name + '" aggiunta (' + ip + ':' + port + ')');
+            showToast('Stampante "' + name + '" aggiunta (' + (isVirt ? 'VIRTUALE' : (realIp + ':' + port)) + ')');
         }
 
         function saveEscPosPrinterCard(printerId, silent) {
             const p = escposPrinters.find(x => x.id === printerId);
             if (!p) return null;
             const nameEl = document.getElementById('prtName-' + printerId);
-            const ipEl = document.getElementById('prtIp-' + printerId);
-            if (nameEl && ipEl) {
+            if (nameEl) {
+                const typeSel = document.getElementById('prtType-' + printerId);
+                const isVirt = typeSel ? (typeSel.value === 'VIRTUAL') : isVirtualEscPosPrinter(p);
+                const typedIp = (_elVal('prtIp-' + printerId) || '').trim();
+                const cleanRealIp = (!/^VIRTUAL/i.test(typedIp) && typedIp) ? typedIp : (p.realIp || '192.168.0.200');
                 p.enabled = _elChk('prtEn-' + printerId);
                 p.name = nameEl.value.trim() || p.name;
-                p.ip = ipEl.value.trim() || p.ip || '192.168.0.200';
-                p.port = Math.max(1, Math.min(65535, parseInt(_elVal('prtPort-' + printerId), 10) || 9100));
+                p.isVirtual = isVirt;
+                p.realIp = cleanRealIp;
+                p.ip = isVirt ? ('VIRTUAL:' + p.id) : cleanRealIp;
+                p.port = Math.max(1, Math.min(65535, parseInt(_elVal('prtPort-' + printerId), 10) || p.port || 9100));
                 p.paperWidth = parseInt(_elVal('prtPaper-' + printerId), 10) === 32 ? 32 : 42;
                 p.cutMode = _elVal('prtCut-' + printerId) || 'partial_feed';
                 p.copies = Math.max(1, Math.min(5, parseInt(_elVal('prtCopies-' + printerId), 10) || 1));
@@ -25495,19 +26105,31 @@
                     p.productionCenter = rawCenter;
                 }
                 p.categories = readEscPosSelectedCats('prt-' + printerId);
+                if (document.getElementById('prtVirtPopup-' + printerId)) {
+                    p.virtualAutoPopup = Boolean(_elChk('prtVirtPopup-' + printerId));
+                }
+                if (document.getElementById('prtVirtBeep-' + printerId)) {
+                    p.virtualSoundBeep = Boolean(_elChk('prtVirtBeep-' + printerId));
+                }
+                if (document.getElementById('prtVirtAutoClose-' + printerId)) {
+                    p.virtualAutoCloseSec = Math.max(0, parseInt(_elVal('prtVirtAutoClose-' + printerId), 10) || 0);
+                }
+                if (document.getElementById('prtVirtTheme-' + printerId)) {
+                    p.virtualPaperTheme = _elVal('prtVirtTheme-' + printerId) || 'white';
+                }
             }
             saveEscPosPrintersToStorage();
             renderEscPosPrintersUI();
             if (!silent) {
-                showToast('Stampante "' + p.name + '" salvata (' + p.ip + ':' + p.port + ')');
+                showToast('Stampante "' + p.name + '" salvata (' + formatEscPosPrinterEndpoint(p) + ')');
             }
             return p;
         }
 
-        function deleteEscPosPrinter(printerId) {
+        function deleteEscPosPrinter(printerId, skipConfirm) {
             const p = escposPrinters.find(x => x.id === printerId);
             if (!p) return;
-            if (!confirm('Eliminare la stampante comande "' + p.name + '" (' + p.ip + ':' + p.port + ')?')) return;
+            if (!skipConfirm && !confirm('Eliminare la stampante comande "' + p.name + '" (' + formatEscPosPrinterEndpoint(p) + ')?')) return;
             escposPrinters = escposPrinters.filter(x => x.id !== printerId);
             delete escposOpenAccordions['prt-' + printerId];
             if (asportoConfig.summaryPrinterId === printerId) {
@@ -26135,7 +26757,7 @@
                 const last = results[results.length - 1];
                 const okList = results.filter(r => r.res.success);
                 const errList = results.filter(r => !r.res.success);
-                const summaryStatus = results.map(r => r.printer.name + ' (' + r.printer.ip + ':' + r.printer.port + '): ' + r.res.message).join(' | ');
+                const summaryStatus = results.map(r => r.printer.name + ' (' + formatEscPosPrinterEndpoint(r.printer) + '): ' + r.res.message).join(' | ');
 
                 if (last) {
                     const previewText = last.fullPayload.replace(/[\x00-\x1F]/g, '').trim();
@@ -26147,17 +26769,17 @@
                 }
 
                 if (errList.length > 0) {
-                    const errDetail = errList.map(r => '<strong>' + escapeHtml(r.printer.name) + '</strong> (' + escapeHtml(r.printer.ip) + ':' + r.printer.port + '): ' + escapeHtml(r.res.message)).join('<br>');
+                    const errDetail = errList.map(r => '<strong>' + escapeHtml(r.printer.name) + '</strong> (' + escapeHtml(formatEscPosPrinterEndpoint(r.printer)) + '): ' + escapeHtml(r.res.message)).join('<br>');
                     if (targetPrinterId) {
                         showEscPosTestStatus('err',
                             '<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Test Stampa Fallito</strong><br>' + errDetail +
-                            '<div class="text-[11px] mt-1 opacity-85">Verifica che il POS/tablet e la stampante siano sulla stessa rete Wi-Fi/LAN, che IP e porta TCP (di solito 9100) siano corretti e che la stampante sia accesa con carta inserita.</div>'
+                            '<div class="text-[11px] mt-1 opacity-85">Verifica che il POS/tablet e la stampante siano sulla stessa rete Wi-Fi/LAN, che IP e porta TCP (di solito 9100) siano corretti, oppure usa una <strong>Stampante di Comande Virtuale</strong>.</div>'
                         );
                     }
                     showToast('Errore Stampa Comande: ' + errList[0].printer.name + ' — ' + errList[0].res.message);
                 } else {
                     const anyNative = okList.some(r => r.res.isNative);
-                    const okDetail = okList.map(r => '<strong>' + escapeHtml(r.printer.name) + '</strong> (' + escapeHtml(r.printer.ip) + ':' + r.printer.port + ') → ' + escapeHtml(r.res.message)).join('<br>');
+                    const okDetail = okList.map(r => '<strong>' + escapeHtml(r.printer.name) + '</strong> (' + escapeHtml(formatEscPosPrinterEndpoint(r.printer)) + ') → ' + escapeHtml(r.res.message)).join('<br>');
                     if (targetPrinterId) {
                         showEscPosTestStatus(anyNative ? 'ok' : 'warn',
                             (anyNative
@@ -26330,7 +26952,8 @@
                 return Promise.resolve();
             }
             const prt = escposPrinters.find(p => p.id === targetId);
-            showEscPosTestStatus('warn', '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Invio test ESC/POS binario a <strong>' + escapeHtml(prt ? prt.name : '') + '</strong> (' + escapeHtml(prt ? (prt.ip + ':' + prt.port) : '') + ')...');
+            const epTxt = prt ? formatEscPosPrinterEndpoint(prt) : 'ESC/POS';
+            showEscPosTestStatus('warn', '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Invio test ESC/POS a <strong>' + escapeHtml(prt ? prt.name : '') + '</strong> (' + escapeHtml(epTxt) + ')...');
             const sampleOrder = {
                 customerName: 'Mario Rossi (TEST)',
                 phone: '333 1234567',
@@ -26338,14 +26961,767 @@
                 intercom: 'Rossi',
                 date: new Date().toISOString().split('T')[0],
                 time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-                notes: 'Test stampa ' + (prt ? (prt.name + ' - ' + prt.ip + ':' + prt.port) : 'ESC/POS'),
+                notes: 'Test stampa ' + (prt ? (prt.name + ' - ' + epTxt) : 'ESC/POS'),
                 items: [
-                    { name: 'Margherita', qty: 2, variants: [{ name: 'Mozzarella di Bufala', sign: '+', price: 2.00 }] },
-                    { name: 'Diavola', qty: 1, variants: [{ name: 'Cipolla', sign: '-', price: 0 }] }
+                    { name: 'Margherita', price: 6.50, qty: 2, variants: [{ name: 'Mozzarella di Bufala', sign: '+', price: 2.00 }] },
+                    { name: 'Diavola', price: 8.00, qty: 1, variants: [{ name: 'Cipolla', sign: '-', price: 0 }] }
                 ]
             };
             return printEscPosKitchenComanda(sampleOrder, false, [], 'TEST STAMPA', targetId);
         }
+
+        // --- MOTORE STAMPANTE DI COMANDE VIRTUALE & SPOOLER SCONTRINI TERMICI ESC/POS ---
+        const VIRTUAL_PRINTER_JOBS_KEY = 'scontry_virtual_printer_jobs_v1';
+        const VIRTUAL_PRINTER_SEQ_KEY = 'scontry_virtual_printer_seq_v1';
+
+        function loadVirtualPrinterJobs() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(VIRTUAL_PRINTER_JOBS_KEY) || '[]');
+                return Array.isArray(raw) ? raw : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        let virtualPrinterJobs = loadVirtualPrinterJobs();
+        let selectedVirtualPrinterJobId = virtualPrinterJobs.length > 0 ? virtualPrinterJobs[0].id : null;
+        let activeVirtualPrinterTab = 'monitor';
+        let vprtAutoCloseTimer = null;
+        let vprtAutoCloseRemaining = 0;
+
+        function saveVirtualPrinterJobsToStorage() {
+            if (virtualPrinterJobs.length > 80) {
+                virtualPrinterJobs = virtualPrinterJobs.slice(0, 80);
+            }
+            try {
+                localStorage.setItem(VIRTUAL_PRINTER_JOBS_KEY, JSON.stringify(virtualPrinterJobs));
+            } catch (_) {}
+            updateVirtualPrinterBadges();
+        }
+
+        function playVirtualPrinterBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+                [880, 1174.66].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.11 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.16);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.11);
+                    osc.stop(now + idx * 0.11 + 0.17);
+                });
+                setTimeout(() => { try { ctx.close(); } catch (_) {} }, 500);
+            } catch (_) {}
+        }
+
+        function decodeEscPosToVirtualLines(rawBinaryPayload) {
+            const raw = String(rawBinaryPayload || '');
+            const outLines = [];
+            let align = 'left';
+            let bold = false;
+            let invert = false;
+            let size = '1x1';
+            let curText = '';
+            let storedQrUrl = '';
+
+            const flushLine = () => {
+                outLines.push({
+                    type: 'line',
+                    text: curText,
+                    align: align,
+                    bold: bold,
+                    invert: invert,
+                    size: size
+                });
+                curText = '';
+            };
+
+            let i = 0;
+            while (i < raw.length) {
+                const code = raw.charCodeAt(i);
+                if (code === 0x1B) { // ESC
+                    const cmd = raw.charCodeAt(i + 1);
+                    if (cmd === 0x40) { // ESC @ init
+                        if (curText) flushLine();
+                        align = 'left'; bold = false; invert = false; size = '1x1';
+                        i += 2; continue;
+                    }
+                    if (cmd === 0x61) { // ESC a n (align)
+                        if (curText) flushLine();
+                        const n = raw.charCodeAt(i + 2) & 0x03;
+                        align = (n === 1) ? 'center' : (n === 2 ? 'right' : 'left');
+                        i += 3; continue;
+                    }
+                    if (cmd === 0x45) { // ESC E n (bold)
+                        bold = Boolean(raw.charCodeAt(i + 2) & 0x01);
+                        i += 3; continue;
+                    }
+                    if (cmd === 0x4D || cmd === 0x74) { // ESC M n / ESC t n
+                        i += 3; continue;
+                    }
+                    if (cmd === 0x64) { // ESC d n (feed n lines)
+                        if (curText) flushLine();
+                        const feeds = Math.min(3, Math.max(0, raw.charCodeAt(i + 2) || 0));
+                        for (let f = 0; f < feeds; f++) outLines.push({ type: 'feed' });
+                        i += 3; continue;
+                    }
+                    i += 2; continue;
+                }
+                if (code === 0x1D) { // GS
+                    const cmd = raw.charCodeAt(i + 1);
+                    if (cmd === 0x21) { // GS ! n (char size)
+                        const n = raw.charCodeAt(i + 2) || 0;
+                        const dblW = (n & 0x10) !== 0;
+                        const dblH = (n & 0x01) !== 0;
+                        size = (dblW && dblH) ? '2x2' : (dblW ? '2x1' : (dblH ? '1x2' : '1x1'));
+                        i += 3; continue;
+                    }
+                    if (cmd === 0x42) { // GS B n (white/black invert)
+                        invert = Boolean(raw.charCodeAt(i + 2) & 0x01);
+                        i += 3; continue;
+                    }
+                    if (cmd === 0x56) { // GS V m (paper cut)
+                        if (curText) flushLine();
+                        const m = raw.charCodeAt(i + 2);
+                        outLines.push({ type: 'cut' });
+                        i += (m === 0x42 || m === 66) ? 4 : 3;
+                        continue;
+                    }
+                    if (cmd === 0x28 && raw.charCodeAt(i + 2) === 0x6B) { // GS ( k pL pH cn fn ... (QR Code)
+                        const pL = raw.charCodeAt(i + 3) || 0;
+                        const pH = raw.charCodeAt(i + 4) || 0;
+                        const dataLen = pL + (pH * 256);
+                        const fn = raw.charCodeAt(i + 6);
+                        if (fn === 0x50 && dataLen > 3) {
+                            storedQrUrl = raw.slice(i + 8, i + 5 + dataLen);
+                        } else if (fn === 0x51 && storedQrUrl) {
+                            if (curText) flushLine();
+                            outLines.push({ type: 'qr', url: storedQrUrl });
+                        }
+                        i += 5 + dataLen;
+                        continue;
+                    }
+                    i += 2; continue;
+                }
+                if (code === 0x0D) { // CR
+                    i++; continue;
+                }
+                if (code === 0x0A) { // LF
+                    flushLine();
+                    i++; continue;
+                }
+                if (code === 0xD5) { // CP858 Euro
+                    curText += '€';
+                    i++; continue;
+                }
+                if (code >= 0x20 && code <= 0x7E) {
+                    curText += raw.charAt(i);
+                } else if (code >= 0xA0) {
+                    curText += raw.charAt(i);
+                }
+                i++;
+            }
+            if (curText) flushLine();
+
+            // Rimuove taglio finale ridondante in fondo allo scontrino singolo
+            while (outLines.length > 0 && (outLines[outLines.length - 1].type === 'cut' || outLines[outLines.length - 1].type === 'feed')) {
+                outLines.pop();
+            }
+            return outLines;
+        }
+
+        function extractVirtualJobHeadline(decodedLines) {
+            for (let i = 0; i < decodedLines.length; i++) {
+                const l = decodedLines[i];
+                if (!l || l.type !== 'line') continue;
+                const t = String(l.text || '').trim();
+                if (!t || /^[-=+]+$/.test(t) || /^\[.*\]$/.test(t) || /^--- COPIA/i.test(t)) continue;
+                if (l.invert || /COMANDA|CONSEGNA|RITIRO|PRECONTO|RIEPILOGO|AGGIUNTA|FATTURA|TAVOLO/i.test(t)) {
+                    return t.slice(0, 44);
+                }
+            }
+            const firstText = decodedLines.find(l => l && l.type === 'line' && String(l.text || '').trim().length > 2);
+            return firstText ? String(firstText.text).trim().slice(0, 44) : 'Comanda Virtuale';
+        }
+
+        function resolveVirtualPrinterByIpToken(cleanIp) {
+            const m = String(cleanIp || '').match(/^VIRTUAL:(.+)$/i);
+            if (m && m[1]) {
+                const exact = escposPrinters.find(p => p && String(p.id) === String(m[1]).trim());
+                if (exact) return exact;
+            }
+            return escposPrinters.find(p => p && isVirtualEscPosPrinter(p) && p.enabled)
+                || escposPrinters.find(p => p && isVirtualEscPosPrinter(p))
+                || null;
+        }
+
+        function receiveVirtualEscPosPrintJob(rawBinaryPayload, cleanIp) {
+            const prt = resolveVirtualPrinterByIpToken(cleanIp);
+            const nextSeq = (parseInt(localStorage.getItem(VIRTUAL_PRINTER_SEQ_KEY) || '0', 10) || 0) + 1;
+            try { localStorage.setItem(VIRTUAL_PRINTER_SEQ_KEY, String(nextSeq)); } catch (_) {}
+
+            const decoded = decodeEscPosToVirtualLines(rawBinaryPayload);
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const dateStr = now.toLocaleDateString('it-IT');
+            const job = {
+                id: 'vjob_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                seq: nextSeq,
+                createdAtIso: now.toISOString(),
+                dateStr: dateStr,
+                timeStr: timeStr,
+                printerId: prt ? prt.id : 'virtual_default',
+                printerName: prt ? prt.name : 'Stampante Virtuale',
+                productionCenter: prt ? (prt.productionCenter || 'CP1') : 'CP1',
+                paperWidth: prt ? (Number(prt.paperWidth) === 32 ? 32 : 42) : 42,
+                paperTheme: prt ? (prt.virtualPaperTheme || 'white') : 'white',
+                headline: extractVirtualJobHeadline(decoded),
+                status: 'PENDING',
+                lines: decoded
+            };
+
+            virtualPrinterJobs.unshift(job);
+            selectedVirtualPrinterJobId = job.id;
+            saveVirtualPrinterJobsToStorage();
+
+            if (!prt || prt.virtualSoundBeep !== false) {
+                playVirtualPrinterBeep();
+            }
+
+            const modal = document.getElementById('virtualPrinterModal');
+            const isAlreadyVisible = Boolean(modal && !modal.classList.contains('hidden') && modal.style.display !== 'none');
+            if (!prt || prt.virtualAutoPopup !== false || isAlreadyVisible) {
+                openVirtualPrinterMonitorModal('monitor', '', job.id, prt ? Number(prt.virtualAutoCloseSec || 0) : 0);
+            } else {
+                renderVirtualPrinterMonitor();
+            }
+
+            return {
+                ok: true,
+                jobId: job.id,
+                message: 'OK — Stampata su ' + job.printerName
+            };
+        }
+
+        function updateVirtualPrinterBadges() {
+            const hasAnyVirt = (escposPrinters || []).some(p => p && isVirtualEscPosPrinter(p) && p.enabled);
+            const pendingCount = (virtualPrinterJobs || []).filter(j => j && j.status !== 'DONE').length;
+            const totalCount = (virtualPrinterJobs || []).length;
+
+            const topBtn = document.getElementById('btnVirtualPrinterTop');
+            const topBadge = document.getElementById('virtualPrinterTopBadge');
+            if (topBtn) {
+                const showTop = hasAnyVirt || totalCount > 0;
+                topBtn.classList.toggle('hidden', !showTop);
+                topBtn.style.display = showTop ? 'flex' : 'none';
+            }
+            if (topBadge) {
+                topBadge.textContent = String(pendingCount);
+                topBadge.classList.toggle('hidden', pendingCount === 0);
+            }
+
+            const drwBadge = document.getElementById('drawerVirtPrtBadge');
+            if (drwBadge) {
+                drwBadge.textContent = String(pendingCount || totalCount);
+                drwBadge.classList.toggle('hidden', (pendingCount || totalCount) === 0);
+            }
+
+            const subBtnCnt = document.getElementById('escposVirtualJobsBtnCount');
+            if (subBtnCnt) subBtnCnt.textContent = String(totalCount);
+
+            const hdrBadge = document.getElementById('vprtHeaderQueueBadge');
+            if (hdrBadge) {
+                hdrBadge.textContent = pendingCount > 0
+                    ? `${pendingCount} da preparare · ${totalCount} tot.`
+                    : `${totalCount} ${totalCount === 1 ? 'comanda' : 'comande'}`;
+            }
+        }
+
+        function cancelVirtualPrinterAutoClose() {
+            if (vprtAutoCloseTimer) {
+                clearInterval(vprtAutoCloseTimer);
+                vprtAutoCloseTimer = null;
+            }
+            vprtAutoCloseRemaining = 0;
+            const b = document.getElementById('vprtAutoCloseBanner');
+            if (b) {
+                b.classList.add('hidden');
+                b.style.display = 'none';
+            }
+        }
+
+        function startVirtualPrinterAutoClose(seconds) {
+            cancelVirtualPrinterAutoClose();
+            const sec = Math.max(0, parseInt(seconds, 10) || 0);
+            if (sec <= 0) return;
+            vprtAutoCloseRemaining = sec;
+            const b = document.getElementById('vprtAutoCloseBanner');
+            const updateLbl = () => {
+                if (b) {
+                    b.textContent = `Chiusura auto ${vprtAutoCloseRemaining}s (tocca per bloccare)`;
+                    b.classList.remove('hidden');
+                    b.style.display = 'inline-block';
+                }
+            };
+            updateLbl();
+            vprtAutoCloseTimer = setInterval(() => {
+                vprtAutoCloseRemaining--;
+                if (vprtAutoCloseRemaining <= 0) {
+                    closeVirtualPrinterMonitorModal();
+                } else {
+                    updateLbl();
+                }
+            }, 1000);
+        }
+
+        function switchVirtualPrinterModalTab(tabName) {
+            activeVirtualPrinterTab = (tabName === 'config') ? 'config' : 'monitor';
+            const pMon = document.getElementById('vprtTabPanel-monitor');
+            const pCfg = document.getElementById('vprtTabPanel-config');
+            const bMon = document.getElementById('vprtTabBtn-monitor');
+            const bCfg = document.getElementById('vprtTabBtn-config');
+
+            const isMon = (activeVirtualPrinterTab === 'monitor');
+            if (pMon) {
+                pMon.classList.toggle('hidden', !isMon);
+                pMon.style.display = isMon ? 'flex' : 'none';
+            }
+            if (pCfg) {
+                pCfg.classList.toggle('hidden', isMon);
+                pCfg.style.display = isMon ? 'none' : 'block';
+            }
+            if (bMon) {
+                bMon.className = isMon
+                    ? 'min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-cyan-600 text-white border border-cyan-400 shadow transition active:scale-95'
+                    : 'min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition active:scale-95';
+            }
+            if (bCfg) {
+                bCfg.className = !isMon
+                    ? 'min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-cyan-600 text-white border border-cyan-400 shadow transition active:scale-95'
+                    : 'min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition active:scale-95';
+            }
+            if (isMon) renderVirtualPrinterMonitor();
+            else renderVirtualPrinterConfigPanel();
+        }
+
+        function openVirtualPrinterMonitorModal(tab = 'monitor', filterPrinterId = '', focusJobId = '', autoCloseSec = 0) {
+            const modal = document.getElementById('virtualPrinterModal');
+            if (!modal) return;
+            const filterSel = document.getElementById('vprtFilterPrinterSelect');
+            populateVirtualPrinterFilterDropdown(filterPrinterId);
+            if (filterSel && filterPrinterId !== undefined) {
+                filterSel.value = filterPrinterId || '';
+            }
+            if (focusJobId) {
+                selectedVirtualPrinterJobId = focusJobId;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modal.style.display = 'flex';
+            modal.style.zIndex = '118';
+            switchVirtualPrinterModalTab(tab || 'monitor');
+            if (autoCloseSec > 0) {
+                startVirtualPrinterAutoClose(autoCloseSec);
+            } else {
+                cancelVirtualPrinterAutoClose();
+            }
+        }
+
+        function closeVirtualPrinterMonitorModal() {
+            cancelVirtualPrinterAutoClose();
+            const modal = document.getElementById('virtualPrinterModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                modal.style.display = 'none';
+            }
+        }
+
+        function populateVirtualPrinterFilterDropdown(selectedId) {
+            const sel = document.getElementById('vprtFilterPrinterSelect');
+            if (!sel) return;
+            const prev = selectedId !== undefined ? selectedId : sel.value;
+            const virtPrinters = (escposPrinters || []).filter(p => p && isVirtualEscPosPrinter(p));
+            let html = '<option value="">Tutte le Stampanti Virtuali</option>';
+            virtPrinters.forEach(p => {
+                html += `<option value="${escapeAttrVal(p.id)}">${escapeHtml(p.name)} (${p.paperWidth === 32 ? '58mm' : '80mm'})</option>`;
+            });
+            sel.innerHTML = html;
+            if (prev && virtPrinters.some(p => p.id === prev)) {
+                sel.value = prev;
+            } else {
+                sel.value = '';
+            }
+        }
+
+        function renderVirtualTicketLinesHtml(job) {
+            if (!job || !Array.isArray(job.lines)) return '';
+            return job.lines.map(item => {
+                if (!item) return '';
+                if (item.type === 'feed') return '<div style="height:8px;"></div>';
+                if (item.type === 'cut') {
+                    return '<div class="my-3 py-1 border-t-2 border-dashed border-slate-400 text-center text-[10px] font-bold text-slate-500 tracking-widest">✂ — — — TAGLIO CARTA — — —</div>';
+                }
+                if (item.type === 'qr') {
+                    return `<div class="my-2 mx-auto p-2.5 border-2 border-slate-800 rounded-lg text-center max-w-[200px] bg-white text-slate-900">
+                        <div class="text-2xl leading-none mb-1"><i class="fa-solid fa-qrcode"></i></div>
+                        <div class="text-[10px] font-mono break-all font-bold">${escapeHtml(item.url)}</div>
+                    </div>`;
+                }
+                const txt = String(item.text || '');
+                const alignCls = item.align === 'center' ? 'text-center' : (item.align === 'right' ? 'text-right' : 'text-left');
+                const weightCls = item.bold ? 'font-black' : 'font-semibold';
+                let sizeStyle = 'font-size:12.5px; line-height:1.35;';
+                if (item.size === '1x2') sizeStyle = 'font-size:16px; line-height:1.35;';
+                else if (item.size === '2x1') sizeStyle = 'font-size:15px; letter-spacing:0.5px; line-height:1.35;';
+                else if (item.size === '2x2') sizeStyle = 'font-size:19px; letter-spacing:0.5px; line-height:1.25;';
+                const invStyle = item.invert
+                    ? 'background:#0f172a; color:#ffffff; padding:3px 6px; border-radius:4px; margin:2px 0;'
+                    : '';
+                return `<div class="${alignCls} ${weightCls} whitespace-pre-wrap break-words" style="${sizeStyle}${invStyle}">${escapeHtml(txt) || '&nbsp;'}</div>`;
+            }).join('');
+        }
+
+        function renderVirtualPrinterMonitor() {
+            updateVirtualPrinterBadges();
+            populateVirtualPrinterFilterDropdown();
+
+            const listBox = document.getElementById('vprtJobsQueueList');
+            const paperBox = document.getElementById('vprtTicketPaperContainer');
+            const actionsBox = document.getElementById('vprtSelectedActionsBar');
+            if (!listBox || !paperBox) return;
+
+            const prtFilter = _elVal('vprtFilterPrinterSelect') || '';
+            const stFilter = _elVal('vprtFilterStatusSelect') || 'ALL';
+
+            const filtered = (virtualPrinterJobs || []).filter(j => {
+                if (!j) return false;
+                if (prtFilter && String(j.printerId) !== prtFilter) return false;
+                if (stFilter === 'PENDING' && j.status === 'DONE') return false;
+                if (stFilter === 'DONE' && j.status !== 'DONE') return false;
+                return true;
+            });
+
+            const virtPrintersCount = (escposPrinters || []).filter(p => p && isVirtualEscPosPrinter(p)).length;
+
+            if (filtered.length === 0) {
+                listBox.innerHTML = `<div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center space-y-2.5">
+                    <div class="text-2xl text-cyan-600"><i class="fa-solid fa-receipt"></i></div>
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-700">${virtPrintersCount === 0 ? 'Nessuna Stampante Virtuale ancora attiva' : 'Nessuna comanda virtuale in coda'}</div>
+                    <p class="text-[11px] text-slate-500">${virtPrintersCount === 0
+                        ? 'Premi "Configura Stampanti" o "Stampa Comanda Test" per creare subito la tua stampante di comande virtuale.'
+                        : 'Invia una comanda da Tavoli, Asporto o Banco oppure premi "Stampa Comanda Test" in alto.'}</p>
+                    ${virtPrintersCount === 0 ? `<button type="button" onclick="quickAddVirtualEscPosPrinter(true)" class="bg-cyan-600 hover:bg-cyan-500 text-white font-black px-4 py-2 rounded-xl text-xs shadow transition active:scale-95"><i class="fa-solid fa-plus-circle mr-1"></i>Attiva Stampante Virtuale Ora</button>` : ''}
+                </div>`;
+                if (actionsBox) actionsBox.innerHTML = '';
+                paperBox.innerHTML = `<div class="text-center text-slate-300 py-14 space-y-2">
+                    <i class="fa-solid fa-print text-4xl opacity-40"></i>
+                    <div class="text-sm font-bold">In attesa di comande...</div>
+                </div>`;
+                return;
+            }
+
+            if (!selectedVirtualPrinterJobId || !filtered.some(j => j.id === selectedVirtualPrinterJobId)) {
+                selectedVirtualPrinterJobId = filtered[0].id;
+            }
+
+            listBox.innerHTML = filtered.map(j => {
+                const isSel = (j.id === selectedVirtualPrinterJobId);
+                const isDone = (j.status === 'DONE');
+                const safeId = escapeAttrVal(j.id);
+                return `<div onclick="selectVirtualPrinterJob('${safeId}')"
+                    class="cursor-pointer select-none rounded-xl border-2 p-3 transition ${isSel ? 'border-cyan-500 bg-cyan-50/70 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'} ${isDone ? 'opacity-75' : ''}">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono font-black text-xs text-slate-900">#${j.seq} · ${escapeHtml(j.timeStr)}</span>
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${isDone ? 'EVASA ✓' : 'DA PREPARARE'}</span>
+                    </div>
+                    <div class="font-black text-xs sm:text-sm text-slate-900 uppercase truncate mt-1">${escapeHtml(j.headline || 'COMANDA')}</div>
+                    <div class="flex items-center justify-between gap-2 mt-1.5 text-[11px] text-slate-600 font-bold">
+                        <span class="truncate"><i class="fa-solid fa-desktop text-cyan-600 mr-1"></i>${escapeHtml(j.printerName)} (${j.paperWidth === 32 ? '58mm' : '80mm'})</span>
+                        <button type="button" onclick="event.stopPropagation(); toggleVirtualPrinterJobDone('${safeId}')"
+                            class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${isDone ? 'bg-white border-slate-300 text-slate-700' : 'bg-emerald-600 border-emerald-600 text-white'}">
+                            ${isDone ? 'Riapri' : '✓ Evadi'}
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const selJob = filtered.find(j => j.id === selectedVirtualPrinterJobId) || filtered[0];
+            const isSelDone = (selJob.status === 'DONE');
+            const safeJobId = escapeAttrVal(selJob.id);
+            const paperThemeCls = selJob.paperTheme === 'yellow'
+                ? 'vprt-paper-yellow'
+                : (selJob.paperTheme === 'cyan' ? 'vprt-paper-cyan' : (selJob.paperTheme === 'green' ? 'vprt-paper-green' : 'vprt-paper-white'));
+            const widthPx = selJob.paperWidth === 32 ? '300px' : '388px';
+
+            if (actionsBox) {
+                actionsBox.innerHTML = `
+                    <button type="button" onclick="toggleVirtualPrinterJobDone('${safeJobId}')"
+                        class="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-black shadow transition active:scale-95 ${isSelDone ? 'bg-amber-500 hover:bg-amber-400 text-slate-950' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'}">
+                        <i class="fa-solid ${isSelDone ? 'fa-rotate-left' : 'fa-check'} mr-1"></i>${isSelDone ? 'Rimetti Da Preparare' : 'Segna Comanda Evasa ✓'}
+                    </button>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="printVirtualTicketOnSystem('${safeJobId}')" title="Stampa o salva PDF"
+                            class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white hover:bg-slate-100 text-slate-900 shadow transition active:scale-95">
+                            <i class="fa-solid fa-print mr-1 text-indigo-600"></i>Stampa/PDF
+                        </button>
+                        <button type="button" onclick="deleteVirtualPrinterJob('${safeJobId}')" title="Elimina scontrino"
+                            class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-500 text-white shadow transition active:scale-95">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>`;
+            }
+
+            paperBox.innerHTML = `
+                <div class="w-full" style="max-width:${widthPx};">
+                    <div class="vprt-zig-top"></div>
+                    <div class="vprt-paper-ticket ${paperThemeCls} px-4 py-3.5">
+                        <div class="flex items-center justify-between text-[10px] font-bold opacity-60 border-b border-dashed border-slate-400 pb-1.5 mb-2">
+                            <span>#${selJob.seq} · ${escapeHtml(selJob.printerName)}</span>
+                            <span>${escapeHtml(selJob.dateStr || '')} ${escapeHtml(selJob.timeStr)}</span>
+                        </div>
+                        ${renderVirtualTicketLinesHtml(selJob)}
+                    </div>
+                    <div class="vprt-zig-bottom"></div>
+                </div>`;
+        }
+
+        function selectVirtualPrinterJob(jobId) {
+            selectedVirtualPrinterJobId = jobId;
+            renderVirtualPrinterMonitor();
+        }
+
+        function toggleVirtualPrinterJobDone(jobId) {
+            const job = (virtualPrinterJobs || []).find(j => j && j.id === jobId);
+            if (!job) return;
+            job.status = (job.status === 'DONE') ? 'PENDING' : 'DONE';
+            saveVirtualPrinterJobsToStorage();
+            renderVirtualPrinterMonitor();
+        }
+
+        function deleteVirtualPrinterJob(jobId) {
+            virtualPrinterJobs = (virtualPrinterJobs || []).filter(j => j && j.id !== jobId);
+            if (selectedVirtualPrinterJobId === jobId) {
+                selectedVirtualPrinterJobId = virtualPrinterJobs.length > 0 ? virtualPrinterJobs[0].id : null;
+            }
+            saveVirtualPrinterJobsToStorage();
+            renderVirtualPrinterMonitor();
+        }
+
+        function clearAllVirtualPrinterJobs() {
+            virtualPrinterJobs = [];
+            selectedVirtualPrinterJobId = null;
+            saveVirtualPrinterJobsToStorage();
+            renderVirtualPrinterMonitor();
+            showToast('Coda comande virtuali svuotata');
+        }
+
+        function printVirtualTicketOnSystem(jobId) {
+            const job = (virtualPrinterJobs || []).find(j => j && j.id === jobId);
+            if (!job) return;
+            const win = window.open('', '_blank', 'width=440,height=680');
+            if (!win) {
+                showToast('Impossibile aprire anteprima stampa di sistema');
+                return;
+            }
+            win.document.write(`<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><title>Comanda #${job.seq}</title>
+                <style>body{font-family:Consolas,"Courier New",monospace;margin:0;padding:14px;color:#000;max-width:${job.paperWidth === 32 ? '260px' : '340px'};}
+                .text-center{text-align:center}.text-right{text-align:right}.text-left{text-align:left}.font-black{font-weight:900}.font-semibold{font-weight:600}
+                .whitespace-pre-wrap{white-space:pre-wrap;word-break:break-word}</style></head>
+                <body>${renderVirtualTicketLinesHtml(job)}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+            win.document.close();
+        }
+
+        function triggerQuickVirtualTestComanda() {
+            let vPrt = (escposPrinters || []).find(p => p && isVirtualEscPosPrinter(p) && p.enabled)
+                || (escposPrinters || []).find(p => p && isVirtualEscPosPrinter(p));
+            if (!vPrt) {
+                const newId = quickAddVirtualEscPosPrinter(false);
+                vPrt = escposPrinters.find(p => p.id === newId);
+            } else if (!vPrt.enabled) {
+                vPrt.enabled = true;
+                saveEscPosPrintersToStorage();
+                renderEscPosPrintersUI();
+            }
+            if (vPrt) {
+                testEscPosKitchenPrinter(vPrt.id);
+            }
+        }
+
+        function saveVirtualPrinterDirectCard(printerId) {
+            const p = escposPrinters.find(x => x.id === printerId);
+            if (!p) return;
+            p.enabled = Boolean(_elChk('vcfgEn-' + printerId));
+            p.name = (_elVal('vcfgName-' + printerId) || '').trim() || p.name || 'Stampante Virtuale';
+            p.isVirtual = true;
+            p.ip = 'VIRTUAL:' + p.id;
+            const rawCenter = _elVal('vcfgCenter-' + printerId);
+            if (rawCenter === 'CP1' || rawCenter === 'CP2' || rawCenter === 'BOTH') p.productionCenter = rawCenter;
+            p.paperWidth = parseInt(_elVal('vcfgPaper-' + printerId), 10) === 32 ? 32 : 42;
+            p.copies = Math.max(1, Math.min(5, parseInt(_elVal('vcfgCopies-' + printerId), 10) || 1));
+            p.virtualAutoPopup = Boolean(_elChk('vcfgPopup-' + printerId));
+            p.virtualSoundBeep = Boolean(_elChk('vcfgBeep-' + printerId));
+            p.virtualAutoCloseSec = Math.max(0, parseInt(_elVal('vcfgAutoClose-' + printerId), 10) || 0);
+            p.virtualPaperTheme = _elVal('vcfgTheme-' + printerId) || 'white';
+            p.categories = readEscPosSelectedCats('vcfg-' + printerId);
+
+            saveEscPosPrintersToStorage();
+            renderEscPosPrintersUI();
+            renderVirtualPrinterConfigPanel();
+            showToast('Stampante Virtuale "' + p.name + '" salvata!');
+        }
+
+        function disableAllPhysicalLanEscPosPrinters() {
+            let changed = 0;
+            (escposPrinters || []).forEach(p => {
+                if (p && !isVirtualEscPosPrinter(p) && p.enabled) {
+                    p.enabled = false;
+                    changed++;
+                }
+            });
+            saveEscPosPrintersToStorage();
+            renderEscPosPrintersUI();
+            renderVirtualPrinterConfigPanel();
+            showToast(changed > 0
+                ? 'Stampanti fisiche LAN disattivate: invio attivo solo su Stampanti Virtuali'
+                : 'Nessuna stampante fisica LAN attiva');
+        }
+
+        function renderVirtualPrinterConfigPanel() {
+            const box = document.getElementById('vprtConfigCardsContainer');
+            if (!box) return;
+            const virtList = (escposPrinters || []).filter(p => p && isVirtualEscPosPrinter(p));
+            const activeLanList = (escposPrinters || []).filter(p => p && !isVirtualEscPosPrinter(p) && p.enabled);
+
+            const lanNoticeHtml = activeLanList.length > 0
+                ? `<div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-xs text-amber-950 font-bold">
+                        <i class="fa-solid fa-network-wired text-amber-600 mr-1.5"></i>
+                        Stampanti fisiche LAN attualmente attive: <strong>${escapeHtml(activeLanList.map(x => x.name + ' (' + x.ip + ':' + x.port + ')').join(', '))}</strong>
+                        <div class="text-[11px] font-semibold text-amber-800 mt-0.5">Se non hai la stampante termica fisica collegata in rete, puoi disattivarla con un tocco per usare solo la Stampante Virtuale senza attendere timeout TCP.</div>
+                    </div>
+                    <button type="button" onclick="disableAllPhysicalLanEscPosPrinters()"
+                        class="min-h-[38px] bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-xs shadow transition active:scale-95 shrink-0">
+                        Usa Solo Stampanti Virtuali
+                    </button>
+                </div>`
+                : '';
+
+            if (virtList.length === 0) {
+                box.innerHTML = lanNoticeHtml + `<div class="bg-white border-2 border-dashed border-cyan-300 rounded-2xl p-8 text-center space-y-3">
+                    <div class="text-3xl text-cyan-600"><i class="fa-solid fa-desktop"></i></div>
+                    <div class="text-sm font-black text-slate-800">Nessuna stampante di comande virtuale configurata</div>
+                    <p class="text-xs text-slate-500 max-w-md mx-auto">Premi il pulsante qui sotto per creare una stampante di comande virtuale e personalizzare reparti, formato carta (80mm/58mm), popup automatico a schermo, suono BIP e colore scontrino.</p>
+                    <button type="button" onclick="quickAddVirtualEscPosPrinter(true)" class="min-h-[44px] bg-cyan-600 hover:bg-cyan-500 text-white font-black px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition active:scale-95">
+                        <i class="fa-solid fa-plus-circle mr-1.5"></i>Crea Stampante Comande Virtuale
+                    </button>
+                </div>`;
+                return;
+            }
+
+            box.innerHTML = lanNoticeHtml + virtList.map(p => {
+                const safeId = escapeAttrVal(p.id);
+                const autoCloseVal = Number(p.virtualAutoCloseSec) || 0;
+                const themeVal = p.virtualPaperTheme || 'white';
+                return `<div class="bg-white border-2 ${p.enabled ? 'border-cyan-400' : 'border-slate-200 opacity-85'} rounded-2xl p-4 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                        <label class="flex items-center gap-2 text-xs sm:text-sm font-black text-slate-900 cursor-pointer">
+                            <input type="checkbox" id="vcfgEn-${safeId}" class="w-4 h-4 accent-emerald-600 rounded" ${p.enabled ? 'checked' : ''}>
+                            <span>${escapeHtml(p.name)}</span>
+                            <span class="text-[10px] font-extrabold bg-cyan-100 text-cyan-900 px-2 py-0.5 rounded-full">VIRTUALE</span>
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="saveVirtualPrinterDirectCard('${safeId}'); testEscPosKitchenPrinter('${safeId}')"
+                                class="min-h-[36px] bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs shadow-sm transition active:scale-95">
+                                <i class="fa-solid fa-vial text-emerald-400 mr-1"></i>Test Stampa
+                            </button>
+                            <button type="button" onclick="deleteEscPosPrinter('${safeId}', true); renderVirtualPrinterConfigPanel();"
+                                class="min-h-[36px] bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold px-3 py-1.5 rounded-xl text-xs transition active:scale-95">
+                                <i class="fa-solid fa-trash-can mr-1"></i>Elimina
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nome Stampante Virtuale</label>
+                            <input type="text" id="vcfgName-${safeId}" value="${escapeAttrVal(p.name)}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Centro Produzione</label>
+                            <select id="vcfgCenter-${safeId}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">
+                                <option value="CP1"${(!p.productionCenter || p.productionCenter === 'CP1') ? ' selected' : ''}>Centro 1 (Cucina)</option>
+                                <option value="CP2"${p.productionCenter === 'CP2' ? ' selected' : ''}>Centro 2 (Forno / Bar)</option>
+                                <option value="BOTH"${p.productionCenter === 'BOTH' ? ' selected' : ''}>Entrambi (1 + 2)</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Carta</label>
+                                <select id="vcfgPaper-${safeId}" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-white">
+                                    <option value="42"${p.paperWidth !== 32 ? ' selected' : ''}>80mm</option>
+                                    <option value="32"${p.paperWidth === 32 ? ' selected' : ''}>58mm</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Copie</label>
+                                <input type="number" id="vcfgCopies-${safeId}" min="1" max="5" value="${p.copies || 1}" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-mono font-bold bg-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-cyan-50/70 border border-cyan-200 rounded-xl p-3">
+                        <label class="flex items-center justify-between gap-2 bg-white border border-cyan-200 rounded-lg px-2.5 py-2 text-xs font-bold text-slate-800 cursor-pointer">
+                            <span>Popup automatico</span>
+                            <input type="checkbox" id="vcfgPopup-${safeId}" class="w-4 h-4 accent-cyan-600 rounded" ${p.virtualAutoPopup !== false ? 'checked' : ''}>
+                        </label>
+                        <label class="flex items-center justify-between gap-2 bg-white border border-cyan-200 rounded-lg px-2.5 py-2 text-xs font-bold text-slate-800 cursor-pointer">
+                            <span>Suono BIP arrivo</span>
+                            <input type="checkbox" id="vcfgBeep-${safeId}" class="w-4 h-4 accent-cyan-600 rounded" ${p.virtualSoundBeep !== false ? 'checked' : ''}>
+                        </label>
+                        <div>
+                            <label class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Chiusura automatica</label>
+                            <select id="vcfgAutoClose-${safeId}" class="w-full border border-cyan-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-white">
+                                <option value="0"${autoCloseVal === 0 ? ' selected' : ''}>Manuale</option>
+                                <option value="5"${autoCloseVal === 5 ? ' selected' : ''}>5 secondi</option>
+                                <option value="10"${autoCloseVal === 10 ? ' selected' : ''}>10 secondi</option>
+                                <option value="15"${autoCloseVal === 15 ? ' selected' : ''}>15 secondi</option>
+                                <option value="30"${autoCloseVal === 30 ? ' selected' : ''}>30 secondi</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Colore Carta Termica</label>
+                            <select id="vcfgTheme-${safeId}" class="w-full border border-cyan-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-white">
+                                <option value="white"${themeVal === 'white' ? ' selected' : ''}>Bianco Termico</option>
+                                <option value="yellow"${themeVal === 'yellow' ? ' selected' : ''}>Giallo Cucina</option>
+                                <option value="cyan"${themeVal === 'cyan' ? ' selected' : ''}>Azzurro Bar</option>
+                                <option value="green"${themeVal === 'green' ? ' selected' : ''}>Verde Asporto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1.5">Reparti assegnati a questa stampante virtuale</label>
+                        <div class="flex flex-wrap gap-1.5">${buildEscPosCatCheckboxesHtml('vcfg-' + p.id, p.categories)}</div>
+                    </div>
+
+                    <button type="button" onclick="saveVirtualPrinterDirectCard('${safeId}')"
+                        class="w-full min-h-[42px] bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-black py-2 rounded-xl text-xs sm:text-sm shadow transition">
+                        <i class="fa-solid fa-floppy-disk mr-1.5"></i>Salva Configurazione Stampante Virtuale
+                    </button>
+                </div>`;
+            }).join('');
+        }
+
+        setTimeout(() => { try { updateVirtualPrinterBadges(); } catch (_) {} }, 100);
 
         // --- GESTIONE ASPORTO & RUBRICA CLIENTI ---
         function saveCustomersToStorage() {
@@ -33428,7 +34804,7 @@
         }
 
         function copyOnlineAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.165.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.168.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link download APK Smartphone Scontrì Ordina copiato!'));
             } else {
@@ -33440,7 +34816,7 @@
             pushOnlineOrderContextToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./ordina.html?server=' + encodeURIComponent(window.location.origin))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.165.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.168.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -33727,7 +35103,7 @@
         }
 
         function copyRiderAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.165.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.168.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link APK Scontrì Rider copiato!'));
             } else {
@@ -33739,7 +35115,7 @@
             pushRiderDeliveriesToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./rider.html?server=' + encodeURIComponent(window.location.origin) + (riderName ? ('&rider=' + encodeURIComponent(riderName)) : ''))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.165.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.168.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -34636,7 +36012,7 @@
         // =========================================================================
         // AGGIORNAMENTI AUTOMATICI DA REMOTO (WWW.RITEC.BIZ + ANDROID NATIVE OTA)
         // =========================================================================
-        const APP_FALLBACK_VERSION = { versionCode: 166, versionName: '1.0.165', native: false };
+        const APP_FALLBACK_VERSION = { versionCode: 169, versionName: '1.0.168', native: false };
         const REMOTE_UPDATE_DEFAULT_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/version.json';
         const REMOTE_UPDATE_STORAGE_KEY = 'scontry_3i_remote_update_cfg';
 
@@ -40597,7 +41973,7 @@
             }
             const verInfo = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.165', versionCode: 166, native: false };
+                : { versionName: '1.0.168', versionCode: 169, native: false };
             const devId = (typeof getPosDeviceId === 'function') ? getPosDeviceId() : 'N/D';
             const rtLabel = (typeof getRtBrandLabel === 'function') ? getRtBrandLabel() : (state.rtConfig.protocol || '3I');
             const langMeta = (window.ScontryI18n && window.ScontryI18n.getLanguageMeta)
