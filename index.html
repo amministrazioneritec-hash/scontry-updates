@@ -16,8 +16,8 @@
             var VAULT_META_KEY = 'scontry_vault_meta_v1';
             var LAST_BUILD_KEY = 'scontry_last_installed_build_v1';
             var CHUNK_SIZE = 350000;
-            var APP_FALLBACK_VER = '1.0.168';
-            var APP_FALLBACK_BUILD = 169;
+            var APP_FALLBACK_VER = '1.0.173';
+            var APP_FALLBACK_BUILD = 174;
 
             var origSetItem = null;
             var origRemoveItem = null;
@@ -1102,6 +1102,142 @@
             .bm-action-tile .bm-tile-sub { font-size: 0.62rem; }
             #bmNetTotalVal { font-size: 1.65rem !important; }
         }
+        /* Evidenziazione luminosa per Lente di Ricerca Rapida Funzioni nei Parametri Generali */
+        @keyframes genSearchSpotlightAnim {
+            0%   { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.75), 0 0 0 4px rgba(251, 191, 36, 0.9); }
+            50%  { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0), 0 0 0 5px rgba(245, 158, 11, 0.95); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0), 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+        .gen-search-spotlight {
+            animation: genSearchSpotlightAnim 1.15s ease-out 2;
+            outline: 3px solid #f59e0b !important;
+            outline-offset: 3px !important;
+            border-radius: 14px;
+            transition: outline-color 0.3s ease;
+        }
+        .gen-search-mark {
+            background-color: #fef08a;
+            color: #0f172a;
+            border-radius: 4px;
+            padding: 0 3px;
+            font-weight: 900;
+        }
+
+        /* =====================================================================
+           INTERFACCIA GRAFICA OTTIMIZZATA PER WINDOWS DESKTOP & ALL-IN-ONE POS
+           (Full HD 1920x1080, QHD 2560x1440, Laptop 1366x768, Mouse & Tastiera)
+           ===================================================================== */
+        html[data-platform="windows"],
+        html[data-platform="windows"] body {
+            font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Scrollbar sottili moderne in stile Windows 11 Fluent */
+        html[data-platform="windows"] ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        html[data-platform="windows"] ::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 0.6);
+            border-radius: 999px;
+        }
+        html[data-platform="windows"] ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.72);
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+        html[data-platform="windows"] ::-webkit-scrollbar-thumb:hover {
+            background: rgba(71, 85, 105, 0.9);
+        }
+
+        /* Effetti hover fluidi per puntatore mouse su Windows (senza interferire con schermi solo touch) */
+        @media (hover: hover) and (pointer: fine) {
+            #productGrid > button {
+                transition: transform 0.12s ease, box-shadow 0.14s ease, border-color 0.14s ease !important;
+            }
+            #productGrid > button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.16), 0 4px 8px -4px rgba(79, 70, 229, 0.14) !important;
+            }
+            #tablesGrid > div:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.15) !important;
+            }
+            #categoryTabs button:hover {
+                transform: translateY(-1px);
+            }
+            .bm-action-tile:hover {
+                transform: translateY(-2px);
+                filter: brightness(1.04);
+                box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.24) !important;
+            }
+        }
+
+        /* Ottimizzazione Monitor Desktop Full HD (1540px - 2099px, es. 1920x1080) */
+        @media (min-width: 1540px) {
+            html:not([data-pos-scale="xs"]):not([data-pos-scale="sm"]):not([data-pos-scale="tablet10"]) #productGrid {
+                grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+                gap: 0.75rem !important;
+            }
+            html:not([data-pos-scale="xs"]):not([data-pos-scale="sm"]):not([data-pos-scale="tablet10"]) #posCartAside {
+                width: 485px !important;
+            }
+        }
+
+        /* Ottimizzazione Monitor QHD / 2K / 4K (2100px+) */
+        @media (min-width: 2100px) {
+            html:not([data-pos-scale="xs"]):not([data-pos-scale="sm"]):not([data-pos-scale="tablet10"]) #productGrid {
+                grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+                gap: 0.85rem !important;
+            }
+            html:not([data-pos-scale="xs"]):not([data-pos-scale="sm"]):not([data-pos-scale="tablet10"]) #posCartAside {
+                width: 530px !important;
+            }
+        }
+
+        /* Ottimizzazione Altezza Ampia Monitor Desktop (>= 880px, es. 1920x1080) */
+        @media (min-width: 1440px) and (min-height: 880px) {
+            #numpadSectionWrapper button {
+                min-height: 52px !important;
+            }
+            #posCartHeader {
+                padding-top: 0.75rem !important;
+                padding-bottom: 0.75rem !important;
+            }
+            #cartTotal {
+                font-size: 1.75rem !important;
+            }
+            #bmActionPadGrid .bm-action-tile i {
+                font-size: 1.85rem !important;
+            }
+            #bmActionPadGrid .bm-action-tile .bm-tile-title {
+                font-size: 0.98rem !important;
+            }
+            #bmActionPadGrid .bm-action-tile .bm-tile-sub {
+                font-size: 0.76rem !important;
+            }
+        }
+
+        /* Ottimizzazione Notebook Windows 1366x768 (altezza utile ~690-720px con barra applicazioni) */
+        @media (min-width: 1280px) and (max-height: 740px) {
+            #posTopHeader {
+                padding-top: 0.38rem !important;
+                padding-bottom: 0.38rem !important;
+            }
+            #posRepartiBar {
+                padding: 0.45rem 0.65rem !important;
+            }
+            #categoryTabs button {
+                min-height: 48px !important;
+                padding-top: 0.4rem !important;
+                padding-bottom: 0.4rem !important;
+            }
+            #numpadSectionWrapper button {
+                min-height: 38px !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 h-screen flex flex-col overflow-hidden">
@@ -1121,7 +1257,7 @@
                 </div>
                 <div class="text-xs font-bold tracking-wider uppercase text-sky-100/95">Avvio gestionale Scontrì...</div>
                 <div id="splashVersionLabel" class="inline-block px-4 py-1 rounded-full bg-white/20 border border-white/30 text-xs sm:text-sm font-mono font-extrabold tracking-wide text-white shadow-sm">
-                    Versione v1.0.168 (Build 169)
+                    Versione v1.0.173 (Build 174)
                 </div>
                 <div class="text-[11px] font-semibold text-sky-100/95 tracking-wide">
                     Codice Sorgente Protetto · © Ri.Tec S.r.l.
@@ -1259,6 +1395,15 @@
                 aria-label="Opzioni Ristorante"
                 class="shrink-0 min-w-[44px] sm:min-w-[48px] min-h-[46px] sm:min-h-[50px] bg-slate-800 hover:bg-slate-700 active:scale-95 border-2 border-sky-400 px-2.5 py-2.5 rounded-xl text-white font-extrabold flex items-center justify-center shadow-md transition">
                 <i id="ristoranteDropdownChevron" class="fa-solid fa-chevron-down text-base sm:text-lg transition-transform duration-200"></i>
+            </button>
+
+            <!-- Tasto Schermo Intero / Finestra per Windows Desktop POS (F11) -->
+            <button type="button" id="btnWindowsFullscreenTop" onclick="toggleWindowsPosFullscreen()"
+                style="display:none"
+                title="Schermo Intero POS / Modalità Finestra (F11)"
+                aria-label="Schermo Intero Windows"
+                class="hidden shrink-0 min-w-[46px] sm:min-w-[50px] min-h-[46px] sm:min-h-[50px] bg-slate-800 hover:bg-indigo-600 active:scale-95 border-2 border-slate-600 hover:border-indigo-400 px-2.5 py-2.5 rounded-xl text-sky-300 hover:text-white font-extrabold items-center justify-center shadow-md transition">
+                <i id="iconWindowsFullscreenTop" class="fa-solid fa-expand text-base sm:text-lg"></i>
             </button>
         </div>
     </header>
@@ -3058,6 +3203,10 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 ml-auto shrink-0">
+                    <button type="button" onclick="closeSalesParamsModal(); toggleOrFocusGenQuickSearch(true);" title="Torna alla Lente di Ricerca Rapida nei Parametri Generali" class="min-h-[40px] bg-indigo-600 hover:bg-indigo-500 border border-indigo-400 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow transition active:scale-95">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Cerca Funzione</span>
+                    </button>
                     <button type="button" onclick="toggleAllSalesParamsAccordions(true)" class="min-h-[40px] bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 transition active:scale-95">
                         <i class="fa-solid fa-angles-down text-sky-400"></i>
                         <span>Espandi tutto</span>
@@ -5753,6 +5902,10 @@
                                 <p class="text-xs text-slate-500 mt-0.5">Tocca qualsiasi riquadro per aprirlo o richiuderlo.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" id="btnGenQuickSearchLens" onclick="toggleOrFocusGenQuickSearch()" title="Lente di ricerca rapida funzioni e impostazioni" class="min-h-[44px] bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-300 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm shadow-md flex items-center gap-2 transition active:scale-95">
+                                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                                    <span>Cerca</span>
+                                </button>
                                 <button type="button" onclick="toggleAllGeneralAccordions(true)" class="min-h-[40px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 transition active:scale-95">
                                     <i class="fa-solid fa-angles-down text-indigo-600"></i>
                                     <span>Espandi tutto</span>
@@ -5765,6 +5918,52 @@
                                     <i class="fa-solid fa-cash-register text-sm"></i>
                                     <span>PARAMETRI DI VENDITA</span>
                                 </button>
+                            </div>
+                        </div>
+
+                        <!-- LENTE DI RICERCA RAPIDA FUNZIONI NEI PARAMETRI GENERALI -->
+                        <div id="genQuickSearchBox" class="bg-white border-2 border-indigo-200 rounded-2xl p-3 shadow-sm space-y-2.5 transition">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                                    <i class="fa-solid fa-magnifying-glass text-base"></i>
+                                </div>
+                                <div id="genQuickSearchFieldWrap" style="display:flex; align-items:center; gap:8px; flex:1; min-width:0; min-height:46px; background:#f8fafc; border:2px solid #cbd5e1; border-radius:12px; padding:4px 8px 4px 12px; transition:border-color 0.15s, background-color 0.15s;">
+                                    <input type="text" id="genQuickSearchInput"
+                                        autocomplete="off"
+                                        oninput="onGenQuickSearchInput(this.value)"
+                                        onfocus="onGenQuickSearchFocus(); var w=document.getElementById('genQuickSearchFieldWrap'); if(w){w.style.borderColor='#4f46e5';w.style.background='#ffffff';}"
+                                        onblur="var w=document.getElementById('genQuickSearchFieldWrap'); if(w){w.style.borderColor='#cbd5e1';w.style.background='#f8fafc';}"
+                                        onkeydown="onGenQuickSearchKeydown(event)"
+                                        placeholder="Cerca rapida funzione (es. Deliveroo, POS 17, Satispay, Caratteri, TK, Comanda, Sistema TS, Licenza...)"
+                                        style="flex:1; min-width:0; border:none; background:transparent; outline:none; font-size:14px; font-weight:700; color:#0f172a;">
+                                    <span id="genQuickSearchCountBadge" style="display:none; flex-shrink:0;" class="hidden text-[11px] font-mono font-extrabold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full whitespace-nowrap">0</span>
+                                    <button type="button" id="btnGenQuickSearchClear" onclick="clearGenQuickSearch(true)" style="display:none; width:30px; height:30px; flex-shrink:0;" title="Svuota ricerca"
+                                        class="hidden rounded-lg bg-slate-200 hover:bg-rose-100 text-slate-700 hover:text-rose-700 items-center justify-center text-xs font-black transition active:scale-95">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tag rapidi suggeriti (visibili al tocco della lente per accesso con 1 tocco su Tablet) -->
+                            <div id="genQuickSearchChipsWrap" style="display:none" class="hidden flex-wrap items-center gap-1.5 pt-0.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wide text-slate-400 mr-1"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i>Rapidi:</span>
+                                <button type="button" onclick="applyGenQuickSearchChip('Deliveroo')" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-[11px] font-extrabold transition">Deliveroo</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('App Online')" class="px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-900 text-[11px] font-extrabold transition">App Online</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('POS Protocollo 17')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-[11px] font-extrabold transition">POS Bancario 17</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('Satispay')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-900 text-[11px] font-extrabold transition">Satispay</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('Caratteri')" class="px-2.5 py-1 rounded-lg bg-fuchsia-50 hover:bg-fuchsia-100 border border-fuchsia-200 text-fuchsia-900 text-[11px] font-extrabold transition">Caratteri &amp; Grafica</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('Comanda Banco')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[11px] font-extrabold transition">Comanda da Banco</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('Preconto TK')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[11px] font-extrabold transition">Preconto / TK</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('Contanti Carta')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-[11px] font-extrabold transition">Tasti Contanti/POS</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('Sistema TS')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 text-[11px] font-extrabold transition">Spesa Sanitaria TS</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('Stampante Virtuale')" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-[11px] font-extrabold transition">Stampante Virtuale</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('Backup')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-[11px] font-extrabold transition">Backup &amp; Dati</button>
+                                <button type="button" onclick="applyGenQuickSearchChip('Licenza')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-[11px] font-extrabold transition">Licenza</button>
+                            </div>
+
+                            <!-- Risultati ricerca rapida con salto diretto alla funzione -->
+                            <div id="genQuickSearchResultsWrap" style="display:none" class="hidden border-t border-indigo-100 pt-2">
+                                <div id="genQuickSearchResultsList" style="max-height: 300px; overflow-y: auto;" class="space-y-1.5 pr-0.5"></div>
                             </div>
                         </div>
 
@@ -5845,6 +6044,50 @@
                                     <button type="button" onclick="resetGraphicsConfig()" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-extrabold px-2.5 py-1 rounded-lg text-[11px] transition active:scale-95 shrink-0">
                                         <i class="fa-solid fa-rotate-left mr-1"></i>Ripristina Consigliate
                                     </button>
+                                </div>
+
+                                <!-- PANNELLO DEDICATO WINDOWS DESKTOP & ALL-IN-ONE TOUCH POS -->
+                                <div id="winDesktopGraphicsCard" class="hidden bg-gradient-to-r from-sky-950 via-slate-900 to-indigo-950 text-white rounded-2xl p-3.5 border border-sky-500/40 shadow-sm space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center shrink-0">
+                                                <i class="fa-brands fa-windows text-base"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <div class="text-xs font-extrabold text-white flex items-center gap-2 flex-wrap">
+                                                    <span>Interfaccia Grafica Ottimizzata per Windows</span>
+                                                    <span class="text-[10px] font-mono bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 px-2 py-0.5 rounded-full">High-DPI · ClearType Attivo</span>
+                                                </div>
+                                                <div class="text-[11px] text-slate-300">Griglia adattiva Full HD (5 col.) / QHD (6 col.), barra titolo scura Windows 11 e supporto mouse + tastiera USB</div>
+                                            </div>
+                                        </div>
+                                        <button type="button" onclick="toggleWindowsPosFullscreen()" class="bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs px-3 py-2 rounded-xl border border-sky-400/40 shadow-sm transition active:scale-95 flex items-center gap-1.5 shrink-0">
+                                            <i class="fa-solid fa-expand"></i>
+                                            <span>Schermo Intero / Finestra (F11)</span>
+                                        </button>
+                                    </div>
+                                    <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                                        <div class="text-[11px] font-bold text-slate-200">
+                                            <i class="fa-solid fa-display text-sky-400 mr-1.5"></i>Scala Monitor Windows (PC / All-in-One Touch):
+                                        </div>
+                                        <div id="winUiZoomButtonsBar" class="flex flex-wrap items-center gap-1.5">
+                                            <button type="button" data-win-zoom="92" onclick="setWindowsUiZoom(92)" class="win-zoom-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold border border-slate-600 bg-slate-900 text-slate-200 hover:border-sky-400 transition">92% Compatto</button>
+                                            <button type="button" data-win-zoom="100" onclick="setWindowsUiZoom(100)" class="win-zoom-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold border border-sky-400 bg-sky-600 text-white transition">100% Ottimale</button>
+                                            <button type="button" data-win-zoom="108" onclick="setWindowsUiZoom(108)" class="win-zoom-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold border border-slate-600 bg-slate-900 text-slate-200 hover:border-sky-400 transition">108% Touch Ampio</button>
+                                            <button type="button" data-win-zoom="115" onclick="setWindowsUiZoom(115)" class="win-zoom-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold border border-slate-600 bg-slate-900 text-slate-200 hover:border-sky-400 transition">115% Extra Touch</button>
+                                        </div>
+                                    </div>
+                                    <div class="text-[10px] text-slate-300 flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5">
+                                        <span class="font-extrabold text-sky-300"><i class="fa-solid fa-keyboard mr-1"></i>Scorciatoie Tastiera Windows:</span>
+                                        <span><kbd class="bg-slate-800 border border-slate-600 px-1.5 py-0.5 rounded font-mono text-white">F1</kbd> Menu</span>
+                                        <span><kbd class="bg-slate-800 border border-slate-600 px-1.5 py-0.5 rounded font-mono text-white">F2</kbd> Banco</span>
+                                        <span><kbd class="bg-slate-800 border border-slate-600 px-1.5 py-0.5 rounded font-mono text-white">F3</kbd> Tavoli</span>
+                                        <span><kbd class="bg-slate-800 border border-slate-600 px-1.5 py-0.5 rounded font-mono text-white">F4</kbd> Asporto</span>
+                                        <span><kbd class="bg-slate-800 border border-slate-600 px-1.5 py-0.5 rounded font-mono text-white">F9</kbd> Conto</span>
+                                        <span><kbd class="bg-slate-800 border border-slate-600 px-1.5 py-0.5 rounded font-mono text-white">F11</kbd> Kiosk</span>
+                                        <span><kbd class="bg-slate-800 border border-slate-600 px-1.5 py-0.5 rounded font-mono text-white">0-9 / * / Invio</kbd> Tastierino</span>
+                                        <span><kbd class="bg-slate-800 border border-slate-600 px-1.5 py-0.5 rounded font-mono text-white">Esc</kbd> Chiudi</span>
+                                    </div>
                                 </div>
 
                                 <!-- Contenitore controlli generati dinamicamente -->
@@ -6667,7 +6910,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.168 · Build 169</span>
+                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.173 · Build 174</span>
                                     <i id="genAccChevron-aggiornamenti" class="fa-solid fa-chevron-down text-sky-700 text-sm transition-transform duration-200"></i>
                                 </div>
                             </button>
@@ -6995,7 +7238,7 @@
                         <p class="text-xs text-slate-300 truncate">Verifica, scarica e installa l'ultima versione di Scontrì</p>
                     </div>
                 </div>
-                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.168</span>
+                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.173</span>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50 flex items-center justify-center">
@@ -7946,7 +8189,7 @@
                                 <img id="riderAppQrImg" alt="QR App Rider" class="w-28 h-28 rounded-xl border border-slate-200 bg-white p-1 shrink-0">
                                 <div class="space-y-1.5 text-[11px] text-slate-600">
                                     <div class="font-bold text-slate-800">Consegna sincronizzata in tempo reale</div>
-                                    <div>Installa l'APK <strong>Scontry-Rider-v1.0.168.apk</strong> sullo smartphone del portapizze oppure inquadra il QR: vede subito tutte le sue consegne, avvia Google Maps, invia l'avviso <strong>"Ci siamo quasi! La tua pizza è in arrivo!"</strong> al cliente e segnala la <strong>Consegna Avvenuta</strong> su Scontrì Asporto.</div>
+                                    <div>Installa l'APK <strong>Scontry-Rider-v1.0.173.apk</strong> sullo smartphone del portapizze oppure inquadra il QR: vede subito tutte le sue consegne, avvia Google Maps, invia l'avviso <strong>"Ci siamo quasi! La tua pizza è in arrivo!"</strong> al cliente e segnala la <strong>Consegna Avvenuta</strong> su Scontrì Asporto.</div>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
@@ -7981,6 +8224,17 @@
                             <button type="button" id="riderFilterBtn-all" onclick="setRiderDispatchFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-white">Tutte le Consegne</button>
                             <button type="button" id="riderFilterBtn-pending" onclick="setRiderDispatchFilter('pending')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-slate-300 text-slate-700">Da Consegnare / In Viaggio</button>
                             <button type="button" id="riderFilterBtn-done" onclick="setRiderDispatchFilter('done')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-slate-300 text-slate-700">Consegnate</button>
+                        </div>
+
+                        <div id="riderServerRecentNotifsBox" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="text-xs font-black uppercase text-emerald-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bell text-emerald-600"></i>
+                                    <span>Notifiche Consegne Effettuate Ricevute dal Server</span>
+                                </div>
+                                <button type="button" onclick="clearRiderServerNotifsLog()" class="text-[10px] font-extrabold bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-900 px-2 py-0.5 rounded-lg">Pulisci</button>
+                            </div>
+                            <div id="riderServerRecentNotifsList" class="space-y-1 text-xs"></div>
                         </div>
 
                         <div id="riderDispatchOrdersList" class="space-y-2.5 flex-1"></div>
@@ -10849,7 +11103,7 @@
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-extrabold text-base text-white truncate">Menù Segreto · Console Tecnica Scontrì</h3>
-                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.168 · Build 169</span>
+                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.173 · Build 174</span>
                         </div>
                         <p class="text-[11px] text-slate-300 truncate">Diagnostica live, scorciatoie amministrative, backup completo JSON e manutenzione Ri.Tec</p>
                     </div>
@@ -11673,6 +11927,9 @@
             </div>
         </div>
     </div>
+
+    <!-- STACK NOTIFICHE LIVE SERVER: CONSEGNA EFFETTUATA DAL RIDER -->
+    <div id="serverRiderDeliveryNotifStack" style="position:fixed; top:66px; right:16px; z-index:135; width:calc(100vw - 32px); max-width:450px; display:flex; flex-direction:column; gap:10px; pointer-events:none;"></div>
 
     <!-- TOAST NOTIFICHE -->
     <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-4 py-2.5 rounded-full text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-[120]">
@@ -12863,9 +13120,15 @@
                         fontPx = 14.5;
                     }
                 }
+                let winZoomPct = 100;
+                try {
+                    const savedWinZoom = parseInt(localStorage.getItem('scontry_win_ui_zoom') || '100', 10);
+                    if ([92, 100, 108, 115].includes(savedWinZoom)) winZoomPct = savedWinZoom;
+                } catch (_) {}
+                const finalFontPx = Math.round(fontPx * (winZoomPct / 100) * 100) / 100;
                 root.setAttribute('data-pos-scale', scale);
                 root.setAttribute('data-pos-orientation', isPortrait ? 'portrait' : 'landscape');
-                root.style.fontSize = fontPx + 'px';
+                root.style.fontSize = finalFontPx + 'px';
                 const ov = document.getElementById('functionsDrawerOverlay');
                 const hdr = document.getElementById('posTopHeader');
                 if (ov && hdr && !ov.classList.contains('hidden')) {
@@ -12877,9 +13140,276 @@
         window.addEventListener('resize', applyPosViewportFit);
         window.addEventListener('orientationchange', applyPosViewportFit);
 
+        // =====================================================================
+        // ERGONOMIA & INTERFACCIA GRAFICA NATIVA WINDOWS DESKTOP / TOUCH POS
+        // =====================================================================
+        let _winUiFullscreenActive = false;
+
+        function updateWindowsFullscreenBtnIcon(isFs) {
+            _winUiFullscreenActive = Boolean(isFs);
+            const ic = document.getElementById('iconWindowsFullscreenTop');
+            if (ic) {
+                ic.className = _winUiFullscreenActive
+                    ? 'fa-solid fa-compress text-base sm:text-lg'
+                    : 'fa-solid fa-expand text-base sm:text-lg';
+            }
+        }
+
+        function toggleWindowsPosFullscreen() {
+            if (window.ScontriWindows && typeof window.ScontriWindows.toggleFullscreen === 'function') {
+                window.ScontriWindows.toggleFullscreen();
+                return;
+            }
+            try {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            } catch (_) {}
+        }
+
+        function isAnyFullModalOrPopupOpen() {
+            const modalIds = [
+                'productInlineInputModal', 'productCatalogActionsModal', 'productDetailMaskModal',
+                'virtualPrinterModal', 'satispayPayModal', 'quickUpdateCenterModal',
+                'generalParamsPinModal', 'salesParamsModal', 'billManagerModal',
+                'asportoCustomerSheetModal', 'takeawayGlobalHistoryModal', 'customerHistoryModal',
+                'asportoModal', 'tablesModal', 'productManagerModal', 'dailyClosureModal',
+                'settingsModal', 'functionsModal', 'salonModal', 'beautyModal',
+                'corrispettiviModal', 'sicurezzaModal', 'haccpModal', 'otticiTsModal', 'camereBbModal'
+            ];
+            for (let i = 0; i < modalIds.length; i++) {
+                const el = document.getElementById(modalIds[i]);
+                if (el && !el.classList.contains('hidden') && el.style.display !== 'none') return modalIds[i];
+            }
+            const drw = document.getElementById('functionsDrawerOverlay');
+            if (drw && !drw.classList.contains('hidden') && drw.style.display !== 'none') return 'functionsDrawerOverlay';
+            return null;
+        }
+
+        function closeTopmostOpenPosLayer() {
+            const topId = isAnyFullModalOrPopupOpen();
+            if (!topId) return false;
+            const closers = {
+                productInlineInputModal: () => typeof closeProductInlineInputModal === 'function' && closeProductInlineInputModal(),
+                productCatalogActionsModal: () => typeof closeProductCatalogActionsPopup === 'function' && closeProductCatalogActionsPopup(),
+                productDetailMaskModal: () => typeof closeProductDetailMask === 'function' && closeProductDetailMask(),
+                virtualPrinterModal: () => typeof closeVirtualPrinterModal === 'function' && closeVirtualPrinterModal(),
+                satispayPayModal: () => typeof cancelActiveSatispayPayment === 'function' && cancelActiveSatispayPayment(false),
+                quickUpdateCenterModal: () => typeof closeQuickUpdateCenterModal === 'function' && closeQuickUpdateCenterModal(),
+                generalParamsPinModal: () => typeof closeGeneralParamsPinModal === 'function' && closeGeneralParamsPinModal(),
+                salesParamsModal: () => typeof closeSalesParamsModal === 'function' && closeSalesParamsModal(),
+                billManagerModal: () => typeof closeBillManagerModal === 'function' && closeBillManagerModal(),
+                asportoCustomerSheetModal: () => typeof closeAsportoCustomerSheetModal === 'function' && closeAsportoCustomerSheetModal(),
+                takeawayGlobalHistoryModal: () => typeof closeTakeawayGlobalHistoryModal === 'function' && closeTakeawayGlobalHistoryModal(),
+                customerHistoryModal: () => typeof closeCustomerHistoryModal === 'function' && closeCustomerHistoryModal(),
+                asportoModal: () => typeof closeAsportoModal === 'function' && closeAsportoModal(),
+                tablesModal: () => typeof closeTablesModal === 'function' && closeTablesModal(),
+                productManagerModal: () => typeof closeProductManagerModal === 'function' && closeProductManagerModal(),
+                dailyClosureModal: () => typeof closeDailyClosureModal === 'function' && closeDailyClosureModal(),
+                settingsModal: () => typeof closeSettingsModal === 'function' && closeSettingsModal(),
+                functionsModal: () => typeof closeFunctionsModal === 'function' && closeFunctionsModal(),
+                functionsDrawerOverlay: () => typeof closeFunctionsDrawer === 'function' && closeFunctionsDrawer()
+            };
+            if (closers[topId]) {
+                closers[topId]();
+                return true;
+            }
+            return false;
+        }
+
+        function renderWindowsUiZoomButtons() {
+            let cur = 100;
+            try {
+                const v = parseInt(localStorage.getItem('scontry_win_ui_zoom') || '100', 10);
+                if ([92, 100, 108, 115].includes(v)) cur = v;
+            } catch (_) {}
+            document.querySelectorAll('#winUiZoomButtonsBar .win-zoom-btn').forEach(btn => {
+                const z = parseInt(btn.getAttribute('data-win-zoom') || '100', 10);
+                if (z === cur) {
+                    btn.className = 'win-zoom-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold border border-sky-400 bg-sky-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'win-zoom-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold border border-slate-600 bg-slate-900 text-slate-200 hover:border-sky-400 transition';
+                }
+            });
+        }
+
+        function setWindowsUiZoom(pct) {
+            const clean = [92, 100, 108, 115].includes(Number(pct)) ? Number(pct) : 100;
+            try { localStorage.setItem('scontry_win_ui_zoom', String(clean)); } catch (_) {}
+            applyPosViewportFit();
+            renderWindowsUiZoomButtons();
+            if (typeof showToast === 'function') {
+                showToast(`Scala interfaccia Windows impostata al ${clean}%`);
+            }
+        }
+
+        function initWindowsDesktopErgonomics() {
+            const isWinNative = Boolean(window.ScontriWindows && window.ScontriWindows.isWindowsApp);
+            const ua = String((navigator && (navigator.userAgent || navigator.platform)) || '');
+            const isWinOs = isWinNative || /Win32|Win64|Windows/i.test(ua);
+            if (!isWinOs) return;
+
+            document.documentElement.setAttribute('data-platform', 'windows');
+
+            const winGfxCard = document.getElementById('winDesktopGraphicsCard');
+            if (winGfxCard) {
+                winGfxCard.classList.remove('hidden');
+            }
+            renderWindowsUiZoomButtons();
+
+            // Mostra il tasto Schermo Intero / Finestra (F11) in alto a destra su Windows
+            const fsBtn = document.getElementById('btnWindowsFullscreenTop');
+            if (fsBtn) {
+                fsBtn.classList.remove('hidden');
+                fsBtn.classList.add('flex');
+                fsBtn.style.display = 'flex';
+            }
+
+            window.addEventListener('scontri-win-fullscreen', (ev) => {
+                if (ev && ev.detail) updateWindowsFullscreenBtnIcon(Boolean(ev.detail.fullscreen));
+            });
+            document.addEventListener('fullscreenchange', () => {
+                updateWindowsFullscreenBtnIcon(Boolean(document.fullscreenElement));
+            });
+
+            // Adatta titoli e diciture per Windows Desktop quando gira dentro ScontriPOS.exe
+            if (isWinNative) {
+                document.title = 'Scontrì POS — Cassa Desktop Nativa Windows';
+                // Nasconde il tasto "Bridge PC (.bat)" (necessario solo nei browser web, non nell'eseguibile nativo Windows!)
+                const bridgeBatBtn = document.querySelector('button[onclick*="downloadWindowsBridge"]');
+                if (bridgeBatBtn) {
+                    bridgeBatBtn.style.display = 'none';
+                    const testBtn = document.getElementById('btnTestConnection');
+                    if (testBtn && testBtn.parentElement) {
+                        testBtn.parentElement.style.gridTemplateColumns = '1fr';
+                    }
+                }
+                const avvioBody = document.getElementById('genAccBody-avvio');
+                if (avvioBody) {
+                    const cards = avvioBody.querySelectorAll('.bg-white.border');
+                    // Nasconde la scheda "Modalità Launcher Home Android" non pertinente su Windows
+                    if (cards.length >= 2) cards[cards.length - 1].style.display = 'none';
+                    const lblBoot = avvioBody.querySelector('label .text-xs.font-extrabold');
+                    const subBoot = avvioBody.querySelector('label .text-\\[11px\\]');
+                    if (lblBoot) lblBoot.textContent = 'Avvia Scontrì POS automaticamente all\'accesso a Windows';
+                    if (subBoot) subBoot.textContent = 'Registra Scontrì POS nell\'avvio automatico di Windows per aprire subito la cassa all\'accensione del PC';
+                }
+                const avvioHdrBtn = document.querySelector('button[onclick*="toggleGeneralAccordion(\'avvio\')"]');
+                if (avvioHdrBtn) {
+                    const t1 = avvioHdrBtn.querySelector('.font-extrabold');
+                    const t2 = avvioHdrBtn.querySelector('.text-\\[11px\\]');
+                    if (t1) t1.textContent = 'Avvio Automatico all\'Accensione (PC / POS Windows)';
+                    if (t2) t2.textContent = 'Apre subito Scontrì POS all\'avvio di Windows';
+                }
+            }
+
+            // Tooltip scorciatoie tastiera Windows sui pulsanti principali
+            const tipMap = {
+                btnFunctionsMenu: 'Apri / Chiudi Menu Funzioni (F1)',
+                btnBarMode: 'Vendita al Banco (F2)',
+                btnTablesTop: 'Sala Tavoli (F3)',
+                btnAsportoTop: 'Gestione Asporto (F4)'
+            };
+            Object.keys(tipMap).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.title = tipMap[id];
+            });
+
+            // Scorrimento orizzontale fluido con rotellina del mouse su Categorie e Testata
+            ['categoryTabs', 'posHeaderActions'].forEach(id => {
+                const bar = document.getElementById(id);
+                if (!bar) return;
+                bar.addEventListener('wheel', (ev) => {
+                    if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX) && bar.scrollWidth > bar.clientWidth) {
+                        ev.preventDefault();
+                        bar.scrollLeft += ev.deltaY;
+                    }
+                }, { passive: false });
+            });
+
+            // Scorciatoie Tastiera Fisica & Tastierino Numerico USB per Cassa Windows
+            window.addEventListener('keydown', (ev) => {
+                if (!ev || ev.defaultPrevented) return;
+                const active = document.activeElement;
+                const tag = active && active.tagName ? active.tagName.toUpperCase() : '';
+                const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(active && active.isContentEditable);
+
+                if (ev.key === 'Escape' && !isTyping) {
+                    if (closeTopmostOpenPosLayer()) {
+                        ev.preventDefault();
+                    }
+                    return;
+                }
+
+                if (isTyping || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+
+                if (ev.key === 'F1') {
+                    ev.preventDefault();
+                    if (typeof toggleFunctionsDrawer === 'function') toggleFunctionsDrawer();
+                    return;
+                }
+                if (ev.key === 'F2') {
+                    ev.preventDefault();
+                    while (closeTopmostOpenPosLayer()) {}
+                    if (typeof openBarCounterMode === 'function') openBarCounterMode();
+                    return;
+                }
+                if (ev.key === 'F3') {
+                    const tBtn = document.getElementById('btnTablesTop');
+                    if (tBtn && !tBtn.classList.contains('hidden') && tBtn.style.display !== 'none') {
+                        ev.preventDefault();
+                        openTablesModal();
+                    }
+                    return;
+                }
+                if (ev.key === 'F4') {
+                    const aBtn = document.getElementById('btnAsportoTop');
+                    if (aBtn && !aBtn.classList.contains('hidden') && aBtn.style.display !== 'none') {
+                        ev.preventDefault();
+                        openAsportoModal('prenotazioni');
+                    }
+                    return;
+                }
+                if (ev.key === 'F9') {
+                    ev.preventDefault();
+                    if (!isAnyFullModalOrPopupOpen() && typeof openBillManagerModal === 'function') {
+                        openBillManagerModal('riepilogo');
+                    }
+                    return;
+                }
+
+                // Tastierino numerico fisico attivo solo sulla schermata principale di vendita
+                if (isAnyFullModalOrPopupOpen()) return;
+
+                if (/^[0-9]$/.test(ev.key)) {
+                    ev.preventDefault();
+                    numpadPress(ev.key);
+                } else if (ev.key === 'Backspace') {
+                    ev.preventDefault();
+                    numpadBackspace();
+                } else if (ev.key === 'Delete') {
+                    ev.preventDefault();
+                    numpadClear();
+                } else if (ev.key === '*') {
+                    ev.preventDefault();
+                    numpadSetQty();
+                } else if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    if (state.numpadBuffer && state.numpadBuffer.length > 0 && typeof numpadAddItem === 'function') {
+                        numpadAddItem();
+                    } else if (state.cart && state.cart.length > 0 && typeof openBillManagerModal === 'function') {
+                        openBillManagerModal('riepilogo');
+                    }
+                }
+            });
+        }
+
         // --- INIZIALIZZAZIONE ---
         window.addEventListener('DOMContentLoaded', () => {
             applyGraphicsSettings();
+            try { initWindowsDesktopErgonomics(); } catch (e) { console.warn('[WinUI]', e); }
             // Chiusura garantita della schermata iniziale anche in caso di dati legacy
             setTimeout(() => dismissRitekSplash(), 2800);
 
@@ -14576,6 +15106,714 @@
 
         function toggleAllGeneralAccordions(open) {
             GENERAL_ACCORDION_IDS.forEach(k => setGeneralAccordionState(k, Boolean(open)));
+        }
+
+        // =========================================================================
+        // LENTE DI RICERCA RAPIDA FUNZIONI NEI PARAMETRI GENERALI
+        // =========================================================================
+        const GEN_PARAMS_QUICK_INDEX = [
+            {
+                id: 'lingua',
+                title: 'Lingua del Software (Multilingua)',
+                path: 'Parametri Generali → Lingua del Software',
+                desc: 'Italiano, English, Deutsch, Español, Română, Русский, 简体中文',
+                keywords: 'lingua multilingua italiano inglese tedesco cinese spagnolo rumeno russo traduzione language',
+                icon: 'fa-globe',
+                color: 'bg-sky-600',
+                acc: 'lingua',
+                targetId: 'genLanguageGrid'
+            },
+            {
+                id: 'grafica_caratteri',
+                title: 'Impostazioni Grafiche & Grandezza Caratteri',
+                path: 'Parametri Generali → Impostazioni Grafiche',
+                desc: 'Dimensioni caratteri barra sinistra (6-10), tasti prodotti, categorie e carrello',
+                keywords: 'impostazioni grafiche caratteri font dimensione testo grandezza barra sinistra prodotti categorie carrello tablet 10 pollici',
+                icon: 'fa-text-height',
+                color: 'bg-purple-600',
+                acc: 'grafica',
+                targetId: 'graphicsControlsContainer'
+            },
+            {
+                id: 'grafica_windows_desktop',
+                title: 'Interfaccia Windows, Scala Monitor & Scorciatoie Tastiera (F1-F11)',
+                path: 'Parametri Generali → Impostazioni Grafiche',
+                desc: 'Zoom monitor PC / POS Touch (92% - 115%), Schermo Intero Kiosk F11 e tastierino USB',
+                keywords: 'windows pc desktop schermo intero kiosk f11 zoom scala monitor risoluzione full hd tastiera scorciatoie f1 f2 f3 f4 f9',
+                icon: 'fa-display',
+                color: 'bg-sky-600',
+                acc: 'grafica',
+                targetId: 'winDesktopGraphicsCard'
+            },
+            {
+                id: 'parametri_vendita_open',
+                title: 'Parametri di Vendita (Maschera Completa)',
+                path: 'Parametri Generali → Parametri di Vendita',
+                desc: 'Intestazione, IVA default, sconto, coperto, interfaccia touch e tasti cassa',
+                keywords: 'parametri di vendita cassa banco impostazioni vendita',
+                icon: 'fa-cash-register',
+                color: 'bg-amber-500',
+                actionLabel: 'Apri',
+                customFn: function () { openSalesParamsModal(); }
+            },
+            {
+                id: 'sp_nome_attivita',
+                title: 'Nome Attività (Preconti & Comande)',
+                path: 'Parametri di Vendita → Impostazioni Generali',
+                desc: 'Ragione sociale o insegna stampata su preconti e comande cucina',
+                keywords: 'nome attivita negozio pizzeria ristorante intestazione preconto comanda insegna',
+                icon: 'fa-store',
+                color: 'bg-indigo-600',
+                actionLabel: 'Apri',
+                salesAcc: 'generali',
+                targetId: 'spShopName'
+            },
+            {
+                id: 'sp_iva_default',
+                title: 'Reparto IVA Predefinito (22%, 10%, 4%, 5%, Esente)',
+                path: 'Parametri di Vendita → Impostazioni Generali',
+                desc: 'Aliquota e reparto IVA predefinito per vendita libera da tastierino',
+                keywords: 'iva predefinita reparto default aliquota 22 10 4 5 esente tasse',
+                icon: 'fa-percent',
+                color: 'bg-indigo-600',
+                actionLabel: 'Apri',
+                salesAcc: 'generali',
+                targetId: 'spDefaultVat'
+            },
+            {
+                id: 'sp_sconto_rapido',
+                title: 'Percentuale Sconto Rapido (%) & Pressione Prolungata',
+                path: 'Parametri di Vendita → Impostazioni Generali',
+                desc: 'Imposta % tasto sconto rapido e secondi del long press sugli articoli',
+                keywords: 'sconto rapido percentuale long press pressione prolungata secondi',
+                icon: 'fa-tag',
+                color: 'bg-indigo-600',
+                actionLabel: 'Apri',
+                salesAcc: 'generali',
+                targetId: 'spQuickDiscountPct'
+            },
+            {
+                id: 'sp_coperto_tavoli',
+                title: 'Prezzo Coperto & Addebito Coperto Automatico',
+                path: 'Parametri di Vendita → Gestione Coperto & Palmare',
+                desc: 'Importo coperto a persona e inserimento automatico all\'apertura tavolo',
+                keywords: 'coperto prezzo automatico persone apertura tavolo sala',
+                icon: 'fa-utensils',
+                color: 'bg-sky-600',
+                actionLabel: 'Apri',
+                salesAcc: 'coperto',
+                targetId: 'spCoverPrice'
+            },
+            {
+                id: 'sp_coperti_palmare',
+                title: 'Obbligo Inserimento Coperti su Palmare Comande',
+                path: 'Parametri di Vendita → Gestione Coperto & Palmare',
+                desc: 'Rendi obbligatoria o facoltativa la richiesta coperti sul palmare camerieri',
+                keywords: 'coperti palmare obbligatorio facoltativo camerieri richiesta apertura tavolo',
+                icon: 'fa-mobile-screen-button',
+                color: 'bg-sky-600',
+                actionLabel: 'Apri',
+                salesAcc: 'coperto',
+                targetId: 'spPalmareGuestsRequired'
+            },
+            {
+                id: 'sp_tastiera_cassetto',
+                title: 'Tastiera Numerica, Apertura Cassetto & Badge IVA',
+                path: 'Parametri di Vendita → Interfaccia Touch & Automazioni',
+                desc: 'Mostra tastierino numerico, apri cassetto su contanti, mostra IVA sui tasti',
+                keywords: 'tastiera numerica tastierino numpad cassetto apertura automatica contanti mostra iva badge tasti',
+                icon: 'fa-calculator',
+                color: 'bg-emerald-600',
+                actionLabel: 'Apri',
+                salesAcc: 'interfaccia',
+                targetId: 'spShowNumpad'
+            },
+            {
+                id: 'sp_tasto_tk_vendita',
+                title: 'Mostra Tasto TK (Preconto) in Maschera di Vendita',
+                path: 'Parametri di Vendita → Interfaccia Touch & Automazioni',
+                desc: 'Attiva o nasconde il tasto rapido TK nella schermata di vendita al banco',
+                keywords: 'tasto tk preconto maschera vendita banco scontrino non fiscale',
+                icon: 'fa-receipt',
+                color: 'bg-amber-600',
+                actionLabel: 'Apri',
+                salesAcc: 'interfaccia',
+                targetId: 'spShowCounterTkBtn'
+            },
+            {
+                id: 'sp_tasti_contanti_pos',
+                title: 'Mostra Tasti CONTANTI e CARTA / POS in Vendita',
+                path: 'Parametri di Vendita → Interfaccia Touch & Automazioni',
+                desc: 'Attiva i tasti rapidi Contanti e Carta POS nella maschera di vendita al banco',
+                keywords: 'contanti carta pos tasto pagamento rapido maschera vendita banco',
+                icon: 'fa-money-bill-wave',
+                color: 'bg-emerald-600',
+                actionLabel: 'Apri',
+                salesAcc: 'interfaccia',
+                targetId: 'spShowCounterCashBtn'
+            },
+            {
+                id: 'sp_stampa_comanda_banco',
+                title: 'Stampa Comanda da Vendita al Banco',
+                path: 'Parametri di Vendita → Interfaccia Touch & Automazioni',
+                desc: 'Invia automaticamente la comanda in cucina dopo lo scontrino Contanti/Carta al banco',
+                keywords: 'stampa comanda da vendita banco cucina automatica scontrino contanti carta',
+                icon: 'fa-print',
+                color: 'bg-orange-600',
+                actionLabel: 'Apri',
+                salesAcc: 'interfaccia',
+                targetId: 'spPrintComandaOnCounterSale'
+            },
+            {
+                id: 'rt_modello_ip',
+                title: 'Registratore Telematico (RT) — Modello, Protocollo & IP',
+                path: 'Parametri Generali → Registratori Telematici (RT)',
+                desc: 'Selezione marchio (3i, Axon, Custom, Epson, RCH, Olivetti), IP, porta TCP e test',
+                keywords: 'registratore telematico rt fiscale cassa 3i axon custom epson rch olivetti ditron ip porta 1723 xon xoff test connessione',
+                icon: 'fa-print',
+                color: 'bg-indigo-600',
+                acc: 'rt',
+                targetId: 'genRtBrand'
+            },
+            {
+                id: 'rt_preconto_ip',
+                title: 'Settaggio Preconto Non Fiscale (Stampante IP)',
+                path: 'Parametri Generali → Registratori Telematici → Preconto',
+                desc: 'Scegli la stampante termica LAN o IP personalizzato per il Preconto (TK)',
+                keywords: 'preconto non fiscale stampante ip porta 9100 80mm 58mm tk',
+                icon: 'fa-receipt',
+                color: 'bg-amber-600',
+                acc: 'rt',
+                targetId: 'genPrecontoPrinterSelect'
+            },
+            {
+                id: 'rt_intestazione_iva_pagamenti',
+                title: 'Intestazione Scontrino (6 Righe), Reparti IVA & Pagamenti RT',
+                path: 'Configurazione Registratore Telematico',
+                desc: 'Programma le 6 righe di intestazione scontrino, reparti IVA e forme di pagamento',
+                keywords: 'intestazione 6 righe scontrino programmazione rt reparti iva forme pagamento chiusura fiscale',
+                icon: 'fa-pen-to-square',
+                color: 'bg-indigo-600',
+                actionLabel: 'Apri',
+                customFn: function () { openSettingsModal(true, false); }
+            },
+            {
+                id: 'rt_pos_protocollo17',
+                title: 'POS Bancario — Protocollo 17 (ECR17 LAN / Wi-Fi)',
+                path: 'Configurazione Registratore Telematico → POS Bancario',
+                desc: 'Collegamento automatico importo con POS Nexi, Ingenico, PAX, Verifone (IP, Porta, Terminal ID)',
+                keywords: 'pos bancario protocollo 17 ecr17 carta bancomat nexi ingenico pax verifone terminal id lrc nak',
+                icon: 'fa-credit-card',
+                color: 'bg-indigo-600',
+                actionLabel: 'Apri',
+                customFn: function () { openSettingsModal('posProto17ConfigCard', false); }
+            },
+            {
+                id: 'rt_satispay',
+                title: 'Satispay Business (QR Dinamico & Riconoscimento Cliente)',
+                path: 'Configurazione Registratore Telematico → Satispay',
+                desc: 'Attivazione pagamento Satispay con Activation Code, KeyId e QR automatico',
+                keywords: 'satispay qr code pagamento digitale smartphone business activation keyid',
+                icon: 'fa-qrcode',
+                color: 'bg-rose-600',
+                actionLabel: 'Apri',
+                customFn: function () { openSettingsModal('rtSatispayConfigCard', false); }
+            },
+            {
+                id: 'stampanti_comande_lan',
+                title: 'Stampanti Comande Cucina / Forno / Bar (Rete LAN)',
+                path: 'Funzioni → Ristorante → Stampanti Comande',
+                desc: 'Configura stampanti termiche ESC/POS di rete (IP:9100) o Tablet Scontrì Stampante',
+                keywords: 'stampanti comande cucina pizzeria forno bar rete wifi lan 9100 esc pos reparti',
+                icon: 'fa-network-wired',
+                color: 'bg-slate-800',
+                actionLabel: 'Apri',
+                customFn: function () { openFunctionsModal('ristorante', 'stampanti'); }
+            },
+            {
+                id: 'stampante_comande_virtuale',
+                title: 'Stampante di Comande Virtuale e Configurabile',
+                path: 'Stampante Comande Virtuale (Cassa & App Tablet Android)',
+                desc: 'Visualizza scontrini comande a schermo, configura colori, copie, bip o collega Tablet Android',
+                keywords: 'stampante virtuale comande schermo display kds tablet android cucina configurabile',
+                icon: 'fa-tv',
+                color: 'bg-cyan-600',
+                actionLabel: 'Apri',
+                customFn: function () { closeFunctionsModal(); openVirtualPrinterModal('config'); }
+            },
+            {
+                id: 'mod_ristorante',
+                title: 'Modulo Ristorante & Pizzeria (30 Tavoli & Turni)',
+                path: 'Parametri Generali → Pacchetti & Moduli Attivabili',
+                desc: 'Attiva gestione sala 30 tavoli, avanzamento turni, varianti e palmari',
+                keywords: 'modulo ristorante pizzeria sala tavoli turni avanza ristampa varianti',
+                icon: 'fa-utensils',
+                color: 'bg-orange-500',
+                acc: 'pacchetti',
+                targetId: 'pkgToggle-ristorante'
+            },
+            {
+                id: 'mod_asporto',
+                title: 'Modulo Asporto (Pizzeria / Take-Away)',
+                path: 'Parametri Generali → Pacchetti & Moduli Attivabili',
+                desc: 'Attiva modalità Asporto dedicata con fasce orarie 15 min, zone mappa e rider',
+                keywords: 'modulo asporto pizzeria take away prenotazioni fasce orarie zone mappa consegna domicilio rider',
+                icon: 'fa-pizza-slice',
+                color: 'bg-amber-600',
+                acc: 'pacchetti',
+                targetId: 'pkgToggle-asporto'
+            },
+            {
+                id: 'mod_deliveroo',
+                title: 'Deliveroo Partner (Attivazione & Configurazione API)',
+                path: 'Parametri Generali → Modulo Asporto → Deliveroo',
+                desc: 'Attiva il tasto Deliveroo in Asporto, credenziali OAuth2, webhook e ordini evidenziati in giallo',
+                keywords: 'deliveroo delivery partner webhook api ordini giallo rider consegna',
+                icon: 'fa-motorcycle',
+                color: 'bg-teal-600',
+                acc: 'pacchetti',
+                subCardId: 'pgDelivConfigBody',
+                subChevId: 'pgDelivChevron',
+                targetId: 'delivEnabled'
+            },
+            {
+                id: 'mod_app_online',
+                title: 'App Online Smartphone (Scontrì Ordina & QR Code)',
+                path: 'Parametri Generali → Modulo Asporto → App Online',
+                desc: 'Attiva ordinazione online clienti da smartphone, QR Code menù e pubblicazione listino',
+                keywords: 'app online smartphone scontri ordina qr code menu web clienti prenotazioni online',
+                icon: 'fa-mobile-screen-button',
+                color: 'bg-orange-600',
+                acc: 'pacchetti',
+                subCardId: 'pgOnlineAppConfigBody',
+                subChevId: 'pgOnlineAppChevron',
+                targetId: 'cfgOnlineAppEnabled'
+            },
+            {
+                id: 'mod_risponditore_ai',
+                title: 'Risponditore Automatico Vocale AI (Asporto)',
+                path: 'Parametri Generali → Pacchetti & Moduli → Risponditore AI',
+                desc: 'Attiva il centralino vocale AI (Gemini / Vapi / Retell) per prendere ordini telefonici',
+                keywords: 'risponditore ai vocale telefono chiamate intelligenza artificiale gemini vapi ordini vocali',
+                icon: 'fa-robot',
+                color: 'bg-purple-600',
+                acc: 'pacchetti',
+                targetId: 'pkgToggle-risponditoreAi'
+            },
+            {
+                id: 'sp_config_ai_dettaglio',
+                title: 'Configurazione Prompt, Voce & API Risponditore AI',
+                path: 'Parametri di Vendita → Asporto — Risponditore AI',
+                desc: 'Imposta API Key, voce italiana, squilli, messaggio di benvenuto e prompt menù AI',
+                keywords: 'configurazione ai prompt voce api key gemini webhook squilli benvenuto',
+                icon: 'fa-wand-magic-sparkles',
+                color: 'bg-purple-600',
+                actionLabel: 'Apri',
+                salesAcc: 'asporto',
+                targetId: 'aiRespEnabled'
+            },
+            {
+                id: 'mod_parrucchieri',
+                title: 'Pacchetto Parrucchieri & Hair Salon',
+                path: 'Parametri Generali → Pacchetti & Moduli Attivabili',
+                desc: 'Agenda appuntamenti per stilista, schede tecniche colore/tinta e listino salone',
+                keywords: 'parrucchieri hair salon barbiere agenda appuntamenti colore tinta',
+                icon: 'fa-scissors',
+                color: 'bg-pink-600',
+                acc: 'pacchetti',
+                targetId: 'pkgToggle-parrucchieri'
+            },
+            {
+                id: 'mod_estetisti',
+                title: 'Pacchetto Estetisti & Centro Estetico',
+                path: 'Parametri Generali → Pacchetti & Moduli Attivabili',
+                desc: 'Agenda cabine, pacchetti sedute scala-ingressi e schede anamnesi',
+                keywords: 'estetisti centro estetico beauty spa cabine trattamenti sedute anamnesi',
+                icon: 'fa-spa',
+                color: 'bg-teal-600',
+                acc: 'pacchetti',
+                targetId: 'pkgToggle-estetisti'
+            },
+            {
+                id: 'mod_corrispettivi',
+                title: 'Modulo Registro dei Corrispettivi',
+                path: 'Parametri Generali → Pacchetti & Moduli Attivabili',
+                desc: 'Registro giornaliero e mensile con scorporo IVA ed export CSV per commercialista',
+                keywords: 'registro corrispettivi commercialista csv mensile giornaliero iva contabilità',
+                icon: 'fa-book',
+                color: 'bg-indigo-600',
+                acc: 'pacchetti',
+                targetId: 'pkgToggle-corrispettivi'
+            },
+            {
+                id: 'mod_sicurezza',
+                title: 'Modulo Sicurezza (Operatori, PIN & Audit)',
+                path: 'Parametri Generali → Pacchetti & Moduli Attivabili',
+                desc: 'Gestione operatori con PIN personale, permessi annulli/resi/sconti e log eventi',
+                keywords: 'modulo sicurezza operatori pin permessi annullo reso audit cassieri',
+                icon: 'fa-user-shield',
+                color: 'bg-amber-600',
+                acc: 'pacchetti',
+                targetId: 'pkgToggle-sicurezza'
+            },
+            {
+                id: 'mod_haccp',
+                title: 'Modulo HACCP (Temperature, Pulizie & Lotti)',
+                path: 'Parametri Generali → Pacchetti & Moduli Attivabili',
+                desc: 'Autocontrollo alimentare: temperature frigo/celle, sanificazioni, lotti ed export ASL',
+                keywords: 'haccp temperature frigo celle pulizie sanificazione lotti scadenze asl',
+                icon: 'fa-temperature-low',
+                color: 'bg-emerald-600',
+                acc: 'pacchetti',
+                targetId: 'pkgToggle-haccp'
+            },
+            {
+                id: 'mod_spesa_sanitaria_ts',
+                title: 'Spesa Sanitaria / Tessera Sanitaria (Sistema TS)',
+                path: 'Parametri Generali → Pacchetti & Moduli Attivabili',
+                desc: 'Invio spese sanitarie con Codice Fiscale al Sistema TS (730 Sogei), barcode TS e fattura',
+                keywords: 'spesa sanitaria tessera sanitaria sistema ts ottici farmacia codice fiscale 730 sogei barcode invio chiusura',
+                icon: 'fa-glasses',
+                color: 'bg-blue-600',
+                acc: 'pacchetti',
+                targetId: 'pkgToggle-otticiTs'
+            },
+            {
+                id: 'mod_camere_bb',
+                title: 'Modulo Camere B&B / Affittacamere',
+                path: 'Parametri Generali → Pacchetti & Moduli Attivabili',
+                desc: 'Tableau camere, Check-in/Check-out, tassa soggiorno, Alloggiati e conto camera',
+                keywords: 'camere bb bed breakfast hotel affittacamere check in out tassa soggiorno alloggiati',
+                icon: 'fa-bed',
+                color: 'bg-indigo-600',
+                acc: 'pacchetti',
+                targetId: 'pkgToggle-camereBb'
+            },
+            {
+                id: 'licenza_cloud_keygen',
+                title: 'Licenza 365 Giorni, ID Dispositivo & Sblocco Keygen',
+                path: 'Parametri Generali → Licenza 365 gg & Blocco App',
+                desc: 'ID dispositivo POS, attivazione password complessa Ri.Tec, sincronizzazione Cloud e rinnovo',
+                keywords: 'licenza 365 scadenza blocco app sblocco password keygen id dispositivo rinnovo cloud',
+                icon: 'fa-key',
+                color: 'bg-rose-600',
+                acc: 'licenza',
+                targetId: 'genLicDeviceId'
+            },
+            {
+                id: 'aggiornamenti_ota',
+                title: 'Aggiornamenti Automatici da Remoto (GitHub / Cloud)',
+                path: 'Parametri Generali → Aggiornamenti Automatici da Remoto',
+                desc: 'Verifica nuove versioni software, download APK/EXE e URL manifest version.json',
+                keywords: 'aggiornamenti automatici remoto ota github cloud verifica versione download apk exe',
+                icon: 'fa-cloud-arrow-down',
+                color: 'bg-sky-600',
+                acc: 'aggiornamenti',
+                targetId: 'btnCheckUpdatesNow'
+            },
+            {
+                id: 'backup_protezione_dati',
+                title: 'Backup Completo (.json) & Protezione Dati Anti-Perdita',
+                path: 'Parametri Generali → Aggiornamenti → Protezione Dati',
+                desc: 'Salva snapshot immediato, esporta file Backup .json completo o ripristina dati su altro PC/POS',
+                keywords: 'backup esporta importa ripristina json salvataggio protezione dati trasferimento altro pc',
+                icon: 'fa-shield-halved',
+                color: 'bg-emerald-600',
+                acc: 'aggiornamenti',
+                targetId: 'vaultProtectionCard'
+            },
+            {
+                id: 'server_palmari_wifi',
+                title: 'Server Palmari Comande (Wi-Fi Locale)',
+                path: 'Parametri Generali → Server Palmari Comande',
+                desc: 'Indirizzo IP e porta 8088 per collegare gli smartphone Scontrì Palmare alla cassa',
+                keywords: 'server palmari wifi locale sincronizzazione ip 8088 camerieri smartphone',
+                icon: 'fa-wifi',
+                color: 'bg-emerald-600',
+                acc: 'palmari',
+                targetId: 'cfgPalmareServerEnabled'
+            },
+            {
+                id: 'avvio_automatico_kiosk',
+                title: 'Avvio Automatico all\'Accensione & Launcher Kiosk POS',
+                path: 'Parametri Generali → Avvio Automatico all\'Accensione',
+                desc: 'Avvia subito Scontrì quando si accende il Tablet/POS e imposta Home Launcher Kiosk',
+                keywords: 'avvio automatico accensione boot tablet pos launcher home kiosk schermo intero',
+                icon: 'fa-power-off',
+                color: 'bg-violet-600',
+                acc: 'avvio',
+                targetId: 'cfgAutoStartOnBoot'
+            }
+        ];
+
+        let _genQuickSearchMatches = [];
+
+        function normalizeGenSearchText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+        }
+
+        function highlightGenSearchMatch(text, rawQuery) {
+            const safeText = escapeHtml(String(text || ''));
+            const q = String(rawQuery || '').trim();
+            if (!q) return safeText;
+            const tokens = q.split(/\s+/).filter(Boolean).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+            if (!tokens.length) return safeText;
+            try {
+                const re = new RegExp('(' + tokens.join('|') + ')', 'gi');
+                return safeText.replace(re, '<mark class="gen-search-mark">$1</mark>');
+            } catch (e) {
+                return safeText;
+            }
+        }
+
+        function pulseGenSearchSpotlight(el) {
+            if (!el) return;
+            const targetBox = el.closest('label, .rounded-xl, .rounded-2xl, .gen-acc-card, .sp-acc-card') || el;
+            targetBox.classList.remove('gen-search-spotlight');
+            void targetBox.offsetWidth;
+            targetBox.classList.add('gen-search-spotlight');
+            try {
+                targetBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch (e) {
+                targetBox.scrollIntoView();
+            }
+            if (el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'number' || el.type === 'url')) {
+                setTimeout(() => { try { el.focus(); } catch (_) {} }, 250);
+            }
+            setTimeout(() => {
+                targetBox.classList.remove('gen-search-spotlight');
+            }, 2800);
+        }
+
+        function toggleOrFocusGenQuickSearch(forceFocus) {
+            const box = document.getElementById('genQuickSearchBox');
+            const inp = document.getElementById('genQuickSearchInput');
+            const chips = document.getElementById('genQuickSearchChipsWrap');
+            if (!box || !inp) return;
+
+            if (chips) {
+                const showChips = forceFocus || chips.classList.contains('hidden');
+                chips.classList.toggle('hidden', !showChips);
+                chips.style.display = showChips ? 'flex' : 'none';
+            }
+            try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+            setTimeout(() => {
+                try {
+                    inp.focus();
+                    if (inp.value) inp.select();
+                } catch (_) {}
+            }, 60);
+        }
+
+        function onGenQuickSearchFocus() {
+            const chips = document.getElementById('genQuickSearchChipsWrap');
+            const inp = document.getElementById('genQuickSearchInput');
+            if (chips && (!inp || !inp.value.trim())) {
+                chips.classList.remove('hidden');
+                chips.style.display = 'flex';
+            }
+        }
+
+        function applyGenQuickSearchChip(term) {
+            const inp = document.getElementById('genQuickSearchInput');
+            if (!inp) return;
+            inp.value = term;
+            onGenQuickSearchInput(term);
+            if (_genQuickSearchMatches.length === 1) {
+                jumpToGeneralParamEntry(_genQuickSearchMatches[0].id);
+            }
+        }
+
+        function clearGenQuickSearch(focusAfter) {
+            const inp = document.getElementById('genQuickSearchInput');
+            const badge = document.getElementById('genQuickSearchCountBadge');
+            const clrBtn = document.getElementById('btnGenQuickSearchClear');
+            const resWrap = document.getElementById('genQuickSearchResultsWrap');
+            const resList = document.getElementById('genQuickSearchResultsList');
+            const chips = document.getElementById('genQuickSearchChipsWrap');
+
+            if (inp) inp.value = '';
+            if (badge) { badge.classList.add('hidden'); badge.style.display = 'none'; }
+            if (clrBtn) { clrBtn.classList.add('hidden'); clrBtn.style.display = 'none'; }
+            if (resWrap) { resWrap.classList.add('hidden'); resWrap.style.display = 'none'; }
+            if (resList) resList.innerHTML = '';
+            if (chips && !focusAfter) { chips.classList.add('hidden'); chips.style.display = 'none'; }
+            _genQuickSearchMatches = [];
+
+            // Ripristina visibilità di tutti i riquadri dei Parametri Generali
+            const panel = document.getElementById('funcPanel-generali');
+            if (panel) {
+                panel.querySelectorAll('.gen-acc-card').forEach(card => {
+                    card.style.display = '';
+                });
+            }
+            if (focusAfter) {
+                toggleAllGeneralAccordions(false);
+                if (inp) {
+                    try { inp.focus(); } catch (_) {}
+                }
+            }
+        }
+
+        function onGenQuickSearchInput(rawVal) {
+            const raw = String(rawVal || '');
+            const norm = normalizeGenSearchText(raw);
+            const tokens = norm.split(/\s+/).filter(Boolean);
+
+            const badge = document.getElementById('genQuickSearchCountBadge');
+            const clrBtn = document.getElementById('btnGenQuickSearchClear');
+            const resWrap = document.getElementById('genQuickSearchResultsWrap');
+            const resList = document.getElementById('genQuickSearchResultsList');
+            const chips = document.getElementById('genQuickSearchChipsWrap');
+            const panel = document.getElementById('funcPanel-generali');
+
+            if (!tokens.length) {
+                clearGenQuickSearch(false);
+                toggleAllGeneralAccordions(false);
+                if (chips) { chips.classList.remove('hidden'); chips.style.display = 'flex'; }
+                return;
+            }
+
+            if (clrBtn) { clrBtn.classList.remove('hidden'); clrBtn.style.display = 'flex'; }
+            if (chips) { chips.classList.add('hidden'); chips.style.display = 'none'; }
+
+            // 1. Cerca nel catalogo strutturato delle funzioni
+            const scored = [];
+            GEN_PARAMS_QUICK_INDEX.forEach(item => {
+                const hayTitle = normalizeGenSearchText(item.title);
+                const hayAll = normalizeGenSearchText(item.title + ' ' + item.path + ' ' + item.desc + ' ' + item.keywords);
+                const allMatch = tokens.every(tk => hayAll.includes(tk));
+                if (!allMatch) return;
+                let score = 0;
+                tokens.forEach(tk => {
+                    if (hayTitle.startsWith(tk)) score += 30;
+                    else if (hayTitle.includes(tk)) score += 18;
+                    else score += 6;
+                });
+                scored.push({ item, score });
+            });
+            scored.sort((a, b) => b.score - a.score);
+            _genQuickSearchMatches = scored.map(s => s.item);
+
+            // 2. Filtra live anche i 9 riquadri a scomparsa sottostanti
+            const matchedAccs = new Set(_genQuickSearchMatches.map(m => m.acc).filter(Boolean));
+            if (panel) {
+                panel.querySelectorAll('.gen-acc-card').forEach(card => {
+                    const cardText = normalizeGenSearchText(card.textContent || '');
+                    const btn = card.querySelector('button[onclick*="toggleGeneralAccordion"]');
+                    const accMatch = btn && (btn.getAttribute('onclick') || '').match(/toggleGeneralAccordion\('([^']+)'\)/);
+                    const accKey = accMatch ? accMatch[1] : '';
+                    const domHit = tokens.every(tk => cardText.includes(tk));
+                    const hit = domHit || (accKey && matchedAccs.has(accKey));
+                    card.style.display = hit ? '' : 'none';
+                    if (accKey) {
+                        setGeneralAccordionState(accKey, Boolean(hit));
+                    }
+                });
+            }
+
+            if (badge) {
+                badge.textContent = _genQuickSearchMatches.length + (_genQuickSearchMatches.length === 1 ? ' trovata' : ' trovate');
+                badge.classList.remove('hidden');
+                badge.style.display = '';
+            }
+
+            if (resWrap && resList) {
+                resWrap.classList.remove('hidden');
+                resWrap.style.display = '';
+                if (_genQuickSearchMatches.length === 0) {
+                    resList.innerHTML = `<div class="text-xs font-bold text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-center">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 mr-1.5"></i>Nessuna funzione trovata per "<strong>${escapeHtml(raw.trim())}</strong>". Prova parole come <em>Deliveroo</em>, <em>POS</em>, <em>Caratteri</em>, <em>TK</em>, <em>Comanda</em> o <em>Licenza</em>.
+                    </div>`;
+                } else {
+                    resList.innerHTML = _genQuickSearchMatches.map(entry => {
+                        const actLbl = entry.actionLabel || 'Vai';
+                        return `<button type="button" onclick="jumpToGeneralParamEntry('${entry.id}')"
+                            class="w-full text-left bg-slate-50 hover:bg-indigo-50/80 border border-slate-200 hover:border-indigo-300 rounded-xl px-3 py-2 flex items-center justify-between gap-3 transition active:scale-[0.99]">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-lg ${entry.color || 'bg-indigo-600'} text-white flex items-center justify-center shrink-0 shadow-sm">
+                                    <i class="fa-solid ${entry.icon || 'fa-sliders'} text-xs"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${highlightGenSearchMatch(entry.title, raw)}</div>
+                                    <div class="text-[10px] font-extrabold text-indigo-700 truncate">${escapeHtml(entry.path)}</div>
+                                    <div class="text-[11px] text-slate-500 truncate">${highlightGenSearchMatch(entry.desc, raw)}</div>
+                                </div>
+                            </div>
+                            <span class="shrink-0 bg-indigo-600 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm">
+                                <span>${escapeHtml(actLbl)}</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </span>
+                        </button>`;
+                    }).join('');
+                }
+            }
+        }
+
+        function onGenQuickSearchKeydown(ev) {
+            if (!ev) return;
+            if (ev.key === 'Escape') {
+                clearGenQuickSearch(true);
+            } else if (ev.key === 'Enter') {
+                ev.preventDefault();
+                if (_genQuickSearchMatches.length > 0) {
+                    jumpToGeneralParamEntry(_genQuickSearchMatches[0].id);
+                }
+            }
+        }
+
+        function jumpToGeneralParamEntry(entryId) {
+            const entry = GEN_PARAMS_QUICK_INDEX.find(x => x.id === entryId);
+            if (!entry) return;
+
+            // Ripristina la visibilità delle card e chiudi la tendina risultati per lasciare spazio visivo sul tablet
+            const panel = document.getElementById('funcPanel-generali');
+            if (panel) {
+                panel.querySelectorAll('.gen-acc-card').forEach(card => { card.style.display = ''; });
+            }
+            const resWrap = document.getElementById('genQuickSearchResultsWrap');
+            if (resWrap) { resWrap.classList.add('hidden'); resWrap.style.display = 'none'; }
+
+            // Caso 1: Azione dedicata (es. POS Protocollo 17, Satispay, Stampanti Comande, Stampante Virtuale)
+            if (typeof entry.customFn === 'function') {
+                entry.customFn();
+                if (entry.targetId) {
+                    setTimeout(() => pulseGenSearchSpotlight(document.getElementById(entry.targetId)), 180);
+                }
+                return;
+            }
+
+            // Caso 2: Funzione dentro Parametri di Vendita (#salesParamsModal)
+            if (entry.salesAcc) {
+                openSalesParamsModal(entry.salesAcc);
+                setSalesParamsAccordionState(entry.salesAcc, true);
+                setTimeout(() => {
+                    const el = entry.targetId ? document.getElementById(entry.targetId) : document.getElementById('spAccBody-' + entry.salesAcc);
+                    pulseGenSearchSpotlight(el);
+                }, 160);
+                return;
+            }
+
+            // Caso 3: Funzione dentro un riquadro a scomparsa dei Parametri Generali
+            if (entry.acc) {
+                GENERAL_ACCORDION_IDS.forEach(k => setGeneralAccordionState(k, k === entry.acc));
+                if (entry.subCardId) {
+                    const subBody = document.getElementById(entry.subCardId);
+                    if (subBody && subBody.classList.contains('hidden') && typeof toggleParamAsportoSubCard === 'function') {
+                        toggleParamAsportoSubCard(entry.subCardId, entry.subChevId || '');
+                    }
+                }
+                setTimeout(() => {
+                    const targetEl = (entry.subCardId && document.getElementById(entry.subCardId))
+                        || (entry.targetId && document.getElementById(entry.targetId))
+                        || document.getElementById('genAccBody-' + entry.acc);
+                    pulseGenSearchSpotlight(targetEl);
+                }, 120);
+            }
         }
 
         function populateGeneralRtModels(brandKey, selectedModel) {
@@ -20151,6 +21389,7 @@
             updateGenSalesParamsSummary();
             if (typeof renderGraphicsSettingsUI === 'function') renderGraphicsSettingsUI();
             if (typeof refreshAutoStartSettingsUI === 'function') refreshAutoStartSettingsUI();
+            if (typeof clearGenQuickSearch === 'function') clearGenQuickSearch(false);
         }
 
         function refreshAutoStartSettingsUI() {
@@ -34737,12 +35976,14 @@
         function pushOnlineOrderContextToServer(showFeedback) {
             const menuObj = buildOnlineOrderMenuPayload();
             const statusesObj = buildOnlineOrderStatusesMap();
+            let syncedNatively = false;
             try {
                 if (window.AndroidSyncBridge && typeof window.AndroidSyncBridge.pushOnlineOrderContext === 'function') {
                     window.AndroidSyncBridge.pushOnlineOrderContext(JSON.stringify(menuObj), JSON.stringify(statusesObj));
+                    syncedNatively = true;
                 }
             } catch (_) {}
-            if (window.location && /^https?:$/i.test(window.location.protocol || '')) {
+            if (!syncedNatively && window.location && /^https?:$/i.test(window.location.protocol || '')) {
                 fetch('/api/ordina/sync-menu', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -34804,7 +36045,7 @@
         }
 
         function copyOnlineAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.168.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.173.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link download APK Smartphone Scontrì Ordina copiato!'));
             } else {
@@ -34816,7 +36057,7 @@
             pushOnlineOrderContextToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./ordina.html?server=' + encodeURIComponent(window.location.origin))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.168.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.173.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -35103,7 +36344,7 @@
         }
 
         function copyRiderAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.168.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.173.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link APK Scontrì Rider copiato!'));
             } else {
@@ -35115,7 +36356,7 @@
             pushRiderDeliveriesToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./rider.html?server=' + encodeURIComponent(window.location.origin) + (riderName ? ('&rider=' + encodeURIComponent(riderName)) : ''))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.168.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.173.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -35127,6 +36368,11 @@
             const shop = (typeof resolveAsportoShopHeader === 'function')
                 ? resolveAsportoShopHeader()
                 : { name: 'Pizzeria Scontrì' };
+            const sCity = String((typeof asportoZonesConfig !== 'undefined' && asportoZonesConfig && asportoZonesConfig.shopCity) || '').trim();
+            const sAddr = String((typeof asportoZonesConfig !== 'undefined' && asportoZonesConfig && asportoZonesConfig.shopAddress) || shop.address || '').trim();
+            const sLat = (typeof asportoZonesConfig !== 'undefined' && asportoZonesConfig && typeof asportoZonesConfig.shopLat === 'number') ? asportoZonesConfig.shopLat : null;
+            const sLng = (typeof asportoZonesConfig !== 'undefined' && asportoZonesConfig && typeof asportoZonesConfig.shopLng === 'number') ? asportoZonesConfig.shopLng : null;
+
             const deliveries = (takeawayOrders || [])
                 .filter(o => o && o.fulfillmentType !== 'RITIRO' && o.status !== 'CHIUSA')
                 .map(o => {
@@ -35135,6 +36381,16 @@
                     const total = items.reduce((s, i) => s + Number((i && i.price) || 0) * Number((i && i.qty) || 1), 0) + Number(o.deliveryFee || 0);
                     const pm = String(o.paymentMethod || 'CONTANTI').toUpperCase();
                     const paidOnline = Boolean(o.deliverooPaidOnline) || o.status === 'PAGATO' || pm.indexOf('ONLINE') >= 0 || pm.indexOf('SATISPAY') >= 0 || pm.indexOf('DELIVEROO') >= 0;
+                    const rawAddr = String(o.address || (linkedCust ? linkedCust.address : '') || '').trim();
+                    const fullAddr = (rawAddr && rawAddr.indexOf(',') === -1 && sCity && rawAddr.toLowerCase().indexOf(sCity.toLowerCase()) === -1)
+                        ? (rawAddr + ', ' + sCity)
+                        : rawAddr;
+                    const oLat = (typeof o.lat === 'number' && !isNaN(o.lat))
+                        ? o.lat
+                        : (linkedCust && typeof linkedCust.lat === 'number' && !isNaN(linkedCust.lat) ? linkedCust.lat : null);
+                    const oLng = (typeof o.lng === 'number' && !isNaN(o.lng))
+                        ? o.lng
+                        : (linkedCust && typeof linkedCust.lng === 'number' && !isNaN(linkedCust.lng) ? linkedCust.lng : null);
                     return {
                         id: o.id,
                         onlineClientOrderId: o.onlineClientOrderId || '',
@@ -35143,7 +36399,10 @@
                         time: o.time || '--:--',
                         customerName: o.customerName || 'Cliente',
                         phone: o.phone || (linkedCust ? linkedCust.phone : '') || '',
-                        address: o.address || (linkedCust ? linkedCust.address : '') || '',
+                        address: rawAddr,
+                        fullAddress: fullAddr,
+                        lat: oLat,
+                        lng: oLng,
                         intercom: o.intercom || (linkedCust ? linkedCust.intercom : '') || '',
                         zoneName: o.zoneName || '',
                         itemsSummary: items.length ? items.map(i => `${Number(i.qty || 1)}x ${String(i.name || 'Articolo')}`).join(', ') : 'Ordine asporto',
@@ -35161,6 +36420,10 @@
             return {
                 ok: true,
                 shopName: shop.name || 'Pizzeria Scontrì',
+                shopCity: sCity,
+                shopAddress: sAddr,
+                shopLat: sLat,
+                shopLng: sLng,
                 riders: getAsportoRiders(),
                 deliveries: deliveries,
                 updatedAt: Date.now()
@@ -35169,12 +36432,14 @@
 
         function pushRiderDeliveriesToServer(showFeedback) {
             const payload = buildRiderDeliveriesPayload();
+            let syncedRiderNatively = false;
             try {
                 if (window.AndroidSyncBridge && typeof window.AndroidSyncBridge.pushRiderContext === 'function') {
                     window.AndroidSyncBridge.pushRiderContext(JSON.stringify(payload));
+                    syncedRiderNatively = true;
                 }
             } catch (_) {}
-            if (window.location && /^https?:$/i.test(window.location.protocol || '')) {
+            if (!syncedRiderNatively && window.location && /^https?:$/i.test(window.location.protocol || '')) {
                 fetch('/api/rider/sync', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -35205,12 +36470,177 @@
                 : ('Assegnazione rider rimossa per "' + ord.customerName + '"'));
         }
 
-        function updateTakeawayDeliveryStatus(orderId, nextDeliveryStatus, riderName) {
+        const RIDER_SERVER_NOTIFS_KEY = 'scontry_rider_server_notifs_v1';
+        let riderServerNotifsLog = (function () {
+            try {
+                const raw = JSON.parse(localStorage.getItem(RIDER_SERVER_NOTIFS_KEY) || '[]');
+                return Array.isArray(raw) ? raw.slice(0, 25) : [];
+            } catch (_) { return []; }
+        })();
+
+        function playRiderDeliveredServerChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+                [{ f: 659.25, t: 0, d: 0.16 }, { f: 880.0, t: 0.18, d: 0.18 }, { f: 1046.5, t: 0.38, d: 0.28 }].forEach(n => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(n.f, now + n.t);
+                    g.gain.setValueAtTime(0.001, now + n.t);
+                    g.gain.exponentialRampToValueAtTime(0.28, now + n.t + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+                    osc.connect(g); g.connect(ctx.destination);
+                    osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.02);
+                });
+                setTimeout(() => { try { ctx.close(); } catch (_) {} }, 900);
+            } catch (_) {}
+        }
+
+        function dismissRiderServerNotif(cardId) {
+            const el = document.getElementById(cardId);
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+        }
+
+        function clearRiderServerNotifsLog() {
+            riderServerNotifsLog = [];
+            try { localStorage.setItem(RIDER_SERVER_NOTIFS_KEY, '[]'); } catch (_) {}
+            renderRiderServerRecentNotifsUI();
+        }
+
+        function renderRiderServerRecentNotifsUI() {
+            const box = document.getElementById('riderServerRecentNotifsBox');
+            const list = document.getElementById('riderServerRecentNotifsList');
+            if (!box || !list) return;
+            if (!riderServerNotifsLog.length) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            list.innerHTML = riderServerNotifsLog.slice(0, 5).map(n => `
+                <div class="bg-white border border-emerald-300 rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="font-bold text-slate-900">
+                        <span class="text-emerald-700 font-black">✅ ${escapeHtml(n.timeStr)}</span> ·
+                        La consegna al cliente <strong>${escapeHtml(n.customerName)}</strong> in <strong>${escapeHtml(n.streetAddress)}</strong> è stata consegnata!
+                    </div>
+                    <span class="text-[10px] font-black bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full">🛵 ${escapeHtml(n.riderName)}</span>
+                </div>
+            `).join('');
+        }
+
+        function pushServerRiderDeliveredNotification(ord, customerName, streetAddress, riderName) {
+            const cleanCust = String(customerName || (ord && ord.customerName) || 'Cliente').trim();
+            const cleanAddr = String(streetAddress || (ord && ord.address) || 'indirizzo indicato').trim();
+            const cleanRider = String(riderName || (ord && ord.assignedRider) || 'Rider').trim();
+            const timeStr = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+            const items = (ord && Array.isArray(ord.items)) ? ord.items : [];
+            const summary = items.length ? items.map(i => `${i.qty || 1}x ${i.name}`).join(', ') : '';
+
+            // 1. Salva nello storico notifiche Server
+            riderServerNotifsLog.unshift({
+                id: 'rn_' + Date.now(),
+                orderId: ord ? ord.id : '',
+                customerName: cleanCust,
+                streetAddress: cleanAddr,
+                riderName: cleanRider,
+                timeStr: timeStr,
+                ts: Date.now()
+            });
+            if (riderServerNotifsLog.length > 25) riderServerNotifsLog = riderServerNotifsLog.slice(0, 25);
+            try { localStorage.setItem(RIDER_SERVER_NOTIFS_KEY, JSON.stringify(riderServerNotifsLog)); } catch (_) {}
+            renderRiderServerRecentNotifsUI();
+
+            // 2. Suono notifica consegna effettuata sul Server
+            playRiderDeliveredServerChime();
+
+            // 3. Banner Notifica Live ben visibile su qualsiasi schermata della Cassa Server
+            const stack = document.getElementById('serverRiderDeliveryNotifStack');
+            if (stack) {
+                const cardId = 'srvRiderNotif_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+                const card = document.createElement('div');
+                card.id = cardId;
+                card.style.cssText = 'pointer-events:auto; background:linear-gradient(135deg,#064e3b,#065f46); color:#ffffff; border:3px solid #34d399; border-radius:18px; padding:14px 16px; box-shadow:0 20px 45px rgba(0,0,0,0.5);';
+                card.innerHTML = `
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                            <span style="background:#34d399; color:#022c22; font-size:10.5px; font-weight:900; padding:2px 9px; border-radius:999px; text-transform:uppercase;">✅ Consegna Effettuata</span>
+                            <span style="font-size:11px; font-weight:800; color:#a7f3d0;">🛵 ${escapeHtml(cleanRider)} · ${escapeHtml(timeStr)}</span>
+                        </div>
+                        <button type="button" onclick="dismissRiderServerNotif('${cardId}')" style="background:rgba(0,0,0,0.28); color:#fff; border:none; width:28px; height:28px; border-radius:8px; font-weight:900; cursor:pointer;">✕</button>
+                    </div>
+                    <div style="font-size:14.5px; font-weight:900; line-height:1.35; color:#ffffff;">
+                        La consegna al cliente <span style="color:#fde047;">${escapeHtml(cleanCust)}</span> in <span style="color:#fde047;">${escapeHtml(cleanAddr)}</span> è stata consegnata!
+                    </div>
+                    ${summary ? `<div style="font-size:11.5px; color:#d1fae5; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">📦 ${escapeHtml(summary)}</div>` : ''}
+                    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+                        <button type="button" onclick="dismissRiderServerNotif('${cardId}'); openAsportoModal('rider');" style="background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.3); font-size:11.5px; font-weight:800; padding:6px 12px; border-radius:10px; cursor:pointer;">
+                            Vedi Consegne
+                        </button>
+                        <button type="button" onclick="dismissRiderServerNotif('${cardId}')" style="background:#10b981; color:#022c22; border:none; font-size:12px; font-weight:900; padding:6px 16px; border-radius:10px; cursor:pointer;">
+                            OK
+                        </button>
+                    </div>
+                `;
+                stack.prepend(card);
+                while (stack.children.length > 4) {
+                    stack.removeChild(stack.lastElementChild);
+                }
+                setTimeout(() => dismissRiderServerNotif(cardId), 16000);
+            }
+
+            // 4. Notifica desktop di sistema (se autorizzata su Windows / Browser)
+            try {
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification('Consegna Effettuata · Scontrì Asporto', {
+                        body: `La consegna al cliente ${cleanCust} in ${cleanAddr} è stata consegnata! (Rider: ${cleanRider})`
+                    });
+                }
+            } catch (_) {}
+        }
+
+        function openRiderChecklistOrderOnServerMap(orderId) {
             const ord = (takeawayOrders || []).find(o => o && String(o.id) === String(orderId));
             if (!ord) return;
+            const linkedCust = (ord.customerId && Array.isArray(customers)) ? customers.find(c => c && c.id === ord.customerId) : null;
+            const addr = String(ord.address || (linkedCust ? linkedCust.address : '') || '').trim();
+            switchAsportoTab('zone');
+            if (typeof ord.lat === 'number' && typeof ord.lng === 'number') {
+                focusOrderOnAsportoZonesMap(ord.id);
+            } else if (addr) {
+                const inp = document.getElementById('aspMapSearchInput');
+                const sCity = String((asportoZonesConfig && asportoZonesConfig.shopCity) || '').trim();
+                const fullQ = (addr.indexOf(',') === -1 && sCity && addr.toLowerCase().indexOf(sCity.toLowerCase()) === -1) ? (addr + ', ' + sCity) : addr;
+                if (inp) inp.value = fullQ;
+                if (typeof searchAddressOnZonesMap === 'function') searchAddressOnZonesMap();
+            }
+        }
+
+        const _notifiedDeliveredOrderIds = new Set();
+
+        function updateTakeawayDeliveryStatus(orderId, nextDeliveryStatus, riderName, incomingMeta) {
+            let ord = (takeawayOrders || []).find(o => o && String(o.id) === String(orderId));
             const ds = String(nextDeliveryStatus || '').toUpperCase();
+            if (!ord) {
+                if (ds === 'CONSEGNATA' && incomingMeta && (incomingMeta.customerName || incomingMeta.address)) {
+                    const dedupKey = String(orderId);
+                    if (!_notifiedDeliveredOrderIds.has(dedupKey)) {
+                        _notifiedDeliveredOrderIds.add(dedupKey);
+                        const fbCust = String(incomingMeta.customerName || 'Cliente').trim();
+                        const fbAddr = String(incomingMeta.address || 'indirizzo indicato').trim();
+                        pushServerRiderDeliveredNotification(null, fbCust, fbAddr, riderName || 'Rider');
+                        showToast('✅ La consegna al cliente ' + fbCust + ' in ' + fbAddr + ' è stata consegnata!');
+                    }
+                }
+                return;
+            }
             const rName = String(riderName || ord.assignedRider || '').trim();
             const prevDs = String(ord.deliveryStatus || '').toUpperCase();
+            const linkedCust = (ord.customerId && Array.isArray(customers)) ? customers.find(c => c && c.id === ord.customerId) : null;
+            const resolvedCustomer = String(ord.customerName || (incomingMeta && incomingMeta.customerName) || 'Cliente').trim();
+            const resolvedAddress = String(ord.address || (linkedCust ? linkedCust.address : '') || (incomingMeta && incomingMeta.address) || 'indirizzo indicato').trim();
+
             if (rName) ord.assignedRider = rName;
             ord.deliveryStatus = ds;
 
@@ -35221,9 +36651,6 @@
                 ord.status = 'CONSEGNATA';
                 ord.deliveredAt = new Date().toISOString();
                 ord.deliveredBy = rName || 'Rider';
-                if (prevDs !== 'CONSEGNATA' && typeof playDeliverooAlertChime === 'function') {
-                    try { playDeliverooAlertChime(); } catch (_) {}
-                }
             } else if (ds === 'ASSEGNATA') {
                 if (ord.status === 'CONSEGNATA' || ord.status === 'IN CONSEGNA') ord.status = 'PRONTO';
             }
@@ -35234,9 +36661,12 @@
             renderOnlineAppPanel();
 
             if (ds === 'IN_CONSEGNA') {
-                showToast('🛵 ' + (rName || 'Rider') + ' in viaggio per ' + ord.customerName + '! Cliente avvisato: "Ci siamo quasi! La tua pizza è in arrivo!"');
+                showToast('🛵 ' + (rName || 'Rider') + ' in viaggio per ' + resolvedCustomer + ' (' + resolvedAddress + ')! Cliente avvisato.');
             } else if (ds === 'CONSEGNATA') {
-                showToast('✅ PIZZA CONSEGNATA da ' + (rName || 'Rider') + ' a ' + ord.customerName + '!');
+                if (prevDs !== 'CONSEGNATA') {
+                    pushServerRiderDeliveredNotification(ord, resolvedCustomer, resolvedAddress, rName || 'Rider');
+                }
+                showToast('✅ La consegna al cliente ' + resolvedCustomer + ' in ' + resolvedAddress + ' è stata consegnata!');
             }
         }
 
@@ -35246,7 +36676,10 @@
                 try { data = JSON.parse(rawPayload); } catch (_) { return; }
             }
             if (!data || !data.orderId) return;
-            updateTakeawayDeliveryStatus(data.orderId, data.deliveryStatus || 'CONSEGNATA', data.riderName || '');
+            updateTakeawayDeliveryStatus(data.orderId, data.deliveryStatus || 'CONSEGNATA', data.riderName || '', {
+                customerName: data.customerName || '',
+                address: data.address || data.fullAddress || ''
+            });
         }
 
         function simulateRiderAction(nextStatus) {
@@ -35280,6 +36713,7 @@
 
         function renderRiderManagementPanel() {
             updateRiderHeaderBadge();
+            renderRiderServerRecentNotifsUI();
             const base = getOnlineAppBaseServerUrl();
             const sub = document.getElementById('riderEndpointSubtitle');
             if (sub) sub.textContent = 'Endpoint App Rider: ' + base + '/api/rider/deliveries';
@@ -35374,7 +36808,12 @@
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <span class="${isDone ? 'bg-emerald-600' : (isEnRoute ? 'bg-sky-600' : 'bg-slate-900')} text-white font-mono font-black px-2.5 py-1.5 rounded-xl shrink-0">${escapeHtml(o.time || '--:--')}</span>
                                 <div class="min-w-0">
-                                    <div class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(o.customerName || 'Cliente')}</div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(o.customerName || 'Cliente')}</span>
+                                        <button type="button" onclick="openRiderChecklistOrderOnServerMap('${safeId}')" title="Mostra indirizzo esatto sulla Mappa" class="bg-sky-600 hover:bg-sky-500 text-white font-extrabold px-2 py-0.5 rounded-lg text-[10px] inline-flex items-center gap-1 shadow-sm transition active:scale-95">
+                                            <i class="fa-solid fa-map-location-dot"></i><span>Mappa</span>
+                                        </button>
+                                    </div>
                                     <div class="text-[11px] text-slate-700 font-semibold">
                                         <i class="fa-solid fa-location-dot text-orange-500 mr-1"></i>${escapeHtml(addr)}${icom ? (' · <span class="text-indigo-700 font-bold">Cit: ' + escapeHtml(icom) + '</span>') : ''}
                                     </div>
@@ -36012,7 +37451,7 @@
         // =========================================================================
         // AGGIORNAMENTI AUTOMATICI DA REMOTO (WWW.RITEC.BIZ + ANDROID NATIVE OTA)
         // =========================================================================
-        const APP_FALLBACK_VERSION = { versionCode: 169, versionName: '1.0.168', native: false };
+        const APP_FALLBACK_VERSION = { versionCode: 174, versionName: '1.0.173', native: false };
         const REMOTE_UPDATE_DEFAULT_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/version.json';
         const REMOTE_UPDATE_STORAGE_KEY = 'scontry_3i_remote_update_cfg';
 
@@ -37102,14 +38541,23 @@
                 pushServerSyncSnapshot();
                 setInterval(pushServerSyncSnapshot, 5000);
             } else if (window.location && window.location.protocol && window.location.protocol.startsWith('http')) {
-                // Modalità sviluppo/anteprima locale su server.js: sincronizza con palmare.html
+                // Modalità sviluppo/anteprima locale su server.js: sincronizza con palmare.html e rider.html (multi-tab safe)
+                let _syncPollLastSeq = -1;
                 pushServerSyncSnapshot();
+                fetch('/api/sync/poll?since=-1', { cache: 'no-store' })
+                    .then(r => r.ok ? r.json() : null)
+                    .then(d => { if (d && typeof d.lastSeq === 'number') _syncPollLastSeq = d.lastSeq; })
+                    .catch(() => {});
                 setInterval(() => {
                     pushServerSyncSnapshot();
-                    fetch('/api/sync/poll', { cache: 'no-store' })
+                    const pollUrl = _syncPollLastSeq >= 0 ? ('/api/sync/poll?since=' + _syncPollLastSeq) : '/api/sync/poll?since=-1';
+                    fetch(pollUrl, { cache: 'no-store' })
                         .then(r => r.ok ? r.json() : null)
                         .then(data => {
-                            if (!data || !Array.isArray(data.events) || data.events.length === 0) return;
+                            if (!data) return;
+                            const wasInit = (_syncPollLastSeq < 0);
+                            if (typeof data.lastSeq === 'number') _syncPollLastSeq = data.lastSeq;
+                            if (wasInit || !Array.isArray(data.events) || data.events.length === 0) return;
                             data.events.forEach(ev => {
                                 if (ev.type === 'order') applyIncomingPalmareOrder(ev.payload);
                                 else if (ev.type === 'guests') applyIncomingPalmareGuests(ev.payload);
@@ -41973,7 +43421,7 @@
             }
             const verInfo = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.168', versionCode: 169, native: false };
+                : { versionName: '1.0.173', versionCode: 174, native: false };
             const devId = (typeof getPosDeviceId === 'function') ? getPosDeviceId() : 'N/D';
             const rtLabel = (typeof getRtBrandLabel === 'function') ? getRtBrandLabel() : (state.rtConfig.protocol || '3I');
             const langMeta = (window.ScontryI18n && window.ScontryI18n.getLanguageMeta)
@@ -41995,7 +43443,7 @@
 
             const rows = [
                 { k: 'Versione App', v: 'v' + verInfo.versionName + ' (Build ' + verInfo.versionCode + ')' },
-                { k: 'Ambiente', v: (window.Android3iBridge || window.AndroidUpdaterBridge) ? 'APK Android Protetto (AES-256)' : 'Browser Web / LAN' },
+                { k: 'Ambiente', v: (window.ScontriWindows && window.ScontriWindows.isWindowsApp) ? 'App Desktop Nativa Windows x64 (AES-256)' : ((window.Android3iBridge || window.AndroidUpdaterBridge) ? 'APK Android Protetto (AES-256)' : 'Browser Web / LAN') },
                 { k: 'ID Dispositivo', v: devId },
                 { k: 'Schermo (px)', v: window.innerWidth + ' x ' + window.innerHeight },
                 { k: 'Registratore RT', v: rtLabel + ' (' + (state.rtConfig.ip || '') + ':' + (state.rtConfig.port || '') + ')' },
