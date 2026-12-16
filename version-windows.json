@@ -1,9 +1,9 @@
 {
-  "versionCode": 177,
-  "versionName": "1.0.176",
-  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.176.exe",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.176.exe",
+  "versionCode": 195,
+  "versionName": "1.0.194",
+  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.194.exe",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.194.exe",
   "mandatory": false,
   "releaseDate": "2026-12-16",
-  "changelog": "• v1.0.176: Aggiunto il ponte Cloud serverless gratuito su Cloudflare Workers (cartella cloudflare_rider_cloud + script PUBBLICA_CLOUD_CLOUDFLARE.bat con Durable Objects SQLite) per sincronizzare Scontrì Asporto (Android e Windows ScontriPOS.exe) con l'app Scontrì Rider anche fuori dal locale sotto rete mobile 4G/5G, senza aprire porte sul router e senza alcun tracciamento GPS.; Generazione automatica in Asporto -> Rider del Codice Pizzeria univoco (es. SCONTRI-XXXX), Token di sicurezza SHA-256, QR Code personalizzabile per Rider e Codice Cloud compatto (SCR1:...) copiabile con un clic.; App Scontrì Rider aggiornata con modalità ibrida Cloud 4G/5G + Wi-Fi Locale, scanner QR Code integrato, apertura automatica da fotocamera tramite Deep Link scontririder://pair e invio istantaneo in cassa degli stati \"In Consegna\" e \"Consegna Avvenuta\" con avviso sonoro e banner live. · Scontrì Shield v2"
+  "changelog": "• v1.0.194: Barra Superiore Cassa: aggiunta l'icona Lente di Ingrandimento che apre l'elenco di Ricerca Rapida Articoli (per codice articolo, descrizione o barcode) con aggiunta immediata al carrello cassa al tocco.; Maschera Prodotto: trasformata la casella Prezzo in inserimento sempre libero (con supporto virgola/punto per Listino A, B e C e aggiornamento in tempo reale dell'anteprima pulsante).; Maschera Prodotto: eliminato il riquadro immagine separato in fondo accanto al Barcode e spostata la funzione \"Carica Immagine\" direttamente nello spazio sotto \"Escludi dal preconto\" in \"Opzioni & Flag di Vendita\". · Scontrì Shield v2"
 }
