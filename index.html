@@ -16,7 +16,7 @@
             var VAULT_META_KEY = 'scontry_vault_meta_v1';
             var LAST_BUILD_KEY = 'scontry_last_installed_build_v1';
             var CHUNK_SIZE = 350000;
-            var APP_FALLBACK_VER = '1.0.160';
+            var APP_FALLBACK_VER = '1.0.165';
             var APP_FALLBACK_BUILD = 135;
 
             var origSetItem = null;
@@ -868,6 +868,195 @@
                 padding: 8mm !important;
             }
         }
+
+        /* =====================================================================
+           GESTIONE CONTO FISSA SENZA SCROLL (DESKTOP & TABLET 10" / 1024x600)
+           ===================================================================== */
+        #billManagerModal,
+        #billManagerModal > div {
+            height: 100vh !important;
+            max-height: 100vh !important;
+            overflow: hidden !important;
+        }
+        #bmHeaderBar {
+            padding: 7px 14px !important;
+            min-height: 52px;
+        }
+        #bmTabsBar {
+            display: grid !important;
+            grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+            gap: 6px !important;
+            padding: 6px 12px !important;
+            flex-shrink: 0 !important;
+        }
+        #bmTabsBar button {
+            min-height: 36px !important;
+            padding: 5px 8px !important;
+            font-size: 0.8rem !important;
+            line-height: 1.1 !important;
+            white-space: nowrap;
+        }
+        #bmMainBody {
+            flex: 1 1 0% !important;
+            min-height: 0 !important;
+            overflow: hidden !important;
+            padding: 10px 12px !important;
+        }
+        #bmPanel-riepilogo:not(.hidden) {
+            display: grid !important;
+            grid-template-columns: minmax(300px, 4.35fr) minmax(0, 7.65fr);
+            gap: 10px;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+        #bmPanel-riepilogo .bm-left-col,
+        #bmPanel-riepilogo .bm-right-col {
+            min-height: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        #bmToolsPair {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        #bmToolsPair input,
+        #bmToolsPair select,
+        #bmToolsPair button {
+            min-height: 38px;
+        }
+        #bmActionPadGrid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(74px, 1fr));
+            gap: 10px;
+            flex: 1 1 0%;
+            min-height: 0;
+        }
+        #bmActionPadGrid.bm-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .bm-action-tile {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 5px;
+            padding: 10px 8px;
+            border-radius: 16px;
+            min-height: 74px;
+            height: 100%;
+            width: 100%;
+            line-height: 1.15;
+            cursor: pointer;
+            border: none;
+        }
+        .bm-action-tile:not(.hidden) {
+            display: flex;
+        }
+        .bm-action-tile i {
+            font-size: 1.55rem;
+        }
+        .bm-action-tile .bm-tile-title {
+            font-size: 0.94rem;
+            font-weight: 900;
+            letter-spacing: 0.015em;
+        }
+        .bm-action-tile .bm-tile-sub {
+            font-size: 0.72rem;
+            font-weight: 700;
+            opacity: 0.92;
+        }
+        .bm-tile-cash { background-color: #059669 !important; color: #ffffff !important; }
+        .bm-tile-cash:hover { background-color: #10b981 !important; }
+        .bm-tile-card { background-color: #4f46e5 !important; color: #ffffff !important; }
+        .bm-tile-card:hover { background-color: #6366f1 !important; }
+        .bm-tile-satispay { background-color: #E53935 !important; color: #ffffff !important; }
+        .bm-tile-satispay:hover { background-color: #dc2626 !important; }
+        .bm-tile-ticket { background-color: #f59e0b !important; color: #0f172a !important; }
+        .bm-tile-ticket:hover { background-color: #fbbf24 !important; }
+        .bm-tile-preconto { background-color: #0284c7 !important; color: #ffffff !important; }
+        .bm-tile-preconto:hover { background-color: #0ea5e9 !important; }
+        .bm-tile-xml { background-color: #075985 !important; color: #ffffff !important; }
+        .bm-tile-xml:hover { background-color: #0369a1 !important; }
+        .bm-tile-ts { background-color: #0f766e !important; color: #ffffff !important; }
+        .bm-tile-ts:hover { background-color: #0d9488 !important; }
+        .bm-tile-drawer { background-color: #334155 !important; color: #ffffff !important; }
+        .bm-tile-drawer:hover { background-color: #475569 !important; }
+        #bmPanel-romana:not(.hidden),
+        #bmPanel-misto:not(.hidden) {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+        #bmPanel-separato:not(.hidden) {
+            display: grid !important;
+            grid-template-columns: minmax(300px, 1.15fr) minmax(0, 1fr);
+            gap: 10px;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+        #bmPanel-fiscali:not(.hidden) {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+            align-items: start;
+        }
+        #bmSplitPayGrid,
+        #bmRomanaPayGrid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+        #bmSplitPayGrid .bm-action-tile {
+            min-height: 96px;
+            max-height: 150px;
+        }
+        #bmRomanaPayGrid .bm-action-tile {
+            min-height: 82px;
+        }
+        #bmMixedBottomGrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.15fr;
+            gap: 10px;
+            align-items: stretch;
+        }
+        /* Adattamento compatto per schermi stretti <= 1080px */
+        @media (max-width: 1080px) {
+            #bmItemsList button { width: 28px !important; height: 28px !important; font-size: 0.82rem !important; }
+            #bmItemsList > div { padding: 6px 8px !important; gap: 6px !important; }
+            #bmItemsList .min-w-\[68px\] { min-width: 54px !important; font-size: 0.78rem !important; }
+        }
+        /* Adattamento ultra-compatto per POS 1024x600 / schermi bassi */
+        @media (max-height: 670px) {
+            #bmHeaderBar { padding: 4px 10px !important; min-height: 44px; }
+            #bmHeaderTotal { font-size: 1.45rem !important; }
+            #bmTabsBar { padding: 4px 10px !important; gap: 5px !important; }
+            #bmTabsBar button { min-height: 32px !important; font-size: 0.74rem !important; padding: 3px 6px !important; }
+            #bmMainBody { padding: 6px 10px !important; }
+            #bmPanel-riepilogo:not(.hidden) { gap: 8px; grid-template-columns: minmax(290px, 4.2fr) minmax(0, 7.8fr); }
+            #bmToolsPair { gap: 7px; }
+            #bmToolsPair > div { padding: 8px !important; gap: 5px !important; }
+            #bmToolsPair input,
+            #bmToolsPair select,
+            #bmToolsPair button { min-height: 30px !important; padding-top: 3px !important; padding-bottom: 3px !important; font-size: 0.74rem !important; }
+            #bmActionPadCard { padding: 8px !important; gap: 6px !important; }
+            #bmActionPadGrid { gap: 6px; grid-template-rows: repeat(2, minmax(56px, 1fr)); }
+            .bm-action-tile { min-height: 56px; padding: 5px 4px; gap: 2px; border-radius: 12px; }
+            .bm-action-tile i { font-size: 1.15rem; }
+            .bm-action-tile .bm-tile-title { font-size: 0.76rem; }
+            .bm-action-tile .bm-tile-sub { font-size: 0.62rem; }
+            #bmNetTotalVal { font-size: 1.65rem !important; }
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 h-screen flex flex-col overflow-hidden">
@@ -887,7 +1076,7 @@
                 </div>
                 <div class="text-xs font-bold tracking-wider uppercase text-sky-100/95">Avvio gestionale Scontrì...</div>
                 <div id="splashVersionLabel" class="inline-block px-4 py-1 rounded-full bg-white/20 border border-white/30 text-xs sm:text-sm font-mono font-extrabold tracking-wide text-white shadow-sm">
-                    Versione v1.0.160 (Build 161)
+                    Versione v1.0.165 (Build 166)
                 </div>
                 <div class="text-[11px] font-semibold text-sky-100/95 tracking-wide">
                     Codice Sorgente Protetto · © Ri.Tec S.r.l.
@@ -944,10 +1133,11 @@
                 <i class="fa-solid fa-cash-register text-lg sm:text-xl"></i>
             </button>
 
-            <button onclick="sendQuickRtCommand('a', 'Apertura Cassetto')" title="Apri Cassetto (Comando 3i: a / Axon: q/1/)"
-                class="shrink-0 whitespace-nowrap min-h-[46px] sm:min-h-[50px] bg-emerald-600 hover:bg-emerald-500 active:scale-95 border-2 border-emerald-400 px-3.5 sm:px-4 py-2.5 rounded-xl text-sm sm:text-[15px] font-extrabold text-white flex items-center gap-2 shadow-md transition">
-                <i class="fa-solid fa-box-open text-base sm:text-lg"></i>
-                <span>CASSETTO</span>
+            <button type="button" id="btnCashDrawerTop" onclick="sendQuickRtCommand('a', 'Apertura Cassetto')"
+                title="Apri Cassetto (Comando 3i: a / Axon: q/1/)"
+                aria-label="Apri Cassetto"
+                class="shrink-0 min-w-[48px] sm:min-w-[52px] min-h-[46px] sm:min-h-[50px] bg-emerald-600 hover:bg-emerald-500 active:scale-95 border-2 border-emerald-400 px-3 py-2.5 rounded-xl text-white font-extrabold flex items-center justify-center shadow-md transition">
+                <i class="fa-solid fa-box-open text-lg sm:text-xl"></i>
             </button>
 
             <!-- Selettore Rapido a Tendina Listino A / B / C allineato agli altri tasti -->
@@ -960,10 +1150,10 @@
                 </button>
             </div>
 
-            <button id="btnBarMode" onclick="openBarCounterMode()" title="Apri vendita al banco (Bar)"
+            <button id="btnBarMode" onclick="openBarCounterMode()" title="Apri vendita al banco"
                 class="whitespace-nowrap min-h-[46px] sm:min-h-[50px] bg-purple-600 hover:bg-purple-500 border-2 border-purple-400 px-3.5 sm:px-4 py-2.5 rounded-xl text-sm sm:text-[15px] font-extrabold text-white flex items-center gap-2 shadow-md transition active:scale-95 ring-2 ring-purple-300/70">
                 <i class="fa-solid fa-mug-hot text-base sm:text-lg"></i>
-                <span>Bar</span>
+                <span>BANCO</span>
             </button>
 
             <button id="btnTablesTop" onclick="openTablesModal()"
@@ -1045,7 +1235,7 @@
         <div class="px-2 py-1.5 bg-slate-900 text-white rounded-xl flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold flex items-center gap-1.5">
                 <i class="fa-solid fa-utensils text-sky-400"></i>
-                <span>Gestione Turni &amp; Righe</span>
+                <span id="ristoDropHeaderTitle">Gestione Turni &amp; Righe</span>
             </span>
             <span id="ristoDropTableBadge" class="text-[10px] font-mono font-bold bg-slate-700 text-sky-200 px-2 py-0.5 rounded-full truncate">Nessun tavolo</span>
         </div>
@@ -1072,8 +1262,8 @@
             </div>
         </div>
 
-        <!-- 2. AVANZA TURNO -->
-        <button type="button" onclick="advanceActiveTableTurn()"
+        <!-- 2. AVANZA TURNO (Solo con modulo Ristorante attivo) -->
+        <button type="button" id="btnRistoDropAdvanceTurn" onclick="advanceActiveTableTurn()"
             class="w-full min-h-[46px] px-3 py-2 rounded-xl text-left bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-indigo-950 font-extrabold flex items-center justify-between gap-2 transition active:scale-95">
             <span class="flex items-center gap-2.5 min-w-0">
                 <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
@@ -1087,8 +1277,8 @@
             <i class="fa-solid fa-chevron-right text-xs text-indigo-500 shrink-0"></i>
         </button>
 
-        <!-- 3. RISTAMPA TURNO -->
-        <button type="button" onclick="reprintActiveTableTurn()"
+        <!-- 3. RISTAMPA TURNO (Solo con modulo Ristorante attivo) -->
+        <button type="button" id="btnRistoDropReprintTurn" onclick="reprintActiveTableTurn()"
             class="w-full min-h-[46px] px-3 py-2 rounded-xl text-left bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-amber-950 font-extrabold flex items-center justify-between gap-2 transition active:scale-95">
             <span class="flex items-center gap-2.5 min-w-0">
                 <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
@@ -1370,11 +1560,8 @@
                     <div id="activeAsportoMeta" class="text-[10px] text-orange-700 font-medium truncate">Data / Ora</div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                    <button onclick="openBillManagerModal('riepilogo')" title="Gestione Conto Asporto (Satispay, Sconti, Divisione, CF)" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg transition active:scale-95">
-                        <i class="fa-solid fa-file-invoice-dollar mr-0.5"></i>Conto
-                    </button>
-                    <button onclick="saveActiveTakeawayFromCart()" title="Chiudi prenotazione e stampa comanda ESC/POS" class="bg-orange-600 hover:bg-orange-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition active:scale-95">
-                        <i class="fa-solid fa-print mr-1"></i>Chiudi & Comanda
+                    <button type="button" id="btnActiveAsportoHistory" onclick="openActiveAsportoCustomerHistory()" title="Storico prenotazioni del cliente selezionato" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg transition active:scale-95 flex items-center gap-1">
+                        <i class="fa-solid fa-clock-rotate-left"></i><span>Storico Cliente</span>
                     </button>
                     <button onclick="liberateTakeawayOrder(state.activeTakeawayId)" title="Libera e cancella la prenotazione" class="bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition active:scale-95">
                         <i class="fa-solid fa-trash-can mr-1"></i>Libera
@@ -2319,351 +2506,401 @@
         </div>
     </div>
 
-    <!-- SCHERMATA FULL-SCREEN: GESTIONE CONTO COMPLETA -->
-    <div id="billManagerModal" class="pos-fullscreen fixed inset-0 w-screen h-screen bg-slate-100 hidden flex-col z-[55] overflow-hidden">
+    <!-- SCHERMATA FULL-SCREEN: GESTIONE CONTO COMPLETA (FISSA SENZA SCROLL) -->
+    <div id="billManagerModal" class="pos-fullscreen fixed inset-0 w-screen h-screen bg-slate-100 hidden flex-col z-[55] overflow-hidden" style="z-index: 55;">
         <div class="bg-white w-full h-full flex flex-col overflow-hidden">
-            <!-- Header Full-Screen Gestione Conto -->
-            <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-md">
-                <div class="flex items-center gap-3 min-w-0">
-                    <button type="button" onclick="closeBillManagerModal()" class="min-h-[44px] bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-400 text-white font-extrabold px-4 py-2 rounded-xl text-sm flex items-center gap-2 shadow-md transition active:scale-95 shrink-0">
-                        <i class="fa-solid fa-arrow-left text-base"></i>
+            <!-- Header Compatto Full-Screen Gestione Conto -->
+            <div id="bmHeaderBar" class="px-3.5 py-2 bg-slate-900 text-white flex items-center justify-between gap-2.5 shrink-0 shadow-md">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button type="button" onclick="closeBillManagerModal()" class="min-h-[38px] bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-400 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-md transition active:scale-95 shrink-0">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
                         <span>INDIETRO</span>
                     </button>
-                    <div class="bg-emerald-600 text-white p-2.5 rounded-xl shrink-0">
-                        <i class="fa-solid fa-file-invoice-dollar text-lg"></i>
+                    <div class="bg-emerald-600 text-white p-2 rounded-xl shrink-0">
+                        <i class="fa-solid fa-file-invoice-dollar text-base"></i>
                     </div>
                     <div class="min-w-0">
-                        <h3 class="font-extrabold text-base sm:text-lg leading-tight truncate">Gestione Conto</h3>
-                        <p id="bmContextLabel" class="text-xs text-slate-300 truncate">Bar — Vendita al Banco</p>
+                        <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Gestione Conto</h3>
+                        <p id="bmContextLabel" class="text-[11px] text-slate-300 truncate">Bar — Vendita al Banco</p>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2.5 ml-auto">
+                <div class="flex items-center gap-2 ml-auto shrink-0">
                     <button type="button" id="bmHeaderSatispayBtn" data-satispay-bill-btn="1" onclick="billQuickSatispayCheckout()" style="background-color:#E53935;"
-                        class="min-h-[46px] hover:opacity-95 active:scale-95 text-white font-black px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-lg transition">
-                        <i class="fa-solid fa-qrcode text-base"></i>
+                        class="min-h-[38px] hover:opacity-95 active:scale-95 text-white font-black px-3.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow-lg transition">
+                        <i class="fa-solid fa-qrcode text-sm"></i>
                         <span>SATISPAY</span>
                     </button>
-                    <div class="bg-slate-800 border border-slate-700 rounded-xl px-4 py-1.5 text-right">
-                        <div class="text-[10px] font-bold uppercase text-slate-400">Totale Conto</div>
-                        <div id="bmHeaderTotal" class="text-2xl sm:text-3xl font-mono font-black text-emerald-400 leading-tight" style="font-size:1.85rem; line-height:1.1;">€ 0,00</div>
+                    <div class="bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-1 text-right">
+                        <div class="text-[9px] font-bold uppercase text-slate-400 leading-none">Totale Conto</div>
+                        <div id="bmHeaderTotal" class="font-mono font-black text-emerald-400 leading-tight" style="font-size:1.55rem; line-height:1.1;">€ 0,00</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Barra Schede Gestione Conto -->
-            <div id="bmTabsBar" class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-5 gap-2 shrink-0">
-                <button type="button" onclick="switchBillManagerTab('riepilogo')" id="bmTabBtn-riepilogo" class="min-h-[46px] px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+            <!-- Barra Schede Gestione Conto (Singola Riga Fissa) -->
+            <div id="bmTabsBar" class="px-3 py-1.5 bg-slate-100 border-b border-slate-200 grid grid-cols-5 gap-1.5 shrink-0">
+                <button type="button" onclick="switchBillManagerTab('riepilogo')" id="bmTabBtn-riepilogo" class="min-h-[36px] px-2 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
                     <i class="fa-solid fa-receipt"></i><span>Riepilogo</span>
                 </button>
-                <button type="button" onclick="switchBillManagerTab('romana')" id="bmTabBtn-romana" class="min-h-[46px] px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                <button type="button" onclick="switchBillManagerTab('romana')" id="bmTabBtn-romana" class="min-h-[36px] px-2 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
                     <i class="fa-solid fa-users"></i><span>Alla Romana</span>
                 </button>
-                <button type="button" onclick="switchBillManagerTab('separato')" id="bmTabBtn-separato" class="min-h-[46px] px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                <button type="button" onclick="switchBillManagerTab('separato')" id="bmTabBtn-separato" class="min-h-[36px] px-2 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
                     <i class="fa-solid fa-list-check"></i><span>Conto Separato</span>
                 </button>
-                <button type="button" onclick="switchBillManagerTab('misto')" id="bmTabBtn-misto" class="min-h-[46px] px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                <button type="button" onclick="switchBillManagerTab('misto')" id="bmTabBtn-misto" class="min-h-[36px] px-2 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
                     <i class="fa-solid fa-coins"></i><span>Pagamento Misto</span>
                 </button>
-                <button type="button" onclick="switchBillManagerTab('fiscali')" id="bmTabBtn-fiscali" class="min-h-[46px] px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                <button type="button" onclick="switchBillManagerTab('fiscali')" id="bmTabBtn-fiscali" class="min-h-[36px] px-2 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
                     <i class="fa-solid fa-rotate-left"></i><span>Annullo · Reso</span>
                 </button>
             </div>
 
-            <!-- CONTENUTO PRINCIPALE -->
-            <div class="flex-1 overflow-y-auto p-4 bg-slate-50">
+            <!-- CONTENUTO PRINCIPALE FISSO (NESSUNO SCROLL ESTERNO) -->
+            <div id="bmMainBody" class="flex-1 min-h-0 overflow-hidden p-2.5 bg-slate-100">
 
-                <!-- TAB 1: RIEPILOGO, SCONTI, PRECONTO & SPOSTA TAVOLO -->
-                <div id="bmPanel-riepilogo" class="grid grid-cols-1 lg:grid-cols-12 gap-4 max-w-7xl mx-auto">
-                    <!-- Colonna Sinistra: Elenco Articoli Conto -->
-                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-4 flex flex-col gap-3 shadow-sm">
-                        <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                            <h4 class="font-extrabold text-sm sm:text-base text-slate-800">
-                                <i class="fa-solid fa-cart-shopping text-indigo-600 mr-1.5"></i>Articoli sul Conto (<span id="bmItemsCount">0</span>)
+                <!-- TAB 1: RIEPILOGO, STRUMENTI & TASTIERA INCASSO COMPATTA -->
+                <div id="bmPanel-riepilogo" class="h-full min-h-0 overflow-hidden">
+                    <!-- Colonna Sinistra: Elenco Articoli & Totale Netto -->
+                    <div class="bm-left-col bg-white border border-slate-200 rounded-2xl p-3 flex flex-col gap-2 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2 shrink-0">
+                            <h4 class="font-extrabold text-sm text-slate-800 truncate">
+                                <i class="fa-solid fa-cart-shopping text-indigo-600 mr-1.5"></i>Articoli (<span id="bmItemsCount">0</span>)
                             </h4>
-                            <button type="button" onclick="billClearAllConfirm()" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-3 py-1.5 rounded-xl transition">
-                                <i class="fa-solid fa-trash-can mr-1"></i>Svuota Conto
+                            <button type="button" onclick="billClearAllConfirm()" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold px-2.5 py-1 rounded-lg transition shrink-0">
+                                <i class="fa-solid fa-trash-can mr-1"></i>Svuota
                             </button>
                         </div>
 
-                        <div id="bmItemsList" class="space-y-2 max-h-[52vh] overflow-y-auto pr-1">
+                        <div id="bmItemsList" class="space-y-1.5 overflow-y-auto pr-1" style="flex: 1 1 0%; min-height: 0;">
                             <!-- Popolato da JS -->
                         </div>
 
-                        <!-- Riepilogo Importi -->
-                        <div class="mt-auto pt-3 border-t border-slate-200 space-y-1.5 text-sm">
-                            <div class="flex justify-between text-slate-600 font-semibold">
-                                <span>Subtotale Articoli</span>
-                                <span id="bmSubtotalVal" class="font-mono">€ 0,00</span>
+                        <!-- Riepilogo Importi Fissato in Basso -->
+                        <div class="pt-2 border-t border-slate-200 space-y-1.5 shrink-0">
+                            <div class="flex items-center justify-between gap-2 text-xs px-1">
+                                <span class="text-slate-600 font-bold">Subtotale: <span id="bmSubtotalVal" class="font-mono text-slate-900">€ 0,00</span></span>
+                                <span class="text-amber-700 font-bold">Sconti: <span id="bmDiscountsVal" class="font-mono">€ 0,00</span></span>
                             </div>
-                            <div class="flex justify-between text-amber-700 font-semibold">
-                                <span>Sconti Applicati</span>
-                                <span id="bmDiscountsVal" class="font-mono">€ 0,00</span>
-                            </div>
-                            <div class="mt-2 px-4 py-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400 flex items-center justify-between gap-3 shadow-sm">
-                                <span class="text-sm sm:text-base font-black text-slate-900 tracking-wide">TOTALE NETTO DA PAGARE</span>
-                                <span id="bmNetTotalVal" class="font-mono font-black text-emerald-700 tracking-tight whitespace-nowrap" style="font-size:2.2rem; line-height:1;">€ 0,00</span>
+                            <div class="px-3 py-2 rounded-xl bg-emerald-50 border-2 border-emerald-400 flex items-center justify-between gap-2 shadow-sm">
+                                <span class="text-xs sm:text-sm font-black text-slate-900 tracking-wide">TOTALE NETTO</span>
+                                <span id="bmNetTotalVal" class="font-mono font-black text-emerald-700 tracking-tight whitespace-nowrap" style="font-size:1.9rem; line-height:1;">€ 0,00</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Colonna Destra: Sconti, Aggiunta Voce/Coperto, Preconto, Sposta Tavolo & Incasso -->
-                    <div class="lg:col-span-5 space-y-3.5">
-                        <!-- Sconti Rapidi & Libero -->
-                        <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
-                            <div class="flex items-center justify-between">
-                                <h5 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-percent text-amber-500 mr-1.5"></i>Sconti sul Conto</h5>
-                                <button type="button" onclick="billRemoveDiscounts()" class="text-[11px] font-bold text-rose-600 hover:underline">Rimuovi sconti</button>
+                    <!-- Colonna Destra: Strumenti (2 Card Affiancate) + Tastiera Incasso & Documenti (Griglia Compatta) -->
+                    <div class="bm-right-col flex flex-col gap-2.5">
+                        <!-- Riga Superiore: 2 Card Compatte Affiancate -->
+                        <div id="bmToolsPair">
+                            <!-- Card 1: Sconti & Aggiunta Voce Extra -->
+                            <div class="bg-white border border-slate-200 rounded-2xl p-2.5 flex flex-col justify-between gap-2 shadow-sm">
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between">
+                                        <h5 class="font-extrabold text-xs text-slate-800"><i class="fa-solid fa-percent text-amber-500 mr-1"></i>Sconti sul Conto</h5>
+                                        <button type="button" onclick="billRemoveDiscounts()" class="text-[11px] font-extrabold text-rose-600 hover:underline">Rimuovi</button>
+                                    </div>
+                                    <div class="grid grid-cols-4 gap-1.5">
+                                        <button type="button" onclick="billApplyPercentDiscount(5)" class="min-h-[34px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-black rounded-lg text-xs active:scale-95 transition">-5%</button>
+                                        <button type="button" onclick="billApplyPercentDiscount(10)" class="min-h-[34px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-black rounded-lg text-xs active:scale-95 transition">-10%</button>
+                                        <button type="button" onclick="billApplyPercentDiscount(15)" class="min-h-[34px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-black rounded-lg text-xs active:scale-95 transition">-15%</button>
+                                        <button type="button" onclick="billApplyPercentDiscount(20)" class="min-h-[34px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-black rounded-lg text-xs active:scale-95 transition">-20%</button>
+                                    </div>
+                                    <div class="flex gap-1.5">
+                                        <input type="number" id="bmCustomDiscountEur" step="0.50" min="0" placeholder="Sconto € (es. 3.50)" class="flex-1 min-w-0 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono font-bold bg-slate-50 focus:outline-none focus:border-amber-500">
+                                        <button type="button" onclick="billApplyEuroDiscount()" class="bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-3 py-1.5 rounded-lg text-xs shadow active:scale-95 transition shrink-0">Applica €</button>
+                                    </div>
+                                </div>
+
+                                <div id="bmManualEntryCard" class="pt-2 border-t border-slate-200 space-y-1.5">
+                                    <h5 class="font-extrabold text-xs text-slate-800"><i class="fa-solid fa-plus-circle text-indigo-600 mr-1"></i>Voce Extra / Coperto / Reparto</h5>
+                                    <div class="flex gap-1.5">
+                                        <input type="text" id="bmManualDesc" placeholder="Descrizione (es. Coperto)" class="flex-1 min-w-0 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-50 focus:outline-none focus:border-indigo-500">
+                                        <select id="bmManualVat" class="border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-slate-50 shrink-0" style="width: 88px;">
+                                            <option value="2">IVA 10%</option>
+                                            <option value="1">IVA 22%</option>
+                                            <option value="3">IVA 4%</option>
+                                            <option value="4">Esente</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex gap-1.5">
+                                        <input type="number" id="bmManualPrice" step="0.50" min="0" placeholder="Importo € 0,00" class="flex-1 min-w-0 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono font-bold bg-slate-50 focus:outline-none focus:border-indigo-500">
+                                        <button type="button" onclick="billAddManualEntry()" class="min-h-[34px] bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-3.5 py-1.5 rounded-lg text-xs shadow active:scale-95 transition shrink-0 whitespace-nowrap">
+                                            <i class="fa-solid fa-plus mr-1"></i>Aggiungi
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="grid grid-cols-4 gap-2">
-                                <button type="button" onclick="billApplyPercentDiscount(5)" class="min-h-[44px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold rounded-xl text-sm active:scale-95 transition">-5%</button>
-                                <button type="button" onclick="billApplyPercentDiscount(10)" class="min-h-[44px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold rounded-xl text-sm active:scale-95 transition">-10%</button>
-                                <button type="button" onclick="billApplyPercentDiscount(15)" class="min-h-[44px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold rounded-xl text-sm active:scale-95 transition">-15%</button>
-                                <button type="button" onclick="billApplyPercentDiscount(20)" class="min-h-[44px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold rounded-xl text-sm active:scale-95 transition">-20%</button>
-                            </div>
-                            <div class="flex gap-2">
-                                <input type="number" id="bmCustomDiscountEur" step="0.50" min="0" placeholder="Sconto € (es. 3.50)" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono bg-slate-50 focus:outline-none focus:border-amber-500">
-                                <button type="button" onclick="billApplyEuroDiscount()" class="bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-4 py-2 rounded-xl text-xs shadow active:scale-95 transition">Applica €</button>
+
+                            <!-- Card 2: Codice Fiscale, Lotteria & Trasferimento Tavolo -->
+                            <div class="bg-white border border-slate-200 rounded-2xl p-2.5 flex flex-col justify-between gap-2 shadow-sm">
+                                <div class="space-y-1.5">
+                                    <h5 class="font-extrabold text-xs text-slate-800"><i class="fa-solid fa-id-card text-indigo-600 mr-1"></i>Codice Fiscale &amp; Lotteria</h5>
+                                    <div class="flex gap-1.5 items-center">
+                                        <input type="text" id="funcFiscalCode" maxlength="16" placeholder="CF / P.IVA (16 car.)"
+                                            class="flex-1 min-w-0 uppercase text-xs font-mono font-bold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 focus:outline-none focus:border-indigo-500 tracking-wide">
+                                        <button type="button" onclick="saveFiscalCodeFromModal()" title="Applica Codice Fiscale" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-2.5 py-1.5 rounded-lg text-xs transition shrink-0">
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
+                                        <button type="button" onclick="clearFiscalCode()" title="Rimuovi Codice Fiscale" class="px-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-1.5 rounded-lg text-xs transition shrink-0">✕</button>
+                                    </div>
+                                    <div class="flex gap-1.5 items-center">
+                                        <input type="text" id="funcLotteryCode" maxlength="8" placeholder="Lotteria (8 car.)"
+                                            class="flex-1 min-w-0 uppercase text-xs font-mono font-bold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 focus:outline-none focus:border-amber-500 tracking-wider">
+                                        <button type="button" onclick="saveLotteryCodeFromModal()" title="Applica Codice Lotteria" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-2.5 py-1.5 rounded-lg text-xs transition shrink-0">
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
+                                        <button type="button" onclick="clearLotteryCode()" title="Rimuovi Codice Lotteria" class="px-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-1.5 rounded-lg text-xs transition shrink-0">✕</button>
+                                    </div>
+                                </div>
+
+                                <div id="bmTableTransferCard" class="pt-2 border-t border-slate-200 space-y-1.5">
+                                    <div id="bmTableTransferWrap" class="space-y-1.5">
+                                        <h5 class="font-extrabold text-xs text-slate-800"><i class="fa-solid fa-right-left text-sky-600 mr-1"></i>Sposta / Unisci Tavolo</h5>
+                                        <div id="bmTableTransferRow" class="flex gap-1.5">
+                                            <select id="bmTargetTableSelect" class="flex-1 min-w-0 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-slate-50"></select>
+                                            <button type="button" onclick="billMoveToTable()" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold px-3 py-1.5 rounded-lg text-xs active:scale-95 transition whitespace-nowrap shrink-0">
+                                                <i class="fa-solid fa-right-left mr-1"></i>Sposta
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div id="bmNoTableQuickStatus" class="hidden bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 space-y-1">
+                                        <div class="text-[11px] font-extrabold text-slate-700"><i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>Stato Documenti Attivi</div>
+                                        <div id="bmFiscalStatusPills" class="flex flex-wrap gap-1.5 text-[11px] font-bold text-slate-600">
+                                            <span class="bg-white border border-slate-200 rounded-md px-2 py-0.5">CF: Non impostato</span>
+                                            <span class="bg-white border border-slate-200 rounded-md px-2 py-0.5">Lotteria: —</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Aggiunta Voce Libera / Reparto / Coperto (Solo Ristorante) -->
-                        <div id="bmManualEntryCard" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-sm">
-                            <h5 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-plus-circle text-indigo-600 mr-1.5"></i>Aggiungi Voce / Coperto / Reparto</h5>
-                            <div class="grid grid-cols-12 gap-2">
-                                <input type="text" id="bmManualDesc" placeholder="Descrizione (es. Coperto, Extra)" class="col-span-6 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50 focus:outline-none focus:border-indigo-500">
-                                <input type="number" id="bmManualPrice" step="0.50" min="0" placeholder="€ 0,00" class="col-span-3 border border-slate-300 rounded-xl px-2.5 py-2 text-sm font-mono font-bold bg-slate-50 focus:outline-none focus:border-indigo-500">
-                                <select id="bmManualVat" class="col-span-3 border border-slate-300 rounded-xl px-2 py-2 text-xs font-bold bg-slate-50">
-                                    <option value="2">IVA 10%</option>
-                                    <option value="1">IVA 22%</option>
-                                    <option value="3">IVA 4%</option>
-                                    <option value="4">Esente</option>
-                                </select>
+                        <!-- Riga Inferiore: Tastiera Compatta Pagamenti & Documenti (Zero Tasti Lunghi) -->
+                        <div id="bmActionPadCard" class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm flex flex-col gap-2" style="flex: 1 1 0%; min-height: 0; overflow: hidden;">
+                            <div class="flex items-center justify-between shrink-0">
+                                <h5 class="font-extrabold text-xs text-slate-800"><i class="fa-solid fa-cash-register text-emerald-600 mr-1.5"></i>Incasso Rapido &amp; Documenti</h5>
+                                <span class="text-[11px] font-bold text-slate-400">Tutti i tasti visibili</span>
                             </div>
-                            <button type="button" onclick="billAddManualEntry()" class="w-full min-h-[42px] bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-xs shadow active:scale-95 transition">
-                                <i class="fa-solid fa-plus mr-1"></i>Aggiungi al Conto
-                            </button>
-                        </div>
 
-                        <!-- Codice Fiscale & Codice Lotteria Scontrini direttamente in Riepilogo -->
-                        <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-sm">
-                            <h5 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-id-card text-indigo-600 mr-1.5"></i>Codice Fiscale &amp; Lotteria Scontrini</h5>
-                            <div class="flex gap-1.5 items-center">
-                                <input type="text" id="funcFiscalCode" maxlength="16" placeholder="CF / P.IVA (es. RSSMRA80A01H501U)"
-                                    class="flex-1 min-w-0 uppercase text-xs font-mono font-bold border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:border-indigo-500 tracking-wider">
-                                <button type="button" onclick="saveFiscalCodeFromModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-2 rounded-xl text-xs transition shrink-0">
-                                    <i class="fa-solid fa-check mr-1"></i>Applica
+                            <div id="bmActionPadGrid">
+                                <button type="button" onclick="billQuickFullCheckout('CONTANTI')" class="bm-action-tile bm-tile-cash shadow-md active:scale-95 transition">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                    <span class="bm-tile-title">CONTANTI</span>
+                                    <span class="bm-tile-sub">Chiudi Scontrino</span>
                                 </button>
-                                <button type="button" onclick="clearFiscalCode()" title="Rimuovi Codice Fiscale" class="px-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-xl text-xs transition shrink-0">✕</button>
-                            </div>
-                            <div class="flex gap-1.5 items-center">
-                                <input type="text" id="funcLotteryCode" maxlength="8" placeholder="Lotteria 8 car. (es. ABCDEF12)"
-                                    class="flex-1 min-w-0 uppercase text-xs font-mono font-bold border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:border-amber-500 tracking-widest">
-                                <button type="button" onclick="saveLotteryCodeFromModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-3 py-2 rounded-xl text-xs transition shrink-0">
-                                    <i class="fa-solid fa-check mr-1"></i>Applica
+                                <button type="button" onclick="billQuickFullCheckout('ELETTRONICO')" class="bm-action-tile bm-tile-card shadow-md active:scale-95 transition">
+                                    <i class="fa-solid fa-credit-card"></i>
+                                    <span class="bm-tile-title">CARTA / POS</span>
+                                    <span class="bm-tile-sub">Elettronico</span>
                                 </button>
-                                <button type="button" onclick="clearLotteryCode()" title="Rimuovi Codice Lotteria" class="px-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-xl text-xs transition shrink-0">✕</button>
-                            </div>
-                        </div>
-
-                        <!-- Azioni Conto: Stampa Preconto & Sposta su Tavolo -->
-                        <div id="bmTableTransferCard" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-sm">
-                            <h5 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-print text-sky-600 mr-1.5"></i>Preconto &amp; Trasferimento</h5>
-                            <button type="button" onclick="billPrintPreconto()" class="w-full min-h-[46px] bg-sky-600 hover:bg-sky-500 text-white font-extrabold rounded-xl text-sm shadow transition active:scale-95 flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-print"></i><span>Stampa Preconto / Proforma (Non Fiscale)</span>
-                            </button>
-                            <div id="bmTableTransferRow" class="flex gap-2">
-                                <select id="bmTargetTableSelect" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50"></select>
-                                <button type="button" onclick="billMoveToTable()" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs active:scale-95 transition whitespace-nowrap">
-                                    <i class="fa-solid fa-right-left mr-1"></i>Sposta / Unisci
+                                <button type="button" id="bmRiepilogoSatispayBtn" data-satispay-bill-btn="1" onclick="billQuickSatispayCheckout()" class="bm-action-tile bm-tile-satispay shadow-md active:scale-95 transition">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                    <span class="bm-tile-title">SATISPAY</span>
+                                    <span class="bm-tile-sub">QR · Cliente</span>
+                                </button>
+                                <button type="button" onclick="billQuickFullCheckout('TICKET NON RISCOSSO')" class="bm-action-tile bm-tile-ticket shadow-md active:scale-95 transition">
+                                    <i class="fa-solid fa-ticket"></i>
+                                    <span class="bm-tile-title">TICKET</span>
+                                    <span class="bm-tile-sub">Non Riscossi</span>
+                                </button>
+                                <button type="button" onclick="billPrintPreconto()" class="bm-action-tile bm-tile-preconto shadow-md active:scale-95 transition">
+                                    <i class="fa-solid fa-print"></i>
+                                    <span class="bm-tile-title">PRECONTO</span>
+                                    <span class="bm-tile-sub">Non Fiscale</span>
+                                </button>
+                                <button type="button" onclick="openInvoiceFromBillManager()" class="bm-action-tile bm-tile-xml shadow-md active:scale-95 transition">
+                                    <i class="fa-solid fa-file-code"></i>
+                                    <span class="bm-tile-title">FATTURA XML</span>
+                                    <span class="bm-tile-sub">Invia a SDI</span>
+                                </button>
+                                <button type="button" id="bmBtnPaperInvoiceTs" style="display:none;" onclick="openPaperInvoiceFromBillManager()" class="hidden bm-action-tile bm-tile-ts shadow-md active:scale-95 transition">
+                                    <i class="fa-solid fa-file-invoice"></i>
+                                    <span class="bm-tile-title">FATTURA TS</span>
+                                    <span class="bm-tile-sub">Non Elettronica</span>
+                                </button>
+                                <button type="button" onclick="sendQuickRtCommand('a', 'Apertura Cassetto')" class="bm-action-tile bm-tile-drawer shadow-md active:scale-95 transition">
+                                    <i class="fa-solid fa-box-open"></i>
+                                    <span class="bm-tile-title">CASSETTO</span>
+                                    <span class="bm-tile-sub">Apri Cassa</span>
                                 </button>
                             </div>
                         </div>
+                    </div>
+                </div>
 
-                        <!-- Incasso Totale Rapido -->
-                        <div class="space-y-2.5">
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <button type="button" onclick="billQuickFullCheckout('CONTANTI')" class="min-h-[56px] bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-money-bill-wave text-lg"></i><span>CHIUDI CONTANTI</span>
-                                </button>
-                                <button type="button" onclick="billQuickFullCheckout('ELETTRONICO')" class="min-h-[56px] bg-indigo-600 hover:bg-indigo-500 text-white font-black rounded-2xl text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-credit-card text-lg"></i><span>CHIUDI CARTA/POS</span>
-                                </button>
+                <!-- TAB 2: CONTO ALLA ROMANA (FISSO SENZA SCROLL) -->
+                <div id="bmPanel-romana" class="hidden">
+                    <div class="w-full max-w-4xl bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
+                        <div class="text-center space-y-0.5">
+                            <h4 class="font-black text-base sm:text-lg text-slate-900"><i class="fa-solid fa-users text-indigo-600 mr-2"></i>Divisione Conto alla Romana</h4>
+                            <p class="text-xs text-slate-500">Dividi il totale in parti uguali ed emetti uno scontrino per ciascuna quota.</p>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-4">
+                            <button type="button" onclick="billChangeRomanaParts(-1)" class="w-14 h-14 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 font-black text-3xl text-slate-800 active:scale-95 transition">−</button>
+                            <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl px-7 py-2 text-center min-w-[150px]">
+                                <div class="text-[11px] font-extrabold uppercase text-indigo-700">Numero Quote</div>
+                                <div id="bmRomanaPartsVal" class="text-3xl font-mono font-black text-indigo-950">2</div>
                             </div>
-                            <button type="button" id="bmRiepilogoSatispayBtn" data-satispay-bill-btn="1" onclick="billQuickSatispayCheckout()" style="background-color:#E53935;" class="w-full min-h-[56px] hover:opacity-95 text-white font-black rounded-2xl text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-qrcode text-lg"></i><span>CHIUDI SATISPAY (QR + RICONOSCIMENTO CLIENTE)</span>
+                            <button type="button" onclick="billChangeRomanaParts(1)" class="w-14 h-14 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 font-black text-3xl text-slate-800 active:scale-95 transition">+</button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+                                <div class="text-[11px] font-bold uppercase text-slate-500">Residuo Conto</div>
+                                <div id="bmRomanaRemaining" class="text-xl sm:text-2xl font-mono font-black text-slate-900 mt-0.5">€ 0,00</div>
+                            </div>
+                            <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3 text-center">
+                                <div class="text-[11px] font-extrabold uppercase text-emerald-700">Quota Singola</div>
+                                <div id="bmRomanaPerPerson" class="text-2xl sm:text-3xl font-mono font-black text-emerald-700 mt-0.5">€ 0,00</div>
+                            </div>
+                            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+                                <div class="text-[11px] font-bold uppercase text-sky-700">Quote Incassate</div>
+                                <div id="bmRomanaPaidInfo" class="text-xl sm:text-2xl font-mono font-black text-sky-900 mt-0.5">0 / 2</div>
+                            </div>
+                        </div>
+
+                        <div id="bmRomanaPayGrid" class="pt-1 max-w-3xl mx-auto w-full">
+                            <button type="button" onclick="billPayRomanaShare('CONTANTI')" class="bm-action-tile bm-tile-cash shadow-lg active:scale-95 transition">
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                                <span class="bm-tile-title">CONTANTI</span>
+                                <span class="bm-tile-sub">Incassa Quota</span>
                             </button>
-                            <button type="button" onclick="billQuickFullCheckout('TICKET NON RISCOSSO')" class="w-full min-h-[54px] bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-2xl text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-ticket text-lg"></i><span>TICKET NON RISCOSSI</span>
+                            <button type="button" onclick="billPayRomanaShare('ELETTRONICO')" class="bm-action-tile bm-tile-card shadow-lg active:scale-95 transition">
+                                <i class="fa-solid fa-credit-card"></i>
+                                <span class="bm-tile-title">CARTA / POS</span>
+                                <span class="bm-tile-sub">Incassa Quota</span>
                             </button>
-                            <button type="button" onclick="openInvoiceFromBillManager()" class="w-full min-h-[54px] bg-sky-700 hover:bg-sky-600 text-white font-black rounded-2xl text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-file-code text-lg"></i><span>GENERA FATTURA XML E INVIA A SDI</span>
-                            </button>
-                            <button type="button" id="bmBtnPaperInvoiceTs" style="display:none" onclick="openPaperInvoiceFromBillManager()" class="hidden w-full min-h-[54px] bg-teal-700 hover:bg-teal-600 text-white font-black rounded-2xl text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-file-invoice text-lg"></i><span>EMETTI FATTURA (NON ELETTRONICA · TS)</span>
+                            <button type="button" id="bmRomanaSatispayBtn" data-satispay-bill-btn="1" onclick="billPayRomanaShare('SATISPAY')" class="bm-action-tile bm-tile-satispay shadow-lg active:scale-95 transition">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <span class="bm-tile-title">SATISPAY</span>
+                                <span class="bm-tile-sub">Incassa Quota</span>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- TAB 2: CONTO ALLA ROMANA -->
-                <div id="bmPanel-romana" class="hidden max-w-3xl mx-auto bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
-                    <div class="text-center space-y-1">
-                        <h4 class="font-black text-lg text-slate-900"><i class="fa-solid fa-users text-indigo-600 mr-2"></i>Divisione Conto alla Romana</h4>
-                        <p class="text-xs text-slate-500">Dividi il totale in parti uguali ed emetti uno scontrino per ciascuna quota.</p>
-                    </div>
-
-                    <div class="flex items-center justify-center gap-4">
-                        <button type="button" onclick="billChangeRomanaParts(-1)" class="w-16 h-16 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 font-black text-3xl text-slate-800 active:scale-95 transition">−</button>
-                        <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl px-8 py-3 text-center min-w-[160px]">
-                            <div class="text-[11px] font-extrabold uppercase text-indigo-700">Numero Quote</div>
-                            <div id="bmRomanaPartsVal" class="text-4xl font-mono font-black text-indigo-950">2</div>
-                        </div>
-                        <button type="button" onclick="billChangeRomanaParts(1)" class="w-16 h-16 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 font-black text-3xl text-slate-800 active:scale-95 transition">+</button>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
-                            <div class="text-[11px] font-bold uppercase text-slate-500">Residuo Conto</div>
-                            <div id="bmRomanaRemaining" class="text-2xl font-mono font-black text-slate-900 mt-1">€ 0,00</div>
-                        </div>
-                        <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 text-center">
-                            <div class="text-[11px] font-extrabold uppercase text-emerald-700">Quota Singola</div>
-                            <div id="bmRomanaPerPerson" class="text-3xl font-mono font-black text-emerald-700 mt-1">€ 0,00</div>
-                        </div>
-                        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-center">
-                            <div class="text-[11px] font-bold uppercase text-sky-700">Quote Incassate</div>
-                            <div id="bmRomanaPaidInfo" class="text-2xl font-mono font-black text-sky-900 mt-1">0 / 2</div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                        <button type="button" onclick="billPayRomanaShare('CONTANTI')" class="min-h-[60px] bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center justify-center gap-2 px-3">
-                            <i class="fa-solid fa-money-bill-wave text-lg"></i>
-                            <span>Quota CONTANTI</span>
-                        </button>
-                        <button type="button" onclick="billPayRomanaShare('ELETTRONICO')" class="min-h-[60px] bg-indigo-600 hover:bg-indigo-500 text-white font-black rounded-2xl text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center justify-center gap-2 px-3">
-                            <i class="fa-solid fa-credit-card text-lg"></i>
-                            <span>Quota CARTA / POS</span>
-                        </button>
-                        <button type="button" id="bmRomanaSatispayBtn" data-satispay-bill-btn="1" onclick="billPayRomanaShare('SATISPAY')" style="background-color:#E53935;" class="min-h-[60px] hover:opacity-95 text-white font-black rounded-2xl text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center justify-center gap-2 px-3">
-                            <i class="fa-solid fa-qrcode text-lg"></i>
-                            <span>Quota SATISPAY</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- TAB 3: CONTO SEPARATO PER ARTICOLI -->
-                <div id="bmPanel-separato" class="hidden max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                            <h4 class="font-extrabold text-sm sm:text-base text-slate-800"><i class="fa-solid fa-list-check text-purple-600 mr-1.5"></i>Seleziona gli Articoli da Incassare Ora</h4>
-                            <div class="flex gap-1.5">
-                                <button type="button" onclick="billSelectAllSplitItems()" class="text-xs bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold px-2.5 py-1 rounded-lg">Seleziona Tutti</button>
+                <!-- TAB 3: CONTO SEPARATO PER ARTICOLI (FISSO SENZA SCROLL) -->
+                <div id="bmPanel-separato" class="hidden">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-col gap-2 shadow-sm min-h-0 h-full overflow-hidden">
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2 shrink-0">
+                            <h4 class="font-extrabold text-sm text-slate-800 truncate"><i class="fa-solid fa-list-check text-purple-600 mr-1.5"></i>Seleziona gli Articoli da Incassare</h4>
+                            <div class="flex gap-1.5 shrink-0">
+                                <button type="button" onclick="billSelectAllSplitItems()" class="text-xs bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold px-2.5 py-1 rounded-lg">Tutti</button>
                                 <button type="button" onclick="billClearSplitItems()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2.5 py-1 rounded-lg">Azzera</button>
                             </div>
                         </div>
-                        <div id="bmSplitItemsList" class="space-y-2 max-h-[56vh] overflow-y-auto pr-1"></div>
+                        <div id="bmSplitItemsList" class="space-y-1.5 overflow-y-auto pr-1" style="flex: 1 1 0%; min-height: 0;"></div>
                     </div>
 
-                    <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-4 space-y-4 shadow-sm h-fit">
-                        <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-4 text-center">
-                            <div class="text-xs font-extrabold uppercase text-purple-700">Totale Selezionato da Incassare</div>
-                            <div id="bmSplitSelectedTotal" class="text-3xl font-mono font-black text-purple-950 mt-1">€ 0,00</div>
-                            <div id="bmSplitSelectedQty" class="text-xs font-bold text-purple-700 mt-0.5">0 articoli selezionati</div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-center gap-4 shadow-sm min-h-0 h-full overflow-hidden">
+                        <div class="space-y-3">
+                            <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-5 text-center">
+                                <div class="text-xs font-extrabold uppercase text-purple-700">Totale Selezionato da Incassare</div>
+                                <div id="bmSplitSelectedTotal" class="text-4xl font-mono font-black text-purple-950 mt-1">€ 0,00</div>
+                                <div id="bmSplitSelectedQty" class="text-xs font-bold text-purple-700 mt-1">0 articoli selezionati</div>
+                            </div>
+                            <div class="flex justify-between items-center text-sm bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 font-bold text-slate-700">
+                                <span>Residuo sul conto:</span>
+                                <span id="bmSplitRemainingTotal" class="font-mono text-lg text-slate-900">€ 0,00</span>
+                            </div>
                         </div>
-                        <div class="flex justify-between items-center text-sm bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 font-bold text-slate-700">
-                            <span>Residuo che resta sul conto:</span>
-                            <span id="bmSplitRemainingTotal" class="font-mono text-base text-slate-900">€ 0,00</span>
-                        </div>
-                        <div class="space-y-2.5">
-                            <button type="button" onclick="billPaySelectedItems('CONTANTI')" class="w-full min-h-[54px] bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-money-bill-wave text-lg"></i><span>INCASSA SELEZIONATI CONTANTI</span>
+                        <div id="bmSplitPayGrid">
+                            <button type="button" onclick="billPaySelectedItems('CONTANTI')" class="bm-action-tile bm-tile-cash shadow-lg active:scale-95 transition">
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                                <span class="bm-tile-title">CONTANTI</span>
+                                <span class="bm-tile-sub">Selezionati</span>
                             </button>
-                            <button type="button" onclick="billPaySelectedItems('ELETTRONICO')" class="w-full min-h-[54px] bg-indigo-600 hover:bg-indigo-500 text-white font-black rounded-2xl text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-credit-card text-lg"></i><span>INCASSA SELEZIONATI CARTA / POS</span>
+                            <button type="button" onclick="billPaySelectedItems('ELETTRONICO')" class="bm-action-tile bm-tile-card shadow-lg active:scale-95 transition">
+                                <i class="fa-solid fa-credit-card"></i>
+                                <span class="bm-tile-title">CARTA / POS</span>
+                                <span class="bm-tile-sub">Selezionati</span>
                             </button>
-                            <button type="button" id="bmSplitSatispayBtn" data-satispay-bill-btn="1" onclick="billPaySelectedItems('SATISPAY')" style="background-color:#E53935;" class="w-full min-h-[54px] hover:opacity-95 text-white font-black rounded-2xl text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-qrcode text-lg"></i><span>INCASSA SELEZIONATI SATISPAY</span>
+                            <button type="button" id="bmSplitSatispayBtn" data-satispay-bill-btn="1" onclick="billPaySelectedItems('SATISPAY')" class="bm-action-tile bm-tile-satispay shadow-lg active:scale-95 transition">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <span class="bm-tile-title">SATISPAY</span>
+                                <span class="bm-tile-sub">Selezionati</span>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- TAB 4: PAGAMENTO MISTO & CALCOLO RESTO -->
-                <div id="bmPanel-misto" class="hidden max-w-3xl mx-auto bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                        <div>
-                            <h4 class="font-black text-base sm:text-lg text-slate-900"><i class="fa-solid fa-coins text-emerald-600 mr-2"></i>Pagamento Misto &amp; Calcolo Resto</h4>
-                            <p class="text-xs text-slate-500">Combina Contanti, Carta/POS, Satispay e Ticket/Buoni Pasto sullo stesso conto.</p>
-                        </div>
-                        <div class="bg-slate-900 text-emerald-400 font-mono font-black text-xl px-4 py-2 rounded-xl" id="bmMixedTotalBadge">€ 0,00</div>
-                    </div>
-
-                    <!-- Banconote rapide per Contanti -->
-                    <div class="space-y-1.5">
-                        <div class="text-xs font-bold text-slate-600">Contanti ricevuti (tagli rapidi):</div>
-                        <div class="grid grid-cols-5 gap-2">
-                            <button type="button" onclick="billSetMixedQuickCash(5)" class="min-h-[42px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold rounded-xl text-sm">€ 5</button>
-                            <button type="button" onclick="billSetMixedQuickCash(10)" class="min-h-[42px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold rounded-xl text-sm">€ 10</button>
-                            <button type="button" onclick="billSetMixedQuickCash(20)" class="min-h-[42px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold rounded-xl text-sm">€ 20</button>
-                            <button type="button" onclick="billSetMixedQuickCash(50)" class="min-h-[42px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold rounded-xl text-sm">€ 50</button>
-                            <button type="button" onclick="billSetMixedQuickCash(100)" class="min-h-[42px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold rounded-xl text-sm">€ 100</button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3 space-y-1.5">
-                            <div class="flex items-center justify-between">
-                                <label class="text-xs font-extrabold text-emerald-900" for="bmMixCash">Contanti (€)</label>
-                                <button type="button" onclick="billFillMixedRemaining('cash')" class="text-[10px] font-bold text-emerald-700 underline">Saldo</button>
+                <!-- TAB 4: PAGAMENTO MISTO & CALCOLO RESTO (FISSO SENZA SCROLL) -->
+                <div id="bmPanel-misto" class="hidden">
+                    <div class="w-full max-w-5xl bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                            <div>
+                                <h4 class="font-black text-base text-slate-900"><i class="fa-solid fa-coins text-emerald-600 mr-2"></i>Pagamento Misto &amp; Calcolo Resto</h4>
+                                <p class="text-xs text-slate-500">Combina Contanti, Carta/POS, Satispay e Ticket sullo stesso conto.</p>
                             </div>
-                            <input type="number" id="bmMixCash" step="0.50" min="0" value="0" oninput="billUpdateMixedCalc()" class="w-full font-mono font-black text-xl border border-emerald-300 rounded-xl px-3 py-2 bg-white focus:outline-none">
+                            <div class="bg-slate-900 text-emerald-400 font-mono font-black text-xl px-4 py-1.5 rounded-xl shrink-0" id="bmMixedTotalBadge">€ 0,00</div>
                         </div>
-                        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3 space-y-1.5">
-                            <div class="flex items-center justify-between">
-                                <label class="text-xs font-extrabold text-indigo-900" for="bmMixCard">Carta / POS (€)</label>
-                                <button type="button" onclick="billFillMixedRemaining('card')" class="text-[10px] font-bold text-indigo-700 underline">Saldo</button>
+
+                        <!-- Banconote rapide per Contanti -->
+                        <div class="space-y-1">
+                            <div class="text-xs font-bold text-slate-600">Contanti ricevuti (tagli rapidi):</div>
+                            <div class="grid grid-cols-5 gap-2">
+                                <button type="button" onclick="billSetMixedQuickCash(5)" class="min-h-[38px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold rounded-xl text-sm">€ 5</button>
+                                <button type="button" onclick="billSetMixedQuickCash(10)" class="min-h-[38px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold rounded-xl text-sm">€ 10</button>
+                                <button type="button" onclick="billSetMixedQuickCash(20)" class="min-h-[38px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold rounded-xl text-sm">€ 20</button>
+                                <button type="button" onclick="billSetMixedQuickCash(50)" class="min-h-[38px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold rounded-xl text-sm">€ 50</button>
+                                <button type="button" onclick="billSetMixedQuickCash(100)" class="min-h-[38px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold rounded-xl text-sm">€ 100</button>
                             </div>
-                            <input type="number" id="bmMixCard" step="0.50" min="0" value="0" oninput="billUpdateMixedCalc()" class="w-full font-mono font-black text-xl border border-indigo-300 rounded-xl px-3 py-2 bg-white focus:outline-none">
                         </div>
-                        <div id="bmMixSatispayBox" data-satispay-bill-btn="1" class="bg-rose-50/70 border border-rose-200 rounded-2xl p-3 space-y-1.5">
-                            <div class="flex items-center justify-between">
-                                <label class="text-xs font-extrabold text-rose-900 flex items-center gap-1" for="bmMixSatispay"><i class="fa-solid fa-qrcode text-rose-600"></i>Satispay (€)</label>
-                                <button type="button" onclick="billFillMixedRemaining('satispay')" class="text-[10px] font-bold text-rose-700 underline">Saldo</button>
+
+                        <div class="grid grid-cols-4 gap-2.5">
+                            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 space-y-1">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-xs font-extrabold text-emerald-900" for="bmMixCash">Contanti (€)</label>
+                                    <button type="button" onclick="billFillMixedRemaining('cash')" class="text-[11px] font-extrabold text-emerald-700 underline">Saldo</button>
+                                </div>
+                                <input type="number" id="bmMixCash" step="0.50" min="0" value="0" oninput="billUpdateMixedCalc()" class="w-full font-mono font-black text-lg border border-emerald-300 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none">
                             </div>
-                            <input type="number" id="bmMixSatispay" step="0.50" min="0" value="0" oninput="billUpdateMixedCalc()" class="w-full font-mono font-black text-xl border border-rose-300 rounded-xl px-3 py-2 bg-white focus:outline-none">
+                            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-2.5 space-y-1">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-xs font-extrabold text-indigo-900" for="bmMixCard">Carta / POS (€)</label>
+                                    <button type="button" onclick="billFillMixedRemaining('card')" class="text-[11px] font-extrabold text-indigo-700 underline">Saldo</button>
+                                </div>
+                                <input type="number" id="bmMixCard" step="0.50" min="0" value="0" oninput="billUpdateMixedCalc()" class="w-full font-mono font-black text-lg border border-indigo-300 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none">
+                            </div>
+                            <div id="bmMixSatispayBox" data-satispay-bill-btn="1" class="bg-rose-50/70 border border-rose-200 rounded-xl p-2.5 space-y-1">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-xs font-extrabold text-rose-900 flex items-center gap-1" for="bmMixSatispay"><i class="fa-solid fa-qrcode text-rose-600"></i>Satispay (€)</label>
+                                    <button type="button" onclick="billFillMixedRemaining('satispay')" class="text-[11px] font-extrabold text-rose-700 underline">Saldo</button>
+                                </div>
+                                <input type="number" id="bmMixSatispay" step="0.50" min="0" value="0" oninput="billUpdateMixedCalc()" class="w-full font-mono font-black text-lg border border-rose-300 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none">
+                            </div>
+                            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 space-y-1">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-xs font-extrabold text-amber-900" for="bmMixTicket">Ticket / Buoni (€)</label>
+                                    <button type="button" onclick="billFillMixedRemaining('ticket')" class="text-[11px] font-extrabold text-amber-700 underline">Saldo</button>
+                                </div>
+                                <input type="number" id="bmMixTicket" step="0.50" min="0" value="0" oninput="billUpdateMixedCalc()" class="w-full font-mono font-black text-lg border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none">
+                            </div>
                         </div>
-                        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3 space-y-1.5">
-                            <div class="flex items-center justify-between">
-                                <label class="text-xs font-extrabold text-amber-900" for="bmMixTicket">Ticket / Buoni (€)</label>
-                                <button type="button" onclick="billFillMixedRemaining('ticket')" class="text-[10px] font-bold text-amber-700 underline">Saldo</button>
+
+                        <div id="bmMixedBottomGrid">
+                            <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3 text-center flex flex-col justify-center">
+                                <div class="text-[11px] font-bold uppercase text-slate-500">Mancano da Coprire</div>
+                                <div id="bmMixStillDue" class="text-2xl font-mono font-black text-rose-600 mt-0.5">€ 0,00</div>
                             </div>
-                            <input type="number" id="bmMixTicket" step="0.50" min="0" value="0" oninput="billUpdateMixedCalc()" class="w-full font-mono font-black text-xl border border-amber-300 rounded-xl px-3 py-2 bg-white focus:outline-none">
+                            <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3 text-center flex flex-col justify-center">
+                                <div class="text-[11px] font-extrabold uppercase text-emerald-700">Resto al Cliente</div>
+                                <div id="bmMixChange" class="text-2xl font-mono font-black text-emerald-700 mt-0.5">€ 0,00</div>
+                            </div>
+                            <button type="button" onclick="billExecuteMixedCheckout()" class="bg-slate-900 hover:bg-slate-800 text-white font-black rounded-2xl px-4 py-3 text-sm shadow-xl active:scale-95 transition flex flex-col items-center justify-center gap-1">
+                                <i class="fa-solid fa-receipt text-emerald-400 text-xl"></i>
+                                <span>EMETTI SCONTRINO MISTO</span>
+                            </button>
                         </div>
                     </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3.5 text-center">
-                            <div class="text-[11px] font-bold uppercase text-slate-500">Mancano da Coprire</div>
-                            <div id="bmMixStillDue" class="text-2xl font-mono font-black text-rose-600 mt-0.5">€ 0,00</div>
-                        </div>
-                        <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5 text-center">
-                            <div class="text-[11px] font-extrabold uppercase text-emerald-700">Resto da Dare al Cliente</div>
-                            <div id="bmMixChange" class="text-2xl font-mono font-black text-emerald-700 mt-0.5">€ 0,00</div>
-                        </div>
-                    </div>
-
-                    <button type="button" onclick="billExecuteMixedCheckout()" class="w-full min-h-[60px] bg-slate-900 hover:bg-slate-800 text-white font-black rounded-2xl text-base shadow-xl active:scale-95 transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-receipt text-emerald-400 text-xl"></i>
-                        <span>EMETTI SCONTRINO PAGAMENTO MISTO</span>
-                    </button>
                 </div>
 
-                <!-- TAB 5: SOLO ANNULLO SCONTRINO & RESO MERCE -->
-                <div id="bmPanel-fiscali" class="hidden max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- TAB 5: ANNULLO SCONTRINO & RESO MERCE (FISSO SENZA SCROLL) -->
+                <div id="bmPanel-fiscali" class="hidden">
                     <!-- 1. ANNULLO SCONTRINO -->
-                    <div class="bg-white border border-rose-200 rounded-2xl p-4 space-y-3 shadow-sm">
+                    <div class="bg-white border border-rose-200 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
                         <div>
                             <h4 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-ban text-rose-600 mr-1.5"></i>Annullo Scontrino (52F / 25F)</h4>
                             <p class="text-[11px] text-slate-500 mt-0.5">Annulla un documento già emesso oppure interrompi lo scontrino aperto.</p>
@@ -2686,22 +2923,21 @@
                                 <input type="date" id="annulloDate" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-mono bg-slate-50">
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <button type="button" onclick="checkRtDoc50F('annullo')" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
-                                <i class="fa-solid fa-magnifying-glass mr-1"></i>1. Verifica (50F)
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="checkRtDoc50F('annullo')" class="min-h-[42px] bg-slate-800 hover:bg-slate-700 text-white font-extrabold py-2 px-2.5 rounded-xl text-xs transition active:scale-95">
+                                <i class="fa-solid fa-magnifying-glass mr-1"></i>Verifica (50F)
                             </button>
-                            <button type="button" onclick="executeRtCancel52F()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
-                                <i class="fa-solid fa-trash-can mr-1"></i>2. Annullo Totale (52F)
+                            <button type="button" onclick="executeRtCancel52F()" class="min-h-[42px] bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-2 px-2.5 rounded-xl text-xs transition active:scale-95">
+                                <i class="fa-solid fa-trash-can mr-1"></i>Annullo (52F)
                             </button>
-                        </div>
-                        <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-bold text-rose-900">Annullo Scontrino Aperto (Total Void)</span>
-                            <button type="button" onclick="sendQuickRtCommand('25F', 'Total Void (Annullo Aperto)')" class="shrink-0 bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition">Invia 25F</button>
+                            <button type="button" onclick="sendQuickRtCommand('25F', 'Total Void (Annullo Aperto)')" class="min-h-[42px] bg-rose-100 hover:bg-rose-200 border border-rose-300 text-rose-900 font-extrabold py-2 px-2.5 rounded-xl text-xs transition active:scale-95">
+                                <i class="fa-solid fa-ban mr-1"></i>Aperto (25F)
+                            </button>
                         </div>
                     </div>
 
-                    <!-- 4. RESO MERCE -->
-                    <div class="bg-white border border-amber-200 rounded-2xl p-4 space-y-3 shadow-sm">
+                    <!-- 2. RESO MERCE -->
+                    <div class="bg-white border border-amber-200 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
                         <div>
                             <h4 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-rotate-left text-amber-600 mr-1.5"></i>Reso Merce (Comando 51F)</h4>
                             <p class="text-[11px] text-slate-500 mt-0.5">Inserisci nel carrello gli articoli restituiti, indica gli estremi e invia il reso.</p>
@@ -2727,11 +2963,11 @@
                         <div id="resoCartSummary" class="text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-2 font-semibold">
                             Articoli pronti nel carrello per il reso: 0
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <button type="button" onclick="checkRtDoc50F('reso')" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="checkRtDoc50F('reso')" class="min-h-[42px] bg-slate-800 hover:bg-slate-700 text-white font-extrabold py-2 px-3 rounded-xl text-xs transition active:scale-95">
                                 <i class="fa-solid fa-magnifying-glass mr-1"></i>1. Verifica IVA (50F)
                             </button>
-                            <button type="button" onclick="executeRtReturn51F()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
+                            <button type="button" onclick="executeRtReturn51F()" class="min-h-[42px] bg-amber-600 hover:bg-amber-500 text-white font-extrabold py-2 px-3 rounded-xl text-xs transition active:scale-95">
                                 <i class="fa-solid fa-arrow-rotate-left mr-1"></i>2. Esegui Reso (51F)
                             </button>
                         </div>
@@ -5713,6 +5949,192 @@
                                             <i class="fa-solid fa-sliders mr-1"></i>Parametri Asporto &amp; Stampanti
                                         </button>
                                     </div>
+
+                                    <!-- Canali Esterni Asporto: Deliveroo & App Online (attivabili e configurabili qui) -->
+                                    <div class="pt-2 border-t border-amber-200/80 space-y-2">
+                                        <div class="text-[11px] font-black uppercase tracking-wide text-amber-900 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-plug text-amber-600"></i>
+                                            <span>Canali Esterni Asporto (mostrati in Asporto solo se attivi)</span>
+                                        </div>
+
+                                        <!-- 1. DELIVEROO (Attivazione & Configurazione a scomparsa) -->
+                                        <div class="bg-white border border-teal-300 rounded-xl overflow-hidden shadow-sm">
+                                            <div class="p-2.5 bg-teal-50/70 flex flex-wrap items-center justify-between gap-2">
+                                                <div class="flex items-center gap-2 min-w-0">
+                                                    <span class="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0">
+                                                        <i class="fa-solid fa-motorcycle text-xs"></i>
+                                                    </span>
+                                                    <div class="min-w-0">
+                                                        <div class="font-extrabold text-xs text-slate-900 truncate">Deliveroo Partner</div>
+                                                        <div class="text-[10px] text-slate-600 truncate">Ricezione ordini Deliveroo evidenziati in giallo</div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center gap-2 shrink-0">
+                                                    <label class="inline-flex items-center gap-1.5 bg-white border border-teal-300 px-2.5 py-1 rounded-lg cursor-pointer">
+                                                        <input type="checkbox" id="delivEnabled" onchange="saveDeliverooConfig(true)" class="w-4 h-4 accent-teal-600 rounded">
+                                                        <span id="pgDelivStatusLabel" class="font-extrabold text-teal-900 text-[11px]">Disattivo</span>
+                                                    </label>
+                                                    <button type="button" onclick="toggleParamAsportoSubCard('pgDelivConfigBody', 'pgDelivChevron')"
+                                                        class="bg-teal-600 hover:bg-teal-500 text-white font-extrabold px-2.5 py-1 rounded-lg text-[11px] flex items-center gap-1 transition active:scale-95">
+                                                        <i class="fa-solid fa-sliders"></i><span>Configura</span>
+                                                        <i id="pgDelivChevron" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div id="pgDelivConfigBody" class="hidden p-3 border-t border-teal-200 space-y-2.5 text-xs bg-white">
+                                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                    <div class="sm:col-span-2">
+                                                        <label class="block font-bold text-slate-700 mb-1" for="delivEnv">Ambiente API Deliveroo</label>
+                                                        <select id="delivEnv" onchange="onDeliverooEnvChange()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold bg-white">
+                                                            <option value="sandbox">Deliveroo Sandbox (Test / Sviluppo)</option>
+                                                            <option value="production">Deliveroo Produzione (Live)</option>
+                                                            <option value="custom">Middleware / Bridge Custom (Deliverect, n8n, Webhook)</option>
+                                                        </select>
+                                                    </div>
+                                                    <div id="delivCustomUrlWrap" class="hidden sm:col-span-2">
+                                                        <label class="block font-bold text-slate-700 mb-1" for="delivCustomBaseUrl">Base URL API Custom</label>
+                                                        <input type="url" id="delivCustomBaseUrl" placeholder="https://mio-bridge.esempio.it/deliveroo" class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+                                                    </div>
+                                                    <div>
+                                                        <label class="block font-bold text-slate-700 mb-1" for="delivBrandId">Brand ID</label>
+                                                        <input type="text" id="delivBrandId" placeholder="es. 9a1b2c3d-..." class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+                                                    </div>
+                                                    <div>
+                                                        <label class="block font-bold text-slate-700 mb-1" for="delivSiteId">Site / Restaurant ID</label>
+                                                        <input type="text" id="delivSiteId" placeholder="es. 123456" class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+                                                    </div>
+                                                    <div>
+                                                        <label class="block font-bold text-slate-700 mb-1" for="delivClientId">OAuth2 Client ID</label>
+                                                        <input type="text" id="delivClientId" placeholder="Client ID Deliveroo" class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+                                                    </div>
+                                                    <div>
+                                                        <label class="block font-bold text-slate-700 mb-1" for="delivClientSecret">OAuth2 Client Secret</label>
+                                                        <input type="password" id="delivClientSecret" placeholder="••••••••••••" class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+                                                    </div>
+                                                    <div class="sm:col-span-2">
+                                                        <label class="block font-bold text-slate-700 mb-1" for="delivWebhookSecret">Webhook Secret / API Key (opzionale)</label>
+                                                        <input type="text" id="delivWebhookSecret" placeholder="Chiave segreta per validare i webhook in entrata" class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+                                                    </div>
+                                                </div>
+                                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 space-y-1">
+                                                    <div class="flex items-center justify-between gap-2">
+                                                        <span class="font-extrabold text-slate-700 text-[11px]"><i class="fa-solid fa-link text-teal-600 mr-1"></i>Endpoint Webhook Ordini Scontrì (POST)</span>
+                                                        <button type="button" onclick="copyDeliverooWebhookUrl()" class="text-[10px] font-extrabold bg-teal-600 hover:bg-teal-500 text-white px-2 py-0.5 rounded-lg transition">
+                                                            <i class="fa-solid fa-copy mr-1"></i>Copia URL
+                                                        </button>
+                                                    </div>
+                                                    <input type="text" id="delivWebhookUrlInput" readonly class="w-full font-mono text-[11px] bg-white border border-slate-300 rounded-lg px-2 py-1 text-slate-800">
+                                                </div>
+                                                <div class="space-y-1.5 pt-1 border-t border-slate-200">
+                                                    <div class="font-extrabold text-slate-800 text-[11px] uppercase tracking-wide">Automazioni Cassa &amp; Cucina</div>
+                                                    <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer">
+                                                        <span class="font-bold text-slate-800">Accetta automaticamente nuovi ordini Deliveroo</span>
+                                                        <input type="checkbox" id="delivAutoAccept" class="w-4 h-4 accent-teal-600 rounded">
+                                                    </label>
+                                                    <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer">
+                                                        <span class="font-bold text-slate-800">Stampa comanda ESC/POS automatica ad accettazione</span>
+                                                        <input type="checkbox" id="delivAutoPrint" checked class="w-4 h-4 accent-teal-600 rounded">
+                                                    </label>
+                                                    <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer">
+                                                        <span class="font-bold text-slate-800">Avviso sonoro su arrivo nuovo ordine</span>
+                                                        <input type="checkbox" id="delivSoundAlert" checked class="w-4 h-4 accent-teal-600 rounded">
+                                                    </label>
+                                                    <div class="grid grid-cols-3 gap-2 pt-1">
+                                                        <div>
+                                                            <label class="block font-bold text-slate-600 mb-0.5 text-[10px]" for="delivPrepMin">Prep. (min)</label>
+                                                            <input type="number" id="delivPrepMin" min="5" max="120" value="20" class="w-full font-mono font-bold border border-slate-300 rounded-lg px-2 py-1 bg-white">
+                                                        </div>
+                                                        <div>
+                                                            <label class="block font-bold text-slate-600 mb-0.5 text-[10px]" for="delivCommissionPct">Comm. (%)</label>
+                                                            <input type="number" id="delivCommissionPct" min="0" max="60" step="0.5" value="25" class="w-full font-mono font-bold border border-slate-300 rounded-lg px-2 py-1 bg-white">
+                                                        </div>
+                                                        <div>
+                                                            <label class="block font-bold text-slate-600 mb-0.5 text-[10px]" for="delivPaymentLabel">Pagamento</label>
+                                                            <input type="text" id="delivPaymentLabel" value="DELIVEROO ONLINE" class="w-full font-bold text-[10px] border border-slate-300 rounded-lg px-2 py-1 bg-white uppercase">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="grid grid-cols-2 gap-2 pt-1">
+                                                    <button type="button" onclick="saveDeliverooConfig(false)" class="min-h-[38px] bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-extrabold rounded-xl px-3 py-1.5 shadow transition">
+                                                        <i class="fa-solid fa-floppy-disk mr-1"></i>Salva Config
+                                                    </button>
+                                                    <button type="button" id="btnDelivTestConn" onclick="testDeliverooApiConnection()" class="min-h-[38px] bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-extrabold rounded-xl px-3 py-1.5 shadow transition">
+                                                        <i class="fa-solid fa-satellite-dish mr-1"></i>Test API
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 2. APP ONLINE SMARTPHONE (Attivazione & Configurazione a scomparsa) -->
+                                        <div class="bg-white border border-orange-300 rounded-xl overflow-hidden shadow-sm">
+                                            <div class="p-2.5 bg-orange-50/70 flex flex-wrap items-center justify-between gap-2">
+                                                <div class="flex items-center gap-2 min-w-0">
+                                                    <span class="w-7 h-7 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0">
+                                                        <i class="fa-solid fa-mobile-screen-button text-xs"></i>
+                                                    </span>
+                                                    <div class="min-w-0">
+                                                        <div class="font-extrabold text-xs text-slate-900 truncate">App Online (Scontrì Ordina)</div>
+                                                        <div class="text-[10px] text-slate-600 truncate">Ordinazione online clienti da smartphone &amp; QR Code</div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center gap-2 shrink-0">
+                                                    <label class="inline-flex items-center gap-1.5 bg-white border border-orange-300 px-2.5 py-1 rounded-lg cursor-pointer">
+                                                        <input type="checkbox" id="cfgOnlineAppEnabled" onchange="saveOnlineAppConfig(true)" class="w-4 h-4 accent-orange-600 rounded">
+                                                        <span id="pgOnlineAppStatusLabel" class="font-extrabold text-orange-900 text-[11px]">Disattivo</span>
+                                                    </label>
+                                                    <button type="button" onclick="toggleParamAsportoSubCard('pgOnlineAppConfigBody', 'pgOnlineAppChevron')"
+                                                        class="bg-orange-600 hover:bg-orange-500 text-white font-extrabold px-2.5 py-1 rounded-lg text-[11px] flex items-center gap-1 transition active:scale-95">
+                                                        <i class="fa-solid fa-sliders"></i><span>Configura</span>
+                                                        <i id="pgOnlineAppChevron" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div id="pgOnlineAppConfigBody" class="hidden p-3 border-t border-orange-200 space-y-2.5 text-xs bg-white">
+                                                <div class="flex flex-col sm:flex-row items-center gap-3 bg-orange-50/70 border border-orange-200 rounded-xl p-2.5">
+                                                    <div class="bg-white p-1.5 rounded-xl border border-orange-300 shrink-0 shadow-sm">
+                                                        <img id="onlineAppQrImg" alt="QR Scontrì Ordina" class="w-24 h-24 object-contain">
+                                                    </div>
+                                                    <div class="space-y-1.5 min-w-0 text-center sm:text-left">
+                                                        <div class="font-black text-slate-900 text-xs">QR Code &amp; Link App Clienti Smartphone</div>
+                                                        <p class="text-[11px] text-slate-600 leading-snug">Esponi il QR sul bancone o cartoni pizza: il cliente apre il menù oppure scarica <strong>Scontrì Ordina</strong>.</p>
+                                                        <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 pt-0.5">
+                                                            <button type="button" onclick="copyOnlineAppLink()" class="bg-orange-600 hover:bg-orange-500 text-white font-extrabold px-2.5 py-1 rounded-lg text-[11px] transition">
+                                                                <i class="fa-solid fa-copy mr-1"></i>Copia Link
+                                                            </button>
+                                                            <button type="button" onclick="copyOnlineAppApkLink()" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-2.5 py-1 rounded-lg text-[11px] transition">
+                                                                <i class="fa-brands fa-android mr-1 text-emerald-400"></i>Link APK Smartphone
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <label class="block font-bold text-slate-700 mb-1" for="cfgOnlineAppPublicUrl">URL Pubblico Internet (opzionale, es. Cloudflare Tunnel / Dominio HTTPS)</label>
+                                                    <input type="url" id="cfgOnlineAppPublicUrl" placeholder="https://ordina.miapizzeria.it (vuoto = usa IP Wi-Fi locale)" class="w-full font-mono border border-slate-300 rounded-xl px-2.5 py-1.5 bg-slate-50">
+                                                </div>
+                                                <div class="grid grid-cols-2 gap-2">
+                                                    <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 cursor-pointer">
+                                                        <span class="font-bold text-slate-800">Consegne a Domicilio</span>
+                                                        <input type="checkbox" id="cfgOnlineAppDelivery" checked class="w-4 h-4 accent-orange-600 rounded">
+                                                    </label>
+                                                    <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 cursor-pointer">
+                                                        <span class="font-bold text-slate-800">Ritiro in Pizzeria</span>
+                                                        <input type="checkbox" id="cfgOnlineAppPickup" checked class="w-4 h-4 accent-sky-600 rounded">
+                                                    </label>
+                                                    <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 cursor-pointer">
+                                                        <span class="font-bold text-slate-800">Auto-Stampa Comanda</span>
+                                                        <input type="checkbox" id="cfgOnlineAppAutoPrint" checked class="w-4 h-4 accent-emerald-600 rounded">
+                                                    </label>
+                                                    <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 cursor-pointer">
+                                                        <span class="font-bold text-slate-800">Avviso Sonoro</span>
+                                                        <input type="checkbox" id="cfgOnlineAppSound" checked class="w-4 h-4 accent-amber-600 rounded">
+                                                    </label>
+                                                </div>
+                                                <button type="button" onclick="saveOnlineAppConfig(false)" class="w-full min-h-[38px] bg-orange-600 hover:bg-orange-500 text-white font-extrabold rounded-xl px-3 py-1.5 shadow transition active:scale-95">
+                                                    <i class="fa-solid fa-floppy-disk mr-1"></i>Salva &amp; Pubblica Menù su App Online
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <!-- Pacchetto Parrucchieri -->
@@ -6035,7 +6457,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.160 · Build 161</span>
+                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.165 · Build 166</span>
                                     <i id="genAccChevron-aggiornamenti" class="fa-solid fa-chevron-down text-sky-700 text-sm transition-transform duration-200"></i>
                                 </div>
                             </button>
@@ -6363,7 +6785,7 @@
                         <p class="text-xs text-slate-300 truncate">Verifica, scarica e installa l'ultima versione di Scontrì</p>
                     </div>
                 </div>
-                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.160</span>
+                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.165</span>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50 flex items-center justify-center">
@@ -6550,13 +6972,13 @@
                         <button type="button" onclick="switchAsportoTab('zone')" id="asportoTabBtn-zone" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition whitespace-nowrap">
                             <i class="fa-solid fa-map-location-dot mr-1"></i>Zone &amp; Mappa
                         </button>
-                        <button type="button" onclick="switchAsportoTab('deliveroo')" id="asportoTabBtn-deliveroo" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition whitespace-nowrap flex items-center gap-1">
+                        <button type="button" onclick="switchAsportoTab('deliveroo')" id="asportoTabBtn-deliveroo" style="display:none" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition whitespace-nowrap flex items-center gap-1">
                             <span id="aspDeliverooHeaderDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
                             <i class="fa-solid fa-motorcycle"></i>
                             <span>Deliveroo</span>
                             <span id="aspDeliverooPendingBadge" class="hidden bg-rose-500 text-white text-[11px] font-black px-1.5 py-0.5 rounded-full leading-none">0</span>
                         </button>
-                        <button type="button" onclick="switchAsportoTab('onlineapp')" id="asportoTabBtn-onlineapp" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition whitespace-nowrap flex items-center gap-1">
+                        <button type="button" onclick="switchAsportoTab('onlineapp')" id="asportoTabBtn-onlineapp" style="display:none" class="hidden min-h-[44px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition whitespace-nowrap flex items-center gap-1">
                             <span id="aspOnlineAppHeaderDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
                             <i class="fa-solid fa-mobile-screen-button"></i>
                             <span>App Online</span>
@@ -6567,9 +6989,6 @@
                             <i class="fa-solid fa-helmet-safety"></i>
                             <span>Rider</span>
                             <span id="aspRiderActiveBadge" class="hidden bg-emerald-500 text-white text-[11px] font-black px-1.5 py-0.5 rounded-full leading-none">0</span>
-                        </button>
-                        <button type="button" onclick="switchAsportoTab('rubrica')" id="asportoTabBtn-rubrica" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition whitespace-nowrap">
-                            <i class="fa-solid fa-address-book mr-1"></i>Rubrica
                         </button>
                         <button type="button" onclick="switchAsportoTab('callerid')" id="asportoTabBtn-callerid" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition whitespace-nowrap flex items-center gap-1">
                             <span id="aspCidHeaderDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -7133,123 +7552,10 @@
                     </div>
                 </div>
 
-                <!-- Corpo 2 Colonne: Configurazione Partner + Coda Ordini Live -->
+                <!-- Corpo Operativo Deliveroo: Coda Ordini Live + Log Eventi (Configurazione in Parametri Generali -> Modulo Asporto) -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <!-- Colonna Sinistra: Credenziali API, Webhook & Automazioni -->
-                    <div class="lg:col-span-5 space-y-3">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3 text-xs">
-                            <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
-                                <h5 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
-                                    <i class="fa-solid fa-plug text-teal-600"></i>
-                                    <span>Configurazione Deliveroo Partner</span>
-                                </h5>
-                                <label class="flex items-center gap-2 cursor-pointer bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">
-                                    <input type="checkbox" id="delivEnabled" onchange="saveDeliverooConfig(true)" class="w-4 h-4 accent-teal-600 rounded">
-                                    <span class="font-extrabold text-teal-900 text-[11px]">Attivo</span>
-                                </label>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <div class="sm:col-span-2">
-                                    <label class="block font-bold text-slate-700 mb-1" for="delivEnv">Ambiente API Deliveroo</label>
-                                    <select id="delivEnv" onchange="onDeliverooEnvChange()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold bg-white">
-                                        <option value="sandbox">Deliveroo Sandbox (Test / Sviluppo)</option>
-                                        <option value="production">Deliveroo Produzione (Live)</option>
-                                        <option value="custom">Middleware / Bridge Custom (Deliverect, n8n, Webhook)</option>
-                                    </select>
-                                </div>
-                                <div id="delivCustomUrlWrap" class="hidden sm:col-span-2">
-                                    <label class="block font-bold text-slate-700 mb-1" for="delivCustomBaseUrl">Base URL API Custom</label>
-                                    <input type="url" id="delivCustomBaseUrl" placeholder="https://mio-bridge.esempio.it/deliveroo" class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 mb-1" for="delivBrandId">Brand ID</label>
-                                    <input type="text" id="delivBrandId" placeholder="es. 9a1b2c3d-..." class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 mb-1" for="delivSiteId">Site / Restaurant ID</label>
-                                    <input type="text" id="delivSiteId" placeholder="es. 123456" class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 mb-1" for="delivClientId">OAuth2 Client ID</label>
-                                    <input type="text" id="delivClientId" placeholder="Client ID Deliveroo" class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 mb-1" for="delivClientSecret">OAuth2 Client Secret</label>
-                                    <input type="password" id="delivClientSecret" placeholder="••••••••••••" class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
-                                </div>
-                                <div class="sm:col-span-2">
-                                    <label class="block font-bold text-slate-700 mb-1" for="delivWebhookSecret">Webhook Secret / API Key (opzionale)</label>
-                                    <input type="text" id="delivWebhookSecret" placeholder="Chiave segreta per validare i webhook in entrata" class="w-full font-mono border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
-                                </div>
-                            </div>
-
-                            <!-- Endpoint Webhook Scontrì -->
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="font-extrabold text-slate-700 text-[11px]"><i class="fa-solid fa-link text-teal-600 mr-1"></i>Endpoint Webhook Ordini Scontrì (POST)</span>
-                                    <button type="button" onclick="copyDeliverooWebhookUrl()" class="text-[10px] font-extrabold bg-teal-600 hover:bg-teal-500 text-white px-2 py-0.5 rounded-lg transition">
-                                        <i class="fa-solid fa-copy mr-1"></i>Copia URL
-                                    </button>
-                                </div>
-                                <input type="text" id="delivWebhookUrlInput" readonly class="w-full font-mono text-[11px] bg-white border border-slate-300 rounded-lg px-2 py-1 text-slate-800">
-                            </div>
-
-                            <!-- Automazioni POS -->
-                            <div class="space-y-1.5 pt-1 border-t border-slate-200">
-                                <div class="font-extrabold text-slate-800 text-[11px] uppercase tracking-wide">Automazioni Cassa &amp; Cucina</div>
-                                <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer">
-                                    <span class="font-bold text-slate-800">Accetta automaticamente nuovi ordini Deliveroo</span>
-                                    <input type="checkbox" id="delivAutoAccept" class="w-4 h-4 accent-teal-600 rounded">
-                                </label>
-                                <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer">
-                                    <span class="font-bold text-slate-800">Stampa comanda ESC/POS automatica ad accettazione</span>
-                                    <input type="checkbox" id="delivAutoPrint" checked class="w-4 h-4 accent-teal-600 rounded">
-                                </label>
-                                <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer">
-                                    <span class="font-bold text-slate-800">Avviso sonoro su arrivo nuovo ordine</span>
-                                    <input type="checkbox" id="delivSoundAlert" checked class="w-4 h-4 accent-teal-600 rounded">
-                                </label>
-                                <div class="grid grid-cols-3 gap-2 pt-1">
-                                    <div>
-                                        <label class="block font-bold text-slate-600 mb-0.5 text-[10px]" for="delivPrepMin">Prep. (min)</label>
-                                        <input type="number" id="delivPrepMin" min="5" max="120" value="20" class="w-full font-mono font-bold border border-slate-300 rounded-lg px-2 py-1 bg-white">
-                                    </div>
-                                    <div>
-                                        <label class="block font-bold text-slate-600 mb-0.5 text-[10px]" for="delivCommissionPct">Comm. (%)</label>
-                                        <input type="number" id="delivCommissionPct" min="0" max="60" step="0.5" value="25" class="w-full font-mono font-bold border border-slate-300 rounded-lg px-2 py-1 bg-white">
-                                    </div>
-                                    <div>
-                                        <label class="block font-bold text-slate-600 mb-0.5 text-[10px]" for="delivPaymentLabel">Pagamento</label>
-                                        <input type="text" id="delivPaymentLabel" value="DELIVEROO ONLINE" class="w-full font-bold text-[10px] border border-slate-300 rounded-lg px-2 py-1 bg-white uppercase">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2 pt-1">
-                                <button type="button" onclick="saveDeliverooConfig(false)" class="min-h-[40px] bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-extrabold rounded-xl px-3 py-2 shadow transition">
-                                    <i class="fa-solid fa-floppy-disk mr-1"></i>Salva Config
-                                </button>
-                                <button type="button" id="btnDelivTestConn" onclick="testDeliverooApiConnection()" class="min-h-[40px] bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-extrabold rounded-xl px-3 py-2 shadow transition">
-                                    <i class="fa-solid fa-satellite-dish mr-1"></i>Test API
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Registro Tecnico Eventi & Webhook -->
-                        <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-extrabold text-slate-800"><i class="fa-solid fa-terminal text-teal-600 mr-1.5"></i>Log Eventi Deliveroo</span>
-                                <button type="button" onclick="clearDeliverooEventLog()" class="text-[10px] font-bold text-rose-600 hover:underline">Svuota log</button>
-                            </div>
-                            <div id="deliverooEventLog" class="max-h-[140px] overflow-y-auto space-y-1 text-[11px] font-mono text-slate-600">
-                                <div class="text-slate-400">Nessun evento registrato.</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Colonna Destra: KPI Giornalieri + Coda Ordini Deliveroo Live -->
-                    <div class="lg:col-span-7 flex flex-col gap-3">
+                    <!-- Colonna Destra Principale (8/12): KPI Giornalieri + Coda Ordini Deliveroo Live -->
+                    <div class="lg:col-span-8 flex flex-col gap-3">
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3">
                                 <div class="text-[10px] font-extrabold uppercase text-amber-800">Da Accettare</div>
@@ -7285,7 +7591,31 @@
                             <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-slate-400 text-xs">
                                 <i class="fa-solid fa-motorcycle text-3xl mb-2 text-teal-500/60"></i>
                                 <div class="font-bold text-slate-600">Nessun ordine Deliveroo ricevuto</div>
-                                <div class="mt-1">Configura il webhook o premi <strong>Simula Ordine Deliveroo</strong> in alto per testare subito il flusso completo.</div>
+                                <div class="mt-1">Premi <strong>Simula Ordine Deliveroo</strong> in alto per testare subito il flusso completo.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colonna Laterale (4/12): Scorciatoia Configurazione & Log Eventi -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <div class="bg-white border border-teal-200 rounded-2xl p-3.5 shadow-sm space-y-2 text-xs">
+                            <div class="font-extrabold text-slate-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-sliders text-teal-600"></i>
+                                <span>Configurazione Deliveroo</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600">Le credenziali API, il webhook e l'attivazione Deliveroo si gestiscono da <strong>Parametri Generali → Modulo Asporto</strong>.</p>
+                            <button type="button" onclick="closeAsportoModal(); requestGeneralParamsAccess();" class="w-full min-h-[38px] bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl px-3 py-1.5 shadow transition active:scale-95">
+                                <i class="fa-solid fa-shield-halved mr-1 text-amber-400"></i>Apri Parametri Generali
+                            </button>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-slate-800"><i class="fa-solid fa-terminal text-teal-600 mr-1.5"></i>Log Eventi Deliveroo</span>
+                                <button type="button" onclick="clearDeliverooEventLog()" class="text-[10px] font-bold text-rose-600 hover:underline">Svuota log</button>
+                            </div>
+                            <div id="deliverooEventLog" class="max-h-[260px] overflow-y-auto space-y-1 text-[11px] font-mono text-slate-600">
+                                <div class="text-slate-400">Nessun evento registrato.</div>
                             </div>
                         </div>
                     </div>
@@ -7317,71 +7647,15 @@
                         <button type="button" onclick="pushOnlineOrderContextToServer(true)" class="min-h-[38px] bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs shadow transition active:scale-95 flex items-center gap-1.5">
                             <i class="fa-solid fa-arrows-rotate"></i><span>Sincronizza Menù</span>
                         </button>
+                        <button type="button" onclick="closeAsportoModal(); requestGeneralParamsAccess();" class="min-h-[38px] bg-orange-950/70 hover:bg-orange-950 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs shadow transition active:scale-95 flex items-center gap-1.5">
+                            <i class="fa-solid fa-sliders"></i><span>Configura</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <!-- Colonna Sinistra: QR Code Clienti, Download APK Smartphone & Config -->
-                    <div class="lg:col-span-5 space-y-3 text-xs">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-                            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-                                <h5 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-qrcode text-orange-600 mr-1.5"></i>QR Code &amp; App Clienti Smartphone</h5>
-                                <label class="flex items-center gap-1.5 cursor-pointer bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
-                                    <input type="checkbox" id="cfgOnlineAppEnabled" checked onchange="saveOnlineAppConfig(true)" class="w-4 h-4 accent-emerald-600 rounded">
-                                    <span class="font-extrabold text-emerald-900 text-[11px]">Ordini Attivi</span>
-                                </label>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row items-center gap-3 bg-orange-50/70 border border-orange-200 rounded-2xl p-3">
-                                <div class="bg-white p-2 rounded-xl border border-orange-300 shrink-0 shadow-sm">
-                                    <img id="onlineAppQrImg" alt="QR Scontrì Ordina" class="w-28 h-28 object-contain">
-                                </div>
-                                <div class="space-y-1.5 min-w-0 text-center sm:text-left">
-                                    <div class="font-black text-slate-900 text-xs">Inquadra per Ordinare Online</div>
-                                    <p class="text-[11px] text-slate-600 leading-snug">Esponi questo QR sul bancone o sui cartoni pizza: il cliente apre subito il tuo menù aggiornato oppure scarica l'app Android <strong>Scontrì Ordina</strong>.</p>
-                                    <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 pt-1">
-                                        <button type="button" onclick="copyOnlineAppLink()" class="bg-orange-600 hover:bg-orange-500 text-white font-extrabold px-2.5 py-1 rounded-lg text-[11px] transition">
-                                            <i class="fa-solid fa-copy mr-1"></i>Copia Link
-                                        </button>
-                                        <button type="button" onclick="copyOnlineAppApkLink()" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-2.5 py-1 rounded-lg text-[11px] transition">
-                                            <i class="fa-brands fa-android mr-1 text-emerald-400"></i>Link APK Smartphone
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1" for="cfgOnlineAppPublicUrl">URL Pubblico Internet (opzionale, es. Cloudflare Tunnel / Dominio HTTPS)</label>
-                                <input type="url" id="cfgOnlineAppPublicUrl" placeholder="https://ordina.miapizzeria.it (vuoto = usa IP Wi-Fi locale)" class="w-full font-mono border border-slate-300 rounded-xl px-2.5 py-1.5 bg-slate-50">
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2">
-                                <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer">
-                                    <span class="font-bold text-slate-800">Consegne a Domicilio</span>
-                                    <input type="checkbox" id="cfgOnlineAppDelivery" checked class="w-4 h-4 accent-orange-600 rounded">
-                                </label>
-                                <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer">
-                                    <span class="font-bold text-slate-800">Ritiro in Pizzeria</span>
-                                    <input type="checkbox" id="cfgOnlineAppPickup" checked class="w-4 h-4 accent-sky-600 rounded">
-                                </label>
-                                <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer">
-                                    <span class="font-bold text-slate-800">Auto-Stampa Comanda</span>
-                                    <input type="checkbox" id="cfgOnlineAppAutoPrint" checked class="w-4 h-4 accent-emerald-600 rounded">
-                                </label>
-                                <label class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 cursor-pointer">
-                                    <span class="font-bold text-slate-800">Avviso Sonoro</span>
-                                    <input type="checkbox" id="cfgOnlineAppSound" checked class="w-4 h-4 accent-amber-600 rounded">
-                                </label>
-                            </div>
-
-                            <button type="button" onclick="saveOnlineAppConfig(false)" class="w-full min-h-[40px] bg-orange-600 hover:bg-orange-500 text-white font-extrabold rounded-xl px-3 py-2 shadow transition active:scale-95">
-                                <i class="fa-solid fa-floppy-disk mr-1"></i>Salva &amp; Pubblica Menù su App Online
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Colonna Destra: Ordini Ricevuti da App Smartphone Online -->
-                    <div class="lg:col-span-7 flex flex-col gap-3">
+                <div class="grid grid-cols-1 gap-4">
+                    <!-- Ordini Ricevuti da App Smartphone Online (Configurazione in Parametri Generali -> Modulo Asporto) -->
+                    <div class="flex flex-col gap-3">
                         <div class="grid grid-cols-3 gap-2">
                             <div class="bg-orange-50 border border-orange-300 rounded-2xl p-3">
                                 <div class="text-[10px] font-extrabold uppercase text-orange-800">Ordini App Oggi</div>
@@ -7462,7 +7736,7 @@
                                 <img id="riderAppQrImg" alt="QR App Rider" class="w-28 h-28 rounded-xl border border-slate-200 bg-white p-1 shrink-0">
                                 <div class="space-y-1.5 text-[11px] text-slate-600">
                                     <div class="font-bold text-slate-800">Consegna sincronizzata in tempo reale</div>
-                                    <div>Installa l'APK <strong>Scontry-Rider-v1.0.160.apk</strong> sullo smartphone del portapizze oppure inquadra il QR: vede subito tutte le sue consegne, avvia Google Maps, invia l'avviso <strong>"Ci siamo quasi! La tua pizza è in arrivo!"</strong> al cliente e segnala la <strong>Consegna Avvenuta</strong> su Scontrì Asporto.</div>
+                                    <div>Installa l'APK <strong>Scontry-Rider-v1.0.165.apk</strong> sullo smartphone del portapizze oppure inquadra il QR: vede subito tutte le sue consegne, avvia Google Maps, invia l'avviso <strong>"Ci siamo quasi! La tua pizza è in arrivo!"</strong> al cliente e segnala la <strong>Consegna Avvenuta</strong> su Scontrì Asporto.</div>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
@@ -7721,24 +7995,11 @@
                         <i class="fa-solid fa-print"></i>
                         <span id="btnSaveAsportoBookingLabel">Invia Comanda</span>
                     </button>
-                    <!-- Zona di Consegna accanto a Salva Prenotazione con tendina HTML interna (non apre il dialog/barra di sistema Android!) -->
-                    <div id="aspZoneRow" class="relative z-30 min-h-[42px] bg-emerald-50 border-2 border-emerald-400 rounded-xl px-2.5 py-1 flex items-center gap-1.5 shadow-sm transition">
+                    <!-- Indicatore sola lettura della Zona Assegnata (es. ZONA 1, nessuna tendina) -->
+                    <div id="aspZoneRow" class="min-h-[42px] bg-slate-100 border-2 border-slate-300 rounded-xl px-3.5 py-1 flex items-center gap-2 shadow-sm select-none">
                         <input type="hidden" id="aspZoneSelect" value="">
-                        <span class="text-xs font-black text-emerald-950 flex items-center gap-1 shrink-0 select-none">
-                            <i class="fa-solid fa-truck-fast text-emerald-600"></i>
-                            <span>Zona Consegna:</span>
-                        </span>
-                        <div class="relative">
-                            <button type="button" id="aspZoneCustomBtn" onclick="toggleAsportoZoneMenu(event)"
-                                class="min-h-[34px] min-w-[165px] sm:min-w-[205px] max-w-[270px] border border-emerald-400 hover:border-emerald-600 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-extrabold bg-white text-slate-900 flex items-center justify-between gap-2 transition active:scale-95 select-none">
-                                <span id="aspZoneCustomBtnLabel" class="truncate flex items-center gap-1.5">— Nessuna zona assegnata —</span>
-                                <i id="aspZoneCustomChevron" class="fa-solid fa-chevron-up text-[11px] text-emerald-700 shrink-0 transition-transform duration-150"></i>
-                            </button>
-                            <div id="aspZoneCustomMenu" style="display:none"
-                                class="hidden absolute left-0 bottom-full mb-2 w-72 max-w-[85vw] max-h-64 overflow-y-auto bg-white border-2 border-emerald-600 rounded-2xl shadow-2xl p-1.5 space-y-1 z-[90]">
-                            </div>
-                        </div>
-                        <span id="aspZoneBadgeInfo" class="hidden text-xs font-extrabold px-2 py-0.5 rounded-lg border whitespace-nowrap"></span>
+                        <span id="aspZoneDot" class="hidden w-3 h-3 rounded-full shrink-0 border border-black/15" style="background:#10b981;"></span>
+                        <span id="aspZoneAssignedText" class="text-xs sm:text-sm font-black uppercase tracking-wide text-slate-500 whitespace-nowrap">—</span>
                     </div>
                 </div>
             </div>
@@ -7986,7 +8247,7 @@
     </div>
 
     <!-- SCHERMATA FULL-SCREEN: CONSULTA STORICO CLIENTE (ULTIME 5 PRENOTAZIONI) -->
-    <div id="customerHistoryModal" class="pos-fullscreen fixed inset-0 w-screen h-screen bg-slate-100 hidden flex-col z-[70] overflow-hidden">
+    <div id="customerHistoryModal" class="pos-fullscreen fixed inset-0 w-screen h-screen bg-slate-100 hidden flex-col z-[70] overflow-hidden" style="z-index: 70;">
         <div class="bg-white w-full h-full flex flex-col overflow-hidden">
             <div class="px-4 py-3 bg-indigo-950 text-white flex items-center justify-between gap-3 shrink-0 shadow-md">
                 <div class="flex items-center gap-3 min-w-0">
@@ -10378,7 +10639,7 @@
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-extrabold text-base text-white truncate">Menù Segreto · Console Tecnica Scontrì</h3>
-                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.160 · Build 161</span>
+                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.165 · Build 166</span>
                         </div>
                         <p class="text-[11px] text-slate-300 truncate">Diagnostica live, scorciatoie amministrative, backup completo JSON e manutenzione Ri.Tec</p>
                     </div>
@@ -12438,16 +12699,31 @@
         }
 
         function updateRistoranteDropdownUI() {
+            const isRistoModOn = Boolean(packagesConfig && packagesConfig.ristorante && !packagesConfig.asporto);
+            const titleEl = document.getElementById('ristoDropHeaderTitle');
             const badge = document.getElementById('ristoDropTableBadge');
             const unpEl = document.getElementById('ristoLegendUnprintedCount');
             const prtEl = document.getElementById('ristoLegendPrintedCount');
+            const advBtn = document.getElementById('btnRistoDropAdvanceTurn');
+            const repBtn = document.getElementById('btnRistoDropReprintTurn');
             const advSub = document.getElementById('ristoDropAdvanceSub');
             const repSub = document.getElementById('ristoDropReprintSub');
 
-            const tbl = (state.activeTableId !== null) ? tables.find(t => t.id === state.activeTableId) : null;
+            if (titleEl) titleEl.textContent = isRistoModOn ? 'Gestione Turni & Righe' : 'Legenda Righe Comanda';
+            if (advBtn) {
+                advBtn.classList.toggle('hidden', !isRistoModOn);
+                advBtn.style.display = isRistoModOn ? '' : 'none';
+            }
+            if (repBtn) {
+                repBtn.classList.toggle('hidden', !isRistoModOn);
+                repBtn.style.display = isRistoModOn ? '' : 'none';
+            }
+
+            const tbl = (isRistoModOn && state.activeTableId !== null) ? tables.find(t => t.id === state.activeTableId) : null;
             if (!tbl) {
-                if (badge) badge.textContent = 'Nessun tavolo';
-                if (unpEl) unpEl.textContent = '0';
+                if (badge) badge.textContent = isRistoModOn ? 'Nessun tavolo' : 'Asporto';
+                const allPositive = state.cart.filter(i => i && Number(i.price || 0) >= 0);
+                if (unpEl) unpEl.textContent = isRistoModOn ? '0' : String(allPositive.length);
                 if (prtEl) prtEl.textContent = '0';
                 if (advSub) advSub.textContent = 'Apri un tavolo per avanzare';
                 if (repSub) repSub.textContent = 'Apri un tavolo per ristampare';
@@ -19646,11 +19922,13 @@
             };
 
             // Visibilità separata pulsanti top bar, pannello sinistro & tab Funzioni
-            // Settore Ristorazione: Bar, Tavoli, Asporto, Funzioni > Ristorante
-            // Settore Asporto dedicato: Bar + Asporto attivi, Tavoli e voce Ristorante nel Menu Funzioni nascosti
+            // Settore Ristorazione: BANCO, Tavoli, Asporto, Funzioni > Ristorante (+ Avanza/Ristampa Turno in tendina)
+            // Settore Asporto dedicato: BANCO + Asporto attivi, Tavoli, voce Ristorante e Avanza/Ristampa Turno nascosti
             setVisible('btnBarMode', rOn || aOn);
             setVisible('btnTablesTop', showRistorante);
-            setVisible('btnRistoranteDropdown', showRistorante);
+            setVisible('btnRistoranteDropdown', rOn || aOn);
+            setVisible('btnRistoDropAdvanceTurn', showRistorante);
+            setVisible('btnRistoDropReprintTurn', showRistorante);
             setVisible('btnAsportoTop', rOn || aOn);
             setVisible('tabBtn-ristorante', showRistorante);
             setVisible('drawerBtn-ristorante', showRistorante);
@@ -22746,6 +23024,70 @@
             if (btn) {
                 const keepHidden = btn.classList.contains('hidden') || btn.style.display === 'none';
                 btn.className = 'func-tab-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left transition bg-indigo-600 text-white shadow' + (keepHidden ? ' hidden' : '');
+            }
+            if (tab === 'generali') {
+                if (typeof populateDeliverooConfigForm === 'function') populateDeliverooConfigForm();
+                if (typeof populateOnlineAppForm === 'function') populateOnlineAppForm();
+                if (typeof syncAsportoExternalChannelsUI === 'function') syncAsportoExternalChannelsUI();
+            }
+        }
+
+        function toggleParamAsportoSubCard(bodyId, chevId) {
+            const body = document.getElementById(bodyId);
+            const chev = document.getElementById(chevId);
+            if (!body) return;
+            const willOpen = body.classList.contains('hidden');
+            body.classList.toggle('hidden', !willOpen);
+            if (chev) chev.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            if (willOpen) {
+                if (bodyId === 'pgDelivConfigBody' && typeof populateDeliverooConfigForm === 'function') populateDeliverooConfigForm();
+                if (bodyId === 'pgOnlineAppConfigBody' && typeof populateOnlineAppForm === 'function') populateOnlineAppForm();
+            }
+        }
+
+        function syncAsportoExternalChannelsUI() {
+            const delivOn = Boolean(typeof deliverooConfig !== 'undefined' && deliverooConfig && deliverooConfig.enabled);
+            const onlineOn = Boolean(typeof onlineAppConfig !== 'undefined' && onlineAppConfig && onlineAppConfig.enabled);
+
+            const delivBtn = document.getElementById('asportoTabBtn-deliveroo');
+            if (delivBtn) {
+                delivBtn.classList.toggle('hidden', !delivOn);
+                delivBtn.style.display = delivOn ? '' : 'none';
+            }
+            const onlineBtn = document.getElementById('asportoTabBtn-onlineapp');
+            if (onlineBtn) {
+                onlineBtn.classList.toggle('hidden', !onlineOn);
+                onlineBtn.style.display = onlineOn ? '' : 'none';
+            }
+            const pgDelivLbl = document.getElementById('pgDelivStatusLabel');
+            if (pgDelivLbl) pgDelivLbl.textContent = delivOn ? 'Attivo' : 'Disattivo';
+            const pgOnlineLbl = document.getElementById('pgOnlineAppStatusLabel');
+            if (pgOnlineLbl) pgOnlineLbl.textContent = onlineOn ? 'Attivo' : 'Disattivo';
+
+            // Se un pannello ora disattivo era aperto, torna a Prenotazioni
+            const delivPanel = document.getElementById('asportoPanel-deliveroo');
+            const onlinePanel = document.getElementById('asportoPanel-onlineapp');
+            if ((!delivOn && delivPanel && !delivPanel.classList.contains('hidden')) ||
+                (!onlineOn && onlinePanel && !onlinePanel.classList.contains('hidden'))) {
+                if (typeof switchAsportoTab === 'function') switchAsportoTab('prenotazioni');
+            }
+        }
+
+        function hasAsportoCartProductsReady() {
+            return Array.isArray(state.asportoDraftItems) && state.asportoDraftItems.length > 0;
+        }
+
+        function syncAsportoHistoryButtonsVisibility() {
+            const hideHistory = hasAsportoCartProductsReady();
+            const topHistBtn = document.getElementById('btnAsportoOpenHistoryModal');
+            if (topHistBtn) {
+                topHistBtn.classList.toggle('hidden', hideHistory);
+                topHistBtn.style.display = hideHistory ? 'none' : '';
+            }
+            const callerHistBtn = document.getElementById('btnCallerOpenHistory');
+            if (callerHistBtn) {
+                callerHistBtn.classList.toggle('hidden', hideHistory);
+                callerHistBtn.style.display = hideHistory ? 'none' : '';
             }
         }
 
@@ -26153,6 +26495,7 @@
                     if (countEl) countEl.textContent = '0';
                     if (totalEl) totalEl.textContent = formatEuro(0);
                 }
+                syncAsportoHistoryButtonsVisibility();
                 return;
             }
 
@@ -26162,6 +26505,7 @@
             box.classList.remove('hidden');
             if (countEl) countEl.textContent = totalQty;
             if (totalEl) totalEl.textContent = formatEuro(totalAmount);
+            syncAsportoHistoryButtonsVisibility();
 
             listEl.innerHTML = items.map((item, idx) => {
                 const lineTotal = item.price * item.qty;
@@ -26197,6 +26541,7 @@
         function clearAsportoDraftItems() {
             state.asportoDraftItems = [];
             renderAsportoDraftCart();
+            renderTakeawayList();
         }
 
         function setAsportoFulfillmentType(type) {
@@ -26227,10 +26572,8 @@
 
             const zoneRow = document.getElementById('aspZoneRow');
             if (zoneRow) {
-                zoneRow.classList.toggle('opacity-45', isRitiro);
-                zoneRow.classList.toggle('pointer-events-none', isRitiro);
+                zoneRow.classList.toggle('hidden', isRitiro);
             }
-            if (isRitiro && typeof closeAsportoZoneMenu === 'function') closeAsportoZoneMenu();
 
             const feeWrap = document.getElementById('aspDeliveryFeeWrapper');
             if (feeWrap) feeWrap.classList.toggle('hidden', isRitiro);
@@ -26284,6 +26627,8 @@
             renderTakeawayList();
             renderCustomersList();
             try { renderCallerIdPanel(); renderAiResponderPanel(); } catch (e) {}
+            if (typeof syncAsportoExternalChannelsUI === 'function') syncAsportoExternalChannelsUI();
+            syncAsportoHistoryButtonsVisibility();
             switchAsportoTab(tab);
             const m = document.getElementById('asportoModal');
             m.classList.remove('hidden');
@@ -26424,7 +26769,12 @@
         }
 
         function switchAsportoTab(tab) {
-            const t = (tab === 'zone' || tab === 'deliveroo' || tab === 'onlineapp' || tab === 'rider' || tab === 'rubrica' || tab === 'callerid' || tab === 'ai') ? tab : 'prenotazioni';
+            const delivAllowed = Boolean(typeof deliverooConfig !== 'undefined' && deliverooConfig && deliverooConfig.enabled);
+            const onlineAllowed = Boolean(typeof onlineAppConfig !== 'undefined' && onlineAppConfig && onlineAppConfig.enabled);
+            let safeTab = tab;
+            if (safeTab === 'deliveroo' && !delivAllowed) safeTab = 'prenotazioni';
+            if (safeTab === 'onlineapp' && !onlineAllowed) safeTab = 'prenotazioni';
+            const t = (safeTab === 'zone' || safeTab === 'deliveroo' || safeTab === 'onlineapp' || safeTab === 'rider' || safeTab === 'rubrica' || safeTab === 'callerid' || safeTab === 'ai') ? safeTab : 'prenotazioni';
             const panels = ['prenotazioni', 'zone', 'deliveroo', 'onlineapp', 'rider', 'rubrica', 'callerid', 'ai'];
             const activeCls = {
                 prenotazioni: 'min-h-[44px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition whitespace-nowrap bg-orange-500 text-white shadow-md',
@@ -26454,6 +26804,7 @@
                 if (panelEl) panelEl.classList.toggle('hidden', p !== t);
                 if (btnEl) btnEl.className = (p === t) ? activeCls[p] : idleCls[p];
             }
+            if (typeof syncAsportoExternalChannelsUI === 'function') syncAsportoExternalChannelsUI();
             if (t === 'zone') {
                 initAsportoZonesMapIfNeeded();
                 if (typeof syncQuickRadiusZonesInputs === 'function') syncQuickRadiusZonesInputs();
@@ -26826,6 +27177,7 @@
             const extraAddr = [found.address, found.intercom ? `Cit. ${found.intercom}` : ''].filter(Boolean).join(' · ');
             document.getElementById('callerRecognizedName').textContent = `${found.name} (${found.phone || 'Senza tel.'})${extraAddr ? ' · ' + extraAddr : ''}`;
             document.getElementById('btnCallerOpenHistory').onclick = () => openCustomerHistoryModal(found.id);
+            syncAsportoHistoryButtonsVisibility();
 
             const history = found.history || [];
             if (history.length > 0) {
@@ -27852,7 +28204,9 @@
                 const showAllBtn = (safeOrders.length > 0 && (mode !== 'all' || statusFilter !== 'all'))
                     ? `<button type="button" onclick="showAllTakeawayOrders()" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition active:scale-95"><i class="fa-solid fa-list-ul"></i><span>Mostra tutte le prenotazioni (${safeOrders.length})</span></button>`
                     : '';
-                const showHistoryBtn = `<button type="button" onclick="openAsportoBookingsHistoryModal()" class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition active:scale-95"><i class="fa-solid fa-clock-rotate-left"></i><span>Mostra Storico Prenotazioni</span></button>`;
+                const showHistoryBtn = hasAsportoCartProductsReady()
+                    ? ''
+                    : `<button type="button" onclick="openAsportoBookingsHistoryModal()" class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition active:scale-95"><i class="fa-solid fa-clock-rotate-left"></i><span>Mostra Storico Prenotazioni</span></button>`;
                 container.innerHTML = `
                     <div class="bg-white border-2 border-dashed border-slate-300 rounded-xl p-5 text-center text-slate-500 text-xs sm:text-sm font-bold">
                         <i class="fa-solid fa-calendar-xmark text-2xl mb-1.5 opacity-40"></i>
@@ -28255,14 +28609,16 @@
             return null;
         }
 
+        function getShortAsportoZoneLabel(z) {
+            if (!z || !z.name) return '';
+            const raw = String(z.name).trim();
+            const m = raw.match(/^(zona\s*\d+)/i);
+            if (m) return m[1].toUpperCase();
+            return raw.split(/\s*[-–—(]\s*/)[0].trim().toUpperCase() || raw.toUpperCase();
+        }
+
         function closeAsportoZoneMenu() {
-            const menu = document.getElementById('aspZoneCustomMenu');
-            const chev = document.getElementById('aspZoneCustomChevron');
-            if (menu) {
-                menu.classList.add('hidden');
-                menu.style.display = 'none';
-            }
-            if (chev) chev.style.transform = 'rotate(0deg)';
+            // Indicatore zona in sola lettura (nessuna tendina)
         }
 
         function toggleAsportoZoneMenu(ev) {
@@ -28270,107 +28626,53 @@
                 ev.preventDefault();
                 ev.stopPropagation();
             }
-            if (state.asportoFulfillmentType === 'RITIRO') return;
-            const menu = document.getElementById('aspZoneCustomMenu');
-            const chev = document.getElementById('aspZoneCustomChevron');
-            if (!menu) return;
-            const isOpen = menu.style.display !== 'none' && !menu.classList.contains('hidden');
-            if (isOpen) {
-                closeAsportoZoneMenu();
-            } else {
-                populateAsportoZoneDropdown();
-                menu.classList.remove('hidden');
-                menu.style.display = 'block';
-                if (chev) chev.style.transform = 'rotate(180deg)';
-            }
         }
 
         function selectAsportoZoneCustom(zoneId) {
             const sel = document.getElementById('aspZoneSelect');
             if (sel) sel.value = zoneId ? String(zoneId) : '';
-            closeAsportoZoneMenu();
             onAsportoZoneSelectChange(false);
         }
 
-        document.addEventListener('click', function (ev) {
-            const row = document.getElementById('aspZoneRow');
-            const menu = document.getElementById('aspZoneCustomMenu');
-            if (!menu || menu.classList.contains('hidden') || menu.style.display === 'none') return;
-            if (row && !row.contains(ev.target)) {
-                closeAsportoZoneMenu();
-            }
-        });
-
         function populateAsportoZoneDropdown() {
             const sel = document.getElementById('aspZoneSelect');
-            const menu = document.getElementById('aspZoneCustomMenu');
             if (!sel) return;
             const prev = sel.value;
             const zones = asportoZonesConfig.zones || [];
             if (prev && !zones.some(z => String(z.id) === String(prev))) {
                 sel.value = '';
             }
-            if (menu) {
-                const isNone = !sel.value;
-                const noneBtn = '<button type="button" onclick="selectAsportoZoneCustom(\'\')" class="w-full min-h-[42px] px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 transition ' +
-                    (isNone ? 'bg-emerald-600 text-white shadow' : 'bg-slate-50 hover:bg-emerald-50 text-slate-800') + '">' +
-                    '<span>— Nessuna zona assegnata —</span>' + (isNone ? '<i class="fa-solid fa-check"></i>' : '') + '</button>';
-                const itemsHtml = zones.map(z => {
-                    const active = String(sel.value) === String(z.id);
-                    const feeStr = formatEuro(Number(z.fee || 0));
-                    const stStr = z.active === false ? 'NON COPERTA' : feeStr;
-                    const dotColor = z.active === false ? '#ef4444' : (z.color || '#10b981');
-                    return '<button type="button" onclick="selectAsportoZoneCustom(\'' + escapeAttrVal(String(z.id)).replace(/'/g, "\\'") + '\')" ' +
-                        'class="w-full min-h-[44px] px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 transition ' +
-                        (active ? 'bg-emerald-600 text-white shadow' : 'bg-white hover:bg-emerald-50 text-slate-900 border border-slate-200') + '">' +
-                        '<span class="flex items-center gap-2 min-w-0">' +
-                        '<span class="w-3 h-3 rounded-full shrink-0 border border-black/15" style="background:' + escapeAttrVal(dotColor) + '"></span>' +
-                        '<span class="truncate">' + escapeHtml(z.name) + '</span></span>' +
-                        '<span class="font-mono text-xs px-2 py-0.5 rounded-lg shrink-0 ' +
-                        (active ? 'bg-white/25 text-white' : (z.active === false ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-900')) + '">' +
-                        escapeHtml(stStr) + '</span></button>';
-                }).join('');
-                menu.innerHTML = noneBtn + (itemsHtml ? itemsHtml : '<div class="px-3 py-2 text-xs text-slate-400 font-semibold text-center">Nessuna zona configurata</div>');
-            }
             updateAsportoZoneBadgeUI();
         }
 
         function updateAsportoZoneBadgeUI() {
-            const badge = document.getElementById('aspZoneBadgeInfo');
-            const btnLbl = document.getElementById('aspZoneCustomBtnLabel');
+            const row = document.getElementById('aspZoneRow');
+            const dot = document.getElementById('aspZoneDot');
+            const txt = document.getElementById('aspZoneAssignedText');
             const z = getSelectedAsportoZoneObj();
-            if (btnLbl) {
-                if (!z) {
-                    btnLbl.innerHTML = '— Nessuna zona assegnata —';
-                } else {
-                    const dotColor = z.active === false ? '#ef4444' : (z.color || '#10b981');
-                    const feeStr = z.active === false ? 'NON COPERTA' : formatEuro(Number(z.fee || 0));
-                    btnLbl.innerHTML = '<span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/15" style="background:' + escapeAttrVal(dotColor) + '"></span>' +
-                        '<span class="truncate">' + escapeHtml(z.name) + ' · ' + escapeHtml(feeStr) + '</span>';
-                }
-            }
-            if (!badge) return;
+            if (!txt) return;
             if (!z) {
-                badge.classList.add('hidden');
-                badge.textContent = '';
+                if (dot) dot.classList.add('hidden');
+                txt.textContent = '—';
+                txt.style.color = '#64748b';
+                if (row) {
+                    row.style.background = '#f1f5f9';
+                    row.style.borderColor = '#cbd5e1';
+                }
                 return;
             }
-            badge.classList.remove('hidden');
-            if (z.active === false) {
-                badge.style.background = '#fee2e2';
-                badge.style.borderColor = '#ef4444';
-                badge.style.color = '#991b1b';
-                badge.textContent = 'ZONA NON COPERTA';
-            } else {
-                const extras = [];
-                extras.push('Consegna ' + formatEuro(Number(z.fee || 0)));
-                if (Number(z.minOrder || 0) > 0) extras.push('Min. ' + formatEuro(Number(z.minOrder)));
-                if (Number(z.extraMin || 0) > 0) extras.push('+' + Number(z.extraMin) + ' min');
-                if (z.rider) extras.push('Rider: ' + z.rider);
-                badge.style.background = (z.color || '#10b981') + '22';
-                badge.style.borderColor = z.color || '#10b981';
-                badge.style.color = '#0f172a';
-                badge.textContent = extras.join(' · ');
+            const isOff = z.active === false;
+            const col = isOff ? '#ef4444' : (z.color || '#10b981');
+            const shortName = getShortAsportoZoneLabel(z);
+            if (dot) {
+                dot.style.background = col;
+                dot.classList.remove('hidden');
+            }
+            txt.textContent = isOff ? (shortName + ' · NON COPERTA') : shortName;
+            txt.style.color = isOff ? '#991b1b' : '#0f172a';
+            if (row) {
+                row.style.background = isOff ? '#fee2e2' : (col + '22');
+                row.style.borderColor = col;
             }
         }
 
@@ -30112,6 +30414,58 @@
         }
 
         // --- CONSULTA STORICO CLIENTE (ULTIME 5 PRENOTAZIONI) ---
+        function openActiveAsportoCustomerHistory() {
+            if (state.activeTakeawayId === null || state.activeTakeawayId === undefined) {
+                return showToast('Nessuna prenotazione asporto selezionata');
+            }
+            const order = takeawayOrders.find(o => String(o.id) === String(state.activeTakeawayId));
+            if (!order) return showToast('Prenotazione asporto non trovata');
+
+            const cust = resolveCustomerRecordForTakeawayOrder(order);
+            if (cust) {
+                openCustomerHistoryModal(cust.id);
+                return;
+            }
+
+            // Fallback: se il cliente non è ancora in rubrica, mostra eventuali prenotazioni storiche presenti in archivio
+            const normPhone = order.phone ? normalizePhone(order.phone) : '';
+            const lowName = String(order.customerName || '').trim().toLowerCase();
+            const matchingOrders = (takeawayOrders || []).filter(o => {
+                if (normPhone && normPhone.length >= 6 && normalizePhone(o.phone) === normPhone) return true;
+                if (lowName && String(o.customerName || '').trim().toLowerCase() === lowName) return true;
+                return false;
+            }).slice(0, 5);
+
+            document.getElementById('historyCustomerSubtitle').textContent = `${order.customerName || 'Cliente'} · ${order.phone || 'Senza telefono'}`;
+            const body = document.getElementById('customerHistoryBody');
+            if (matchingOrders.length === 0) {
+                body.innerHTML = `<div class="text-center text-slate-400 text-xs py-8">Nessuna prenotazione registrata per questo cliente.</div>`;
+            } else {
+                body.innerHTML = matchingOrders.map((o, idx) => {
+                    const hasItems = Array.isArray(o.items) && o.items.length > 0;
+                    const hasNotes = Boolean(String(o.notes || '').trim());
+                    const itemsStr = hasItems
+                        ? o.items.map(i => `${i.qty}x ${escapeHtml(String(i.name || 'Articolo'))}`).join(', ')
+                        : (hasNotes ? escapeHtml(String(o.notes)) : 'Nessun articolo registrato');
+                    const ordTot = hasItems
+                        ? o.items.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0)
+                        : 0;
+                    return `
+                        <div class="bg-white border-2 border-slate-200 rounded-2xl p-3.5 space-y-2 shadow-sm">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-black text-indigo-950">#${idx + 1} · ${formatDateIt(o.date)} ore ${escapeHtml(String(o.time || '--:--'))}</span>
+                                <span class="text-sm font-mono font-black text-emerald-700">${formatEuro(ordTot)}</span>
+                            </div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">${itemsStr}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            const m = document.getElementById('customerHistoryModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
         function openCustomerHistoryModal(customerId) {
             const cust = customers.find(c => c.id === customerId);
             if (!cust) return;
@@ -30175,17 +30529,22 @@
 
             if (!Array.isArray(state.asportoDraftItems)) state.asportoDraftItems = [];
             const catalog = Array.isArray(products) ? products : [];
-            const pushDraftItem = (itemObj) => {
-                const existing = state.asportoDraftItems.find(x =>
+            const itemsToAdd = [];
+            const mergeIntoList = (list, itemObj) => {
+                const existing = list.find(x =>
                     x && String(x.name || '').toLowerCase() === String(itemObj.name || '').toLowerCase() &&
                     Number(x.price || 0) === Number(itemObj.price || 0) &&
-                    (!x.variants || x.variants.length === 0)
+                    (!x.variants || x.variants.length === 0) &&
+                    (!itemObj.variants || itemObj.variants.length === 0)
                 );
                 if (existing) {
                     existing.qty = Number(existing.qty || 1) + Number(itemObj.qty || 1);
                 } else {
-                    state.asportoDraftItems.push(cloneCartItem(itemObj));
+                    list.push(cloneCartItem(itemObj));
                 }
+            };
+            const pushDraftItem = (itemObj) => {
+                itemsToAdd.push(cloneCartItem(itemObj));
             };
 
             let addedCount = 0;
@@ -30243,8 +30602,30 @@
                 }
             }
 
-            // Assicura che la maschera Asporto sia aperta su Prenotazioni con il cliente caricato e il carrello aggiornato
+            // Se aperto dal banner Asporto in Cassa (con prenotazione attiva), aggiorna subito anche il carrello cassa e la prenotazione attiva
             const aspModal = document.getElementById('asportoModal');
+            const openedFromCounterBanner = Boolean(aspModal && aspModal.classList.contains('hidden') && state.activeTakeawayId !== null && state.activeTakeawayId !== undefined);
+            if (openedFromCounterBanner) {
+                const activeOrd = takeawayOrders.find(o => String(o.id) === String(state.activeTakeawayId));
+                itemsToAdd.forEach(itemObj => mergeIntoList(state.cart, itemObj));
+                if (activeOrd) {
+                    activeOrd.items = state.cart.map(cloneCartItem);
+                    saveTakeawayOrdersToStorage();
+                }
+                state.asportoDraftItems = state.cart.map(cloneCartItem);
+                renderCart();
+                closeCustomerHistoryModal();
+                if (addedCount > 0) {
+                    showToast(`Aggiunti ${addedCount} ${addedCount === 1 ? 'prodotto' : 'prodotti'} alla prenotazione in cassa`);
+                } else if (unmatchedNotes.length > 0) {
+                    showToast('Dettagli ordine storico aggiunti alle note');
+                }
+                return;
+            }
+
+            itemsToAdd.forEach(itemObj => mergeIntoList(state.asportoDraftItems, itemObj));
+
+            // Assicura che la maschera Asporto sia aperta su Prenotazioni con il cliente caricato e il carrello aggiornato
             if (aspModal && aspModal.classList.contains('hidden')) {
                 const savedDraft = state.asportoDraftItems.map(cloneCartItem);
                 openAsportoModal('prenotazioni');
@@ -30274,6 +30655,13 @@
             h.items.forEach(it => {
                 state.cart.push({ id: 'REP_' + Date.now() + Math.random(), name: it.name, price: it.price, vat: it.vat || 2, qty: it.qty, variants: it.variants || [] });
             });
+            if (state.activeTakeawayId !== null && state.activeTakeawayId !== undefined) {
+                const activeOrd = takeawayOrders.find(o => String(o.id) === String(state.activeTakeawayId));
+                if (activeOrd) {
+                    activeOrd.items = state.cart.map(cloneCartItem);
+                    saveTakeawayOrdersToStorage();
+                }
+            }
             closeCustomerHistoryModal();
             closeAsportoModal();
             renderCart();
@@ -31336,6 +31724,7 @@
             deliverooRuntime.tokenExpiresAt = 0;
             localStorage.setItem(DELIVEROO_CFG_KEY, JSON.stringify(deliverooConfig));
             updateDeliverooHeaderBadge();
+            if (typeof syncAsportoExternalChannelsUI === 'function') syncAsportoExternalChannelsUI();
             renderDeliverooPanel();
             if (!silent) {
                 appendDeliverooLog('OK', 'Configurazione Deliveroo salvata (' + deliverooConfig.env.toUpperCase() + ')');
@@ -31836,6 +32225,7 @@
                     badge.classList.add('hidden');
                 }
             }
+            if (typeof syncAsportoExternalChannelsUI === 'function') syncAsportoExternalChannelsUI();
         }
 
         function renderDeliverooPanel() {
@@ -32870,7 +33260,7 @@
         // =========================================================================
         const ONLINE_APP_CFG_KEY = 'scontry_online_app_cfg_v1';
         const DEFAULT_ONLINE_APP_CFG = {
-            enabled: true,
+            enabled: false,
             publicUrl: '',
             acceptDelivery: true,
             acceptPickup: true,
@@ -32989,7 +33379,7 @@
         function populateOnlineAppForm() {
             const setC = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
             const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-            setC('cfgOnlineAppEnabled', onlineAppConfig.enabled !== false);
+            setC('cfgOnlineAppEnabled', Boolean(onlineAppConfig.enabled));
             setV('cfgOnlineAppPublicUrl', onlineAppConfig.publicUrl || '');
             setC('cfgOnlineAppDelivery', onlineAppConfig.acceptDelivery !== false);
             setC('cfgOnlineAppPickup', onlineAppConfig.acceptPickup !== false);
@@ -33005,11 +33395,12 @@
             }
             const stB = document.getElementById('onlineAppStatusBadge');
             if (stB) {
-                stB.textContent = onlineAppConfig.enabled !== false ? 'ATTIVA' : 'SOSPESA';
-                stB.className = onlineAppConfig.enabled !== false
+                stB.textContent = Boolean(onlineAppConfig.enabled) ? 'ATTIVA' : 'SOSPESA';
+                stB.className = Boolean(onlineAppConfig.enabled)
                     ? 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950'
                     : 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white';
             }
+            if (typeof syncAsportoExternalChannelsUI === 'function') syncAsportoExternalChannelsUI();
         }
 
         function saveOnlineAppConfig(silent) {
@@ -33023,6 +33414,7 @@
             pushOnlineOrderContextToServer(false);
             renderOnlineAppPanel();
             updateOnlineAppHeaderBadge();
+            if (typeof syncAsportoExternalChannelsUI === 'function') syncAsportoExternalChannelsUI();
             if (!silent) showToast('Configurazione App Smartphone Online salvata e pubblicata');
         }
 
@@ -33036,7 +33428,7 @@
         }
 
         function copyOnlineAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.160.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.165.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link download APK Smartphone Scontrì Ordina copiato!'));
             } else {
@@ -33048,7 +33440,7 @@
             pushOnlineOrderContextToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./ordina.html?server=' + encodeURIComponent(window.location.origin))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.160.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.165.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -33182,11 +33574,12 @@
             const dot = document.getElementById('aspOnlineAppHeaderDot');
             const badge = document.getElementById('aspOnlineAppBadge');
             const openCount = (takeawayOrders || []).filter(o => o && o.source === 'ONLINE_APP' && !isTakeawayClosed(o)).length;
-            if (dot) dot.className = 'w-2 h-2 rounded-full ' + (onlineAppConfig.enabled !== false ? 'bg-emerald-400' : 'bg-rose-400');
+            if (dot) dot.className = 'w-2 h-2 rounded-full ' + (Boolean(onlineAppConfig.enabled) ? 'bg-emerald-400' : 'bg-rose-400');
             if (badge) {
                 badge.textContent = String(openCount);
                 badge.classList.toggle('hidden', openCount === 0);
             }
+            if (typeof syncAsportoExternalChannelsUI === 'function') syncAsportoExternalChannelsUI();
         }
 
         function renderOnlineAppPanel() {
@@ -33334,7 +33727,7 @@
         }
 
         function copyRiderAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.160.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.165.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link APK Scontrì Rider copiato!'));
             } else {
@@ -33346,7 +33739,7 @@
             pushRiderDeliveriesToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./rider.html?server=' + encodeURIComponent(window.location.origin) + (riderName ? ('&rider=' + encodeURIComponent(riderName)) : ''))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.160.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v1.0.165.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -34243,7 +34636,7 @@
         // =========================================================================
         // AGGIORNAMENTI AUTOMATICI DA REMOTO (WWW.RITEC.BIZ + ANDROID NATIVE OTA)
         // =========================================================================
-        const APP_FALLBACK_VERSION = { versionCode: 161, versionName: '1.0.160', native: false };
+        const APP_FALLBACK_VERSION = { versionCode: 166, versionName: '1.0.165', native: false };
         const REMOTE_UPDATE_DEFAULT_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/version.json';
         const REMOTE_UPDATE_STORAGE_KEY = 'scontry_3i_remote_update_cfg';
 
@@ -35416,16 +35809,32 @@
             setVis('bmTabBtn-misto', true);
             setVis('bmManualEntryCard', true);
             setVis('bmTableTransferCard', true);
+            setVis('bmTableTransferWrap', isRestaurantBill);
             setVis('bmTableTransferRow', isRestaurantBill);
+            setVis('bmNoTableQuickStatus', !isRestaurantBill);
 
             const tabsBar = document.getElementById('bmTabsBar');
             if (tabsBar) {
-                tabsBar.className = 'px-4 py-2.5 bg-slate-100 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-5 gap-2 shrink-0';
+                tabsBar.className = 'px-3 py-1.5 bg-slate-100 border-b border-slate-200 grid grid-cols-5 gap-1.5 shrink-0';
             }
             if (typeof updateSatispayCounterButtonUI === 'function') {
                 updateSatispayCounterButtonUI();
             }
+            if (typeof syncBillActionPadColumns === 'function') {
+                syncBillActionPadColumns();
+            }
             return isRestaurantBill;
+        }
+
+        function syncBillActionPadColumns() {
+            const grid = document.getElementById('bmActionPadGrid');
+            if (!grid) return;
+            const visibleCount = Array.from(grid.children).filter(el => {
+                if (el.classList.contains('hidden')) return false;
+                if (el.style && el.style.display === 'none') return false;
+                return true;
+            }).length;
+            grid.classList.toggle('bm-cols-3', visibleCount <= 6);
         }
 
         function openBillManagerModal(initialTab = 'riepilogo') {
@@ -35522,8 +35931,8 @@
                 if (panel) panel.classList.toggle('hidden', !active);
                 if (btn) {
                     btn.className = active
-                        ? 'min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition bg-indigo-600 text-white shadow-md'
-                        : 'min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition bg-white hover:bg-slate-200 text-slate-700 border border-slate-200';
+                        ? 'min-h-[36px] px-2 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition bg-indigo-600 text-white shadow-md'
+                        : 'min-h-[36px] px-2 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition bg-white hover:bg-slate-200 text-slate-700 border border-slate-200';
                     btn.style.display = '';
                 }
             });
@@ -35535,6 +35944,15 @@
             const subTotal = state.cart.filter(i => i.price >= 0).reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
             const discTotal = state.cart.filter(i => i.price < 0).reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
             const totalQty = state.cart.filter(i => i.price >= 0).reduce((s, i) => s + Number(i.qty || 1), 0);
+
+            if (typeof syncBillActionPadColumns === 'function') syncBillActionPadColumns();
+            const statusPills = document.getElementById('bmFiscalStatusPills');
+            if (statusPills) {
+                const cfText = state.fiscalCode ? state.fiscalCode : 'Non impostato';
+                const lotText = state.lotteryCode ? state.lotteryCode : '—';
+                statusPills.innerHTML = `<span class="bg-white border ${state.fiscalCode ? 'border-indigo-300 text-indigo-800' : 'border-slate-200 text-slate-600'} rounded-md px-2 py-0.5 font-mono">CF: ${cfText}</span>`
+                    + `<span class="bg-white border ${state.lotteryCode ? 'border-amber-300 text-amber-800' : 'border-slate-200 text-slate-600'} rounded-md px-2 py-0.5 font-mono">Lotteria: ${lotText}</span>`;
+            }
 
             const resoSumEl = document.getElementById('resoCartSummary');
             if (resoSumEl) {
@@ -40179,7 +40597,7 @@
             }
             const verInfo = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.160', versionCode: 161, native: false };
+                : { versionName: '1.0.165', versionCode: 166, native: false };
             const devId = (typeof getPosDeviceId === 'function') ? getPosDeviceId() : 'N/D';
             const rtLabel = (typeof getRtBrandLabel === 'function') ? getRtBrandLabel() : (state.rtConfig.protocol || '3I');
             const langMeta = (window.ScontryI18n && window.ScontryI18n.getLanguageMeta)

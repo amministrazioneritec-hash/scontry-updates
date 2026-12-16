@@ -1,8 +1,8 @@
 {
-  "versionCode": 161,
-  "versionName": "1.0.160",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.160.apk",
+  "versionCode": 166,
+  "versionName": "1.0.165",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.165.apk",
   "mandatory": false,
   "releaseDate": "2026-12-15",
-  "changelog": "• v1.0.160: Rimosso tasto WhatsApp dall'elenco prenotazioni Asporto e aggiunto tasto Aggiungi Ordine nello Storico Ultime 5 Prenotazioni cliente per caricare l'ordine direttamente nel carrello Asporto · Scontrì Shield v2"
+  "changelog": "• v1.0.165: Configurazione Deliveroo e App Online spostata in Parametri Generali -> Modulo Asporto (tasti visibili in Asporto solo se attivi); Storico Prenotazioni nascosto automaticamente arrivando dal Banco con prodotti nel carrello · Scontrì Shield v2"
 }
