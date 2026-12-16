@@ -1,9 +1,9 @@
 {
-  "versionCode": 195,
-  "versionName": "1.0.194",
-  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.194.exe",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.194.exe",
+  "versionCode": 200,
+  "versionName": "1.0.199",
+  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.199.exe",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.199.exe",
   "mandatory": false,
   "releaseDate": "2026-12-16",
-  "changelog": "• v1.0.194: Barra Superiore Cassa: aggiunta l'icona Lente di Ingrandimento che apre l'elenco di Ricerca Rapida Articoli (per codice articolo, descrizione o barcode) con aggiunta immediata al carrello cassa al tocco.; Maschera Prodotto: trasformata la casella Prezzo in inserimento sempre libero (con supporto virgola/punto per Listino A, B e C e aggiornamento in tempo reale dell'anteprima pulsante).; Maschera Prodotto: eliminato il riquadro immagine separato in fondo accanto al Barcode e spostata la funzione \"Carica Immagine\" direttamente nello spazio sotto \"Escludi dal preconto\" in \"Opzioni & Flag di Vendita\". · Scontrì Shield v2"
+  "changelog": "• v1.0.199: Parametri Generali → Registratori Telematici (RT): aggiunto il tasto ben visibile \"TASTIERA VIRTUALE\" (presente anche nella ricerca rapida e nella configurazione RT) che replica fedelmente la tastiera fisica e il display del Registratore Telematico in base al protocollo assegnato.; Tastiera Virtuale Protocollo 3i / Custom XON-XOFF (TCP 1723): display operatore VFD 2×20 verde, selettore chiave Assetto (REG, X, Z, PRG), tasti Reparto 1..8 sincronizzati con i nomi reparto, moltiplicatore Q.tà, Subtotale (S), Storno/Annullo/Reso, Sconti, C.F./Lotteria, Cassetto (a), Lettura X (x1Fc/x2Fc), Chiusura Z (z1Fc con doppia conferma di sicurezza) e chiusure Contanti/Ticket/Carta POS (1T/2T/3T).; Tastiera Virtuale Protocollo Axon Micrelec G100 / Hydra II (API Web HTTP /_io): display operatore LCD 2×16 retroilluminato azzurro con lettura live (/_io?cmd=0), selettore CHIAVE, navigazione menu (ESC, SHIFT, LEFT, RIGHT, DEFAULT, DEL, CL/CLEAR, OK/INVIO via /_io?cmd=2), Reparti 1..8, funzioni fiscali e pagamenti ufficiali Hydra (/_io?cmd=3) più comandi diretti SF20. · Scontrì Shield v2"
 }
