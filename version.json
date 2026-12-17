@@ -1,9 +1,9 @@
 {
-  "versionCode": 218,
-  "versionName": "1.0.217",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.217.apk",
+  "versionCode": 231,
+  "versionName": "1.0.230",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.230.apk",
   "mandatory": false,
   "releaseDate": "2026-12-17",
-  "changelog": "• v1.0.217: Calcolo Automatico Importo Prezzo × Quantità al Banco: supportata la battitura concatenata Prezzo → € → Quantità → Prodotto (es. 3,50 → € → 15 → Prodotto = € 52,50), la moltiplicazione diretta × Q.tà / tasto * (3,50 × 15 o 15 × 3,50 = € 52,50) e la battitura diretta della quantità intera o decimale sul prodotto (anche con Virgola Fissa attiva).; Unità di Misura Configurabile e Riconosciuta in Automatico (PZ, KG, LT, MT): aggiunto selettore Unità di Misura in Scheda Prodotto con riconoscimento automatico tra pezzi interi (pz) e quantità decimali a peso/misura (kg/g, lt/ml, mt/cm) nel carrello, in Gestione Conto, sui preconti e nei tracciati fiscali RT Axon SF20 e 3i/Custom. · Scontrì Shield v2",
-  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.217.exe"
+  "changelog": "• v1.0.230: APK Scontrì Rider 100% Esclusiva Cloud 4G/5G (Zero Wi-Fi Locale): rimossa integralmente ogni modalità, configurazione IP/Porta, fallback e QR Wi-Fi locale dall'app Scontrì Rider e dal pannello Gestione Rider in Asporto, facendo operare l'app portapizze esclusivamente tramite il Ponte Cloud cifrato (4G/5G/Internet, Zero GPS) con bonifica automatica di eventuali vecchi profili LAN.; Allineamento Maschera Rider Cassa & Guida Passo-Passo: semplificato il pannello Asporto -> Rider sul Tablet Cassa con QR Code esclusivamente Cloud, attivazione automatica diretta dal Tablet Android e guida passo-passo dedicata al collegamento Cloud. · Scontrì Shield v2",
+  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.230.exe"
 }
