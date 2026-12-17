@@ -1,9 +1,9 @@
 {
-  "versionCode": 208,
-  "versionName": "1.0.207",
-  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.207.exe",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.207.exe",
+  "versionCode": 213,
+  "versionName": "1.0.212",
+  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.212.exe",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.212.exe",
   "mandatory": false,
   "releaseDate": "2026-12-17",
-  "changelog": "• v1.0.207: Allineamento Completo Bytecode APK axonFPiD_Pro_A 1.5.6 & Test Hardware Reale: corretti tutti i parser e i comandi SF20 su tutte le 25 schermate della suite FPiD Pro (mappa modelli esatta es. GO -> Axon RT21 a 32 colonne e 2600 chiusure Z, Firmware Fiscale v/ campo 14, calcolo giorni residui e % libera DGFE, chiusure Z da memoria fiscale i/, Intestazione a 12 righe con Grassetto e allineamento reale O/ e H/, Denominazione XML maschera 8 righe ,/20/ e \\/20/, Piè di Scontrino f/ e #/, Ventilazione IVA ,/16/ campo 5, 12 Aliquote IVA con Nature 0=N1..3=N4..6=VI e link ATECO, tutti i 60 Reparti :/1..60/ e N/ con Beni/Servizi e venduto, tutte le 20 Forme di Pagamento {/1..20/ e E/, Parametri S |/ e &/, Categorie Q/ e R/, 3 Terminali POS p/ e P/ con ID Cassa, Cloud Sync ,/24/, Endpoint COR10 ,/80/, Data/Ora t/ e T/ddMMyy/HHmmss/, e tabella completa dei 154 codici errore esadecimali).; Connessione Socket TCP 9101 Persistente ad Alta Velocità & Auto-Lettura Schermate: eliminato il bug che puntava all'IP predefinito 192.168.0.108 invece dell'IP RT attivo, introdotto il pool socket persistente sulla porta nativa FPiD 9101 (con rilascio automatico dopo 3s di inattività e fallback automatico HTTP porta 80) che legge tutte le 110+ voci della RT in meno di 0,8 secondi senza saturare lo stack TCP del registratore, oltre alla lettura automatica all'apertura di ogni scheda e al pulsante rapido \"LEGGI TUTTO DA RT\". · Scontrì Shield v2"
+  "changelog": "• v1.0.212: Controllo Rigoroso Comanda Inviata Correttamente: una volta che la comanda Asporto è stata trasmessa con esito positivo (comandaSentOk=true), il gestionale blocca automaticamente qualsiasi ripetizione della stessa operazione di stampa (mentre in caso di errore di rete/stampante consente il reinvio con pulsante Riprova).; Seconda Stampa Consentita Solo su Inserimento Nuovi Prodotti: lo sblocco automatico della seconda stampa (Invia Aggiunta +N) avviene esclusivamente quando viene inserito almeno un nuovo prodotto o una quantità aggiuntiva sull'ordine.; Nuovo Layout Comanda Aggiunta ESC/POS & Stampante Virtuale: nella seconda stampa la comanda evidenzia in grande i PRODOTTI AGGIUNTI SECONDARIAMENTE (DA PREPARARE ORA) con dicitura esplicita e riporta sotto in modo chiaro la sezione PRODOTTI GIÀ STAMPATI (PRECEDENTI) con tutti i prodotti già inviati. · Scontrì Shield v2"
 }
