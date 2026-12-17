@@ -1,9 +1,9 @@
 {
-  "versionCode": 231,
-  "versionName": "1.0.230",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.230.apk",
+  "versionCode": 234,
+  "versionName": "1.0.233",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server-v1.0.233.apk",
   "mandatory": false,
   "releaseDate": "2026-12-17",
-  "changelog": "• v1.0.230: APK Scontrì Rider 100% Esclusiva Cloud 4G/5G (Zero Wi-Fi Locale): rimossa integralmente ogni modalità, configurazione IP/Porta, fallback e QR Wi-Fi locale dall'app Scontrì Rider e dal pannello Gestione Rider in Asporto, facendo operare l'app portapizze esclusivamente tramite il Ponte Cloud cifrato (4G/5G/Internet, Zero GPS) con bonifica automatica di eventuali vecchi profili LAN.; Allineamento Maschera Rider Cassa & Guida Passo-Passo: semplificato il pannello Asporto -> Rider sul Tablet Cassa con QR Code esclusivamente Cloud, attivazione automatica diretta dal Tablet Android e guida passo-passo dedicata al collegamento Cloud. · Scontrì Shield v2",
-  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.230.exe"
+  "changelog": "• v1.0.233: Generazione Automatica Scontrino Digitale + QR Code all'Emissione: ad ogni emissione di scontrino fiscale (Banco, Tavoli, Asporto), Scontrì crea automaticamente la copia digitale completa (intestazione esercente, righe prodotti e varianti, scorporo aliquote IVA, metodo di pagamento ed eventuali riferimenti RT reali) consultabile tramite QR Code sia in Cassa sia tramite pagina web dedicata (scontrino.html).; Tasto \"Ricevi Scontrino\" con QR Code in App Scontrì Rider: sostituito il tasto \"Parti per Consegna\" con \"Ricevi Scontrino\" collegato in tempo reale via Cloud 4G/5G alla Cassa; appena la pizzeria emette lo scontrino dell'ordine a domicilio, il portapizze riceve sul telefono lo Scontrino Digitale con QR Code pronto da far inquadrare (o inviare su WhatsApp) al cliente. · Scontrì Shield v2",
+  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.233.exe"
 }

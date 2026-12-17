@@ -16,8 +16,8 @@
             var VAULT_META_KEY = 'scontry_vault_meta_v1';
             var LAST_BUILD_KEY = 'scontry_last_installed_build_v1';
             var CHUNK_SIZE = 350000;
-            var APP_FALLBACK_VER = '1.0.230';
-            var APP_FALLBACK_BUILD = 231;
+            var APP_FALLBACK_VER = '1.0.233';
+            var APP_FALLBACK_BUILD = 234;
 
             var origSetItem = null;
             var origRemoveItem = null;
@@ -1488,7 +1488,7 @@
                 </div>
                 <div id="ritekSplashSubtitle" class="text-xs font-extrabold tracking-wider uppercase text-white drop-shadow-sm">Avvio gestionale Scontrì...</div>
                 <div id="splashVersionLabel" class="inline-block px-4 py-1 rounded-full bg-black/20 border border-white/35 text-xs sm:text-sm font-mono font-extrabold tracking-wide text-white shadow-sm">
-                    Versione v1.0.230 (Build 231)
+                    Versione v1.0.233 (Build 234)
                 </div>
                 <div class="text-[11px] font-semibold text-white/95 tracking-wide drop-shadow-sm">
                     Codice Sorgente Protetto · © Ri.Tec S.r.l.
@@ -6324,7 +6324,7 @@
                                         <div class="flex flex-wrap items-center gap-2">
                                             <span class="font-black text-sm sm:text-base text-white tracking-tight">Scontrì POS — Gestionale Cassa Touch &amp; RT</span>
                                             <span id="genSwVerMainBadge" class="text-xs font-mono font-black bg-emerald-400 text-slate-950 px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap">
-                                                v1.0.230 · Build 231
+                                                v1.0.233 · Build 234
                                             </span>
                                             <span id="genSwPlatformTopPill" style="background: rgba(14, 165, 233, 0.22); border: 1px solid rgba(56, 189, 248, 0.55); color: #bae6fd;" class="text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full whitespace-nowrap">
                                                 POS Touch
@@ -6365,7 +6365,7 @@
                                         <span><i class="fa-solid fa-code-branch mr-1"></i>Versione Software &amp; Build</span>
                                         <span id="genSwOtaMiniPill" style="background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45);" class="text-[9.5px] font-mono text-emerald-300 px-1.5 py-0.5 rounded">OTA Attivo</span>
                                     </div>
-                                    <div id="genSwTileVersion" class="font-mono font-black text-sm text-white truncate">Versione v1.0.230 · Build 231</div>
+                                    <div id="genSwTileVersion" class="font-mono font-black text-sm text-white truncate">Versione v1.0.233 · Build 234</div>
                                     <div id="genSwTileUpdateMeta" class="text-[11px] text-slate-300 truncate">Ultimo controllo OTA: Mai eseguito</div>
                                 </div>
 
@@ -8103,7 +8103,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.230 · Build 231</span>
+                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.233 · Build 234</span>
                                     <i id="genAccChevron-aggiornamenti" class="fa-solid fa-chevron-down text-sky-700 text-sm transition-transform duration-200"></i>
                                 </div>
                             </button>
@@ -8431,7 +8431,7 @@
                         <p class="text-xs text-slate-300 truncate">Verifica, scarica e installa l'ultima versione di Scontrì</p>
                     </div>
                 </div>
-                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.230</span>
+                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.233</span>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50 flex items-center justify-center">
@@ -9390,9 +9390,9 @@
                                     <span class="font-extrabold text-slate-900">Collegamento Cloud 4G/5G (Cloudflare)</span>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <span id="riderCloudConnBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">CLOUD DA ATTIVARE</span>
+                                    <span id="riderCloudConnBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">CONNESSIONE...</span>
                                     <label class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-300 rounded-lg px-2 py-1 cursor-pointer">
-                                        <input type="checkbox" id="cfgRiderCloudEnabled" onchange="onToggleRiderCloudEnabled()" class="w-3.5 h-3.5 accent-emerald-600">
+                                        <input type="checkbox" id="cfgRiderCloudEnabled" checked onchange="onToggleRiderCloudEnabled()" class="w-3.5 h-3.5 accent-emerald-600">
                                         <span class="text-[11px] font-black text-emerald-950">Cloud Attivo</span>
                                     </label>
                                 </div>
@@ -9424,12 +9424,17 @@
                                         </button>
                                     </div>
                                 </div>
-                                <input type="url" id="cfgRiderCloudUrl" placeholder="https://scontri-rider-cloud.tuoaccount.workers.dev" class="w-full font-mono text-[11px] font-bold border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500">
+                                <input type="url" id="cfgRiderCloudUrl" value="https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev" placeholder="https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev" class="w-full font-mono text-[11px] font-bold border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500">
                             </div>
 
-                            <button type="button" id="btnOpenRiderCloudAutoSetup" onclick="openRiderCloudAutoSetupModal()" class="w-full min-h-[38px] bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-[11.5px] shadow transition active:scale-95 flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                                <span>Attiva Cloud in Automatico (Diretto da Tablet)</span>
+                            <button type="button" id="btnActivateOfficialRitecCloud" onclick="activateOfficialRitecRiderCloud()" class="w-full min-h-[40px] bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-xl text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-cloud-bolt"></i>
+                                <span>Riconnetti / Ripristina Cloud Ri.Tec (Già Preconfigurato)</span>
+                            </button>
+
+                            <button type="button" id="btnOpenRiderCloudAutoSetup" onclick="openRiderCloudAutoSetupModal()" class="w-full min-h-[34px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-extrabold rounded-xl text-[10.5px] transition active:scale-95 flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i>
+                                <span>Attiva Cloud in Automatico (Account Proprio Opzionale)</span>
                             </button>
 
                             <div class="grid grid-cols-2 gap-2">
@@ -9824,17 +9829,16 @@
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
                     <div class="font-black text-emerald-950 text-sm flex items-center gap-1.5">
                         <i class="fa-solid fa-tablet-screen-button text-emerald-600"></i>
-                        <span>FASE 1 — Sul Tablet Android della Cassa (da fare una sola volta)</span>
+                        <span>FASE 1 — Sul Tablet Android della Cassa (Già Attivo in Automatico)</span>
                     </div>
                     <ol class="list-decimal pl-5 space-y-1">
-                        <li>Apri <strong>Asporto &rarr; Rider</strong> e tocca il pulsante arancione <strong>Attiva Cloud in Automatico (Diretto da Tablet)</strong>.</li>
-                        <li>Tocca <strong>Apri Pagina Token Cloudflare nel Browser</strong> e accedi o registrati gratis su Cloudflare (piano Free con 100.000 richieste/giorno gratuite, senza carta).</li>
-                        <li>Su Cloudflare tocca <strong>Create Token</strong> &rarr; premi <strong>Use template</strong> accanto a <strong>Edit Cloudflare Workers</strong> &rarr; scorri in basso e tocca <strong>Continue to summary</strong> &rarr; <strong>Create Token</strong> &rarr; <strong>Copy</strong>.</li>
-                        <li>Torna in Scontrì, premi <strong>Incolla</strong> e tocca <strong>CREA E ATTIVA SERVIZIO CLOUD IN AUTOMATICO</strong>: il Tablet crea da solo il server Cloud + database SQLite, compila l'URL <code class="bg-white px-1 py-0.5 rounded border border-emerald-200 font-mono text-[10.5px]">https://scontri-rider-cloud....workers.dev</code> e mostra il <strong>QR Cloud 4G/5G</strong>.</li>
+                        <li>Il server Cloud ufficiale Ri.Tec (<code class="bg-white px-1 py-0.5 rounded border border-emerald-200 font-mono text-[10.5px]">https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev</code>) è <strong>già inserito e attivo in automatico</strong> all'avvio del gestionale.</li>
+                        <li>Apri semplicemente <strong>Asporto &rarr; Rider</strong> sul Tablet Android (o PC Windows): ogni cassa ha già la propria stanza SQLite isolata (<code class="bg-white px-1 py-0.5 rounded border border-emerald-200 font-mono text-[10.5px]">SCONTRI-XXXX</code>) e mostra subito il <strong>QR Cloud 4G/5G</strong>!</li>
+                        <li>Se avessi mai modificato l'URL e volessi ripristinare quello ufficiale, tocca <strong>Riconnetti / Ripristina Cloud Ri.Tec</strong>.</li>
                     </ol>
-                    <div class="pt-1">
-                        <button type="button" onclick="closeRiderCloudExplanationsModal(); openRiderCloudAutoSetupModal();" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-2 rounded-xl text-xs shadow transition">
-                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Apri Ora l'Attivazione Automatica
+                    <div class="pt-1 flex flex-wrap gap-2">
+                        <button type="button" onclick="closeRiderCloudExplanationsModal(); activateOfficialRitecRiderCloud();" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-2 rounded-xl text-xs shadow transition">
+                            <i class="fa-solid fa-cloud-bolt mr-1"></i>Verifica / Riconnetti Cloud Ri.Tec
                         </button>
                     </div>
                 </div>
@@ -9852,17 +9856,80 @@
                     </ol>
                 </div>
 
-                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-1">
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-1.5">
                     <div class="font-black text-amber-950 text-sm flex items-center gap-1.5">
                         <i class="fa-solid fa-building-shield text-amber-600"></i>
-                        <span>Hai già un URL Cloud attivo (Multi-Pizzeria / Installatore)?</span>
+                        <span>Opzionale — Vuoi creare un Server su un Account Cloudflare Proprio?</span>
                     </div>
-                    <div>Un singolo server <code class="bg-white px-1 py-0.5 rounded border border-amber-200 font-mono text-[10.5px]">https://scontri-rider-cloud....workers.dev</code> può gestire anche più pizzerie contemporaneamente: ogni pizzeria ha una stanza isolata protetta dal proprio <strong>Codice Pizzeria</strong> e <strong>Token Sicurezza SHA-256</strong>. In quel caso basta incollare direttamente l'URL nella casella e premere <strong>Salva &amp; Sincronizza</strong>.</div>
+                    <div>Se un cliente desidera usare un proprio account Cloudflare separato invece del Cloud Ri.Tec, può toccare <strong>Attiva Cloud in Automatico</strong>, incollare il proprio API Token Cloudflare (<em>Edit Cloudflare Workers</em>) e creare il proprio Worker dedicato direttamente dal Tablet.</div>
+                    <div class="pt-0.5">
+                        <button type="button" onclick="closeRiderCloudExplanationsModal(); openRiderCloudAutoSetupModal();" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-3.5 py-1.5 rounded-xl text-[11px] transition">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Apri Attiva Cloud in Automatico (Account Proprio)
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
                 <button type="button" onclick="closeRiderCloudExplanationsModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-5 py-2 rounded-xl text-xs">Chiudi Spiegazioni</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRA FLOTTANTE ULTIMO SCONTRINO DIGITALE QR GENERATO -->
+    <div id="posLastDigitalReceiptBar" style="position:fixed; bottom:14px; left:14px; z-index:74;" class="hidden bg-slate-900 text-white border-2 border-emerald-400 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center gap-2.5 max-w-[94vw] sm:max-w-md">
+        <span class="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center font-black shrink-0">
+            <i class="fa-solid fa-qrcode text-base"></i>
+        </span>
+        <div class="min-w-0 flex-1">
+            <div class="text-[10px] font-black uppercase tracking-wider text-emerald-300">Scontrino Digitale Creato</div>
+            <div id="posLastDigitalReceiptSummary" class="text-xs font-extrabold text-white truncate">—</div>
+        </div>
+        <button type="button" id="btnOpenLatestDigitalReceiptQr" onclick="openLatestEmittedDigitalReceiptModal()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs shadow transition active:scale-95 shrink-0">
+            <i class="fa-solid fa-qrcode mr-1"></i>Mostra QR
+        </button>
+        <button type="button" onclick="hidePosLastDigitalReceiptBar()" class="text-slate-400 hover:text-white font-black px-1.5 py-1 text-xs shrink-0">✕</button>
+    </div>
+
+    <!-- MODALE SCONTRINO DIGITALE + QR CODE (SCONTRÌ POS) -->
+    <div id="posDigitalReceiptQrModal" onclick="if(event.target===this){closePosDigitalReceiptQrModal();}" class="hidden fixed inset-0 bg-slate-950/80 z-[98] flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-slate-900 border-2 border-emerald-400 w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[93vh] text-slate-100">
+            <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center font-black shrink-0">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <h4 class="font-black text-sm sm:text-base truncate">Scontrino Digitale &amp; QR Code</h4>
+                        <p id="posDigRecSubtitle" class="text-[11px] text-emerald-300 truncate">Inquadra il QR Code con lo smartphone per aprire lo scontrino digitale</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePosDigitalReceiptQrModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-black w-8 h-8 rounded-xl text-sm shrink-0">✕</button>
+            </div>
+
+            <div class="p-4 space-y-3 overflow-y-auto">
+                <div class="bg-white text-slate-900 rounded-2xl p-3.5 flex flex-col items-center gap-2 shadow">
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-[11px] font-extrabold">
+                        <button type="button" id="posDigQrModeBtn-url" onclick="setPosDigitalReceiptQrMode('url')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white shadow">QR Pagina Web</button>
+                        <button type="button" id="posDigQrModeBtn-text" onclick="setPosDigitalReceiptQrMode('text')" class="px-3 py-1 rounded-lg text-slate-700">QR Testo Scontrino</button>
+                    </div>
+                    <img id="posDigRecQrImg" alt="QR Scontrino Digitale" class="w-48 h-48 rounded-xl border border-slate-200 p-1.5 bg-white">
+                    <div id="posDigRecQrHint" class="text-[11px] font-bold text-slate-600 text-center">Il cliente inquadra il QR Code con la fotocamera per visualizzare e salvare lo scontrino sul telefono.</div>
+                </div>
+
+                <div id="posDigRecThermalCard" class="bg-white text-slate-900 rounded-2xl p-4 shadow font-mono text-xs space-y-2"></div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+                    <button type="button" onclick="openCurrentPosDigitalReceiptWeb()" class="min-h-[40px] bg-sky-600 hover:bg-sky-500 text-white font-extrabold rounded-xl text-xs transition active:scale-95">
+                        <i class="fa-solid fa-up-right-from-square mr-1"></i>Apri Pagina
+                    </button>
+                    <button type="button" onclick="copyCurrentPosDigitalReceiptLink()" class="min-h-[40px] bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold rounded-xl text-xs transition active:scale-95">
+                        <i class="fa-solid fa-copy mr-1"></i>Copia Link QR
+                    </button>
+                    <button type="button" onclick="closePosDigitalReceiptQrModal()" class="col-span-2 sm:col-span-1 min-h-[40px] bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-extrabold rounded-xl text-xs transition">
+                        Chiudi
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -12933,7 +13000,7 @@
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-extrabold text-base text-white truncate">Menù Segreto · Console Tecnica Scontrì</h3>
-                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.230 · Build 231</span>
+                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.233 · Build 234</span>
                         </div>
                         <p class="text-[11px] text-slate-300 truncate">Diagnostica live, scorciatoie amministrative, backup completo JSON e manutenzione Ri.Tec</p>
                     </div>
@@ -20953,6 +21020,402 @@
             };
         }
 
+        // =========================================================================
+        // SCONTRINO DIGITALE + QR CODE AUTOMATICO (CASSA POS & APP SCONTRÌ RIDER)
+        // =========================================================================
+        const PUBLIC_DIGITAL_RECEIPT_VIEWER_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/scontrino.html';
+        let _latestEmittedDigitalReceiptObj = null;
+        let _currentModalDigitalReceiptObj = null;
+        let _posDigitalReceiptQrMode = 'url'; // 'url' | 'text'
+        let _lastDigitalReceiptBarTimer = null;
+
+        function encodeDigitalReceiptBase64Url(obj) {
+            try {
+                const jsonStr = JSON.stringify(obj || {});
+                if (typeof TextEncoder !== 'undefined') {
+                    const bytes = new TextEncoder().encode(jsonStr);
+                    let bin = '';
+                    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                }
+                return btoa(unescape(encodeURIComponent(jsonStr))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            } catch (_) {
+                return '';
+            }
+        }
+
+        function resolveDigitalReceiptViewerBaseUrl() {
+            try {
+                if (window.location && /^https?:$/i.test(window.location.protocol || '')) {
+                    const host = String(window.location.hostname || '').toLowerCase();
+                    if (host === 'localhost' || host === '127.0.0.1' || /^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(host)) {
+                        const det = window.__scontryDetectedLanInfo || {};
+                        const port = window.location.port || det.primaryPort || 8080;
+                        const bestHost = (det.lanIp && (host === 'localhost' || host === '127.0.0.1')) ? det.lanIp : host;
+                        return window.location.protocol + '//' + bestHost + (port ? (':' + port) : '') + '/scontrino.html';
+                    }
+                }
+            } catch (_) {}
+            return PUBLIC_DIGITAL_RECEIPT_VIEWER_URL;
+        }
+
+        function buildDigitalReceiptQrUrl(digObj, forceLocalPreview) {
+            if (!digObj || typeof digObj !== 'object') return '';
+            const encoded = encodeDigitalReceiptBase64Url(digObj);
+            if (!encoded) return '';
+            if (forceLocalPreview && window.location && /^https?:$/i.test(window.location.protocol || '') && window.location.hostname !== 'app.scontri.native' && window.location.hostname !== 'appassets.scontry.internal') {
+                return window.location.origin + '/scontrino.html?d=' + encoded;
+            }
+            return resolveDigitalReceiptViewerBaseUrl() + '?d=' + encoded;
+        }
+
+        function buildDigitalReceiptPublicCloudQrUrl(digObj) {
+            if (!digObj || typeof digObj !== 'object') return '';
+            const encoded = encodeDigitalReceiptBase64Url(digObj);
+            return encoded ? (PUBLIC_DIGITAL_RECEIPT_VIEWER_URL + '?d=' + encoded) : '';
+        }
+
+        function buildDigitalReceiptPlainText(digObj) {
+            if (!digObj || typeof digObj !== 'object') return '';
+            const lines = [];
+            const hdr = Array.isArray(digObj.hdr) && digObj.hdr.length ? digObj.hdr : [digObj.shop, digObj.addr, digObj.piva ? ('P.IVA ' + digObj.piva) : ''].filter(Boolean);
+            hdr.forEach(l => lines.push(String(l)));
+            lines.push('--------------------------------');
+            lines.push('DOCUMENTO COMMERCIALE (DIGITALE)');
+            const dMatch = String(digObj.dt || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            const dtIt = dMatch ? `${dMatch[3]}/${dMatch[2]}/${dMatch[1]}` : (digObj.dt || '');
+            lines.push(`Data: ${dtIt} ${(digObj.tm || '').slice(0, 8)}`);
+            if (digObj.num) lines.push(`Scontrino: #${digObj.num}`);
+            if (digObj.ord) lines.push(`Rif.: ${digObj.ord}`);
+            if (digObj.cust) lines.push(`Cliente: ${digObj.cust}`);
+            lines.push('--------------------------------');
+            (Array.isArray(digObj.it) ? digObj.it : []).forEach(it => {
+                const q = Number(it.q || 1);
+                const p = Number(it.p || 0);
+                const tot = (q * p).toFixed(2).replace('.', ',');
+                lines.push(`${q}x ${it.n} (IVA ${it.v}%) € ${tot}`);
+                if (it.vr) lines.push(`  ${it.vr}`);
+            });
+            lines.push('--------------------------------');
+            lines.push(`TOTALE: € ${Number(digObj.tot || 0).toFixed(2).replace('.', ',')}`);
+            lines.push(`Pagamento: ${digObj.pay || 'CONTANTI'}`);
+            if (digObj.rtZ && digObj.rtD) lines.push(`Doc. RT: ${String(digObj.rtZ).padStart(4, '0')}-${String(digObj.rtD).padStart(4, '0')}`);
+            if (digObj.rtSn) lines.push(`Matricola RT: ${digObj.rtSn}`);
+            return lines.join('\n');
+        }
+
+        function resolveRealNumericVatPercent(vatCode) {
+            try {
+                const rates = (typeof getActiveRtVatRates === 'function') ? getActiveRtVatRates() : [];
+                const c = parseInt(vatCode, 10) || 1;
+                const found = rates.find(v => Number(v.code) === c);
+                if (found && typeof found.rate === 'number' && !isNaN(found.rate)) return Number(found.rate);
+            } catch (_) {}
+            const c2 = parseInt(vatCode, 10) || 1;
+            if (c2 === 2) return 10;
+            if (c2 === 3) return 4;
+            if (c2 === 4) return 0;
+            if (c2 === 5) return 5;
+            return 22;
+        }
+
+        function collectRealShopReceiptHeaderMeta() {
+            if (typeof loadRtProgrammingConfig === 'function' && !rtProgConfig) {
+                try { loadRtProgrammingConfig(); } catch (_) {}
+            }
+            const rawLines = (rtProgConfig && Array.isArray(rtProgConfig.headerLines))
+                ? rtProgConfig.headerLines.map(h => String((h && h.text) || '').trim()).filter(Boolean)
+                : [];
+            const shop = (typeof resolveAsportoShopHeader === 'function')
+                ? resolveAsportoShopHeader()
+                : { name: '', address: '', city: '', phone: '' };
+            const feDenom = (typeof feConfig !== 'undefined' && feConfig && feConfig.denom) ? String(feConfig.denom).trim() : '';
+            const fePiva = (typeof feConfig !== 'undefined' && feConfig && feConfig.piva) ? String(feConfig.piva).trim() : '';
+            const name = rawLines[0] || feDenom || shop.name || 'SCONTRÌ POS';
+            const addr = [shop.address, shop.city].filter(Boolean).join(' - ');
+            const hdr = rawLines.length > 0
+                ? rawLines.slice(0, 6)
+                : [name, addr, shop.phone ? ('Tel. ' + shop.phone) : '', fePiva ? ('P.IVA ' + fePiva) : ''].filter(Boolean);
+            return { name, addr, piva: fePiva, hdr };
+        }
+
+        function buildDigitalReceiptObject(receiptRecord, relatedOrder) {
+            if (!receiptRecord || typeof receiptRecord !== 'object') return null;
+            const shopMeta = collectRealShopReceiptHeaderMeta();
+            const rawItems = Array.isArray(receiptRecord.items) ? receiptRecord.items : [];
+            const compactItems = rawItems
+                .filter(i => i && Number(i.qty || 1) > 0)
+                .map(i => {
+                    const vars = Array.isArray(i.variants)
+                        ? i.variants.filter(v => v && v.name).map(v => `${v.sign === '-' ? '-' : '+'}${String(v.name).trim()}`).join(', ')
+                        : '';
+                    return {
+                        q: Number(Number(i.qty || 1).toFixed(3)),
+                        n: String(i.name || 'Articolo').trim().slice(0, 56),
+                        p: Number(Number(i.price || 0).toFixed(2)),
+                        v: resolveRealNumericVatPercent(i.vat),
+                        vr: vars ? vars.slice(0, 80) : ''
+                    };
+                });
+
+            const payRaw = String(receiptRecord.paymentType || (relatedOrder && relatedOrder.paymentMethod) || 'CONTANTI').toUpperCase();
+            let payLabel = payRaw;
+            if (receiptRecord.paymentSplit && receiptRecord.paymentSplit.cash > 0.001 && receiptRecord.paymentSplit.card > 0.001) {
+                payLabel = 'PAGAMENTO MISTO';
+            } else if (payRaw.includes('SATISPAY')) {
+                payLabel = 'SATISPAY';
+            } else if (payRaw.includes('ELETTRON') || payRaw.includes('CARTA') || payRaw.includes('POS')) {
+                payLabel = 'CARTA / POS';
+            }
+
+            const isRitiro = relatedOrder && relatedOrder.fulfillmentType === 'RITIRO';
+            const ordRef = relatedOrder
+                ? (relatedOrder.comandaNumber ? ('Asporto #' + relatedOrder.comandaNumber) : ('Asporto #' + String(relatedOrder.id).slice(-4)))
+                : (receiptRecord.tableName || '');
+
+            return {
+                v: 1,
+                id: String(receiptRecord.id || Date.now()),
+                num: String(receiptRecord.receiptNumber || ''),
+                dt: String(receiptRecord.date || getLocalIsoDate(new Date())),
+                tm: String(receiptRecord.time || new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit' })),
+                shop: shopMeta.name,
+                hdr: shopMeta.hdr,
+                piva: shopMeta.piva,
+                addr: shopMeta.addr,
+                ch: String(receiptRecord.sourceChannel || (relatedOrder ? 'ASPORTO' : 'BANCO')),
+                ord: ordRef,
+                cust: (relatedOrder && !isRitiro) ? String(relatedOrder.customerName || '').trim() : String(receiptRecord.customerName || '').trim(),
+                caddr: (relatedOrder && !isRitiro) ? String(relatedOrder.address || '').trim() : '',
+                pay: payLabel,
+                tot: Number(Number(receiptRecord.total || 0).toFixed(2)),
+                rtZ: String(receiptRecord.rtZNo || ''),
+                rtD: String(receiptRecord.rtDocNo || ''),
+                rtSn: String(receiptRecord.rtSerialNumber || ''),
+                it: compactItems
+            };
+        }
+
+        function ensureReceiptRecordHasDigitalReceipt(rec, relatedOrder) {
+            if (!rec || typeof rec !== 'object') return null;
+            if (rec.digitalReceipt && typeof rec.digitalReceipt === 'object' && Array.isArray(rec.digitalReceipt.it)) {
+                return rec.digitalReceipt;
+            }
+            rec.digitalReceipt = buildDigitalReceiptObject(rec, relatedOrder || null);
+            return rec.digitalReceipt;
+        }
+
+        function ensureTakeawayOrderDigitalReceipt(order) {
+            if (!order || !order.receiptEmitted) return null;
+            if (order.digitalReceipt && typeof order.digitalReceipt === 'object' && Array.isArray(order.digitalReceipt.it) && order.digitalReceipt.it.length > 0) {
+                return order.digitalReceipt;
+            }
+            const items = (Array.isArray(order.items) ? order.items : []).map(cloneCartItem);
+            const fee = (order.fulfillmentType !== 'RITIRO') ? Math.max(0, Number(order.deliveryFee || 0)) : 0;
+            if (fee > 0 && !items.some(x => x && x.id === 'ASPORTO_DELIVERY_FEE')) {
+                const defVat = Number((typeof salesParamsConfig !== 'undefined' && salesParamsConfig && salesParamsConfig.defaultVat) || 2);
+                items.push({ id: 'ASPORTO_DELIVERY_FEE', name: 'Consegna Domicilio', price: fee, qty: 1, vat: defVat, variants: [] });
+            }
+            const dtEm = order.receiptEmittedAt ? new Date(order.receiptEmittedAt) : new Date();
+            const pseudoRec = {
+                id: order.digitalReceiptId || order.receiptEmittedAt || order.id,
+                receiptNumber: order.comandaNumber || '',
+                date: order.date || getLocalIsoDate(dtEm),
+                time: dtEm.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                total: typeof getTakeawayOrderGrandTotal === 'function' ? getTakeawayOrderGrandTotal(order) : items.reduce((s, x) => s + Number(x.price || 0) * Number(x.qty || 1), 0),
+                paymentType: order.paymentMethod || 'CONTANTI',
+                sourceChannel: 'ASPORTO',
+                items: items
+            };
+            order.digitalReceipt = buildDigitalReceiptObject(pseudoRec, order);
+            return order.digitalReceipt;
+        }
+
+        function announceEmittedDigitalReceiptOnPos(digObj) {
+            if (!digObj) return;
+            _latestEmittedDigitalReceiptObj = digObj;
+            const bar = document.getElementById('posLastDigitalReceiptBar');
+            const sum = document.getElementById('posLastDigitalReceiptSummary');
+            if (sum) {
+                const ref = digObj.ord || (digObj.num ? ('Scontrino #' + digObj.num) : 'Scontrino');
+                sum.textContent = ref + ' · ' + formatEuro(digObj.tot || 0) + ' (' + (digObj.pay || 'CONTANTI') + ')';
+            }
+            if (bar) {
+                bar.classList.remove('hidden');
+                if (_lastDigitalReceiptBarTimer) clearTimeout(_lastDigitalReceiptBarTimer);
+                _lastDigitalReceiptBarTimer = setTimeout(() => {
+                    bar.classList.add('hidden');
+                }, 18000);
+            }
+        }
+
+        function hidePosLastDigitalReceiptBar() {
+            const bar = document.getElementById('posLastDigitalReceiptBar');
+            if (bar) bar.classList.add('hidden');
+            if (_lastDigitalReceiptBarTimer) {
+                clearTimeout(_lastDigitalReceiptBarTimer);
+                _lastDigitalReceiptBarTimer = null;
+            }
+        }
+
+        function renderThermalDigitalReceiptCardHtml(rec) {
+            if (!rec || !Array.isArray(rec.it)) return '';
+            const hdrLines = Array.isArray(rec.hdr) && rec.hdr.length ? rec.hdr : [rec.shop, rec.addr, rec.piva ? ('P.IVA ' + rec.piva) : ''].filter(Boolean);
+            const title = hdrLines[0] || rec.shop || 'SCONTRÌ POS';
+            const subHdr = hdrLines.slice(1).map(l => `<div class="text-[11px] text-slate-600 font-bold">${escapeHtml(l)}</div>`).join('');
+
+            const vatGroups = {};
+            const itemsHtml = rec.it.map(it => {
+                const q = Number(it.q || 1);
+                const p = Number(it.p || 0);
+                const lineTot = Number((q * p).toFixed(2));
+                const rate = Number(it.v !== undefined ? it.v : 10);
+                const rk = rate.toFixed(2);
+                if (!vatGroups[rk]) vatGroups[rk] = { rate, gross: 0 };
+                vatGroups[rk].gross = Number((vatGroups[rk].gross + lineTot).toFixed(2));
+                const qStr = Number.isInteger(q) ? String(q) : q.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+                return `
+                    <div class="py-1 border-b border-dashed border-slate-200 last:border-b-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="font-extrabold text-slate-900">${escapeHtml(qStr + 'x ' + (it.n || 'Articolo'))} <span class="text-[10px] text-slate-500">(${Number.isInteger(rate) ? rate : rate.toFixed(1)}%)</span></span>
+                            <span class="font-black text-slate-950 shrink-0">${formatEuro(lineTot)}</span>
+                        </div>
+                        ${it.vr ? `<div class="text-[10.5px] text-slate-600 font-bold pl-3">${escapeHtml(it.vr)}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            const vatHtml = Object.keys(vatGroups).sort((a, b) => Number(a) - Number(b)).map(k => {
+                const g = vatGroups[k];
+                const net = g.rate > 0 ? Number((g.gross / (1 + g.rate / 100)).toFixed(2)) : g.gross;
+                const tax = Number((g.gross - net).toFixed(2));
+                return `<div class="flex justify-between text-[10.5px] text-slate-600 font-bold"><span>IVA ${Number.isInteger(g.rate) ? g.rate : g.rate.toFixed(1)}%</span><span>Imp. ${formatEuro(net)} · IVA ${formatEuro(tax)}</span></div>`;
+            }).join('');
+
+            const rtHtml = ((rec.rtZ && rec.rtD) || rec.rtSn)
+                ? `<div class="pt-1.5 border-t border-dashed border-slate-300 text-center text-[10.5px] text-slate-600 font-bold">
+                    ${(rec.rtZ && rec.rtD) ? `<div>DOCUMENTO N. ${escapeHtml(String(rec.rtZ).padStart(4, '0') + '-' + String(rec.rtD).padStart(4, '0'))}</div>` : ''}
+                    ${rec.rtSn ? `<div>MATRICOLA RT: ${escapeHtml(rec.rtSn)}</div>` : ''}
+                   </div>`
+                : '';
+
+            return `
+                <div class="text-center border-b border-dashed border-slate-300 pb-2">
+                    <div class="font-black text-sm text-slate-950">${escapeHtml(title)}</div>
+                    ${subHdr}
+                    <div class="text-[10.5px] font-black text-emerald-800 mt-1">DOCUMENTO COMMERCIALE (COPIA DIGITALE)</div>
+                    <div class="text-[10.5px] text-slate-600 font-bold">${escapeHtml(formatDateIt(rec.dt || ''))} ${escapeHtml((rec.tm || '').slice(0, 8))}${rec.num ? (' · #' + escapeHtml(rec.num)) : ''}${rec.ord ? (' · ' + escapeHtml(rec.ord)) : ''}</div>
+                    ${rec.cust ? `<div class="text-[10.5px] text-slate-700 font-extrabold mt-0.5">Cliente: ${escapeHtml(rec.cust)}</div>` : ''}
+                </div>
+                <div class="divide-y divide-slate-100">${itemsHtml}</div>
+                <div class="pt-2 border-t-2 border-slate-800 flex items-center justify-between text-sm font-black text-slate-950">
+                    <span>TOTALE</span>
+                    <span>${formatEuro(rec.tot || 0)}</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-700">
+                    <span>Pagamento:</span>
+                    <span>${escapeHtml(rec.pay || 'CONTANTI')}</span>
+                </div>
+                <div class="pt-1.5 border-t border-dashed border-slate-300 space-y-0.5">${vatHtml}</div>
+                ${rtHtml}
+            `;
+        }
+
+        function refreshPosDigitalReceiptModalUI() {
+            const rec = _currentModalDigitalReceiptObj;
+            if (!rec) return;
+            const qrData = (_posDigitalReceiptQrMode === 'text')
+                ? buildDigitalReceiptPlainText(rec)
+                : buildDigitalReceiptQrUrl(rec, false);
+            const img = document.getElementById('posDigRecQrImg');
+            if (img && qrData) {
+                img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(qrData);
+            }
+            const btnUrl = document.getElementById('posDigQrModeBtn-url');
+            const btnTxt = document.getElementById('posDigQrModeBtn-text');
+            if (btnUrl && btnTxt) {
+                btnUrl.className = _posDigitalReceiptQrMode === 'url'
+                    ? 'px-3 py-1 rounded-lg bg-emerald-600 text-white shadow'
+                    : 'px-3 py-1 rounded-lg text-slate-700';
+                btnTxt.className = _posDigitalReceiptQrMode === 'text'
+                    ? 'px-3 py-1 rounded-lg bg-emerald-600 text-white shadow'
+                    : 'px-3 py-1 rounded-lg text-slate-700';
+            }
+            const card = document.getElementById('posDigRecThermalCard');
+            if (card) card.innerHTML = renderThermalDigitalReceiptCardHtml(rec);
+            const sub = document.getElementById('posDigRecSubtitle');
+            if (sub) {
+                sub.textContent = (rec.ord ? (rec.ord + ' · ') : (rec.num ? ('#' + rec.num + ' · ') : '')) + formatEuro(rec.tot || 0) + ' · ' + (rec.pay || 'CONTANTI');
+            }
+        }
+
+        function setPosDigitalReceiptQrMode(mode) {
+            _posDigitalReceiptQrMode = (mode === 'text') ? 'text' : 'url';
+            refreshPosDigitalReceiptModalUI();
+        }
+
+        function openPosDigitalReceiptModalWithObject(digObj) {
+            if (!digObj) return showToast('Scontrino digitale non disponibile');
+            _currentModalDigitalReceiptObj = digObj;
+            refreshPosDigitalReceiptModalUI();
+            const m = document.getElementById('posDigitalReceiptQrModal');
+            if (m) m.classList.remove('hidden');
+        }
+
+        function closePosDigitalReceiptQrModal() {
+            const m = document.getElementById('posDigitalReceiptQrModal');
+            if (m) m.classList.add('hidden');
+        }
+
+        function openLatestEmittedDigitalReceiptModal() {
+            if (_latestEmittedDigitalReceiptObj) {
+                openPosDigitalReceiptModalWithObject(_latestEmittedDigitalReceiptObj);
+                return;
+            }
+            if (Array.isArray(salesHistory) && salesHistory.length > 0) {
+                openPosDigitalReceiptModalWithObject(ensureReceiptRecordHasDigitalReceipt(salesHistory[0], null));
+                return;
+            }
+            showToast('Nessuno scontrino digitale emesso in questa sessione');
+        }
+
+        function openDigitalReceiptModalByReceiptId(recId) {
+            const found = (typeof findSavedReceiptById === 'function') ? findSavedReceiptById(recId) : null;
+            const rec = found ? found.rec : (salesHistory || []).find(r => r && String(r.id) === String(recId));
+            if (!rec) return showToast('Scontrino non trovato');
+            openPosDigitalReceiptModalWithObject(ensureReceiptRecordHasDigitalReceipt(rec, null));
+        }
+
+        function openDigitalReceiptModalByTakeawayOrderId(orderId) {
+            const ord = (takeawayOrders || []).find(o => o && String(o.id) === String(orderId));
+            if (!ord) return showToast('Ordine non trovato');
+            if (!ord.receiptEmitted) return showToast('Emetti prima lo scontrino per generare lo Scontrino Digitale QR');
+            const dig = ensureTakeawayOrderDigitalReceipt(ord);
+            saveTakeawayOrdersToStorage();
+            openPosDigitalReceiptModalWithObject(dig);
+        }
+
+        function openCurrentPosDigitalReceiptWeb() {
+            if (!_currentModalDigitalReceiptObj) return;
+            const url = buildDigitalReceiptQrUrl(_currentModalDigitalReceiptObj, true);
+            if (!url) return;
+            if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
+                window.AndroidUpdaterBridge.openExternalUrl(buildDigitalReceiptQrUrl(_currentModalDigitalReceiptObj, false));
+            } else {
+                window.open(url, '_blank', 'noopener');
+            }
+        }
+
+        function copyCurrentPosDigitalReceiptLink() {
+            if (!_currentModalDigitalReceiptObj) return;
+            const url = buildDigitalReceiptQrUrl(_currentModalDigitalReceiptObj, false);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => showToast('Link QR Scontrino Digitale copiato!'));
+            } else {
+                showToast(url);
+            }
+        }
+
         function isCartItemExcludedFromFiscal(it) {
             if (!it) return false;
             if (it.excludeFromFiscal === true) return true;
@@ -21238,9 +21701,15 @@
                     })
                 }, originMeta, buildReceiptRtFiscalFields(hwResult));
 
+                const activeOrdForDigital = (state.activeTakeawayId !== null)
+                    ? takeawayOrders.find(o => Number(o.id) === Number(state.activeTakeawayId))
+                    : null;
+                const emittedDigitalReceipt = ensureReceiptRecordHasDigitalReceipt(receiptRecord, activeOrdForDigital);
+
                 state.sessionReceipts.unshift(receiptRecord);
                 salesHistory.unshift(receiptRecord);
                 saveSalesHistoryToStorage();
+                announceEmittedDigitalReceiptOnPos(emittedDigitalReceipt);
 
                 // Collegamento automatico Modulo Spesa Sanitaria (Sistema TS): registra tutte le vendite al banco con Codice Fiscale
                 let tsRegisteredEntry = null;
@@ -21287,14 +21756,24 @@
                         order.receiptEmitted = true;
                         order.receiptEmittedAt = Date.now();
                         order.archivedToHistory = true;
+                        order.digitalReceiptId = receiptRecord.id;
+                        order.digitalReceipt = buildDigitalReceiptObject(receiptRecord, order);
+                        receiptRecord.digitalReceipt = order.digitalReceipt;
+                        _latestEmittedDigitalReceiptObj = order.digitalReceipt;
                         if (order.fulfillmentType === 'RITIRO') {
                             purgeRitiroOrderCustomerAnagraficaOnReceipt(order);
+                            order.digitalReceipt = buildDigitalReceiptObject(receiptRecord, order);
+                            receiptRecord.digitalReceipt = order.digitalReceipt;
+                            _latestEmittedDigitalReceiptObj = order.digitalReceipt;
                             saveTakeawayOrdersToStorage();
                         } else {
                             state._lastDraftCreatedCustomerId = null;
                             delete order._draftCreatedCustomerId;
                             saveTakeawayOrdersToStorage();
                             recordCustomerHistory(order, total);
+                        }
+                        if (typeof pushRiderDeliveriesToServer === 'function') {
+                            pushRiderDeliveriesToServer(false);
                         }
                     }
                     state._billOpenedFromAsportoOrderId = null;
@@ -28433,7 +28912,7 @@
         function collectGeneralSoftwareInfoSnapshot() {
             const ver = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.230', versionCode: 231, native: false, platform: 'web' };
+                : { versionName: '1.0.233', versionCode: 234, native: false, platform: 'web' };
             const isWinNative = Boolean((window.ScontriWindows && (window.ScontriWindows.isPureNativeExe || window.ScontriWindows.isWindowsApp)) || ver.platform === 'windows-native');
             const isAndroidNative = Boolean(!isWinNative && (ver.native || window.Android3iBridge || window.AndroidUpdaterBridge));
             const platformTitle = isWinNative
@@ -32790,6 +33269,11 @@
                                     <div class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(preview || 'Scontrino')}</div>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="openDigitalReceiptModalByReceiptId('${escapeAttrVal(String(r.id))}')"
+                                        title="Mostra Scontrino Digitale & QR Code"
+                                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition active:scale-95">
+                                        <i class="fa-solid fa-qrcode mr-1"></i>QR Digitale
+                                    </button>
                                     <button type="button" onclick="reprintChiusuraReceipt('${escapeAttrVal(String(r.id))}', ${idx})"
                                         class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition active:scale-95">
                                         <i class="fa-solid fa-print mr-1"></i>Ristampa
@@ -40009,7 +40493,8 @@
                                 <div class="text-lg sm:text-xl font-mono font-black text-slate-900">${formatEuro(orderGrandTotal)}</div>
                                 ${fee > 0 ? `<div class="text-[11px] font-bold text-slate-500">incl. cons. ${formatEuro(fee)}</div>` : ''}
                             </div>
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${isReceiptPaid ? `<button type="button" onclick="openDigitalReceiptModalByTakeawayOrderId('${safeId}')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow-sm transition active:scale-95"><i class="fa-solid fa-qrcode mr-1"></i>Scontrino QR</button>` : ''}
                                 <button type="button" onclick="openBookingFromHistoryInAsporto('${safeId}')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black shadow-sm transition active:scale-95">
                                     <i class="fa-solid fa-pen-to-square mr-1"></i>Apri
                                 </button>
@@ -45620,7 +46105,7 @@
         }
 
         function copyOnlineAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.230.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.233.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link download APK Smartphone Scontrì Ordina copiato!'));
             } else {
@@ -45632,7 +46117,7 @@
             pushOnlineOrderContextToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./ordina.html?server=' + encodeURIComponent(window.location.origin))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.230.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.233.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -45844,6 +46329,7 @@
         // =========================================================================
         const ASPORTO_RIDERS_KEY = 'scontry_asporto_riders_v1';
         const RIDER_CLOUD_CFG_KEY = 'scontry_rider_cloud_cfg_v1';
+        const OFFICIAL_RITEC_RIDER_CLOUD_URL = 'https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev';
 
         function _generateRandomCloudChars(len, alphabet) {
             const chars = alphabet || 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -45870,18 +46356,23 @@
 
         let riderCloudConfig = (function () {
             const def = {
-                enabled: false,
-                cloudUrl: '',
+                enabled: true,
+                cloudUrl: OFFICIAL_RITEC_RIDER_CLOUD_URL,
                 shopCode: generateNewShopCloudCode(),
                 shopToken: generateNewShopCloudToken(),
                 ackSeq: 0,
-                selectedQrRider: ''
+                selectedQrRider: '',
+                userExplicitOverride: false
             };
             try {
                 const raw = JSON.parse(localStorage.getItem(RIDER_CLOUD_CFG_KEY) || 'null');
                 const merged = Object.assign({}, def, raw || {});
                 if (!merged.shopCode || String(merged.shopCode).length < 5) merged.shopCode = generateNewShopCloudCode();
                 if (!merged.shopToken || String(merged.shopToken).length < 6) merged.shopToken = generateNewShopCloudToken();
+                if (!String(merged.cloudUrl || '').trim() && !merged.userExplicitOverride) {
+                    merged.cloudUrl = OFFICIAL_RITEC_RIDER_CLOUD_URL;
+                    merged.enabled = true;
+                }
                 localStorage.setItem(RIDER_CLOUD_CFG_KEY, JSON.stringify(merged));
                 return merged;
             } catch (_) {
@@ -45958,6 +46449,9 @@
 
         function saveRiderCloudConfigToStorage() {
             localStorage.setItem(RIDER_CLOUD_CFG_KEY, JSON.stringify(riderCloudConfig));
+            if (typeof window !== 'undefined' && typeof window.__scontryScheduleVaultSave === 'function') {
+                try { window.__scontryScheduleVaultSave(); } catch (_) {}
+            }
         }
 
         function buildRiderCompactCloudCode(riderName) {
@@ -45993,7 +46487,7 @@
             if (codeEl) codeEl.textContent = riderCloudConfig.shopCode || '—';
             if (tokEl) tokEl.textContent = riderCloudConfig.shopToken || '—';
             if (chkEl && document.activeElement !== chkEl) chkEl.checked = Boolean(riderCloudConfig.enabled);
-            if (urlEl && document.activeElement !== urlEl && !urlEl.value && riderCloudConfig.cloudUrl) {
+            if (urlEl && document.activeElement !== urlEl && riderCloudConfig.cloudUrl && urlEl.value !== riderCloudConfig.cloudUrl) {
                 urlEl.value = riderCloudConfig.cloudUrl;
             }
 
@@ -46007,7 +46501,7 @@
                     topBadge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950';
                 }
                 if (infoEl) infoEl.textContent = '';
-                if (sub) sub.textContent = 'Servizio Cloud Rider non attivo · Premi "Attiva Cloud in Automatico" per collegare gli smartphone Scontrì Rider';
+                if (sub) sub.textContent = 'Servizio Cloud Rider non attivo · Premi "Attiva Subito Cloud Ri.Tec (1-Click)" per collegare gli smartphone Scontrì Rider';
                 return;
             }
 
@@ -46058,7 +46552,7 @@
             }
             if (riderCloudRuntime.inFlight) {
                 if (includeFullSnapshot) riderCloudRuntime.pendingPush = true;
-                return Promise.resolve(false);
+                return riderCloudRuntime.inFlightPromise || Promise.resolve(Boolean(riderCloudRuntime.online));
             }
             riderCloudRuntime.inFlight = true;
             const reqPayload = {
@@ -46067,8 +46561,9 @@
                 ackSeq: Number(riderCloudConfig.ackSeq || 0),
                 riderContext: includeFullSnapshot ? buildRiderDeliveriesPayload() : null
             };
-            return callRiderCloudApi('POST', '/api/cloud/pos/sync', reqPayload).then(res => {
+            const p = callRiderCloudApi('POST', '/api/cloud/pos/sync', reqPayload).then(res => {
                 riderCloudRuntime.inFlight = false;
+                riderCloudRuntime.inFlightPromise = null;
                 if (res && res.ok && res.body) {
                     try {
                         const data = JSON.parse(res.body);
@@ -46126,6 +46621,8 @@
                 if (showFeedback) showToast('Errore Cloud Rider: ' + errMsg);
                 return false;
             });
+            riderCloudRuntime.inFlightPromise = p;
+            return p;
         }
 
         function scheduleRiderCloudPush() {
@@ -46143,6 +46640,7 @@
                 riderCloudConfig.cloudUrl = urlInp.value.trim().replace(/\/+$/, '');
             }
             riderCloudConfig.enabled = Boolean(_elChk('cfgRiderCloudEnabled'));
+            riderCloudConfig.userExplicitOverride = true;
             saveRiderCloudConfigToStorage();
             renderRiderQrSection();
             updateRiderCloudStatusUI();
@@ -46165,6 +46663,7 @@
                 if (urlEl) urlEl.value = rawUrl;
             }
             riderCloudConfig.cloudUrl = rawUrl;
+            riderCloudConfig.userExplicitOverride = true;
             if (rawUrl && !_elChk('cfgRiderCloudEnabled')) {
                 riderCloudConfig.enabled = true;
                 const chk = document.getElementById('cfgRiderCloudEnabled');
@@ -46367,6 +46866,66 @@
                 return new TextDecoder('utf-8').decode(bytes);
             }
             return decodeURIComponent(escape(bin));
+        }
+
+        async function activateOfficialRitecRiderCloud() {
+            const btn = document.getElementById('btnActivateOfficialRitecCloud');
+            const origHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Connessione al Server Cloud Ri.Tec...</span>';
+            }
+            try {
+                if (!riderCloudConfig.shopCode || String(riderCloudConfig.shopCode).length < 5) {
+                    riderCloudConfig.shopCode = generateNewShopCloudCode();
+                }
+                if (!riderCloudConfig.shopToken || String(riderCloudConfig.shopToken).length < 6) {
+                    riderCloudConfig.shopToken = generateNewShopCloudToken();
+                }
+                const targetUrl = String(window.__scontryOfficialRitecCloudOverride || OFFICIAL_RITEC_RIDER_CLOUD_URL).trim().replace(/\/+$/, '');
+                riderCloudConfig.cloudUrl = targetUrl;
+                riderCloudConfig.enabled = true;
+                riderCloudConfig.userExplicitOverride = false;
+                const urlEl = document.getElementById('cfgRiderCloudUrl');
+                if (urlEl) urlEl.value = targetUrl;
+                const chkEl = document.getElementById('cfgRiderCloudEnabled');
+                if (chkEl) chkEl.checked = true;
+                saveRiderCloudConfigToStorage();
+                if (typeof __scontryFlushVaultSync === 'function') {
+                    try { __scontryFlushVaultSync(); } catch (_) {}
+                }
+                renderRiderQrSection();
+                updateRiderCloudStatusUI();
+
+                const healthRes = await callRiderCloudApi('GET', '/api/cloud/health', null);
+                if (!healthRes || !healthRes.ok) {
+                    const realErr = (healthRes && healthRes.error) ? healthRes.error : ('HTTP ' + (healthRes ? healthRes.status : 0));
+                    riderCloudRuntime.online = false;
+                    riderCloudRuntime.lastError = realErr;
+                    updateRiderCloudStatusUI();
+                    showToast('Errore connessione Cloud Ri.Tec: ' + realErr);
+                    return { ok: false, error: realErr };
+                }
+
+                if (riderCloudRuntime.inFlightPromise) {
+                    try { await riderCloudRuntime.inFlightPromise; } catch (_) {}
+                }
+                const synced = await syncRiderWithCloudNow(true, false);
+                renderRiderQrSection();
+                updateRiderCloudStatusUI();
+                if (synced) {
+                    showToast('☁️ Cloud Ri.Tec 4G/5G ATTIVO! Stanza ' + riderCloudConfig.shopCode + ' pronta: inquadra il QR Code.');
+                    return { ok: true, cloudUrl: targetUrl, shopCode: riderCloudConfig.shopCode };
+                }
+                const syncErr = riderCloudRuntime.lastError || 'Sincronizzazione stanza non riuscita';
+                showToast('Errore sincronizzazione stanza Cloud: ' + syncErr);
+                return { ok: false, error: syncErr };
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                }
+            }
         }
 
         function openRiderCloudExplanationsModal() {
@@ -46687,6 +47246,7 @@
                 if (urlInp) urlInp.value = deployedUrl;
                 riderCloudConfig.cloudUrl = deployedUrl;
                 riderCloudConfig.enabled = true;
+                riderCloudConfig.userExplicitOverride = true;
                 const chk = document.getElementById('cfgRiderCloudEnabled');
                 if (chk) chk.checked = true;
                 saveRiderCloudConfigToStorage();
@@ -46700,6 +47260,9 @@
                     if (hRes && hRes.ok) healthOk = true;
                 }
 
+                if (riderCloudRuntime.inFlightPromise) {
+                    try { await riderCloudRuntime.inFlightPromise; } catch (_) {}
+                }
                 await syncRiderWithCloudNow(true, false);
                 if (tokEl) tokEl.value = ''; // Non conserva il token API in chiaro dopo il deploy
 
@@ -46774,7 +47337,7 @@
         function getRiderResolvedApkUrl() {
             const ver = (typeof getInstalledAppVersion === 'function' && getInstalledAppVersion() && getInstalledAppVersion().versionName)
                 ? getInstalledAppVersion().versionName
-                : '1.0.230';
+                : '1.0.233';
             return 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v' + ver + '.apk';
         }
 
@@ -46842,13 +47405,13 @@
             const sLng = (typeof asportoZonesConfig !== 'undefined' && asportoZonesConfig && typeof asportoZonesConfig.shopLng === 'number') ? asportoZonesConfig.shopLng : null;
 
             const deliveries = (takeawayOrders || [])
-                .filter(o => o && o.fulfillmentType !== 'RITIRO' && !isTakeawayClosed(o) && !isPastTakeawayOrder(o))
+                .filter(o => o && o.fulfillmentType !== 'RITIRO' && o.status !== 'CHIUSA' && !isPastTakeawayOrder(o))
                 .map(o => {
                     const linkedCust = (o.customerId && Array.isArray(customers)) ? customers.find(c => c && c.id === o.customerId) : null;
                     const items = Array.isArray(o.items) ? o.items : [];
                     const total = getTakeawayOrderGrandTotal(o);
                     const pm = String(o.paymentMethod || 'CONTANTI').toUpperCase();
-                    const paidOnline = Boolean(o.deliverooPaidOnline) || o.status === 'PAGATO' || pm.indexOf('ONLINE') >= 0 || pm.indexOf('SATISPAY') >= 0 || pm.indexOf('DELIVEROO') >= 0;
+                    const paidOnline = Boolean(o.deliverooPaidOnline) || o.status === 'PAGATO' || Boolean(o.receiptEmitted) || pm.indexOf('ONLINE') >= 0 || pm.indexOf('SATISPAY') >= 0 || pm.indexOf('DELIVEROO') >= 0;
                     const rawAddr = String(o.address || (linkedCust ? linkedCust.address : '') || '').trim();
                     const fullAddr = (rawAddr && rawAddr.indexOf(',') === -1 && sCity && rawAddr.toLowerCase().indexOf(sCity.toLowerCase()) === -1)
                         ? (rawAddr + ', ' + sCity)
@@ -46859,6 +47422,7 @@
                     const oLng = (typeof o.lng === 'number' && !isNaN(o.lng))
                         ? o.lng
                         : (linkedCust && typeof linkedCust.lng === 'number' && !isNaN(linkedCust.lng) ? linkedCust.lng : null);
+                    const digRec = o.receiptEmitted ? ensureTakeawayOrderDigitalReceipt(o) : null;
                     return {
                         id: o.id,
                         onlineClientOrderId: o.onlineClientOrderId || '',
@@ -46882,7 +47446,11 @@
                         deliveryStatus: o.deliveryStatus || (o.assignedRider ? 'ASSEGNATA' : ''),
                         status: o.status || 'IN ATTESA',
                         deliveredAt: o.deliveredAt || '',
-                        deliveredBy: o.deliveredBy || ''
+                        deliveredBy: o.deliveredBy || '',
+                        receiptEmitted: Boolean(o.receiptEmitted),
+                        receiptEmittedAt: Number(o.receiptEmittedAt || 0),
+                        digitalReceipt: digRec,
+                        digitalReceiptUrl: digRec ? buildDigitalReceiptPublicCloudQrUrl(digRec) : ''
                     };
                 });
             return {
@@ -47168,6 +47736,9 @@
             }
             updateRiderCloudStatusUI();
             renderRiderQrSection();
+            if (isRiderCloudActive() && !riderCloudRuntime.online && !riderCloudRuntime.inFlight) {
+                syncRiderWithCloudNow(true, false);
+            }
 
             const riders = getAsportoRiders();
             const cntBadge = document.getElementById('asportoRidersCountBadge');
@@ -47179,7 +47750,7 @@
                     .filter(Boolean)
             );
 
-            const allDeliveries = (takeawayOrders || []).filter(o => o && o.fulfillmentType !== 'RITIRO' && !isTakeawayClosed(o) && !isPastTakeawayOrder(o)).slice().reverse();
+            const allDeliveries = (takeawayOrders || []).filter(o => o && o.fulfillmentType !== 'RITIRO' && o.status !== 'CHIUSA' && !isPastTakeawayOrder(o)).slice().reverse();
             const rosterBox = document.getElementById('asportoRidersRosterList');
             if (rosterBox) {
                 if (!riders.length) {
@@ -47296,6 +47867,7 @@
                                     }).join('')}
                                 </div>
                                 <div class="flex flex-wrap items-center gap-1.5">
+                                    ${o.receiptEmitted ? `<button type="button" onclick="openDigitalReceiptModalByTakeawayOrderId('${safeId}')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-2.5 py-1.5 rounded-lg text-[11px]"><i class="fa-solid fa-qrcode mr-1"></i>Scontrino QR</button>` : ''}
                                     ${!isEnRoute ? `<button type="button" onclick="updateTakeawayDeliveryStatus('${safeId}', 'IN_CONSEGNA', '${escapeAttrVal(o.assignedRider || (riders[0] ? riders[0].name : 'Rider'))}')" class="bg-sky-600 hover:bg-sky-500 text-white font-extrabold px-2.5 py-1.5 rounded-lg text-[11px]"><i class="fa-solid fa-motorcycle mr-1"></i>In Arrivo</button>` : ''}
                                     <button type="button" onclick="updateTakeawayDeliveryStatus('${safeId}', 'CONSEGNATA', '${escapeAttrVal(o.assignedRider || (riders[0] ? riders[0].name : 'Rider'))}')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-2.5 py-1.5 rounded-lg text-[11px]"><i class="fa-solid fa-circle-check mr-1"></i>Consegnata</button>
                                 </div>
@@ -47309,9 +47881,17 @@
         function initRiderDeliveryIntegration() {
             ensureLocalPosSyncServerRunning();
             refreshDetectedPosLanInfo();
+            const urlInp = document.getElementById('cfgRiderCloudUrl');
+            if (urlInp && document.activeElement !== urlInp) {
+                urlInp.value = riderCloudConfig.cloudUrl || '';
+            }
             updateRiderHeaderBadge();
             updateRiderCloudStatusUI();
+            renderRiderQrSection();
             updateRiderLocalLanUI();
+            if (typeof window.__scontryFlushVaultSync === 'function') {
+                try { window.__scontryFlushVaultSync(); } catch (_) {}
+            }
             if (!riderCloudRuntime.pollTimer) {
                 riderCloudRuntime.pollTimer = setInterval(() => {
                     if (isRiderCloudActive()) {
@@ -47322,7 +47902,7 @@
             setTimeout(() => {
                 pushRiderDeliveriesToServer(false);
                 if (isRiderCloudActive()) syncRiderWithCloudNow(true, false);
-            }, 1800);
+            }, 900);
         }
         setTimeout(() => { try { initRiderDeliveryIntegration(); } catch (_) {} }, 1200);
 
@@ -48400,7 +48980,7 @@
         // =========================================================================
         // AGGIORNAMENTI AUTOMATICI DA REMOTO (WWW.RITEC.BIZ + ANDROID NATIVE OTA)
         // =========================================================================
-        const APP_FALLBACK_VERSION = { versionCode: 231, versionName: '1.0.230', native: false };
+        const APP_FALLBACK_VERSION = { versionCode: 234, versionName: '1.0.233', native: false };
         const REMOTE_UPDATE_DEFAULT_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/version.json';
         const REMOTE_UPDATE_STORAGE_KEY = 'scontry_3i_remote_update_cfg';
 
@@ -50098,14 +50678,22 @@
                     ord.receiptEmitted = true;
                     ord.receiptEmittedAt = Date.now();
                     ord.archivedToHistory = true;
+                    ensureTakeawayOrderDigitalReceipt(ord);
+                    announceEmittedDigitalReceiptOnPos(ord.digitalReceipt);
                     if (ord.fulfillmentType === 'RITIRO') {
                         purgeRitiroOrderCustomerAnagraficaOnReceipt(ord);
+                        ord.digitalReceipt = null;
+                        ensureTakeawayOrderDigitalReceipt(ord);
+                        announceEmittedDigitalReceiptOnPos(ord.digitalReceipt);
                         saveTakeawayOrdersToStorage();
                     } else {
                         state._lastDraftCreatedCustomerId = null;
                         delete ord._draftCreatedCustomerId;
                         saveTakeawayOrdersToStorage();
                         if (typeof recordCustomerHistory === 'function') recordCustomerHistory(ord, paidTotal);
+                    }
+                    if (typeof pushRiderDeliveriesToServer === 'function') {
+                        pushRiderDeliveriesToServer(false);
                     }
                 }
                 state._billOpenedFromAsportoOrderId = null;
@@ -50207,9 +50795,11 @@
                         satispayTransaction: preApprovedSatMeta || null,
                         items: pseudoCart
                     }, originMeta, buildReceiptRtFiscalFields(hwResult));
+                    ensureReceiptRecordHasDigitalReceipt(rec, null);
                     state.sessionReceipts.unshift(rec);
                     salesHistory.unshift(rec);
                     saveSalesHistoryToStorage();
+                    announceEmittedDigitalReceiptOnPos(rec.digitalReceipt);
 
                     return emitCounterSaleComandaIfEnabled(fullCounterSnap, `ALLA ROMANA (${paymentType})`, net).then(() => {
                         finalizeActiveModulesOnBillClosed(net);
@@ -50243,9 +50833,11 @@
                     satispayTransaction: preApprovedSatMeta || null,
                     items: pseudoCart
                 }, originMeta, { guests: 0 }, buildReceiptRtFiscalFields(hwResult));
+                ensureReceiptRecordHasDigitalReceipt(rec, null);
                 state.sessionReceipts.unshift(rec);
                 salesHistory.unshift(rec);
                 saveSalesHistoryToStorage();
+                announceEmittedDigitalReceiptOnPos(rec.digitalReceipt);
 
                 billMgrState.romanaPaidShares += 1;
                 billMgrState.romanaPaidAmount = Number((billMgrState.romanaPaidAmount + shareAmt).toFixed(2));
@@ -50317,9 +50909,11 @@
                     satispayTransaction: preApprovedSatMeta || null,
                     items: chosenItems.map(i => Object.assign({}, i, { cat: i.cat || i.category || `Reparto ${i.vat || 1}` }))
                 }, originMeta, { guests: 0 }, buildReceiptRtFiscalFields(hwResult));
+                ensureReceiptRecordHasDigitalReceipt(rec, null);
                 state.sessionReceipts.unshift(rec);
                 salesHistory.unshift(rec);
                 saveSalesHistoryToStorage();
+                announceEmittedDigitalReceiptOnPos(rec.digitalReceipt);
 
                 // Scala dal carrello SOLO le quantità pagate (in ordine inverso per non spostare gli indici)
                 chosen.sort((a, b) => b.idx - a.idx).forEach(({ idx, item }) => {
@@ -55256,7 +55850,7 @@
             }
             const verInfo = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.230', versionCode: 231, native: false };
+                : { versionName: '1.0.233', versionCode: 234, native: false };
             const devId = (typeof getPosDeviceId === 'function') ? getPosDeviceId() : 'N/D';
             const rtLabel = (typeof getRtBrandLabel === 'function') ? getRtBrandLabel() : (state.rtConfig.protocol || '3I');
             const langMeta = (window.ScontryI18n && window.ScontryI18n.getLanguageMeta)
