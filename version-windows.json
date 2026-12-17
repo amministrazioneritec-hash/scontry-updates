@@ -1,9 +1,9 @@
 {
-  "versionCode": 217,
-  "versionName": "1.0.216",
-  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.216.exe",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.216.exe",
+  "versionCode": 218,
+  "versionName": "1.0.217",
+  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.217.exe",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.217.exe",
   "mandatory": false,
   "releaseDate": "2026-12-17",
-  "changelog": "• v1.0.216: Rimozione Tasti Svuota e Aggiungi Prodotti dal Banco nel Carrello Asporto: eliminati i pulsanti Svuota e Aggiungi Prodotti dal Banco dal riquadro carrello a scomparsa in Gestione Asporto, centralizzando la gestione dei prodotti sempre dalla maschera del Banco. · Scontrì Shield v2"
+  "changelog": "• v1.0.217: Calcolo Automatico Importo Prezzo × Quantità al Banco: supportata la battitura concatenata Prezzo → € → Quantità → Prodotto (es. 3,50 → € → 15 → Prodotto = € 52,50), la moltiplicazione diretta × Q.tà / tasto * (3,50 × 15 o 15 × 3,50 = € 52,50) e la battitura diretta della quantità intera o decimale sul prodotto (anche con Virgola Fissa attiva).; Unità di Misura Configurabile e Riconosciuta in Automatico (PZ, KG, LT, MT): aggiunto selettore Unità di Misura in Scheda Prodotto con riconoscimento automatico tra pezzi interi (pz) e quantità decimali a peso/misura (kg/g, lt/ml, mt/cm) nel carrello, in Gestione Conto, sui preconti e nei tracciati fiscali RT Axon SF20 e 3i/Custom. · Scontrì Shield v2"
 }

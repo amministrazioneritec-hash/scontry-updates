@@ -16,8 +16,8 @@
             var VAULT_META_KEY = 'scontry_vault_meta_v1';
             var LAST_BUILD_KEY = 'scontry_last_installed_build_v1';
             var CHUNK_SIZE = 350000;
-            var APP_FALLBACK_VER = '1.0.216';
-            var APP_FALLBACK_BUILD = 217;
+            var APP_FALLBACK_VER = '1.0.217';
+            var APP_FALLBACK_BUILD = 218;
 
             var origSetItem = null;
             var origRemoveItem = null;
@@ -1488,7 +1488,7 @@
                 </div>
                 <div id="ritekSplashSubtitle" class="text-xs font-extrabold tracking-wider uppercase text-white drop-shadow-sm">Avvio gestionale Scontrì...</div>
                 <div id="splashVersionLabel" class="inline-block px-4 py-1 rounded-full bg-black/20 border border-white/35 text-xs sm:text-sm font-mono font-extrabold tracking-wide text-white shadow-sm">
-                    Versione v1.0.216 (Build 217)
+                    Versione v1.0.217 (Build 218)
                 </div>
                 <div class="text-[11px] font-semibold text-white/95 tracking-wide drop-shadow-sm">
                     Codice Sorgente Protetto · © Ri.Tec S.r.l.
@@ -2139,9 +2139,10 @@
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span id="numpadFixedCommaBadge" style="display:none; background:#059669; color:#ffffff;" class="hidden text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0">Virgola Fissa</span>
                                 <span id="numpadBufferLabel" class="text-[10px] uppercase text-slate-400 font-bold truncate">Importo / Q.tà:</span>
-                                <button type="button" id="btnNumpadQuickDept" onclick="numpadAddItem()" title="Aggiungi importo digitato al carrello" style="display:none; background:#10b981; color:#022c22;" class="hidden text-[10px] font-black uppercase px-2 py-0.5 rounded-md shadow-sm active:scale-95 transition shrink-0">+ Batti</button>
+                                <button type="button" id="btnNumpadMultiply" onclick="numpadArmMultiply()" title="Moltiplica Prezzo × Quantità (es. 3,50 × 15 = 52,50)" style="display:none; background:#f59e0b; color:#0f172a;" class="hidden text-[10px] font-black uppercase px-2 py-0.5 rounded-md shadow-sm active:scale-95 transition shrink-0">× Q.tà</button>
+                                <button type="button" id="btnNumpadQuickDept" onclick="numpadAddItem()" title="Aggiungi importo calcolato al carrello" style="display:none; background:#10b981; color:#022c22;" class="hidden text-[10px] font-black uppercase px-2 py-0.5 rounded-md shadow-sm active:scale-95 transition shrink-0">+ Batti</button>
                             </div>
-                            <span id="numpadDisplay" class="text-lg sm:text-xl font-mono font-black text-emerald-400 tracking-wider shrink-0">0,00</span>
+                            <span id="numpadDisplay" class="text-base sm:text-xl font-mono font-black text-emerald-400 tracking-wider shrink-0">0,00</span>
                         </div>
                     </div>
 
@@ -4140,6 +4141,20 @@
                                 <input type="hidden" id="newProdPriceC" value="">
                             </div>
 
+                            <!-- Unità di Misura (a tendina + riconoscimento automatico al banco) -->
+                            <div>
+                                <label class="block text-xs font-extrabold text-amber-800 mb-1" for="newProdUnitOfMeasure">
+                                    <i class="fa-solid fa-ruler-combined text-amber-600 mr-1"></i>Unità di Misura
+                                </label>
+                                <select id="newProdUnitOfMeasure" onchange="onNewProdUnitOfMeasureChange(this.value)"
+                                    class="w-full min-h-[42px] border border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-extrabold text-slate-800 focus:outline-none focus:border-amber-500 bg-amber-50/40">
+                                    <option value="PZ">PZ — Pezzi / Unità (pz)</option>
+                                    <option value="KG">KG — Peso (kg / g)</option>
+                                    <option value="LT">LT — Litri (lt / ml)</option>
+                                    <option value="MT">MT — Metri (mt / cm)</option>
+                                </select>
+                            </div>
+
                             <!-- Stampante di Comande assegnata (a tendina) -->
                             <div>
                                 <label class="block text-xs font-extrabold text-slate-700 mb-1" for="newProdComandaPrinter">Stampante di Comande</label>
@@ -4219,7 +4234,7 @@
                             </label>
                             <label class="flex items-center justify-between gap-2 bg-slate-50 hover:bg-amber-50/50 border border-slate-200 rounded-xl px-3 py-2.5 cursor-pointer transition">
                                 <span class="font-extrabold text-slate-800"><i class="fa-solid fa-weight-scale text-amber-600 mr-1.5"></i>Vendita a peso (kg / g)</span>
-                                <input type="checkbox" id="flagProdSaleByWeight" class="w-4 h-4 accent-amber-600 rounded shrink-0">
+                                <input type="checkbox" id="flagProdSaleByWeight" onchange="if(typeof onFlagProdSaleByWeightChange==='function') onFlagProdSaleByWeightChange(this.checked)" class="w-4 h-4 accent-amber-600 rounded shrink-0">
                             </label>
                             <label class="flex items-center justify-between gap-2 bg-slate-50 hover:bg-rose-50/50 border border-slate-200 rounded-xl px-3 py-2.5 cursor-pointer transition">
                                 <span class="font-extrabold text-slate-800"><i class="fa-solid fa-file-circle-xmark text-rose-600 mr-1.5"></i>Escludi dal fiscale</span>
@@ -6236,7 +6251,7 @@
                                         <div class="flex flex-wrap items-center gap-2">
                                             <span class="font-black text-sm sm:text-base text-white tracking-tight">Scontrì POS — Gestionale Cassa Touch &amp; RT</span>
                                             <span id="genSwVerMainBadge" class="text-xs font-mono font-black bg-emerald-400 text-slate-950 px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap">
-                                                v1.0.216 · Build 217
+                                                v1.0.217 · Build 218
                                             </span>
                                             <span id="genSwPlatformTopPill" style="background: rgba(14, 165, 233, 0.22); border: 1px solid rgba(56, 189, 248, 0.55); color: #bae6fd;" class="text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full whitespace-nowrap">
                                                 POS Touch
@@ -6277,7 +6292,7 @@
                                         <span><i class="fa-solid fa-code-branch mr-1"></i>Versione Software &amp; Build</span>
                                         <span id="genSwOtaMiniPill" style="background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45);" class="text-[9.5px] font-mono text-emerald-300 px-1.5 py-0.5 rounded">OTA Attivo</span>
                                     </div>
-                                    <div id="genSwTileVersion" class="font-mono font-black text-sm text-white truncate">Versione v1.0.216 · Build 217</div>
+                                    <div id="genSwTileVersion" class="font-mono font-black text-sm text-white truncate">Versione v1.0.217 · Build 218</div>
                                     <div id="genSwTileUpdateMeta" class="text-[11px] text-slate-300 truncate">Ultimo controllo OTA: Mai eseguito</div>
                                 </div>
 
@@ -7987,7 +8002,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.216 · Build 217</span>
+                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.217 · Build 218</span>
                                     <i id="genAccChevron-aggiornamenti" class="fa-solid fa-chevron-down text-sky-700 text-sm transition-transform duration-200"></i>
                                 </div>
                             </button>
@@ -8315,7 +8330,7 @@
                         <p class="text-xs text-slate-300 truncate">Verifica, scarica e installa l'ultima versione di Scontrì</p>
                     </div>
                 </div>
-                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.216</span>
+                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.217</span>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50 flex items-center justify-center">
@@ -12619,7 +12634,7 @@
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-extrabold text-base text-white truncate">Menù Segreto · Console Tecnica Scontrì</h3>
-                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.216 · Build 217</span>
+                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.217 · Build 218</span>
                         </div>
                         <p class="text-[11px] text-slate-300 truncate">Diagnostica live, scorciatoie amministrative, backup completo JSON e manutenzione Ri.Tec</p>
                     </div>
@@ -14331,10 +14346,14 @@
                 const qty = Number(it.qty || 1);
                 const unitPrice = Number(it.price || 0);
                 const rowTot = Number((unitPrice * qty).toFixed(2));
-                const leftLabel = qty > 1 ? `${qty}x ${it.name}` : String(it.name || 'Articolo');
+                const itemUnit = (typeof resolveProductUnitOfMeasure === 'function') ? resolveProductUnitOfMeasure(it) : 'PZ';
+                const qtyFmt = (typeof formatMeasuredQuantity === 'function') ? formatMeasuredQuantity(qty, itemUnit, false) : String(qty);
+                const showMult = qty !== 1 || itemUnit !== 'PZ';
+                const leftLabel = showMult ? `${qtyFmt}${itemUnit === 'PZ' ? 'x' : ''} ${it.name}` : String(it.name || 'Articolo');
                 lines.push(padTwoCol(leftLabel.toUpperCase(), fmtAmt(rowTot)));
-                if (qty > 1 && unitPrice !== 0) {
-                    lines.push(`   (${qty} x ${fmtAmt(unitPrice)})` + NL);
+                if (showMult && unitPrice !== 0) {
+                    const unitSuf = (typeof getUnitShortSuffix === 'function') ? getUnitShortSuffix(itemUnit) : 'pz';
+                    lines.push(`   (${qtyFmt}${itemUnit === 'PZ' ? ' pz' : ''} x ${fmtAmt(unitPrice)}/${unitSuf})` + NL);
                 }
                 if (Array.isArray(it.variants) && it.variants.length > 0) {
                     it.variants.forEach(v => {
@@ -14754,6 +14773,7 @@
             activeCategory: 'Tutti',
             numpadBuffer: '',
             numpadArmedPrice: null,
+            numpadArmedFactor: null,
             fiscalCode: '',
             lotteryCode: '',
             rtConfig: {
@@ -15412,10 +15432,14 @@
                     numpadClear();
                 } else if (ev.key === '*') {
                     ev.preventDefault();
-                    numpadSetQty();
+                    if (state.numpadBuffer && state.numpadBuffer.length > 0 && state.numpadArmedPrice === null && !state.numpadArmedFactor) {
+                        numpadArmMultiply();
+                    } else {
+                        numpadSetQty();
+                    }
                 } else if (ev.key === 'Enter') {
                     ev.preventDefault();
-                    if (state.numpadBuffer && state.numpadBuffer.length > 0 && typeof numpadAddItem === 'function') {
+                    if (((state.numpadBuffer && state.numpadBuffer.length > 0) || state.numpadArmedPrice !== null || state.numpadArmedFactor) && typeof numpadAddItem === 'function') {
                         numpadAddItem();
                     } else if (state.cart && state.cart.length > 0 && typeof openBillManagerModal === 'function') {
                         openBillManagerModal('riepilogo');
@@ -16012,22 +16036,129 @@
                 && state.activeBbBookingId === null;
         }
 
+        function normalizeUnitOfMeasure(raw) {
+            const u = String(raw || '').trim().toUpperCase();
+            if (u === 'KG' || u === 'G' || u === 'PESO') return 'KG';
+            if (u === 'LT' || u === 'L' || u === 'ML' || u === 'LITRI') return 'LT';
+            if (u === 'MT' || u === 'M' || u === 'CM' || u === 'METRI') return 'MT';
+            return 'PZ';
+        }
+
+        function resolveProductUnitOfMeasure(prodOrItem) {
+            if (!prodOrItem || typeof prodOrItem !== 'object') return 'PZ';
+            if (prodOrItem.unitOfMeasure) return normalizeUnitOfMeasure(prodOrItem.unitOfMeasure);
+            if (prodOrItem.unit) return normalizeUnitOfMeasure(prodOrItem.unit);
+            if (prodOrItem.saleByWeight || prodOrItem.weightKg) return 'KG';
+            const nm = String(prodOrItem.name || prodOrItem.buttonLabel || '');
+            if (/(\/\s*kg\b|\bal\s+kg\b|\bal\s+chilo\b|\ba\s+peso\b)/i.test(nm)) return 'KG';
+            if (/(\/\s*lt\b|\/\s*l\b|\bal\s+litro\b|\bsfuso\b)/i.test(nm)) return 'LT';
+            if (/(\/\s*mt\b|\/\s*m\b|\bal\s+metro\b)/i.test(nm)) return 'MT';
+            return 'PZ';
+        }
+
+        function getUnitShortSuffix(unit) {
+            const u = normalizeUnitOfMeasure(unit);
+            if (u === 'KG') return 'kg';
+            if (u === 'LT') return 'lt';
+            if (u === 'MT') return 'mt';
+            return 'pz';
+        }
+
+        function formatQuantityNumberIt(qty) {
+            const n = Number(qty || 0);
+            if (!isFinite(n) || n <= 0) return '0';
+            if (Number.isInteger(n)) return String(n);
+            const milli = Math.round(n * 1000);
+            if (milli % 10 !== 0 || n < 1) {
+                return (milli / 1000).toFixed(3).replace('.', ',');
+            }
+            return (milli / 1000).toFixed(2).replace('.', ',');
+        }
+
+        function formatMeasuredQuantity(qty, unit, forcePzSuffix = false) {
+            const u = normalizeUnitOfMeasure(unit);
+            const numStr = formatQuantityNumberIt(qty);
+            if (u === 'PZ') {
+                return forcePzSuffix ? `${numStr} pz` : numStr;
+            }
+            return `${numStr} ${getUnitShortSuffix(u)}`;
+        }
+
+        function formatMeasuredDetailWithSubunit(qty, unit) {
+            const u = normalizeUnitOfMeasure(unit);
+            const n = Number(qty || 0);
+            const base = formatMeasuredQuantity(n, u, true);
+            if (u === 'KG' && n > 0 && n < 1) {
+                return `${base} (${Math.round(n * 1000)} g)`;
+            }
+            if (u === 'LT' && n > 0 && n < 1) {
+                return `${base} (${Math.round(n * 1000)} ml)`;
+            }
+            if (u === 'MT' && n > 0 && n < 1) {
+                return `${base} (${Math.round(n * 100)} cm)`;
+            }
+            return base;
+        }
+
+        function countCartDisplayPieces(items, includeZeroPrice = false) {
+            if (!Array.isArray(items)) return 0;
+            return items.reduce((sum, it) => {
+                if (!it) return sum;
+                const p = Number(it.price || 0);
+                if (includeZeroPrice ? p < 0 : p <= 0) return sum;
+                const q = Number(it.qty || 0);
+                if (q <= 0) return sum;
+                const u = resolveProductUnitOfMeasure(it);
+                if (u === 'PZ' && Number.isInteger(q)) return sum + q;
+                return sum + 1;
+            }, 0);
+        }
+
+        function onNewProdUnitOfMeasureChange(val) {
+            const u = normalizeUnitOfMeasure(val);
+            const wChk = document.getElementById('flagProdSaleByWeight');
+            if (wChk) wChk.checked = (u === 'KG');
+            if (typeof updateProdBtnLivePreview === 'function') updateProdBtnLivePreview();
+        }
+
+        function onFlagProdSaleByWeightChange(checked) {
+            const sel = document.getElementById('newProdUnitOfMeasure');
+            if (!sel) return;
+            if (checked) {
+                sel.value = 'KG';
+            } else if (sel.value === 'KG') {
+                sel.value = 'PZ';
+            }
+            if (typeof updateProdBtnLivePreview === 'function') updateProdBtnLivePreview();
+        }
+
         let activeWeightModalProduct = null;
 
         function openProductWeightModal(pricedProd) {
             if (!pricedProd) return;
             activeWeightModalProduct = pricedProd;
+            const prodUnit = resolveProductUnitOfMeasure(pricedProd);
+            const unitSuf = getUnitShortSuffix(prodUnit === 'PZ' ? 'KG' : prodUnit);
             const m = document.getElementById('productWeightModal');
             const titleEl = document.getElementById('weightModalProdTitle');
             const perKgEl = document.getElementById('weightModalPricePerKg');
             const inp = document.getElementById('weightModalKgInput');
-            if (titleEl) titleEl.textContent = pricedProd.name || 'Vendita a Peso';
-            if (perKgEl) perKgEl.textContent = formatEuro(pricedProd.price) + ' / kg';
+            if (titleEl) titleEl.textContent = pricedProd.name || 'Vendita a Peso / Misura';
+            if (perKgEl) perKgEl.textContent = formatEuro(pricedProd.price) + ' / ' + unitSuf;
 
-            // Se l'operatore ha pre-digitato grammi sul tastierino (es. 350 -> 0.350 kg), precompilali
-            const pendingVal = parseInt(String(state.numpadBuffer || '').replace(/\D/g, '') || '0', 10) || 0;
+            const rawBuf = String(state.numpadBuffer || '').trim();
+            let prefillKg = 1.000;
+            if (rawBuf) {
+                if (rawBuf.includes('.') || rawBuf.includes(',')) {
+                    const dec = parseFloat(rawBuf.replace(',', '.'));
+                    if (!isNaN(dec) && dec > 0) prefillKg = dec;
+                } else {
+                    const pendingDigits = parseInt(rawBuf.replace(/\D/g, '') || '0', 10) || 0;
+                    if (pendingDigits > 0) prefillKg = pendingDigits >= 50 ? (pendingDigits / 1000) : pendingDigits;
+                }
+            }
             if (inp) {
-                inp.value = pendingVal > 0 ? (pendingVal / 1000).toFixed(3) : '1.000';
+                inp.value = prefillKg.toFixed(3);
             }
             updateProductWeightModalTotal();
             if (m) {
@@ -16068,19 +16199,24 @@
         function confirmProductWeightToCart() {
             const prod = activeWeightModalProduct;
             if (!prod) return closeProductWeightModal();
-            const kg = parseFloat(_elVal('weightModalKgInput'));
+            const kg = parseFloat(String(_elVal('weightModalKgInput') || '').replace(',', '.'));
             if (isNaN(kg) || kg <= 0) {
-                return showToast('Inserisci un peso in Kg valido (es. 0.350)');
+                return showToast('Inserisci una quantità valida (es. 0.350 o 3.50)');
             }
-            const totalLine = Math.max(0.01, Number((kg * Number(prod.price || 0)).toFixed(2)));
-            const kgLabel = kg.toFixed(3).replace('.', ',') + ' kg';
+            const effUnit = resolveProductUnitOfMeasure(prod) !== 'PZ' ? resolveProductUnitOfMeasure(prod) : 'KG';
+            const cleanQty = Number(kg.toFixed(3));
+            const unitPrice = Number(Number(prod.price || 0).toFixed(2));
             const weightedProd = Object.assign({}, prod, {
-                name: `${prod.name} (${kgLabel})`,
-                price: totalLine,
-                basePrice: totalLine,
-                weightKg: Number(kg.toFixed(3))
+                price: unitPrice,
+                basePrice: unitPrice,
+                _initialQty: cleanQty,
+                _resolvedUnit: effUnit,
+                unitOfMeasure: effUnit,
+                weightKg: effUnit === 'KG' ? cleanQty : undefined
             });
             state.numpadBuffer = '';
+            state.numpadArmedPrice = null;
+            state.numpadArmedFactor = null;
             updateNumpadDisplay();
             closeProductWeightModal();
             const linked = isBarCounterMode() ? [] : getVariantsForProduct(prod.id);
@@ -16097,6 +16233,95 @@
             return false;
         }
 
+        function parseNumpadQuantityInput(rawStr, targetUnit, forceNaturalMode) {
+            const raw = String(rawStr || '').trim();
+            if (!raw) return null;
+            const normalized = raw.replace(',', '.');
+            const hasExplicitDot = normalized.includes('.');
+            if (hasExplicitDot) {
+                const f = parseFloat(normalized);
+                if (!isNaN(f) && f > 0) {
+                    return {
+                        qty: Math.min(9999, Number(f.toFixed(3))),
+                        hasDecimal: !Number.isInteger(Number(f.toFixed(3))),
+                        explicitDecimalTyped: true
+                    };
+                }
+                return null;
+            }
+            if (!forceNaturalMode && isFixedDecimalPointActive() && normalizeUnitOfMeasure(targetUnit) !== 'PZ') {
+                const digits = normalized.replace(/\D/g, '');
+                const cents = parseInt(digits || '0', 10) || 0;
+                if (cents > 0) {
+                    const fFixed = Number((cents / 100).toFixed(2));
+                    return {
+                        qty: Math.min(9999, fFixed),
+                        hasDecimal: !Number.isInteger(fFixed),
+                        explicitDecimalTyped: true
+                    };
+                }
+                return null;
+            }
+            const intVal = parseInt(normalized.replace(/\D/g, '') || '0', 10) || 0;
+            if (intVal > 0) {
+                return {
+                    qty: Math.min(9999, intVal),
+                    hasDecimal: false,
+                    explicitDecimalTyped: false
+                };
+            }
+            return null;
+        }
+
+        function resolveAutoPriceAndQuantityFromPair(firstEntry, secondRawStr, baseUnit) {
+            const uBase = normalizeUnitOfMeasure(baseUnit);
+            const firstVal = Number(firstEntry && firstEntry.value);
+            if (!firstEntry || isNaN(firstVal) || firstVal <= 0) return null;
+            const qSecond = parseNumpadQuantityInput(secondRawStr, uBase, true);
+            if (!qSecond || qSecond.qty <= 0) return null;
+
+            const firstDecDigits = firstEntry.decimalDigits || 0;
+            const secondNorm = String(secondRawStr || '').trim().replace(',', '.');
+            const secondDecDigits = secondNorm.includes('.') ? (secondNorm.split('.')[1] || '').replace(/0+$/, '').length : 0;
+
+            let unitPrice = firstVal;
+            let qty = qSecond.qty;
+            let resolvedUnit = uBase;
+
+            if (firstDecDigits >= 3 && secondDecDigits <= 2) {
+                // Es. 0,350 × 15 => 0,350 kg × € 15,00/kg = € 5,25
+                qty = Number(firstVal.toFixed(3));
+                unitPrice = Number(qSecond.qty.toFixed(2));
+                if (resolvedUnit === 'PZ') resolvedUnit = 'KG';
+            } else if (secondDecDigits >= 3 && firstDecDigits <= 2) {
+                // Es. 15 × 0,350 => € 15,00/kg × 0,350 kg = € 5,25
+                unitPrice = Number(firstVal.toFixed(2));
+                qty = Number(qSecond.qty.toFixed(3));
+                if (resolvedUnit === 'PZ') resolvedUnit = 'KG';
+            } else if (firstEntry.hasExplicitDecimal && !qSecond.explicitDecimalTyped) {
+                // Es. 3,50 × 15 => Prezzo € 3,50 × Quantità 15 = € 52,50
+                unitPrice = Number(firstVal.toFixed(2));
+                qty = qSecond.qty;
+            } else if (!firstEntry.hasExplicitDecimal && qSecond.explicitDecimalTyped) {
+                // Es. 15 × 3,50 => Quantità 15 × Prezzo € 3,50 = € 52,50
+                qty = firstVal;
+                unitPrice = Number(qSecond.qty.toFixed(2));
+            } else {
+                // Entrambi interi (es. 15 × 4) oppure entrambi decimali (es. 3,50 × 15,00): A = Q.tà, B = Prezzo
+                qty = Number(firstVal.toFixed(3));
+                unitPrice = Number(qSecond.qty.toFixed(2));
+                if (!Number.isInteger(qty) && resolvedUnit === 'PZ') resolvedUnit = 'KG';
+            }
+            if (!Number.isInteger(qty) && resolvedUnit === 'PZ') {
+                resolvedUnit = 'KG';
+            }
+            return {
+                unitPrice: Math.max(0.01, Number(unitPrice.toFixed(2))),
+                qty: Math.max(0.001, Number(qty.toFixed(3))),
+                unit: resolvedUnit
+            };
+        }
+
         function handleProductClick(productId) {
             if (longPressTriggered) {
                 longPressTriggered = false;
@@ -16107,33 +16332,89 @@
             if (prod.enabledForSale === false) {
                 return showToast(`Prodotto non abilitato alla vendita: "${prod.name}"`);
             }
+            const configuredUnit = resolveProductUnitOfMeasure(prod);
+            let resolvedUnit = configuredUnit;
             let listPrice = getProductPriceForList(prod);
             let initialQty = 1;
+            let skipWeightPopup = false;
+
             const hasArmedEuroPrice = (typeof state.numpadArmedPrice === 'number' && !isNaN(state.numpadArmedPrice) && state.numpadArmedPrice > 0);
+            const hasArmedFactor = Boolean(state.numpadArmedFactor && Number(state.numpadArmedFactor.value) > 0);
+            const rawBuf = String(state.numpadBuffer || '').trim();
+
             if (hasArmedEuroPrice) {
-                // Sequenza: [importo] -> [€] -> [Prodotto] => prodotto aggiunto al costo digitato in euro
+                // Sequenza 1: [Prezzo] -> [€] -> [Prodotto] => 1 x Prezzo
+                // Sequenza 2: [Prezzo] -> [€] -> [Quantità intera o decimale] -> [Prodotto] => Prezzo x Quantità (es. 3,50 -> € -> 15 -> Prodotto = € 52,50)
                 listPrice = Number(state.numpadArmedPrice.toFixed(2));
+                if (rawBuf) {
+                    const parsedAfterEuro = parseNumpadQuantityInput(rawBuf, configuredUnit, true);
+                    if (parsedAfterEuro && parsedAfterEuro.qty > 0) {
+                        initialQty = parsedAfterEuro.qty;
+                        if (parsedAfterEuro.hasDecimal && resolvedUnit === 'PZ') {
+                            resolvedUnit = 'KG';
+                        }
+                        skipWeightPopup = true;
+                    }
+                } else if (prod.saleByWeight || configuredUnit === 'KG') {
+                    // Prezzo/kg armato ma peso non ancora digitato -> apri modale peso con il nuovo prezzo/kg
+                    state.numpadArmedPrice = null;
+                    state.numpadArmedFactor = null;
+                    state.numpadBuffer = '';
+                    updateNumpadDisplay();
+                    const pricedForWeight = Object.assign({}, prod, { price: listPrice, basePrice: listPrice, unitOfMeasure: resolvedUnit });
+                    return openProductWeightModal(pricedForWeight);
+                }
+                state.numpadArmedPrice = null;
+                state.numpadArmedFactor = null;
+                state.numpadBuffer = '';
+                updateNumpadDisplay();
+            } else if (hasArmedFactor) {
+                // Sequenza Moltiplicazione Diretta: [3,50] -> [×] -> [15] -> [Prodotto] (o [15] -> [×] -> [3,50] -> [Prodotto]) => € 52,50
+                if (rawBuf) {
+                    const pair = resolveAutoPriceAndQuantityFromPair(state.numpadArmedFactor, rawBuf, configuredUnit);
+                    if (pair) {
+                        listPrice = pair.unitPrice;
+                        initialQty = pair.qty;
+                        resolvedUnit = pair.unit;
+                        skipWeightPopup = true;
+                    }
+                } else {
+                    initialQty = state.numpadArmedFactor.value;
+                    if (!Number.isInteger(initialQty) && resolvedUnit === 'PZ') resolvedUnit = 'KG';
+                    skipWeightPopup = true;
+                }
+                state.numpadArmedFactor = null;
                 state.numpadArmedPrice = null;
                 state.numpadBuffer = '';
                 updateNumpadDisplay();
-            }
-            const pricedProd = Object.assign({}, prod, { price: listPrice, basePrice: listPrice });
-            if (prod.saleByWeight) {
-                return openProductWeightModal(pricedProd);
-            }
-            if (!hasArmedEuroPrice && state.numpadBuffer) {
-                // Sequenza: [numero] -> [Prodotto] => [numero] x Prodotto
-                const rawBuf = String(state.numpadBuffer || '').trim();
-                const parsedQty = rawBuf.includes('.')
-                    ? Math.round(parseFloat(rawBuf) || 0)
-                    : (parseInt(rawBuf.replace(/\D/g, '') || '0', 10) || 0);
-                if (parsedQty > 0) {
-                    initialQty = Math.min(999, parsedQty);
+            } else if (rawBuf) {
+                // Sequenza Automatica: [Quantità intera o decimale a peso/misura] -> [Prodotto]
+                // Es. 3,50 su prodotto da € 15,00 => 3,50 kg × € 15,00 = € 52,50
+                // Es. 15 su prodotto da € 3,50 => 15 pz × € 3,50 = € 52,50 (anche con Virgola Fissa attiva!)
+                const parsedQtyObj = parseNumpadQuantityInput(rawBuf, configuredUnit, false);
+                if (parsedQtyObj && parsedQtyObj.qty > 0) {
+                    initialQty = parsedQtyObj.qty;
+                    if (parsedQtyObj.hasDecimal && resolvedUnit === 'PZ') {
+                        resolvedUnit = 'KG';
+                    }
+                    skipWeightPopup = true;
                 }
                 state.numpadBuffer = '';
                 updateNumpadDisplay();
             }
-            pricedProd._initialQty = initialQty;
+
+            const pricedProd = Object.assign({}, prod, {
+                price: listPrice,
+                basePrice: listPrice,
+                unitOfMeasure: resolvedUnit,
+                _resolvedUnit: resolvedUnit,
+                _initialQty: initialQty
+            });
+
+            if (!skipWeightPopup && (prod.saleByWeight || configuredUnit === 'KG')) {
+                return openProductWeightModal(pricedProd);
+            }
+
             const linked = isBarCounterMode() ? [] : getVariantsForProduct(prod.id);
             if (linked.length > 0 && variantConfig.autoOpenOnClick) {
                 openVariantPickerModal(pricedProd, null);
@@ -16267,7 +16548,7 @@
                             <div class="flex items-center gap-1">
                                 ${p.favorite ? '<span title="Preferito" class="text-xs text-amber-500 leading-none"><i class="fa-solid fa-star"></i></span>' : ''}
                                 ${codeOrBar ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/10 ${textSub}">${escapeHtml(codeOrBar)}</span>` : ''}
-                                ${p.saleByWeight ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-500 text-slate-950">KG</span>' : ''}
+                                ${(function(){ const pu = resolveProductUnitOfMeasure(p); return pu !== 'PZ' ? `<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-500 text-slate-950">${pu}</span>` : ''; })()}
                                 ${p.isCivetta ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-fuchsia-600 text-white">PROMO</span>' : ''}
                             </div>
                             <div class="flex items-center gap-1">
@@ -16278,7 +16559,7 @@
                         </div>
                         <div class="mt-2">
                             <div ${customTextSizeAttr} ${customLabelStyle} class="pos-prod-name font-black uppercase text-base sm:text-lg leading-snug tracking-tight line-clamp-2 ${textPrimary}">${escapeHtml(shownBtnText)}</div>
-                            <div class="pos-prod-price font-black text-lg sm:text-xl mt-1 ${priceColor}">${formatEuro(displayPrice)}${p.saleByWeight ? '<span class="text-xs font-bold opacity-80">/kg</span>' : ''}</div>
+                            <div class="pos-prod-price font-black text-lg sm:text-xl mt-1 ${priceColor}">${formatEuro(displayPrice)}${(function(){ const pu = resolveProductUnitOfMeasure(p); return pu !== 'PZ' ? `<span class="text-xs font-bold opacity-80">/${getUnitShortSuffix(pu)}</span>` : ''; })()}</div>
                         </div>
                     </button>
                 `;
@@ -16378,21 +16659,26 @@
                 if (tkDept) rtDeptNum = Number(tkDept.num);
             }
 
-            const canMerge = !product.weightKg;
-            const existing = canMerge ? state.cart.find(i =>
+            const itemUnit = normalizeUnitOfMeasure(product._resolvedUnit || resolveProductUnitOfMeasure(product));
+            const rawInitQty = Number(product && product._initialQty);
+            const addQty = (!isNaN(rawInitQty) && rawInitQty > 0)
+                ? Number(rawInitQty.toFixed(3))
+                : 1;
+
+            const existing = state.cart.find(i =>
                 i.id === product.id &&
                 i.name === product.name &&
                 Number(i.price) === finalUnitPrice &&
+                normalizeUnitOfMeasure(i.unit || resolveProductUnitOfMeasure(i)) === itemUnit &&
                 i.vat === effectiveVat &&
                 (i.rtDept || null) === rtDeptNum &&
                 (i.turn || null) === currentTurn &&
                 Boolean(i.immediateTurn) === isImmediate &&
                 buildVariantSignature(i.variants) === varSig
-            ) : null;
+            );
 
-            const addQty = Math.max(1, Math.round(Number(product && product._initialQty) || 1));
             if (existing) {
-                existing.qty += addQty;
+                existing.qty = Number((Number(existing.qty || 0) + addQty).toFixed(3));
             } else {
                 state.cart.push({
                     id: product.id,
@@ -16404,6 +16690,9 @@
                     vat: effectiveVat,
                     rtDept: rtDeptNum,
                     qty: addQty,
+                    unit: itemUnit,
+                    unitOfMeasure: itemUnit,
+                    weightKg: itemUnit === 'KG' ? addQty : undefined,
                     turn: currentTurn,
                     immediateTurn: isImmediate,
                     comandaPrinterId: product.comandaPrinterId || '',
@@ -16425,7 +16714,7 @@
 
         function updateCartQty(index, delta) {
             if (!state.cart[index]) return;
-            state.cart[index].qty += delta;
+            state.cart[index].qty = Number((Number(state.cart[index].qty || 0) + delta).toFixed(3));
             if (state.cart[index].qty <= 0) {
                 state.cart.splice(index, 1);
             } else if (typeof state.cart[index].printedQty === 'number') {
@@ -16500,8 +16789,8 @@
 
         function renderCart() {
             const container = document.getElementById('cartContainer');
-            const totalItems = state.cart.filter(i => i.price > 0).reduce((s, i) => s + i.qty, 0);
-            const totalAmount = Math.max(0, state.cart.reduce((s, i) => s + i.price * i.qty, 0));
+            const totalItems = countCartDisplayPieces(state.cart, false);
+            const totalAmount = Math.max(0, Number(state.cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 0), 0).toFixed(2)));
 
             document.getElementById('totalItems').textContent = totalItems;
             document.getElementById('cartTotal').textContent = formatEuro(totalAmount);
@@ -16559,7 +16848,14 @@
             container.innerHTML = visibleEntries.map(entry => {
                 const item = entry.item;
                 const idx = entry.idx;
-                const lineTotal = item.price * item.qty;
+                const lineTotal = Number((Number(item.price || 0) * Number(item.qty || 1)).toFixed(2));
+                const itemUnit = resolveProductUnitOfMeasure(item);
+                const unitSuf = getUnitShortSuffix(itemUnit);
+                const isCustomUnitOrDec = itemUnit !== 'PZ' || !Number.isInteger(Number(item.qty || 1));
+                const qtyBadgeText = formatMeasuredQuantity(item.qty, itemUnit, false);
+                const subCalcLabel = (Number(item.qty || 1) !== 1 || itemUnit !== 'PZ')
+                    ? `${formatEuro(item.price)}/${unitSuf} × ${formatMeasuredDetailWithSubunit(item.qty, itemUnit)} = ${formatEuro(lineTotal)}`
+                    : `${formatEuro(item.price)}/${unitSuf}`;
                 const vatInfo = VAT_MAP[item.vat] || VAT_MAP[1];
                 const hasLinkedVars = !barMode && typeof item.id === 'number' && getVariantsForProduct(item.id).length > 0;
                 const varsHtml = renderCartVariantsHtml(item.variants);
@@ -16599,11 +16895,11 @@
                                     ${hasLinkedVars ? `<button onclick="openVariantPickerForCartIndex(${idx})" title="Modifica varianti" class="shrink-0 text-[10px] bg-purple-100 hover:bg-purple-200 text-purple-800 font-extrabold px-1.5 py-0.5 rounded transition">± Var</button>` : ''}
                                 </div>
                                 ${varsHtml}
-                                <div class="text-[10px] text-slate-500 mt-0.5">${formatEuro(item.price)} · ${vatInfo.label}</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5 font-semibold">${subCalcLabel} · ${vatInfo.label}</div>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white hover:bg-rose-50 border border-slate-300 text-slate-700 font-bold text-xs">−</button>
-                                <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+                                <span class="${isCustomUnitOrDec ? 'px-1.5 min-w-[44px] bg-amber-50 border border-amber-300 rounded-md text-amber-950' : 'w-6 text-slate-800'} text-center text-xs font-extrabold whitespace-nowrap">${qtyBadgeText}</span>
                                 <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white hover:bg-indigo-50 border border-slate-300 text-slate-700 font-bold text-xs">+</button>
                             </div>
                             <div class="pos-cart-item-total text-right font-extrabold text-xs w-16 shrink-0 ${lineTotal < 0 ? 'text-rose-600' : 'text-slate-900'}">
@@ -16997,19 +17293,25 @@
             const armedPrice = (typeof state.numpadArmedPrice === 'number' && !isNaN(state.numpadArmedPrice) && state.numpadArmedPrice > 0)
                 ? state.numpadArmedPrice
                 : null;
+            const armedFactor = (state.numpadArmedFactor && Number(state.numpadArmedFactor.value) > 0)
+                ? state.numpadArmedFactor
+                : null;
             const disp = document.getElementById('numpadDisplay');
             const bar = document.getElementById('numpadBufferBar');
             const fixedBadge = document.getElementById('numpadFixedCommaBadge');
             const lblEl = document.getElementById('numpadBufferLabel');
+            const multBtn = document.getElementById('btnNumpadMultiply');
             const quickDeptBtn = document.getElementById('btnNumpadQuickDept');
             const thirdKeyBtn = document.getElementById('btnNumpadThirdKey');
             const euroBtn = document.getElementById('btnNumpadEuro');
 
+            // Se un prezzo € o un fattore × è già armato, il terzo tasto è sempre la virgola ',' per consentire anche quantità a peso/decimali (es. 3,50 kg)
+            const naturalSecondOperand = (armedPrice !== null || armedFactor !== null);
             if (thirdKeyBtn) {
-                thirdKeyBtn.textContent = fixedMode ? '00' : ',';
-                thirdKeyBtn.title = fixedMode
+                thirdKeyBtn.textContent = (fixedMode && !naturalSecondOperand) ? '00' : ',';
+                thirdKeyBtn.title = (fixedMode && !naturalSecondOperand)
                     ? 'Doppio zero (Virgola Fissa attiva: es. 5 + 00 = 5,00 €)'
-                    : 'Virgola decimale (es. 12 , 50 = 12,50 €)';
+                    : 'Virgola decimale (es. 3 , 50 = 3,50)';
             }
 
             if (euroBtn) {
@@ -17022,17 +17324,67 @@
                 }
             }
 
-            const amt = armedPrice !== null ? armedPrice : parseNumpadAmount();
-            if (disp) {
-                if (armedPrice !== null) {
-                    disp.textContent = '€ ' + armedPrice.toFixed(2).replace('.', ',');
-                } else if (fixedMode) {
-                    const digits = raw.replace(/\D/g, '');
-                    const cents = digits ? (parseInt(digits, 10) || 0) : 0;
-                    disp.textContent = (cents / 100).toFixed(2).replace('.', ',');
+            let computedDisplay = '0';
+            let canQuickBatti = false;
+            let canArmMultiply = false;
+
+            if (armedPrice !== null) {
+                const priceTxt = formatEuro(armedPrice);
+                if (raw) {
+                    const qObj = parseNumpadQuantityInput(raw, 'PZ', true);
+                    if (qObj && qObj.qty > 0) {
+                        const autoUnit = qObj.hasDecimal ? 'KG' : 'PZ';
+                        const tot = Number((armedPrice * qObj.qty).toFixed(2));
+                        computedDisplay = `${priceTxt} × ${formatMeasuredQuantity(qObj.qty, autoUnit, true)} = ${formatEuro(tot)}`;
+                        canQuickBatti = tot > 0;
+                    } else {
+                        computedDisplay = `${priceTxt} × ...`;
+                    }
                 } else {
-                    disp.textContent = raw ? raw.replace('.', ',') : '0';
+                    computedDisplay = priceTxt;
+                    canQuickBatti = true;
                 }
+            } else if (armedFactor !== null) {
+                const fTxt = armedFactor.hasExplicitDecimal ? formatEuro(armedFactor.value) : formatQuantityNumberIt(armedFactor.value);
+                if (raw) {
+                    const pair = resolveAutoPriceAndQuantityFromPair(armedFactor, raw, 'PZ');
+                    if (pair) {
+                        const tot = Number((pair.unitPrice * pair.qty).toFixed(2));
+                        computedDisplay = `${formatEuro(pair.unitPrice)} × ${formatMeasuredQuantity(pair.qty, pair.unit, true)} = ${formatEuro(tot)}`;
+                        canQuickBatti = tot > 0;
+                    } else {
+                        computedDisplay = `${fTxt} × ${raw.replace('.', ',')}`;
+                    }
+                } else {
+                    computedDisplay = `${fTxt} × ?`;
+                }
+            } else if (fixedMode) {
+                const digits = raw.replace(/\D/g, '');
+                const cents = digits ? (parseInt(digits, 10) || 0) : 0;
+                const amtFixed = Number((cents / 100).toFixed(2));
+                computedDisplay = amtFixed.toFixed(2).replace('.', ',');
+                if (digits && parseInt(digits, 10) > 0) {
+                    computedDisplay += ` €  (o ${parseInt(digits, 10)} pz)`;
+                }
+                canQuickBatti = amtFixed > 0;
+                canArmMultiply = amtFixed > 0;
+            } else {
+                const amt = parseNumpadAmount();
+                if (raw) {
+                    const hasDec = raw.includes('.');
+                    const numShown = raw.replace('.', ',');
+                    const parsedQ = parseFloat(raw);
+                    const isFrac = hasDec && !isNaN(parsedQ) && !Number.isInteger(Number(parsedQ.toFixed(3)));
+                    computedDisplay = isFrac ? `${numShown} (kg/lt · €)` : `${numShown}`;
+                } else {
+                    computedDisplay = '0';
+                }
+                canQuickBatti = amt > 0;
+                canArmMultiply = Boolean(raw && parseFloat(raw) > 0);
+            }
+
+            if (disp) {
+                disp.textContent = computedDisplay;
             }
             if (fixedBadge) {
                 fixedBadge.classList.toggle('hidden', !fixedMode);
@@ -17040,22 +17392,29 @@
             }
             if (lblEl) {
                 if (armedPrice !== null) {
-                    lblEl.textContent = 'Tocca Prodotto →';
+                    lblEl.textContent = raw ? 'Calcolo Auto →' : 'Digita Q.tà o Prodotto →';
                     lblEl.style.display = '';
                     lblEl.style.color = '#6ee7b7';
+                } else if (armedFactor !== null) {
+                    lblEl.textContent = raw ? 'Calcolo Auto →' : '2° Valore →';
+                    lblEl.style.display = '';
+                    lblEl.style.color = '#fcd34d';
                 } else {
-                    lblEl.textContent = fixedMode ? (amt > 0 ? ' €' : '0,00 €') : 'Q.tà / Valore:';
+                    lblEl.textContent = fixedMode ? '' : 'Q.tà / Prezzo:';
                     lblEl.style.display = fixedMode ? 'none' : '';
                     lblEl.style.color = '';
                 }
             }
+            if (multBtn) {
+                multBtn.classList.toggle('hidden', !canArmMultiply);
+                multBtn.style.display = canArmMultiply ? 'inline-block' : 'none';
+            }
             if (quickDeptBtn) {
-                const showDept = amt > 0 && armedPrice === null;
-                quickDeptBtn.classList.toggle('hidden', !showDept);
-                quickDeptBtn.style.display = showDept ? 'inline-block' : 'none';
+                quickDeptBtn.classList.toggle('hidden', !canQuickBatti);
+                quickDeptBtn.style.display = canQuickBatti ? 'inline-block' : 'none';
             }
             if (bar) {
-                const show = armedPrice !== null || fixedMode || Boolean(raw && raw.length > 0);
+                const show = armedPrice !== null || armedFactor !== null || fixedMode || Boolean(raw && raw.length > 0);
                 bar.classList.toggle('hidden', !show);
                 bar.style.display = show ? 'block' : 'none';
             }
@@ -17065,25 +17424,68 @@
             if (state.numpadCollapsed) {
                 setPosNumpadCollapsed(false, true);
             }
+            // Se era stato usato × e ora preme €, consolida il prezzo o annulla
+            if (state.numpadArmedPrice !== null && !state.numpadBuffer) {
+                state.numpadArmedPrice = null;
+                updateNumpadDisplay();
+                showToast('Prezzo € annullato');
+                return;
+            }
             const amt = parseNumpadAmount();
             if (amt <= 0) {
-                if (state.numpadArmedPrice !== null) {
-                    state.numpadArmedPrice = null;
-                    updateNumpadDisplay();
-                    showToast('Prezzo € annullato');
-                } else {
-                    showToast('Digita prima il prezzo e poi premi €');
-                }
+                showToast('Digita prima il prezzo e poi premi €');
                 return;
             }
             state.numpadArmedPrice = amt;
+            state.numpadArmedFactor = null;
             state.numpadBuffer = '';
             updateNumpadDisplay();
-            showToast(`Prezzo ${formatEuro(amt)} pronto · Tocca il prodotto`);
+            showToast(`Prezzo ${formatEuro(amt)} pronto · Digita la quantità oppure tocca direttamente il prodotto`);
+        }
+
+        function numpadArmMultiply() {
+            if (state.numpadCollapsed) {
+                setPosNumpadCollapsed(false, true);
+            }
+            const raw = String(state.numpadBuffer || '').trim();
+            if (!raw) {
+                if (state.numpadArmedFactor !== null) {
+                    state.numpadArmedFactor = null;
+                    updateNumpadDisplay();
+                    showToast('Moltiplicazione annullata');
+                }
+                return;
+            }
+            let val = 0;
+            let hasExplicitDecimal = false;
+            let decimalDigits = 0;
+            if (isFixedDecimalPointActive()) {
+                val = parseNumpadAmount();
+                hasExplicitDecimal = true;
+                decimalDigits = 2;
+            } else {
+                const norm = raw.replace(',', '.');
+                hasExplicitDecimal = norm.includes('.');
+                if (hasExplicitDecimal) {
+                    decimalDigits = (norm.split('.')[1] || '').replace(/0+$/, '').length;
+                }
+                val = parseFloat(norm) || 0;
+            }
+            if (val <= 0) return;
+            state.numpadArmedFactor = {
+                value: Number(val.toFixed(3)),
+                raw,
+                hasExplicitDecimal,
+                decimalDigits
+            };
+            state.numpadArmedPrice = null;
+            state.numpadBuffer = '';
+            updateNumpadDisplay();
         }
 
         function onNumpadThirdKeyPress() {
-            if (isFixedDecimalPointActive()) {
+            const naturalSecondOperand = (state.numpadArmedPrice !== null || state.numpadArmedFactor !== null);
+            if (isFixedDecimalPointActive() && !naturalSecondOperand) {
                 numpadPress('00');
             } else {
                 numpadPress(',');
@@ -17094,11 +17496,9 @@
             if (state.numpadCollapsed) {
                 setPosNumpadCollapsed(false, true);
             }
-            if (state.numpadArmedPrice !== null) {
-                state.numpadArmedPrice = null;
-            }
             const s = String(val || '');
-            if (isFixedDecimalPointActive()) {
+            const naturalSecondOperand = (state.numpadArmedPrice !== null || state.numpadArmedFactor !== null);
+            if (isFixedDecimalPointActive() && !naturalSecondOperand) {
                 const digitsOnly = s.replace(/\D/g, '');
                 if (!digitsOnly) return;
                 const curDigits = String(state.numpadBuffer || '').replace(/\D/g, '');
@@ -17115,8 +17515,9 @@
                     const cur = String(state.numpadBuffer || '');
                     if (cur.includes('.')) {
                         const parts = cur.split('.');
-                        if ((parts[1] || '').length >= 2) return;
-                        state.numpadBuffer = parts[0] + '.' + ((parts[1] || '') + digitsOnly).slice(0, 2);
+                        // Consente fino a 3 cifre decimali per pesi/misure al grammo o millilitro (es. 0,350 kg)
+                        if ((parts[1] || '').length >= 3) return;
+                        state.numpadBuffer = parts[0] + '.' + ((parts[1] || '') + digitsOnly).slice(0, 3);
                     } else {
                         if (cur.length >= 7) return;
                         const next = (cur + digitsOnly).slice(0, 7);
@@ -17130,18 +17531,26 @@
         function numpadClear() {
             state.numpadBuffer = '';
             state.numpadArmedPrice = null;
+            state.numpadArmedFactor = null;
             updateNumpadDisplay();
         }
 
         function numpadBackspace() {
-            if (state.numpadArmedPrice !== null && !state.numpadBuffer) {
-                state.numpadArmedPrice = null;
-                updateNumpadDisplay();
+            if (!state.numpadBuffer) {
+                if (state.numpadArmedPrice !== null) {
+                    state.numpadArmedPrice = null;
+                    updateNumpadDisplay();
+                    return;
+                }
+                if (state.numpadArmedFactor !== null) {
+                    state.numpadArmedFactor = null;
+                    updateNumpadDisplay();
+                    return;
+                }
                 return;
             }
-            if (!state.numpadBuffer) return;
             state.numpadBuffer = state.numpadBuffer.slice(0, -1);
-            if (state.numpadBuffer === '0' && isFixedDecimalPointActive()) {
+            if (state.numpadBuffer === '0' && isFixedDecimalPointActive() && state.numpadArmedPrice === null && state.numpadArmedFactor === null) {
                 state.numpadBuffer = '';
             }
             updateNumpadDisplay();
@@ -17149,11 +17558,16 @@
 
         function numpadSetQty() {
             const raw = String(state.numpadBuffer || '').trim();
-            const qty = raw.includes('.')
-                ? Math.round(parseFloat(raw) || 0)
-                : (parseInt(raw.replace(/\D/g, '') || '0', 10) || 0);
-            if (qty <= 0 || state.cart.length === 0) return showToast('Digita prima una quantità valida');
-            state.cart[state.cart.length - 1].qty = qty;
+            if (!raw || state.cart.length === 0) return showToast('Digita prima una quantità valida');
+            const lastItem = state.cart[state.cart.length - 1];
+            const lastUnit = resolveProductUnitOfMeasure(lastItem);
+            const qObj = parseNumpadQuantityInput(raw, lastUnit, true);
+            if (!qObj || qObj.qty <= 0) return showToast('Digita prima una quantità valida');
+            lastItem.qty = qObj.qty;
+            if (qObj.hasDecimal && lastUnit === 'PZ') {
+                lastItem.unit = 'KG';
+                lastItem.unitOfMeasure = 'KG';
+            }
             state.numpadBuffer = '';
             updateNumpadDisplay();
             syncActiveTableFromCart();
@@ -17161,7 +17575,31 @@
         }
 
         function numpadAddItem() {
-            const priceVal = parseNumpadAmount();
+            let priceVal = 0;
+            let qtyVal = 1;
+            let resolvedUnit = 'PZ';
+            const raw = String(state.numpadBuffer || '').trim();
+
+            if (state.numpadArmedPrice !== null && state.numpadArmedPrice > 0) {
+                priceVal = Number(state.numpadArmedPrice.toFixed(2));
+                if (raw) {
+                    const qObj = parseNumpadQuantityInput(raw, 'PZ', true);
+                    if (qObj && qObj.qty > 0) {
+                        qtyVal = qObj.qty;
+                        if (qObj.hasDecimal) resolvedUnit = 'KG';
+                    }
+                }
+            } else if (state.numpadArmedFactor && Number(state.numpadArmedFactor.value) > 0 && raw) {
+                const pair = resolveAutoPriceAndQuantityFromPair(state.numpadArmedFactor, raw, 'PZ');
+                if (pair) {
+                    priceVal = pair.unitPrice;
+                    qtyVal = pair.qty;
+                    resolvedUnit = pair.unit;
+                }
+            } else {
+                priceVal = parseNumpadAmount();
+            }
+
             if (priceVal <= 0) return showToast('Digita un importo');
             const vatEl = document.getElementById('numpadVat');
             const vat = vatEl ? (parseInt(vatEl.value, 10) || (salesParamsConfig.defaultVat || 1)) : (salesParamsConfig.defaultVat || 1);
@@ -17170,9 +17608,14 @@
                 id: 'MAN_' + Date.now(),
                 name: `Reparto ${vat} (${vatInfo.short})`,
                 price: priceVal,
-                vat
+                vat,
+                _initialQty: qtyVal,
+                _resolvedUnit: resolvedUnit,
+                unitOfMeasure: resolvedUnit
             });
             state.numpadBuffer = '';
+            state.numpadArmedPrice = null;
+            state.numpadArmedFactor = null;
             updateNumpadDisplay();
         }
 
@@ -17298,8 +17741,11 @@
                 const rtDeptNum = resolveRtDeptNumForItem(item);
                 if (item.price < 0) {
                     cmd += `${priceCents}H1M`;
-                } else if (item.qty > 1) {
+                } else if (Number.isInteger(Number(item.qty)) && Number(item.qty) > 1) {
                     cmd += `"${cleanName}"${item.qty}*${priceCents}H${rtDeptNum}R`;
+                } else if (!Number.isInteger(Number(item.qty)) && Number(item.qty) > 0) {
+                    const qtyDec = Number(item.qty).toFixed(3).replace(/\.?0+$/, '');
+                    cmd += `"${cleanName}"${qtyDec}*${priceCents}H${rtDeptNum}R`;
                 } else {
                     cmd += `"${cleanName}"${priceCents}H${rtDeptNum}R`;
                 }
@@ -19189,7 +19635,7 @@
             let totalDiscount = 0;
 
             (items || []).forEach(it => {
-                const qty = Math.max(1, Number(it.qty || 1));
+                const qty = Math.max(0.001, Number(it.qty || 1));
                 const price = Number(it.price || 0);
                 if (price < 0) {
                     totalDiscount += Math.abs(price * qty);
@@ -24528,6 +24974,8 @@
             document.getElementById('newProdVat').value = '2';
             const vatTk = document.getElementById('newProdVatTakeaway');
             if (vatTk) vatTk.value = '';
+            const uomEl = document.getElementById('newProdUnitOfMeasure');
+            if (uomEl) uomEl.value = 'PZ';
             populateProductComandaPrintersSelect('');
             populateProductSortPositionDropdown('');
 
@@ -24599,6 +25047,8 @@
             document.getElementById('newProdVat').value = String(p.vat || 1);
             const vatTk = document.getElementById('newProdVatTakeaway');
             if (vatTk) vatTk.value = p.vatTakeaway ? String(p.vatTakeaway) : '';
+            const uomEditEl = document.getElementById('newProdUnitOfMeasure');
+            if (uomEditEl) uomEditEl.value = resolveProductUnitOfMeasure(p);
             populateProductComandaPrintersSelect(p.comandaPrinterId || '');
             populateProductSortPositionDropdown((Number(p.sortPosition) >= 1) ? Number(p.sortPosition) : '');
 
@@ -24698,10 +25148,11 @@
             }
             price = Number(price.toFixed(2));
 
-            // Lettura dei 9 flag operativi
+            // Lettura dei 9 flag operativi + Unità di Misura
             const showAsButton = Boolean(_elChk('flagProdShowAsButton'));
             const enabledForSale = Boolean(_elChk('flagProdEnabledForSale'));
-            const saleByWeight = Boolean(_elChk('flagProdSaleByWeight'));
+            const unitOfMeasure = normalizeUnitOfMeasure(_elVal('newProdUnitOfMeasure') || (_elChk('flagProdSaleByWeight') ? 'KG' : 'PZ'));
+            const saleByWeight = (unitOfMeasure === 'KG') || Boolean(_elChk('flagProdSaleByWeight'));
             const excludeFromFiscal = Boolean(_elChk('flagProdExcludeFromFiscal'));
             const isCivetta = Boolean(_elChk('flagProdIsCivetta'));
             const favorite = Boolean(_elChk('flagProdFavorite'));
@@ -24745,6 +25196,7 @@
                 sortPosition,
                 showAsButton,
                 enabledForSale,
+                unitOfMeasure,
                 saleByWeight,
                 excludeFromFiscal,
                 isCivetta,
@@ -26529,7 +26981,7 @@
         function collectGeneralSoftwareInfoSnapshot() {
             const ver = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.216', versionCode: 217, native: false, platform: 'web' };
+                : { versionName: '1.0.217', versionCode: 218, native: false, platform: 'web' };
             const isWinNative = Boolean((window.ScontriWindows && (window.ScontriWindows.isPureNativeExe || window.ScontriWindows.isWindowsApp)) || ver.platform === 'windows-native');
             const isAndroidNative = Boolean(!isWinNative && (ver.native || window.Android3iBridge || window.AndroidUpdaterBridge));
             const platformTitle = isWinNative
@@ -43173,7 +43625,7 @@
         }
 
         function copyOnlineAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.216.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.217.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link download APK Smartphone Scontrì Ordina copiato!'));
             } else {
@@ -43185,7 +43637,7 @@
             pushOnlineOrderContextToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./ordina.html?server=' + encodeURIComponent(window.location.origin))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.216.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.217.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -43899,7 +44351,7 @@
         function getRiderResolvedApkUrl() {
             const ver = (typeof getInstalledAppVersion === 'function' && getInstalledAppVersion() && getInstalledAppVersion().versionName)
                 ? getInstalledAppVersion().versionName
-                : '1.0.216';
+                : '1.0.217';
             return 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v' + ver + '.apk';
         }
 
@@ -45080,7 +45532,7 @@
         // =========================================================================
         // AGGIORNAMENTI AUTOMATICI DA REMOTO (WWW.RITEC.BIZ + ANDROID NATIVE OTA)
         // =========================================================================
-        const APP_FALLBACK_VERSION = { versionCode: 217, versionName: '1.0.216', native: false };
+        const APP_FALLBACK_VERSION = { versionCode: 218, versionName: '1.0.217', native: false };
         const REMOTE_UPDATE_DEFAULT_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/version.json';
         const REMOTE_UPDATE_STORAGE_KEY = 'scontry_3i_remote_update_cfg';
 
@@ -46432,9 +46884,9 @@
 
         function renderBillManager() {
             const netTotal = getBillNetTotal();
-            const subTotal = state.cart.filter(i => i.price >= 0).reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
-            const discTotal = state.cart.filter(i => i.price < 0).reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
-            const totalQty = state.cart.filter(i => i.price >= 0).reduce((s, i) => s + Number(i.qty || 1), 0);
+            const subTotal = Number(state.cart.filter(i => i.price >= 0).reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0).toFixed(2));
+            const discTotal = Number(state.cart.filter(i => i.price < 0).reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0).toFixed(2));
+            const totalQty = countCartDisplayPieces(state.cart, true);
 
             if (typeof syncBillActionPadColumns === 'function') syncBillActionPadColumns();
             const statusPills = document.getElementById('bmFiscalStatusPills');
@@ -46474,15 +46926,15 @@
                                         ${it.turn ? `<span class="text-[10px] bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded mr-1">T${it.turn}</span>` : ''}${it.name}
                                     </div>
                                     ${vStr ? `<div class="text-[11px] text-purple-700 italic truncate">${vStr}</div>` : ''}
-                                    <div class="text-xs font-mono text-slate-500">${formatEuro(it.price)} cad.</div>
+                                    <div class="text-xs font-mono text-slate-500">${formatEuro(it.price)}/${getUnitShortSuffix(resolveProductUnitOfMeasure(it))}</div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
                                     ${!isDisc ? `
                                         <button type="button" onclick="billChangeItemQty(${idx}, -1)" class="w-9 h-9 rounded-lg bg-white border border-slate-300 font-black text-base active:scale-95">−</button>
-                                        <span class="w-7 text-center font-mono font-black text-sm">${it.qty}</span>
+                                        <span class="min-w-[28px] px-1 text-center font-mono font-black text-sm whitespace-nowrap">${formatMeasuredQuantity(it.qty, resolveProductUnitOfMeasure(it), false)}</span>
                                         <button type="button" onclick="billChangeItemQty(${idx}, 1)" class="w-9 h-9 rounded-lg bg-white border border-slate-300 font-black text-base active:scale-95">+</button>
                                     ` : ''}
-                                    <span class="font-mono font-extrabold text-sm min-w-[68px] text-right ${isDisc ? 'text-amber-800' : 'text-slate-900'}">${formatEuro(Number(it.price) * Number(it.qty || 1))}</span>
+                                    <span class="font-mono font-extrabold text-sm min-w-[68px] text-right ${isDisc ? 'text-amber-800' : 'text-slate-900'}">${formatEuro(Number((Number(it.price) * Number(it.qty || 1)).toFixed(2)))}</span>
                                     <button type="button" onclick="billRemoveItem(${idx})" class="w-9 h-9 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 flex items-center justify-center">
                                         <i class="fa-solid fa-trash-can text-xs"></i>
                                     </button>
@@ -46558,7 +47010,7 @@
 
         function billChangeItemQty(idx, delta) {
             if (!state.cart[idx]) return;
-            state.cart[idx].qty += delta;
+            state.cart[idx].qty = Number((Number(state.cart[idx].qty || 0) + delta).toFixed(3));
             if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
             syncActiveTableFromCart();
             renderCart();
@@ -46922,7 +47374,8 @@
             const it = state.cart[idx];
             if (!it) return;
             const cur = Number(billMgrState.splitSelections[idx] || 0);
-            billMgrState.splitSelections[idx] = Math.max(0, Math.min(it.qty, cur + delta));
+            const step = Number.isInteger(Number(it.qty)) ? delta : (delta > 0 ? Number(it.qty) : -Number(it.qty));
+            billMgrState.splitSelections[idx] = Math.max(0, Math.min(Number(it.qty), Number((cur + step).toFixed(3))));
             renderBillManager();
         }
 
@@ -46986,8 +47439,8 @@
                 // Scala dal carrello SOLO le quantità pagate (in ordine inverso per non spostare gli indici)
                 chosen.sort((a, b) => b.idx - a.idx).forEach(({ idx, item }) => {
                     if (!state.cart[idx]) return;
-                    state.cart[idx].qty -= item.qty;
-                    if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+                    state.cart[idx].qty = Number((Number(state.cart[idx].qty) - Number(item.qty)).toFixed(3));
+                    if (state.cart[idx].qty <= 0.0001) state.cart.splice(idx, 1);
                 });
                 billMgrState.splitSelections = {};
 
@@ -51168,7 +51621,7 @@
             }
             const verInfo = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.216', versionCode: 217, native: false };
+                : { versionName: '1.0.217', versionCode: 218, native: false };
             const devId = (typeof getPosDeviceId === 'function') ? getPosDeviceId() : 'N/D';
             const rtLabel = (typeof getRtBrandLabel === 'function') ? getRtBrandLabel() : (state.rtConfig.protocol || '3I');
             const langMeta = (window.ScontryI18n && window.ScontryI18n.getLanguageMeta)
