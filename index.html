@@ -16,8 +16,8 @@
             var VAULT_META_KEY = 'scontry_vault_meta_v1';
             var LAST_BUILD_KEY = 'scontry_last_installed_build_v1';
             var CHUNK_SIZE = 350000;
-            var APP_FALLBACK_VER = '1.0.212';
-            var APP_FALLBACK_BUILD = 213;
+            var APP_FALLBACK_VER = '1.0.216';
+            var APP_FALLBACK_BUILD = 217;
 
             var origSetItem = null;
             var origRemoveItem = null;
@@ -1488,7 +1488,7 @@
                 </div>
                 <div id="ritekSplashSubtitle" class="text-xs font-extrabold tracking-wider uppercase text-white drop-shadow-sm">Avvio gestionale Scontrì...</div>
                 <div id="splashVersionLabel" class="inline-block px-4 py-1 rounded-full bg-black/20 border border-white/35 text-xs sm:text-sm font-mono font-extrabold tracking-wide text-white shadow-sm">
-                    Versione v1.0.212 (Build 213)
+                    Versione v1.0.216 (Build 217)
                 </div>
                 <div class="text-[11px] font-semibold text-white/95 tracking-wide drop-shadow-sm">
                     Codice Sorgente Protetto · © Ri.Tec S.r.l.
@@ -3083,7 +3083,7 @@
             <!-- Header Compatto Full-Screen Gestione Conto -->
             <div id="bmHeaderBar" class="px-3.5 py-2 bg-slate-900 text-white flex items-center justify-between gap-2.5 shrink-0 shadow-md">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <button type="button" onclick="closeBillManagerModal()" class="min-h-[38px] bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-400 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-md transition active:scale-95 shrink-0">
+                    <button type="button" id="btnBillManagerBack" onclick="closeBillManagerModal(true)" class="min-h-[38px] bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-400 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-md transition active:scale-95 shrink-0">
                         <i class="fa-solid fa-arrow-left text-sm"></i>
                         <span>INDIETRO</span>
                     </button>
@@ -6236,7 +6236,7 @@
                                         <div class="flex flex-wrap items-center gap-2">
                                             <span class="font-black text-sm sm:text-base text-white tracking-tight">Scontrì POS — Gestionale Cassa Touch &amp; RT</span>
                                             <span id="genSwVerMainBadge" class="text-xs font-mono font-black bg-emerald-400 text-slate-950 px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap">
-                                                v1.0.212 · Build 213
+                                                v1.0.216 · Build 217
                                             </span>
                                             <span id="genSwPlatformTopPill" style="background: rgba(14, 165, 233, 0.22); border: 1px solid rgba(56, 189, 248, 0.55); color: #bae6fd;" class="text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full whitespace-nowrap">
                                                 POS Touch
@@ -6277,7 +6277,7 @@
                                         <span><i class="fa-solid fa-code-branch mr-1"></i>Versione Software &amp; Build</span>
                                         <span id="genSwOtaMiniPill" style="background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45);" class="text-[9.5px] font-mono text-emerald-300 px-1.5 py-0.5 rounded">OTA Attivo</span>
                                     </div>
-                                    <div id="genSwTileVersion" class="font-mono font-black text-sm text-white truncate">Versione v1.0.212 · Build 213</div>
+                                    <div id="genSwTileVersion" class="font-mono font-black text-sm text-white truncate">Versione v1.0.216 · Build 217</div>
                                     <div id="genSwTileUpdateMeta" class="text-[11px] text-slate-300 truncate">Ultimo controllo OTA: Mai eseguito</div>
                                 </div>
 
@@ -7987,7 +7987,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.212 · Build 213</span>
+                                    <span id="remoteUpdateCurrentVerBadge" class="text-[10px] font-mono font-extrabold bg-slate-900 text-sky-300 px-2.5 py-1 rounded-full whitespace-nowrap">v1.0.216 · Build 217</span>
                                     <i id="genAccChevron-aggiornamenti" class="fa-solid fa-chevron-down text-sky-700 text-sm transition-transform duration-200"></i>
                                 </div>
                             </button>
@@ -8315,7 +8315,7 @@
                         <p class="text-xs text-slate-300 truncate">Verifica, scarica e installa l'ultima versione di Scontrì</p>
                     </div>
                 </div>
-                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.212</span>
+                <span id="quCurrentVerBadge" class="text-xs font-mono font-extrabold bg-slate-800 border border-slate-700 text-sky-300 px-3 py-1 rounded-full shrink-0">v1.0.216</span>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50 flex items-center justify-center">
@@ -8641,10 +8641,6 @@
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
                                     <span id="aspReadyCartTotal" class="font-mono font-black text-sm text-orange-950">€ 0,00</span>
-                                    <button type="button" id="btnAspClearDraftItems" onclick="event.stopPropagation(); clearAsportoDraftItems();" title="Svuota i prodotti del carrello Asporto"
-                                        class="hidden text-[11px] font-extrabold bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 px-2 py-0.5 rounded-lg transition active:scale-95">
-                                        <i class="fa-solid fa-trash-can mr-0.5"></i>Svuota
-                                    </button>
                                     <span class="w-6 h-6 rounded-lg bg-white border border-orange-300 text-orange-700 flex items-center justify-center">
                                         <i id="aspReadyCartChevron" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
                                     </span>
@@ -8652,12 +8648,7 @@
                             </div>
                             <div id="aspReadyCartCollapseBody" style="display:none;" class="hidden px-2.5 pb-2 pt-1.5 border-t border-orange-200 bg-white/80 space-y-1.5">
                                 <div id="aspReadyCartList" class="max-h-28 overflow-y-auto space-y-1 pr-0.5 text-xs font-bold"></div>
-                                <div class="flex items-center justify-between gap-2 pt-1 border-t border-orange-100">
-                                    <button type="button" onclick="goFromAsportoToBancoCart()"
-                                        class="text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-lg shadow-sm transition active:scale-95 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-plus"></i>
-                                        <span>Aggiungi Prodotti dal Banco</span>
-                                    </button>
+                                <div class="flex items-center justify-end pt-1 border-t border-orange-100">
                                     <button type="button" onclick="toggleAsportoCartCollapse(false)"
                                         class="text-[11px] font-extrabold text-slate-600 hover:text-slate-900 px-2 py-0.5 rounded-lg">
                                         Chiudi carrello <i class="fa-solid fa-chevron-up ml-0.5"></i>
@@ -8732,7 +8723,13 @@
                                 <i class="fa-solid fa-filter text-orange-600"></i>
                                 <span>Prenotazioni di oggi</span>
                             </span>
-                            <div class="flex items-center gap-2 ml-auto shrink-0">
+                            <div class="flex flex-wrap items-center gap-2 ml-auto shrink-0">
+                                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-800 bg-white/80 border border-emerald-200 px-1.5 py-0.5 rounded-md" title="Pallino Verde = Comanda inviata correttamente">
+                                    <span style="width:9px;height:9px;border-radius:9999px;background:#16a34a;box-shadow:0 0 0 2px #bbf7d0;display:inline-block;"></span>Comanda Inv.
+                                </span>
+                                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-rose-800 bg-white/80 border border-rose-200 px-1.5 py-0.5 rounded-md" title="Pallino Rosso = Comanda da inviare">
+                                    <span style="width:9px;height:9px;border-radius:9999px;background:#dc2626;box-shadow:0 0 0 2px #fecaca;display:inline-block;"></span>Da Inviare
+                                </span>
                                 <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-slate-700" title="Ordini Consegna a domicilio = Verde">
                                     <span style="width:8px;height:8px;border-radius:9999px;background:#16a34a;display:inline-block;"></span>Consegna
                                 </span>
@@ -9550,10 +9547,11 @@
 
             <div class="relative z-20 px-2.5 py-1.5 bg-white border-t-2 border-slate-200 flex items-center gap-2 shrink-0 shadow-[0_-2px_10px_rgba(15,23,42,0.07)]">
                 <button type="button" id="btnAsportoSendComanda" onclick="createTakeawayBooking(false)" class="shrink-0 min-h-[40px] bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-black px-3.5 py-1.5 rounded-xl text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5">
+                    <span id="aspBottomComandaStatusDot" data-comanda-dot="red" title="Rosso = Comanda da inviare" style="width:11px;height:11px;min-width:11px;border-radius:9999px;background:#ef4444;border:1.5px solid #ffffff;box-shadow:0 0 0 2px rgba(239,68,68,0.45);display:inline-block;"></span>
                     <i class="fa-solid fa-print"></i>
                     <span id="btnSaveAsportoBookingLabel">Invia Comanda</span>
                 </button>
-                <button type="button" id="btnAsportoSendReceipt" onclick="sendTakeawayFiscalReceiptFromAsporto()" title="Emetti subito lo Scontrino Fiscale per l'ordine Asporto" class="shrink-0 min-h-[40px] bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black px-3.5 py-1.5 rounded-xl text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5">
+                <button type="button" id="btnAsportoSendReceipt" onclick="sendTakeawayFiscalReceiptFromAsporto()" title="Apri Gestione Conto per emettere lo Scontrino Fiscale dell'ordine Asporto (richiede cliente inserito)" class="shrink-0 min-h-[40px] bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black px-3.5 py-1.5 rounded-xl text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-receipt"></i>
                     <span>Invia Scontrino</span>
                 </button>
@@ -12621,7 +12619,7 @@
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-extrabold text-base text-white truncate">Menù Segreto · Console Tecnica Scontrì</h3>
-                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.212 · Build 213</span>
+                            <span id="secretVerBadge" class="text-[10px] font-mono font-extrabold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full">v1.0.216 · Build 217</span>
                         </div>
                         <p class="text-[11px] text-slate-300 truncate">Diagnostica live, scorciatoie amministrative, backup completo JSON e manutenzione Ri.Tec</p>
                     </div>
@@ -19527,12 +19525,56 @@
                 tableId: activeTbl ? activeTbl.id : null,
                 tableName: activeTbl ? activeTbl.name : '',
                 guests: activeTbl ? Number(activeTbl.guests || 0) : 0,
-                customerName: activeOrd ? (activeOrd.customerName || '') : (activeBb ? (activeBb.guestName || '') : ''),
+                customerName: activeOrd
+                    ? (activeOrd.fulfillmentType === 'RITIRO' ? '' : (activeOrd.customerName || ''))
+                    : (activeBb ? (activeBb.guestName || '') : ''),
                 operatorName: resolveCurrentOperatorName(cartItems),
                 priceList: state.activePriceList || 'A',
                 fiscalCode: state.fiscalCode || '',
                 lotteryCode: state.lotteryCode || ''
             };
+        }
+
+        function isPureCounterSaleActive() {
+            return (
+                state.activeTableId === null
+                && state.activeTakeawayId === null
+                && state.activeSalonId === null
+                && state.activeBeautyId === null
+                && state.activeBbBookingId === null
+            );
+        }
+
+        function emitCounterSaleComandaIfEnabled(itemsToPrint, paymentLabel, totalAmount) {
+            if (!isPureCounterSaleActive() || !salesParamsConfig || !salesParamsConfig.printComandaOnCounterSale) {
+                return Promise.resolve(false);
+            }
+            const validItems = (Array.isArray(itemsToPrint) ? itemsToPrint : [])
+                .filter(i => i && i.id !== 'ASPORTO_DELIVERY_FEE' && Number(i.price || 0) >= 0 && Number(i.qty || 0) > 0)
+                .map(cloneCartItem);
+            if (validItems.length === 0) {
+                return Promise.resolve(false);
+            }
+            const now = new Date();
+            const nowTimeStr = now.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+            const payTxt = String(paymentLabel || 'CONTANTI');
+            const counterOrder = {
+                customerName: 'VENDITA AL BANCO',
+                phone: '',
+                date: getLocalIsoDate(now),
+                time: nowTimeStr,
+                paymentMethod: payTxt,
+                notes: `Pagamento: ${payTxt} · Totale ${formatEuro(Number(totalAmount || 0))}`,
+                items: validItems,
+                printCount: 0
+            };
+            if (typeof ensureOrderComandaNumber === 'function') {
+                const cmdNum = ensureOrderComandaNumber(counterOrder);
+                counterOrder.customerName = `BANCO · COMANDA N. ${cmdNum}`;
+            }
+            return Promise.resolve(printEscPosKitchenComanda(counterOrder, false, [], 'BANCO'))
+                .then(cmdRes => Boolean(cmdRes && cmdRes.success !== false))
+                .catch(() => false);
         }
 
         function checkout(paymentType, mixedSplit, skipPosProto17 = false, preApprovedPosMeta = null) {
@@ -19569,6 +19611,13 @@
             return dispatchReceiptToRt(state.cart, paymentType, mixedSplit).then(hwResult => {
                 if (hwResult.isNative && !hwResult.success) {
                     showToast(`Errore Rete ${getRtBrandLabel()}: ${hwResult.message}`);
+                    if (state._billOpenedFromAsportoOrderId) {
+                        const bm = document.getElementById('billManagerModal');
+                        if (bm) {
+                            bm.classList.remove('hidden');
+                            bm.classList.add('flex');
+                        }
+                    }
                     return;
                 }
 
@@ -19577,13 +19626,7 @@
                 }
 
                 // Snapshot per eventuale Stampa Comanda automatica da Vendita al Banco (prima di svuotare il carrello)
-                const isPureCounterSale = (
-                    state.activeTableId === null
-                    && state.activeTakeawayId === null
-                    && state.activeSalonId === null
-                    && state.activeBeautyId === null
-                    && state.activeBbBookingId === null
-                );
+                const isPureCounterSale = isPureCounterSaleActive();
                 const counterComandaItems = (isPureCounterSale && salesParamsConfig && salesParamsConfig.printComandaOnCounterSale)
                     ? state.cart.filter(i => i && Number(i.price || 0) >= 0 && Number(i.qty || 0) > 0).map(cloneCartItem)
                     : [];
@@ -19669,64 +19712,56 @@
                     detachActiveTable(true);
                 }
 
-                // Se stavamo chiudendo una prenotazione Asporto, segniamo PAGATO e stampiamo comanda SOLO se mai inviata o se sono stati inseriti nuovi prodotti
-                let postTakeawayPromise = Promise.resolve();
+                // Se stavamo chiudendo una prenotazione Asporto: emette ESCLUSIVAMENTE lo scontrino fiscale e segna PAGATO (SENZA stampare comanda cucina, che va inviata solo tramite "Invia Comanda")
                 if (state.activeTakeawayId !== null) {
-                    const order = takeawayOrders.find(o => o.id === state.activeTakeawayId);
+                    const order = takeawayOrders.find(o => Number(o.id) === Number(state.activeTakeawayId));
                     if (order) {
-                        const prevItems = Array.isArray(order.lastPrintedItems) ? order.lastPrintedItems : [];
-                        order.items = state.cart.filter(i => i && i.id !== 'ASPORTO_DELIVERY_FEE').map(cloneCartItem);
+                        const cleanOrderItems = state.cart
+                            .filter(i => i && i.id !== 'ASPORTO_DELIVERY_FEE' && Number(i.price || 0) >= 0)
+                            .map(cloneCartItem);
+                        if (cleanOrderItems.length > 0) {
+                            order.items = cleanOrderItems;
+                        }
+                        const ptUpOrd = String(paymentType || 'CONTANTI').toUpperCase();
+                        order.paymentMethod = mixedSplit
+                            ? 'PAGAMENTO MISTO'
+                            : (ptUpOrd.includes('SATISPAY')
+                                ? 'SATISPAY'
+                                : (ptUpOrd.includes('ELETTRON') || ptUpOrd.includes('CARTA') || ptUpOrd.includes('POS')
+                                    ? 'CARTA / POS'
+                                    : (ptUpOrd.includes('TICKET') ? 'TICKET' : 'CONTANTI')));
                         order.status = 'PAGATO';
-                        saveTakeawayOrdersToStorage();
-                        recordCustomerHistory(order, total);
-                        const alreadySentOk = isAsportoComandaAlreadySentOk(order);
-                        const splitChk = alreadySentOk
-                            ? splitAsportoOrderPrintedAndAddedItems(prevItems, order.items)
-                            : null;
-                        const hasNewAddedProducts = Boolean(splitChk && splitChk.newlyAddedItems.length > 0);
-                        const deltaItems = computeOrderItemsDelta(prevItems, order.items);
-                        const printTask = (!alreadySentOk || hasNewAddedProducts)
-                            ? Promise.resolve(printEscPosKitchenComanda(order, alreadySentOk, deltaItems, 'ASPORTO')).catch(() => {})
-                            : Promise.resolve();
-                        postTakeawayPromise = printTask.then(() => {
+                        if (order.fulfillmentType === 'RITIRO') {
+                            purgeRitiroOrderCustomerAnagraficaOnReceipt(order);
                             saveTakeawayOrdersToStorage();
-                            detachActiveTakeaway(true);
-                        });
-                    } else {
-                        detachActiveTakeaway(true);
+                        } else {
+                            state._lastDraftCreatedCustomerId = null;
+                            delete order._draftCreatedCustomerId;
+                            saveTakeawayOrdersToStorage();
+                            recordCustomerHistory(order, total);
+                        }
                     }
+                    state._billOpenedFromAsportoOrderId = null;
+                    detachActiveTakeaway(true);
+                    syncAsportoSlotToCurrentClock(true);
+                    renderAsportoTimeControl();
+                    renderAsportoDraftCart();
+                    renderTakeawayList();
+                    renderCustomersList();
+                    if (typeof updateAsportoBadge === 'function') updateAsportoBadge();
                 }
 
-                // Se attiva "Stampa Comanda da Vendita al Banco", invia la comanda ESC/POS alle stampanti Cucina
-                let postComandaPromise = postTakeawayPromise;
+                // Se siamo in Vendita al Banco pura e "Stampa Comanda da Vendita al Banco" è attiva:
+                // stampa PRIMA lo scontrino (già emesso sopra su RT) e SUBITO DOPO in concomitanza la comanda da banco
+                const payMethodTxt = mixedSplit
+                    ? 'PAGAMENTO MISTO'
+                    : (paymentType === 'ELETTRONICO' ? 'CARTA POS' : String(paymentType || 'CONTANTI'));
                 let counterComandaSent = false;
-                if (counterComandaItems.length > 0) {
-                    const nowTimeStr = now.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-                    const payMethodTxt = mixedSplit
-                        ? 'PAGAMENTO MISTO'
-                        : (paymentType === 'ELETTRONICO' ? 'CARTA POS' : String(paymentType || 'CONTANTI'));
-                    const counterOrder = {
-                        customerName: 'VENDITA AL BANCO',
-                        phone: '',
-                        date: getLocalIsoDate(now),
-                        time: nowTimeStr,
-                        paymentMethod: payMethodTxt,
-                        notes: `Pagamento: ${payMethodTxt} · Totale ${formatEuro(total)}`,
-                        items: counterComandaItems,
-                        printCount: 0
-                    };
-                    if (typeof ensureOrderComandaNumber === 'function') {
-                        const cmdNum = ensureOrderComandaNumber(counterOrder);
-                        counterOrder.customerName = `BANCO · COMANDA N. ${cmdNum}`;
-                    }
-                    postComandaPromise = postTakeawayPromise.then(() => {
-                        return printEscPosKitchenComanda(counterOrder, false, [], 'BANCO').then(cmdRes => {
-                            counterComandaSent = Boolean(cmdRes && cmdRes.success !== false);
-                        }).catch(() => {
-                            counterComandaSent = false;
-                        });
-                    });
-                }
+                const postComandaPromise = (isPureCounterSale && counterComandaItems.length > 0)
+                    ? emitCounterSaleComandaIfEnabled(counterComandaItems, payMethodTxt, total).then(sent => {
+                        counterComandaSent = Boolean(sent);
+                    })
+                    : Promise.resolve();
 
                 return postComandaPromise.then(() => {
                     // Se stavamo incassando un appuntamento Parrucchieri
@@ -26494,7 +26529,7 @@
         function collectGeneralSoftwareInfoSnapshot() {
             const ver = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.212', versionCode: 213, native: false, platform: 'web' };
+                : { versionName: '1.0.216', versionCode: 217, native: false, platform: 'web' };
             const isWinNative = Boolean((window.ScontriWindows && (window.ScontriWindows.isPureNativeExe || window.ScontriWindows.isWindowsApp)) || ver.platform === 'windows-native');
             const isAndroidNative = Boolean(!isWinNative && (ver.native || window.Android3iBridge || window.AndroidUpdaterBridge));
             const platformTitle = isWinNative
@@ -33351,6 +33386,38 @@
             return Boolean(order && Number(order.printCount || 0) > 0 && order.comandaSentOk !== false);
         }
 
+        function getAsportoOrderComandaStatusMeta(order, draftOverrideItems = null) {
+            const items = Array.isArray(draftOverrideItems)
+                ? draftOverrideItems
+                : (order && Array.isArray(order.items) ? order.items : []);
+            const sentOk = Boolean(order && isAsportoComandaAlreadySentOk(order));
+            const split = sentOk
+                ? splitAsportoOrderPrintedAndAddedItems(order.lastPrintedItems || [], items)
+                : null;
+            const pendingAddedPieces = split ? Number(split.addedPiecesCount || 0) : 0;
+            const isSentComplete = Boolean(sentOk && pendingAddedPieces === 0);
+            const dotState = isSentComplete ? 'green' : 'red';
+            const dotColor = isSentComplete ? '#16a34a' : '#dc2626';
+            const dotBrightColor = isSentComplete ? '#22c55e' : '#ef4444';
+            const dotRingColor = isSentComplete ? '#bbf7d0' : '#fecaca';
+            const label = isSentComplete
+                ? ((order && Number(order.printCount || 0) > 1) ? `Comanda Inviata (${order.printCount}ª)` : 'Comanda Inviata')
+                : (sentOk && pendingAddedPieces > 0
+                    ? `Da Inviare (+${pendingAddedPieces})`
+                    : (order && order.lastPrintError ? 'Da Inviare (Errore)' : 'Comanda da Inviare'));
+            return {
+                sentOk,
+                split,
+                pendingAddedPieces,
+                isSentComplete,
+                dotState,
+                dotColor,
+                dotBrightColor,
+                dotRingColor,
+                label
+            };
+        }
+
         function splitAsportoOrderPrintedAndAddedItems(prevItems, currItems) {
             const isRealProductRow = (it) => Boolean(it && it.id !== 'ASPORTO_DELIVERY_FEE' && Number(it.qty || 0) > 0);
             const remPrevByKey = {};
@@ -35275,16 +35342,26 @@
             const items = Array.isArray(state.asportoDraftItems) ? state.asportoDraftItems : [];
             const ready = hasCompletedCartItems(items, true);
             const btnCom = document.getElementById('btnAsportoSendComanda');
+            const bottomDotEl = document.getElementById('aspBottomComandaStatusDot');
             const saveLblEl = document.getElementById('btnSaveAsportoBookingLabel');
             const btnRec = document.getElementById('btnAsportoSendReceipt');
             const editingOrder = state.editingTakeawayOrderId
                 ? takeawayOrders.find(o => Number(o.id) === Number(state.editingTakeawayOrderId))
                 : null;
-            const alreadySentOk = Boolean(editingOrder && isAsportoComandaAlreadySentOk(editingOrder));
-            const split = alreadySentOk
-                ? splitAsportoOrderPrintedAndAddedItems(editingOrder.lastPrintedItems || [], items)
-                : null;
-            const addedCount = split ? Number(split.addedPiecesCount || 0) : 0;
+            const cmdMeta = getAsportoOrderComandaStatusMeta(editingOrder, items);
+            const alreadySentOk = cmdMeta.sentOk;
+            const addedCount = cmdMeta.pendingAddedPieces;
+
+            if (bottomDotEl) {
+                bottomDotEl.setAttribute('data-comanda-dot', cmdMeta.dotState);
+                bottomDotEl.style.background = cmdMeta.dotBrightColor;
+                bottomDotEl.style.boxShadow = cmdMeta.isSentComplete
+                    ? '0 0 0 2.5px rgba(34,197,94,0.48)'
+                    : '0 0 0 2.5px rgba(239,68,68,0.52)';
+                bottomDotEl.title = cmdMeta.isSentComplete
+                    ? 'Pallino Verde: comanda già inviata correttamente'
+                    : 'Pallino Rosso: comanda da inviare';
+            }
 
             if (btnCom) {
                 if (alreadySentOk && addedCount === 0) {
@@ -35307,10 +35384,14 @@
                 }
             }
             if (btnRec) {
-                btnRec.style.opacity = ready ? '1' : '0.45';
-                btnRec.title = ready
-                    ? 'Emetti subito lo Scontrino Fiscale per l\'ordine Asporto'
-                    : 'Completa prima il carrello prodotti (premi BANCO): impossibile stampare scontrino a € 0,00';
+                const rawCustomerName = (_elVal('aspName') || '').trim();
+                const hasRealCustomer = Boolean(rawCustomerName && rawCustomerName.toLowerCase() !== 'cliente asporto');
+                btnRec.style.opacity = (ready && hasRealCustomer) ? '1' : (ready ? '0.82' : '0.45');
+                btnRec.title = !hasRealCustomer
+                    ? 'Inserisci prima il cliente: toccando questo tasto si apre automaticamente la Scheda Anagrafica Cliente'
+                    : (ready
+                        ? 'Apri Gestione Conto per emettere lo Scontrino Fiscale dell\'ordine Asporto'
+                        : 'Completa prima il carrello prodotti (premi BANCO): impossibile aprire Gestione Conto senza prodotti o a € 0,00');
             }
         }
 
@@ -35321,7 +35402,6 @@
             const totalEl = document.getElementById('aspReadyCartTotal');
             const titleEl = document.getElementById('aspReadyCartTitleText');
             const previewEl = document.getElementById('aspReadyCartCollapsedPreview');
-            const clearBtnEl = document.getElementById('btnAspClearDraftItems');
             syncAsportoBottomActionButtonsState();
             if (!box || !listEl) return;
 
@@ -35341,7 +35421,6 @@
             if (items.length === 0) {
                 if (countEl) countEl.textContent = '0';
                 if (totalEl) totalEl.textContent = formatEuro(0);
-                if (clearBtnEl) clearBtnEl.classList.add('hidden');
                 if (previewEl) {
                     previewEl.textContent = isEditingExisting
                         ? 'Nessun prodotto sull\'ordine · Premi BANCO per aggiungere'
@@ -35366,7 +35445,6 @@
 
             if (countEl) countEl.textContent = totalQty;
             if (totalEl) totalEl.textContent = formatEuro(totalAmount);
-            if (clearBtnEl) clearBtnEl.classList.remove('hidden');
             if (previewEl) {
                 previewEl.textContent = items.map(it => `${it.qty}x ${it.name}`).join(', ');
             }
@@ -35487,6 +35565,14 @@
                         ? Number(selectedZone.fee || 0).toFixed(2)
                         : Number(asportoConfig.deliveryFee !== undefined ? asportoConfig.deliveryFee : 1.50).toFixed(2));
             }
+            if (isRitiro) {
+                if (typeof purgeDraftCreatedCustomerIfRitiro === 'function') {
+                    purgeDraftCreatedCustomerIfRitiro(null);
+                }
+                if (typeof showRecognizedCallerBox === 'function') {
+                    showRecognizedCallerBox(null);
+                }
+            }
             if (typeof updateAsportoCustomerBtnSummary === 'function') updateAsportoCustomerBtnSummary();
         }
 
@@ -35512,7 +35598,7 @@
                 ? takeawayOrders.find(o => Number(o.id) === Number(state.activeTakeawayId))
                 : null;
             if (activeOrdOnOpen) {
-                activeOrdOnOpen.items = state.cart.map(cloneCartItem);
+                activeOrdOnOpen.items = state.cart.filter(i => i && i.id !== 'ASPORTO_DELIVERY_FEE').map(cloneCartItem);
                 saveTakeawayOrdersToStorage();
                 state.editingTakeawayOrderId = activeOrdOnOpen.id;
                 state.asportoDraftItems = activeOrdOnOpen.items.map(cloneCartItem);
@@ -35568,8 +35654,8 @@
             const isRitiro = (fulfillmentType === 'RITIRO');
             const rawAddr = (_elVal('aspAddress') || '').trim();
             const rawIntercom = (_elVal('aspIntercom') || '').trim();
-            const addrVal = isRitiro ? '' : rawAddr;
-            const intercomVal = isRitiro ? '' : rawIntercom;
+            const addrVal = rawAddr;
+            const intercomVal = rawIntercom;
             const custTaxOrEmail = (_elVal('aspCustTaxOrEmail') || '').trim();
             const custNotesVal = (_elVal('aspCustNotes') || '').trim();
             const dateVal = (_elVal('aspDate') || '').trim() || existingOrder.date || getLocalIsoDate(new Date());
@@ -35582,7 +35668,14 @@
             const feeVal = isRitiro ? 0 : (isNaN(feeRaw) ? Number(existingOrder.deliveryFee || 0) : Math.max(0, feeRaw));
             const selZone = (!isRitiro && typeof getSelectedAsportoZoneObj === 'function') ? getSelectedAsportoZoneObj() : null;
 
-            if (nameVal && typeof upsertCustomerFromBooking === 'function') {
+            if (isRitiro) {
+                if (typeof purgeDraftCreatedCustomerIfRitiro === 'function') {
+                    purgeDraftCreatedCustomerIfRitiro(existingOrder);
+                }
+                existingOrder.customerId = null;
+                existingOrder.custTaxOrEmail = custTaxOrEmail;
+                existingOrder.custNotes = custNotesVal;
+            } else if (nameVal && typeof upsertCustomerFromBooking === 'function') {
                 const cust = upsertCustomerFromBooking(nameVal, phoneVal, rawAddr, rawIntercom, custTaxOrEmail, custNotesVal);
                 if (cust) {
                     existingOrder.customerId = cust.id;
@@ -36056,6 +36149,9 @@
                     badgeEl.innerHTML = '<i class="fa-solid fa-address-card"></i><span>Apri Scheda</span>';
                 }
             }
+            if (typeof syncAsportoBottomActionButtonsState === 'function') {
+                syncAsportoBottomActionButtonsState();
+            }
         }
 
         function resetAsportoBookingCustomerDraft() {
@@ -36101,7 +36197,25 @@
                 ? (takeawayOrders.find(o => Number(o.id) === Number(state.editingTakeawayOrderId)) || null)
                 : null;
 
-            if (typeof upsertCustomerFromBooking === 'function') {
+            if (isRitiro) {
+                // In modalità Ritiro Pizzeria i dati anagrafici del cliente NON vengono mai registrati in Rubrica
+                if (typeof purgeDraftCreatedCustomerIfRitiro === 'function') {
+                    purgeDraftCreatedCustomerIfRitiro(editOrd);
+                }
+                if (editOrd) {
+                    editOrd.customerId = null;
+                    editOrd.customerName = name;
+                    editOrd.phone = phone;
+                    editOrd.address = address;
+                    editOrd.intercom = intercom;
+                    editOrd.custTaxOrEmail = taxOrEmail;
+                    editOrd.custNotes = custNotes;
+                    editOrd.ritiroAnagraficaPurged = false;
+                    saveTakeawayOrdersToStorage();
+                    renderTakeawayList();
+                }
+                showRecognizedCallerBox(null);
+            } else if (typeof upsertCustomerFromBooking === 'function') {
                 const cust = upsertCustomerFromBooking(name, phone, address, intercom, taxOrEmail, custNotes);
                 if (cust) {
                     if (selZone) {
@@ -36113,14 +36227,12 @@
                         editOrd.customerId = cust.id;
                         editOrd.customerName = cust.name;
                         editOrd.phone = phone || cust.phone || '';
-                        if (!isRitiro) {
-                            editOrd.address = address || cust.address || '';
-                            editOrd.intercom = intercom || cust.intercom || '';
-                            if (selZone) {
-                                editOrd.zoneId = selZone.id;
-                                editOrd.zoneName = selZone.name;
-                                editOrd.zoneColor = selZone.color;
-                            }
+                        editOrd.address = address || cust.address || '';
+                        editOrd.intercom = intercom || cust.intercom || '';
+                        if (selZone) {
+                            editOrd.zoneId = selZone.id;
+                            editOrd.zoneName = selZone.name;
+                            editOrd.zoneColor = selZone.color;
                         }
                         saveTakeawayOrdersToStorage();
                         renderTakeawayList();
@@ -36169,7 +36281,7 @@
             showToast('Campi anagrafici e prodotti svuotati');
         }
 
-        function loadTakeawayOrderIntoAsportoForm(orderId, forceLoad = false) {
+        function loadTakeawayOrderIntoAsportoForm(orderId, forceLoad = false, silentToast = false) {
             if (!forceLoad) {
                 if ((Date.now() - lastAsportoCustLongPressFiredMs) < 900) return;
                 const qModal = document.getElementById('asportoQuickCustomerModal');
@@ -36184,13 +36296,13 @@
                 ? 'active_order'
                 : 'order';
 
-            let linkedCust = (order.customerId && Array.isArray(customers))
+            const isRitiro = (order.fulfillmentType === 'RITIRO');
+            let linkedCust = (!isRitiro && order.customerId && Array.isArray(customers))
                 ? customers.find(c => c && String(c.id) === String(order.customerId))
                 : null;
-            if (!linkedCust && typeof resolveCustomerRecordForTakeawayOrder === 'function') {
+            if (!isRitiro && !linkedCust && typeof resolveCustomerRecordForTakeawayOrder === 'function') {
                 linkedCust = resolveCustomerRecordForTakeawayOrder(order);
             }
-            const isRitiro = (order.fulfillmentType === 'RITIRO');
             setAsportoFulfillmentType(isRitiro ? 'RITIRO' : 'CONSEGNA');
 
             const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
@@ -36198,8 +36310,8 @@
             setVal('aspPhone', order.phone || (linkedCust ? linkedCust.phone : '') || '');
             setVal('aspAddress', order.address || (linkedCust ? linkedCust.address : '') || '');
             setVal('aspIntercom', order.intercom || (linkedCust ? linkedCust.intercom : '') || '');
-            setVal('aspCustTaxOrEmail', (linkedCust ? linkedCust.taxOrEmail : '') || '');
-            setVal('aspCustNotes', (linkedCust ? linkedCust.notes : '') || '');
+            setVal('aspCustTaxOrEmail', order.custTaxOrEmail || (linkedCust ? linkedCust.taxOrEmail : '') || '');
+            setVal('aspCustNotes', order.custNotes || (linkedCust ? linkedCust.notes : '') || '');
             setVal('aspNotes', order.notes || '');
             if (isPastOrder) {
                 setVal('aspDate', todayIso);
@@ -36247,7 +36359,9 @@
             renderTakeawayList();
 
             const prodCount = state.asportoDraftItems.filter(i => Number(i.price || 0) >= 0).reduce((s, i) => s + Number(i.qty || 1), 0);
-            showToast(`Ordine di "${order.customerName || 'Cliente'}" caricato (${prodCount} ${prodCount === 1 ? 'prodotto' : 'prodotti'})`);
+            if (!silentToast) {
+                showToast(`Ordine di "${order.customerName || 'Cliente'}" caricato (${prodCount} ${prodCount === 1 ? 'prodotto' : 'prodotti'})`);
+            }
         }
 
         function printAsportoTkPreconto(orderId) {
@@ -36602,6 +36716,67 @@
             }).join('');
         }
 
+        function purgeDraftCreatedCustomerIfRitiro(orderOrNull) {
+            const candidateIds = new Set();
+            if (state._lastDraftCreatedCustomerId) {
+                candidateIds.add(String(state._lastDraftCreatedCustomerId));
+            }
+            if (orderOrNull && orderOrNull._draftCreatedCustomerId) {
+                candidateIds.add(String(orderOrNull._draftCreatedCustomerId));
+            }
+            if (candidateIds.size === 0 || !Array.isArray(customers)) {
+                state._lastDraftCreatedCustomerId = null;
+                return;
+            }
+            let removedAny = false;
+            candidateIds.forEach(cid => {
+                const usedByConsegnaOrder = Array.isArray(takeawayOrders) && takeawayOrders.some(o =>
+                    o && o !== orderOrNull && o.fulfillmentType !== 'RITIRO' && String(o.customerId || '') === cid
+                );
+                if (!usedByConsegnaOrder) {
+                    const beforeLen = customers.length;
+                    customers = customers.filter(c => c && String(c.id) !== cid);
+                    if (customers.length < beforeLen) removedAny = true;
+                }
+            });
+            state._lastDraftCreatedCustomerId = null;
+            if (orderOrNull) delete orderOrNull._draftCreatedCustomerId;
+            if (removedAny) {
+                saveCustomersToStorage();
+                if (typeof updateCustomersDatalist === 'function') updateCustomersDatalist();
+                if (typeof renderCustomersList === 'function') renderCustomersList();
+                if (typeof renderArchiviRubrica === 'function') renderArchiviRubrica();
+            }
+        }
+
+        function purgeRitiroOrderCustomerAnagraficaOnReceipt(order) {
+            if (!order || order.fulfillmentType !== 'RITIRO') return;
+            purgeDraftCreatedCustomerIfRitiro(order);
+            order.customerId = null;
+            order.customerName = '';
+            order.phone = '';
+            order.address = '';
+            order.intercom = '';
+            order.custTaxOrEmail = '';
+            order.custNotes = '';
+            order.zoneId = null;
+            order.zoneName = '';
+            order.zoneColor = '';
+            order.lat = null;
+            order.lng = null;
+            order.ritiroAnagraficaPurged = true;
+            delete order._draftCreatedCustomerId;
+
+            _asportoCustomerSheetSnapshot = null;
+            ['aspPhone', 'aspName', 'aspAddress', 'aspIntercom', 'aspCustTaxOrEmail', 'aspCustNotes'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            if (typeof clearAspNameSuggestions === 'function') clearAspNameSuggestions();
+            if (typeof showRecognizedCallerBox === 'function') showRecognizedCallerBox(null);
+            if (typeof updateAsportoCustomerBtnSummary === 'function') updateAsportoCustomerBtnSummary();
+        }
+
         function upsertCustomerFromBooking(name, phone, address = '', intercom = '', taxOrEmail = '', custNotes = '') {
             const cleanPhone = normalizePhone(phone);
             let cust = null;
@@ -36623,6 +36798,7 @@
                     history: []
                 };
                 customers.unshift(cust);
+                state._lastDraftCreatedCustomerId = cust.id;
             } else {
                 if (phone.trim()) cust.phone = phone.trim();
                 if (address.trim()) cust.address = address.trim();
@@ -36635,7 +36811,7 @@
         }
 
         function recordCustomerHistory(order, totalOverride = null) {
-            if (!order.customerId) return;
+            if (!order || order.fulfillmentType === 'RITIRO' || !order.customerId) return;
             const cust = customers.find(c => c.id === order.customerId);
             if (!cust) return;
             cust.history = Array.isArray(cust.history) ? cust.history : [];
@@ -36673,7 +36849,11 @@
             const feeRaw = parseFloat(_elVal('aspDeliveryFee'));
             const deliveryFee = isRitiro ? 0 : (isNaN(feeRaw) ? Math.max(0, Number(asportoConfig.deliveryFee || 0)) : Math.max(0, feeRaw));
 
-            if (!name) {
+            if (!name || name.toLowerCase() === 'cliente asporto') {
+                if (name.toLowerCase() === 'cliente asporto' && document.getElementById('aspName')) {
+                    document.getElementById('aspName').value = '';
+                    updateAsportoCustomerBtnSummary();
+                }
                 showToast('Inserisci il nome del cliente');
                 openAsportoCustomerSheetModal();
                 return;
@@ -36689,7 +36869,18 @@
 
             const custTaxOrEmail = (_elVal('aspCustTaxOrEmail') || '').trim();
             const custNotesVal = (_elVal('aspCustNotes') || '').trim();
-            const cust = upsertCustomerFromBooking(name, phone, address, intercom, custTaxOrEmail, custNotesVal);
+            const existingOrder = state.editingTakeawayOrderId
+                ? takeawayOrders.find(o => Number(o.id) === Number(state.editingTakeawayOrderId))
+                : null;
+            if (isRitiro) {
+                purgeDraftCreatedCustomerIfRitiro(existingOrder);
+            }
+            const cust = isRitiro
+                ? null
+                : upsertCustomerFromBooking(name, phone, address, intercom, custTaxOrEmail, custNotesVal);
+            if (!isRitiro) {
+                state._lastDraftCreatedCustomerId = null;
+            }
             const selZone = (!isRitiro && typeof getSelectedAsportoZoneObj === 'function') ? getSelectedAsportoZoneObj() : null;
             const lastGeo = (!isRitiro && state.asportoLastGeocoded) ? state.asportoLastGeocoded : null;
             if (cust && selZone) {
@@ -36698,18 +36889,18 @@
                 if (lastGeo) { cust.lat = lastGeo.lat; cust.lng = lastGeo.lng; }
                 saveCustomersToStorage();
             }
-            const existingOrder = state.editingTakeawayOrderId
-                ? takeawayOrders.find(o => Number(o.id) === Number(state.editingTakeawayOrderId))
-                : null;
 
             let order = existingOrder;
             if (order) {
                 order.fulfillmentType = fulfillmentType;
-                order.customerId = cust.id;
-                order.customerName = cust.name;
-                order.phone = phone || cust.phone || '';
-                order.address = isRitiro ? '' : (address || cust.address || '');
-                order.intercom = isRitiro ? '' : (intercom || cust.intercom || '');
+                order.customerId = isRitiro ? null : (cust ? cust.id : null);
+                order.customerName = isRitiro ? name : (cust ? cust.name : name);
+                order.phone = phone || (!isRitiro && cust ? cust.phone : '') || '';
+                order.address = isRitiro ? address : (address || (cust ? cust.address : '') || '');
+                order.intercom = isRitiro ? intercom : (intercom || (cust ? cust.intercom : '') || '');
+                order.custTaxOrEmail = custTaxOrEmail;
+                order.custNotes = custNotesVal;
+                order.ritiroAnagraficaPurged = false;
                 order.zoneId = selZone ? selZone.id : null;
                 order.zoneName = selZone ? selZone.name : '';
                 order.zoneColor = selZone ? selZone.color : '';
@@ -36728,16 +36919,19 @@
                     id: Date.now(),
                     comandaNumber: comandaNum,
                     fulfillmentType: fulfillmentType,
-                    customerId: cust.id,
-                    customerName: cust.name,
-                    phone: phone || cust.phone || '',
-                    address: isRitiro ? '' : (address || cust.address || ''),
-                    intercom: isRitiro ? '' : (intercom || cust.intercom || ''),
+                    customerId: isRitiro ? null : (cust ? cust.id : null),
+                    customerName: isRitiro ? name : (cust ? cust.name : name),
+                    phone: phone || (!isRitiro && cust ? cust.phone : '') || '',
+                    address: isRitiro ? address : (address || (cust ? cust.address : '') || ''),
+                    intercom: isRitiro ? intercom : (intercom || (cust ? cust.intercom : '') || ''),
+                    custTaxOrEmail: custTaxOrEmail,
+                    custNotes: custNotesVal,
+                    ritiroAnagraficaPurged: false,
                     zoneId: selZone ? selZone.id : null,
                     zoneName: selZone ? selZone.name : '',
                     zoneColor: selZone ? selZone.color : '',
-                    lat: lastGeo ? lastGeo.lat : (cust && cust.lat ? cust.lat : null),
-                    lng: lastGeo ? lastGeo.lng : (cust && cust.lng ? cust.lng : null),
+                    lat: lastGeo ? lastGeo.lat : (!isRitiro && cust && cust.lat ? cust.lat : null),
+                    lng: lastGeo ? lastGeo.lng : (!isRitiro && cust && cust.lng ? cust.lng : null),
                     date,
                     time,
                     notes,
@@ -36756,7 +36950,9 @@
             state.editingTakeawayOrderId = null;
             syncAsportoEditingFormHeader();
             saveTakeawayOrdersToStorage();
-            recordCustomerHistory(order, draftTotal);
+            if (!isRitiro) {
+                recordCustomerHistory(order, draftTotal);
+            }
 
             state.asportoDraftItems = [];
             renderAsportoDraftCart();
@@ -36821,7 +37017,20 @@
         }
 
         function sendTakeawayFiscalReceiptFromAsporto() {
-            const rawName = (document.getElementById('aspName') ? document.getElementById('aspName').value : '').trim();
+            const nameInputEl = document.getElementById('aspName');
+            const rawName = (nameInputEl ? nameInputEl.value : '').trim();
+
+            // 1. CONTROLLO OBBLIGATORIO CLIENTE: vietato inviare scontrino o autocompilare una prenotazione senza cliente reale inserito
+            if (!rawName || rawName.toLowerCase() === 'cliente asporto') {
+                if (nameInputEl && rawName.toLowerCase() === 'cliente asporto') {
+                    nameInputEl.value = '';
+                    updateAsportoCustomerBtnSummary();
+                }
+                showToast('Inserisci prima il cliente nella Scheda Anagrafica per emettere lo scontrino');
+                openAsportoCustomerSheetModal();
+                return Promise.resolve({ success: false, blockedMissingCustomer: true });
+            }
+
             const phone = (document.getElementById('aspPhone') ? document.getElementById('aspPhone').value : '').trim();
             const address = (_elVal('aspAddress') || '').trim();
             const intercom = (_elVal('aspIntercom') || '').trim();
@@ -36840,27 +37049,27 @@
                 ? takeawayOrders.find(o => Number(o.id) === Number(state.editingTakeawayOrderId))
                 : null;
 
-            let draftItems = (Array.isArray(state.asportoDraftItems) && state.asportoDraftItems.length > 0)
-                ? state.asportoDraftItems.map(cloneCartItem)
-                : (existingOrder && Array.isArray(existingOrder.items) && existingOrder.items.length > 0
-                    ? existingOrder.items.map(cloneCartItem)
-                    : (isBarCounterMode() && Array.isArray(state.cart) && state.cart.length > 0
-                        ? state.cart.map(cloneCartItem)
-                        : []));
+            const draftItems = Array.isArray(state.asportoDraftItems)
+                ? state.asportoDraftItems.filter(i => i && i.id !== 'ASPORTO_DELIVERY_FEE').map(cloneCartItem)
+                : [];
 
-            draftItems = draftItems.filter(i => i && i.id !== 'ASPORTO_DELIVERY_FEE');
-
+            // 2. CONTROLLO OBBLIGATORIO CARRELLO PRODOTTI (> € 0,00)
             if (!hasCompletedCartItems(draftItems, true)) {
-                showToast('Completa prima il carrello prodotti (premi BANCO): impossibile stampare scontrino senza prodotti o a € 0,00');
+                showToast('Completa prima il carrello prodotti (premi BANCO): impossibile aprire Gestione Conto senza prodotti o a € 0,00');
                 return Promise.resolve({ success: false, blockedZero: true });
             }
 
-            const effectiveName = rawName || (existingOrder ? String(existingOrder.customerName || '').trim() : '') || 'Cliente Asporto';
+            // 3. Salva/aggiorna la prenotazione SENZA emettere ancora scontrino né inviare comanda cucina
+            //    In modalità Ritiro Pizzeria i dati anagrafici NON vengono mai registrati in Rubrica
             const custTaxOrEmail = (_elVal('aspCustTaxOrEmail') || '').trim();
             const custNotesVal = (_elVal('aspCustNotes') || '').trim();
-            const cust = rawName
-                ? upsertCustomerFromBooking(rawName, phone, address, intercom, custTaxOrEmail, custNotesVal)
-                : (existingOrder && existingOrder.customerId ? (customers.find(c => c && c.id === existingOrder.customerId) || null) : null);
+            if (isRitiro) {
+                purgeDraftCreatedCustomerIfRitiro(existingOrder);
+            }
+            const cust = isRitiro
+                ? null
+                : upsertCustomerFromBooking(rawName, phone, address, intercom, custTaxOrEmail, custNotesVal);
+            const draftCreatedIdSnap = (!isRitiro && state._lastDraftCreatedCustomerId) ? state._lastDraftCreatedCustomerId : null;
 
             const selZone = (!isRitiro && typeof getSelectedAsportoZoneObj === 'function') ? getSelectedAsportoZoneObj() : null;
             const lastGeo = (!isRitiro && state.asportoLastGeocoded) ? state.asportoLastGeocoded : null;
@@ -36874,11 +37083,15 @@
             let order = existingOrder;
             if (order) {
                 order.fulfillmentType = fulfillmentType;
-                if (cust) order.customerId = cust.id;
-                order.customerName = effectiveName;
-                order.phone = phone || order.phone || (cust ? cust.phone : '') || '';
-                order.address = isRitiro ? '' : (address || order.address || (cust ? cust.address : '') || '');
-                order.intercom = isRitiro ? '' : (intercom || order.intercom || (cust ? cust.intercom : '') || '');
+                order.customerId = isRitiro ? null : (cust ? cust.id : (order.customerId || null));
+                order.customerName = cust ? cust.name : rawName;
+                order.phone = phone || (!isRitiro ? (order.phone || (cust ? cust.phone : '')) : '') || '';
+                order.address = isRitiro ? address : (address || order.address || (cust ? cust.address : '') || '');
+                order.intercom = isRitiro ? intercom : (intercom || order.intercom || (cust ? cust.intercom : '') || '');
+                order.custTaxOrEmail = custTaxOrEmail;
+                order.custNotes = custNotesVal;
+                order.ritiroAnagraficaPurged = false;
+                if (draftCreatedIdSnap) order._draftCreatedCustomerId = draftCreatedIdSnap;
                 order.zoneId = selZone ? selZone.id : (isRitiro ? null : (order.zoneId || null));
                 order.zoneName = selZone ? selZone.name : (isRitiro ? '' : (order.zoneName || ''));
                 order.zoneColor = selZone ? selZone.color : (isRitiro ? '' : (order.zoneColor || ''));
@@ -36897,16 +37110,19 @@
                     id: Date.now(),
                     comandaNumber: comandaNum,
                     fulfillmentType: fulfillmentType,
-                    customerId: cust ? cust.id : null,
-                    customerName: effectiveName,
-                    phone: phone || (cust ? cust.phone : '') || '',
-                    address: isRitiro ? '' : (address || (cust ? cust.address : '') || ''),
-                    intercom: isRitiro ? '' : (intercom || (cust ? cust.intercom : '') || ''),
+                    customerId: isRitiro ? null : (cust ? cust.id : null),
+                    customerName: cust ? cust.name : rawName,
+                    phone: phone || (!isRitiro && cust ? cust.phone : '') || '',
+                    address: isRitiro ? address : (address || (cust ? cust.address : '') || ''),
+                    intercom: isRitiro ? intercom : (intercom || (cust ? cust.intercom : '') || ''),
+                    custTaxOrEmail: custTaxOrEmail,
+                    custNotes: custNotesVal,
+                    ritiroAnagraficaPurged: false,
                     zoneId: selZone ? selZone.id : null,
                     zoneName: selZone ? selZone.name : '',
                     zoneColor: selZone ? selZone.color : '',
-                    lat: lastGeo ? lastGeo.lat : (cust && cust.lat ? cust.lat : null),
-                    lng: lastGeo ? lastGeo.lng : (cust && cust.lng ? cust.lng : null),
+                    lat: lastGeo ? lastGeo.lat : (!isRitiro && cust && cust.lat ? cust.lat : null),
+                    lng: lastGeo ? lastGeo.lng : (!isRitiro && cust && cust.lng ? cust.lng : null),
                     date,
                     time,
                     notes,
@@ -36919,11 +37135,20 @@
                     printCount: 0,
                     lastPrintedItems: []
                 };
+                if (draftCreatedIdSnap) order._draftCreatedCustomerId = draftCreatedIdSnap;
                 takeawayOrders.push(order);
             }
-            saveTakeawayOrdersToStorage();
 
-            // Costruisci righe scontrino fiscale (prodotti + eventuale costo consegna)
+            state.editingTakeawayOrderId = order.id;
+            state.asportoDraftOrigin = 'order';
+            saveTakeawayOrdersToStorage();
+            syncAsportoEditingFormHeader();
+            renderAsportoTimeControl();
+            renderTakeawayList();
+            renderCustomersList();
+            if (typeof updateAsportoBadge === 'function') updateAsportoBadge();
+
+            // 4. Costruisci righe per Gestione Conto (prodotti + eventuale costo consegna domicilio) e apri Gestione Conto
             const receiptCart = draftItems.map(cloneCartItem);
             if (!isRitiro && deliveryFee > 0) {
                 const defVat = Number((salesParamsConfig && salesParamsConfig.defaultVat) || 2);
@@ -36950,40 +37175,13 @@
                 });
             }
 
-            const pmUp = String(paymentLabel || 'CONTANTI').toUpperCase();
-            let checkoutType = 'CONTANTI';
-            if (pmUp.includes('SATISPAY')) checkoutType = 'SATISPAY';
-            else if (pmUp.includes('CARTA') || pmUp.includes('POS') || pmUp.includes('ELETTRON') || pmUp.includes('ONLINE') || pmUp.includes('DELIVEROO')) checkoutType = 'ELETTRONICO';
-            else if (pmUp.includes('TICKET') || pmUp.includes('BUON')) checkoutType = 'TICKET';
-
             if (state.activeTableId !== null) detachActiveTable(true);
             state.activeTakeawayId = order.id;
+            state._billOpenedFromAsportoOrderId = order.id;
             state.cart = receiptCart;
-
-            return Promise.resolve(checkout(checkoutType)).then(() => {
-                state.editingTakeawayOrderId = null;
-                state.asportoDraftItems = [];
-                if (document.getElementById('aspPhone')) document.getElementById('aspPhone').value = '';
-                if (document.getElementById('aspName')) document.getElementById('aspName').value = '';
-                if (document.getElementById('aspAddress')) document.getElementById('aspAddress').value = '';
-                if (document.getElementById('aspIntercom')) document.getElementById('aspIntercom').value = '';
-                if (document.getElementById('aspCustTaxOrEmail')) document.getElementById('aspCustTaxOrEmail').value = '';
-                if (document.getElementById('aspCustNotes')) document.getElementById('aspCustNotes').value = '';
-                if (document.getElementById('aspNotes')) document.getElementById('aspNotes').value = '';
-                state.asportoLastGeocoded = null;
-                const zSelReset = document.getElementById('aspZoneSelect');
-                if (zSelReset) { zSelReset.value = ''; onAsportoZoneSelectChange(true); }
-                clearAspNameSuggestions();
-                const crBox = document.getElementById('callerRecognizedBox');
-                if (crBox) crBox.classList.add('hidden');
-                syncAsportoEditingFormHeader();
-                updateAsportoCustomerBtnSummary();
-                syncAsportoSlotToCurrentClock(true);
-                renderAsportoDraftCart();
-                renderAsportoTimeControl();
-                renderTakeawayList();
-                renderCustomersList();
-            });
+            renderCart();
+            openBillManagerModal('riepilogo');
+            return Promise.resolve({ success: true, openedBillManager: true, orderId: order.id });
         }
 
         function setAsportoFilterOffset(days) {
@@ -37107,7 +37305,12 @@
                 showToast('Ordinazione asporto non trovata');
                 return;
             }
-            const cust = resolveCustomerRecordForTakeawayOrder(order);
+            if (order.ritiroAnagraficaPurged) {
+                showToast('Dati anagrafici eliminati dopo lo scontrino (Ritiro Pizzeria)');
+                return;
+            }
+            const isRitiro = (order.fulfillmentType === 'RITIRO');
+            const cust = isRitiro ? null : resolveCustomerRecordForTakeawayOrder(order);
             asportoQuickCustContext = {
                 orderId: order.id,
                 customerId: cust ? cust.id : null
@@ -37121,8 +37324,8 @@
             setVal('aqcPhone', (cust && cust.phone) || order.phone || '');
             setVal('aqcAddress', (cust && cust.address) || order.address || '');
             setVal('aqcIntercom', (cust && cust.intercom) || order.intercom || '');
-            setVal('aqcTaxOrEmail', (cust && cust.taxOrEmail) || '');
-            setVal('aqcNotes', (cust && cust.notes) || '');
+            setVal('aqcTaxOrEmail', (cust && cust.taxOrEmail) || order.custTaxOrEmail || '');
+            setVal('aqcNotes', (cust && cust.notes) || order.custNotes || '');
 
             const sub = document.getElementById('aqcOrderSubtitle');
             if (sub) {
@@ -37164,6 +37367,23 @@
             const order = ctx.orderId !== undefined && ctx.orderId !== null
                 ? takeawayOrders.find(o => String(o.id) === String(ctx.orderId))
                 : null;
+
+            if (order && order.fulfillmentType === 'RITIRO') {
+                // Ritiro Pizzeria: aggiorna solo temporaneamente l'ordine senza mai salvare il cliente in Rubrica
+                order.customerId = null;
+                order.customerName = name;
+                order.phone = phone;
+                order.address = address;
+                order.intercom = intercom;
+                order.custTaxOrEmail = taxOrEmail;
+                order.custNotes = notes;
+                saveTakeawayOrdersToStorage();
+                refreshActiveAsportoBanner();
+                renderTakeawayList();
+                closeAsportoQuickCustomerModal();
+                showToast(`Anagrafica temporanea di "${name}" aggiornata (non salvata in Rubrica)`);
+                return;
+            }
 
             let custIdx = -1;
             if (ctx.customerId !== undefined && ctx.customerId !== null) {
@@ -37533,6 +37753,9 @@
                         ? '<span style="background:#0284c7;color:#ffffff;border:1px solid #0369a1;" class="px-2.5 py-0.5 rounded-full text-xs font-black shadow-sm"><i class="fa-solid fa-bag-shopping mr-1"></i>RITIRO IN PIZZERIA</span>'
                         : '<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-orange-100 text-orange-900 border border-orange-300"><i class="fa-solid fa-motorcycle mr-1"></i>CONSEGNA</span>');
 
+                const histCmdMeta = getAsportoOrderComandaStatusMeta(order);
+                const histComandaBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-black inline-flex items-center gap-1.5 ${histCmdMeta.isSentComplete ? 'bg-emerald-100 text-emerald-900 border border-emerald-400' : 'bg-rose-100 text-rose-900 border border-rose-400'}" data-hist-comanda-dot="${histCmdMeta.dotState}" title="${escapeAttrVal(histCmdMeta.label)}"><span style="width:10px;height:10px;border-radius:9999px;background:${histCmdMeta.dotColor};box-shadow:0 0 0 2px ${histCmdMeta.dotRingColor};display:inline-block;flex-shrink:0;"></span><span>${escapeHtml(histCmdMeta.label)}</span></span>`;
+
                 const histTimeStyle = (!isDeliv && isRitiro)
                     ? ' style="background:#0284c7;color:#ffffff;"'
                     : '';
@@ -37544,12 +37767,13 @@
                                 <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-mono text-xs sm:text-sm font-black">${formatDateIt(order.date || '')}</span>
                                 <span${histTimeStyle} class="px-2.5 py-1 rounded-lg bg-orange-500 text-white font-mono text-xs sm:text-sm font-black">${escapeHtml(String(order.time || '--:--'))}</span>
                                 ${order.comandaNumber ? `<span class="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-800 font-mono text-xs font-black">Com. #${order.comandaNumber}</span>` : ''}
+                                ${histComandaBadge}
                                 ${statusBadge}
                                 ${typeBadge}
                                 ${order.paymentMethod ? `<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-300 text-xs font-extrabold">${escapeHtml(String(order.paymentMethod))}</span>` : ''}
                             </div>
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm sm:text-base font-black text-slate-900">
-                                <span><i class="fa-solid fa-user text-indigo-600 mr-1.5"></i>${escapeHtml(String(order.customerName || 'Cliente'))}</span>
+                                <span><i class="fa-solid fa-user text-indigo-600 mr-1.5"></i>${escapeHtml(String(order.customerName || (isRitiro ? 'Ritiro Pizzeria' : 'Cliente')))}</span>
                                 ${order.phone ? `<span class="text-xs sm:text-sm font-mono font-bold text-slate-600"><i class="fa-solid fa-phone mr-1 text-slate-400"></i>${escapeHtml(String(order.phone))}</span>` : ''}
                                 ${isRitiro ? `<span style="background:#bae6fd;color:#0c4a6e;border:1px solid #38bdf8;" class="text-xs font-black px-2 py-0.5 rounded-md"><i class="fa-solid fa-store mr-1"></i>Ritiro in pizzeria</span>` : (order.address ? `<span class="text-xs sm:text-sm font-bold text-slate-700"><i class="fa-solid fa-location-dot mr-1 text-orange-500"></i>${escapeHtml(String(order.address))}${order.intercom ? ' · Cit. ' + escapeHtml(String(order.intercom)) : ''}</span>` : '')}
                                 ${order.assignedRider ? `<span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full"><i class="fa-solid fa-helmet-safety mr-1"></i>${escapeHtml(String(order.assignedRider))}</span>` : ''}
@@ -37772,19 +37996,12 @@
                     ? `<span style="${pillStyleBase}background-color:#0284c7;color:#ffffff;border:1px solid #0369a1;" class="shadow-sm"><i class="fa-solid fa-bag-shopping"></i><span>RITIRO</span></span>`
                     : `<span class="bg-orange-100 text-orange-900 border border-orange-300" style="${pillStyleBase}"><i class="fa-solid fa-motorcycle"></i><span>CONSEGNA</span></span>`;
 
-                const comandaSentOk = isAsportoComandaAlreadySentOk(order);
-                const cardSplit = comandaSentOk
-                    ? splitAsportoOrderPrintedAndAddedItems(order.lastPrintedItems || [], order.items || [])
-                    : null;
-                const pendingAddedPieces = cardSplit ? Number(cardSplit.addedPiecesCount || 0) : 0;
+                const cmdMeta = getAsportoOrderComandaStatusMeta(order);
+                const comandaSentOk = cmdMeta.sentOk;
+                const pendingAddedPieces = cmdMeta.pendingAddedPieces;
+                const comandaLeadDotHtml = `<span class="asporto-comanda-status-dot shrink-0" data-comanda-dot="${cmdMeta.dotState}" title="${cmdMeta.isSentComplete ? 'Comanda inviata (Verde)' : 'Comanda da inviare (Rosso)'}" style="width:14px;height:14px;min-width:14px;border-radius:9999px;background:${cmdMeta.dotColor};border:2px solid #ffffff;box-shadow:0 0 0 2.5px ${cmdMeta.dotRingColor};display:inline-block;"></span>`;
 
-                const printedBadge = comandaSentOk
-                    ? (pendingAddedPieces > 0
-                        ? `<span class="bg-amber-100 text-amber-950 border border-amber-400" style="${pillStyleBase}"><i class="fa-solid fa-circle-plus"></i><span>+${pendingAddedPieces} da stampare</span></span>`
-                        : `<span class="bg-emerald-100 text-emerald-900 border border-emerald-300" style="${pillStyleBase}"><i class="fa-solid fa-check-double"></i><span>${order.printCount > 1 ? `Inviata (${order.printCount}ª)` : 'Stampata'}</span></span>`)
-                    : (order.lastPrintError
-                        ? `<span class="bg-rose-100 text-rose-900 border border-rose-300" style="${pillStyleBase}"><i class="fa-solid fa-triangle-exclamation"></i><span>Errore Stampa</span></span>`
-                        : '');
+                const printedBadge = `<span class="${cmdMeta.isSentComplete ? 'bg-emerald-100 text-emerald-950 border border-emerald-400' : 'bg-rose-100 text-rose-950 border border-rose-400'}" data-comanda-pill="${cmdMeta.dotState}" style="${pillStyleBase}"><span style="width:9px;height:9px;min-width:9px;border-radius:9999px;background:${cmdMeta.dotColor};display:inline-block;"></span><span>${escapeHtml(cmdMeta.label)}</span></span>`;
                 const sourceBadge = isDeliv
                     ? `<button type="button" onclick="event.stopPropagation(); switchAsportoTab('deliveroo')" style="${pillStyleBase}background:#00CCBC;color:#0f172a;" class="shadow-sm"><i class="fa-solid fa-motorcycle"></i><span>DELIVEROO${order.deliverooDisplayId ? (' #' + escapeHtml(order.deliverooDisplayId)) : ''}</span></button>` + (order.deliverooPaidOnline ? `<span class="bg-teal-100 text-teal-950 border border-teal-300" style="${pillStyleBase}">PAGATO ONLINE</span>` : '')
                     : (order.source === 'ONLINE_APP'
@@ -37835,10 +38052,11 @@
                     <div onclick="loadTakeawayOrderIntoAsportoForm('${safeOrderIdArg}')" title="Clicca per compilare in automatico anagrafica e prodotti dell'ordine" class="${cardClasses}"${cardInlineStyle ? ` style="${cardInlineStyle}"` : ''}>
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;">
                             <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 0;">
+                                ${comandaLeadDotHtml}
                                 <div class="${timeBadgeClasses}"${timeBadgeStyle ? ` style="${timeBadgeStyle}"` : ''}>${escapeHtml(compactTimeStr)}</div>
-                                <div class="font-black text-slate-950 uppercase tracking-tight truncate cursor-pointer select-none hover:text-orange-700 transition"
+                                <div class="font-black text-slate-950 uppercase tracking-tight truncate ${order.ritiroAnagraficaPurged ? 'select-none' : 'cursor-pointer select-none hover:text-orange-700 transition'}"
                                     style="font-size:17px;line-height:1.2;-webkit-user-select:none;-webkit-touch-callout:none;"
-                                    title="Tieni premuto sul nome del cliente per modificare l'anagrafica"
+                                    title="${order.ritiroAnagraficaPurged ? 'Ordine Ritiro Pizzeria saldato (dati anagrafici eliminati)' : 'Tieni premuto sul nome del cliente per modificare l\'anagrafica'}"
                                     onmousedown="startAsportoCustomerLongPress('${safeOrderIdArg}', event)"
                                     onmouseup="cancelAsportoCustomerLongPress()"
                                     onmouseleave="cancelAsportoCustomerLongPress()"
@@ -37846,7 +38064,7 @@
                                     ontouchmove="moveAsportoCustomerLongPress(event)"
                                     ontouchend="cancelAsportoCustomerLongPress()"
                                     ontouchcancel="cancelAsportoCustomerLongPress()"
-                                    oncontextmenu="event.preventDefault(); return false;">${escapeHtml(order.customerName || 'Cliente')}</div>
+                                    oncontextmenu="event.preventDefault(); return false;">${escapeHtml(order.customerName || (isRitiro ? 'Ritiro Pizzeria' : 'Cliente'))}</div>
                                 ${dateTag}
                             </div>
                             <span style="font-size:19.5px;line-height:1.1;letter-spacing:-0.02em;" class="font-mono font-black whitespace-nowrap shrink-0 ${isDeliv ? 'text-slate-950' : (closed ? 'text-rose-900' : (isRitiro ? 'text-sky-950' : 'text-emerald-900'))}">${formatEuro(total)}</span>
@@ -37854,7 +38072,7 @@
 
                         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;">
                             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14.5px;line-height:1.3;font-weight:800;" class="text-slate-800">
-                                <span class="font-mono whitespace-nowrap"><i class="fa-solid fa-phone text-slate-600 mr-1.5" style="font-size:13px;"></i>${escapeHtml(order.phone || 'Senza tel.')}</span>
+                                ${(!order.ritiroAnagraficaPurged || order.phone) ? `<span class="font-mono whitespace-nowrap"><i class="fa-solid fa-phone text-slate-600 mr-1.5" style="font-size:13px;"></i>${escapeHtml(order.phone || 'Senza tel.')}</span>` : ''}
                                 <span>${isRitiro ? '<span style="background:#bae6fd;color:#0c4a6e;border:1px solid #38bdf8;font-size:12.5px;padding:3px 9px;border-radius:7px;" class="inline-flex items-center font-black"><i class="fa-solid fa-store mr-1.5"></i>Ritiro in pizzeria</span>' : `<i class="fa-solid fa-location-dot text-orange-600 mr-1.5" style="font-size:13.5px;"></i>${escapeHtml(resolvedAddr || 'Senza indirizzo')}${resolvedIntercom ? ` <span class="text-indigo-800 font-black">· Cit: ${escapeHtml(resolvedIntercom)}</span>` : ''}`}</span>
                             </div>
                             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;">
@@ -37888,9 +38106,9 @@
                                 <button onclick="event.stopPropagation(); reprintTakeawayComanda(${order.id})"
                                     data-comanda-state="${comandaSentOk ? (pendingAddedPieces > 0 ? 'pending_addition' : 'already_sent') : 'unsent'}"
                                     title="${comandaSentOk ? (pendingAddedPieces > 0 ? `Invia seconda stampa comanda con +${pendingAddedPieces} nuovi prodotti aggiunti` : 'Comanda già inviata correttamente (inserisci un nuovo prodotto per stampare un\'aggiunta)') : (order.lastPrintError ? 'Riprova invio comanda in cucina' : 'Invia comanda in cucina')}"
-                                    style="flex:1.05 1 0;${btnActionStyle}${comandaSentOk && pendingAddedPieces === 0 ? 'opacity:0.65;' : ''}"
-                                    class="${comandaSentOk ? (pendingAddedPieces > 0 ? 'bg-orange-600 hover:bg-orange-500 text-white shadow' : 'bg-slate-600 text-slate-100') : (order.lastPrintError ? 'bg-rose-700 hover:bg-rose-600 text-white shadow' : 'bg-slate-800 hover:bg-slate-700 text-white')} transition whitespace-nowrap flex items-center justify-center gap-1.5">
-                                    <i class="fa-solid ${comandaSentOk ? (pendingAddedPieces > 0 ? 'fa-print' : 'fa-check') : 'fa-print'}"></i><span>${comandaSentOk ? (pendingAddedPieces > 0 ? `Aggiunta (+${pendingAddedPieces})` : 'Inviata') : (order.lastPrintError ? 'Riprova' : 'Comanda')}</span>
+                                    style="flex:1.05 1 0;${btnActionStyle}${comandaSentOk && pendingAddedPieces === 0 ? 'opacity:0.78;' : ''}"
+                                    class="${comandaSentOk ? (pendingAddedPieces > 0 ? 'bg-orange-600 hover:bg-orange-500 text-white shadow' : 'bg-slate-700 text-slate-100') : (order.lastPrintError ? 'bg-rose-700 hover:bg-rose-600 text-white shadow' : 'bg-slate-800 hover:bg-slate-700 text-white')} transition whitespace-nowrap flex items-center justify-center gap-1.5">
+                                    <span style="width:9px;height:9px;min-width:9px;border-radius:9999px;background:${cmdMeta.dotBrightColor};border:1.5px solid #ffffff;display:inline-block;"></span><i class="fa-solid ${comandaSentOk ? (pendingAddedPieces > 0 ? 'fa-print' : 'fa-check') : 'fa-print'}"></i><span>${comandaSentOk ? (pendingAddedPieces > 0 ? `Aggiunta (+${pendingAddedPieces})` : 'Inviata') : (order.lastPrintError ? 'Riprova' : 'Comanda')}</span>
                                 </button>
                                 ${!closed ? `
                                     <button onclick="event.stopPropagation(); toggleTakeawayReady(${order.id})" style="flex:1 1 0;${btnActionStyle}" class="bg-sky-100 hover:bg-sky-200 text-sky-900 border-2 border-sky-300 transition whitespace-nowrap flex items-center justify-center gap-1.5">
@@ -42955,7 +43173,7 @@
         }
 
         function copyOnlineAppApkLink() {
-            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.212.apk';
+            const apkUrl = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.216.apk';
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(apkUrl).then(() => showToast('Link download APK Smartphone Scontrì Ordina copiato!'));
             } else {
@@ -42967,7 +43185,7 @@
             pushOnlineOrderContextToServer(false);
             const url = (window.location && /^https?:$/i.test(window.location.protocol || ''))
                 ? ('./ordina.html?server=' + encodeURIComponent(window.location.origin))
-                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.212.apk';
+                : 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina-v1.0.216.apk';
             if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.openExternalUrl === 'function') {
                 window.AndroidUpdaterBridge.openExternalUrl(url);
             } else {
@@ -43681,7 +43899,7 @@
         function getRiderResolvedApkUrl() {
             const ver = (typeof getInstalledAppVersion === 'function' && getInstalledAppVersion() && getInstalledAppVersion().versionName)
                 ? getInstalledAppVersion().versionName
-                : '1.0.212';
+                : '1.0.216';
             return 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider-v' + ver + '.apk';
         }
 
@@ -44862,7 +45080,7 @@
         // =========================================================================
         // AGGIORNAMENTI AUTOMATICI DA REMOTO (WWW.RITEC.BIZ + ANDROID NATIVE OTA)
         // =========================================================================
-        const APP_FALLBACK_VERSION = { versionCode: 213, versionName: '1.0.212', native: false };
+        const APP_FALLBACK_VERSION = { versionCode: 217, versionName: '1.0.216', native: false };
         const REMOTE_UPDATE_DEFAULT_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/version.json';
         const REMOTE_UPDATE_STORAGE_KEY = 'scontry_3i_remote_update_cfg';
 
@@ -46162,10 +46380,35 @@
             }, 60);
         }
 
-        function closeBillManagerModal() {
+        function closeBillManagerModal(isBackCancel = false) {
             const m = document.getElementById('billManagerModal');
             m.classList.add('hidden');
             m.classList.remove('flex');
+
+            if (isBackCancel && state._billOpenedFromAsportoOrderId) {
+                const asportoOrderId = state._billOpenedFromAsportoOrderId;
+                state._billOpenedFromAsportoOrderId = null;
+                const ord = takeawayOrders.find(o => Number(o.id) === Number(asportoOrderId));
+                if (ord && Array.isArray(state.cart)) {
+                    const syncedItems = state.cart
+                        .filter(i => i && i.id !== 'ASPORTO_DELIVERY_FEE' && Number(i.price || 0) >= 0)
+                        .map(cloneCartItem);
+                    if (syncedItems.length > 0) {
+                        ord.items = syncedItems;
+                        saveTakeawayOrdersToStorage();
+                    }
+                }
+                state.activeTakeawayId = null;
+                const bannerEl = document.getElementById('activeAsportoBanner');
+                if (bannerEl) bannerEl.classList.add('hidden');
+                updateBarModeIndicator();
+                state.cart = [];
+                renderCart();
+                const aspModal = document.getElementById('asportoModal');
+                if (ord && aspModal && !aspModal.classList.contains('hidden')) {
+                    loadTakeawayOrderIntoAsportoForm(ord.id, true, true);
+                }
+            }
         }
 
         function switchBillManagerTab(tab) {
@@ -46515,13 +46758,27 @@
                 detachActiveTable(true);
             }
             if (state.activeTakeawayId !== null) {
-                const ord = takeawayOrders.find(o => o.id === state.activeTakeawayId);
+                const ord = takeawayOrders.find(o => Number(o.id) === Number(state.activeTakeawayId));
                 if (ord) {
                     ord.status = 'PAGATO';
-                    saveTakeawayOrdersToStorage();
-                    if (typeof recordCustomerHistory === 'function') recordCustomerHistory(ord, paidTotal);
+                    if (ord.fulfillmentType === 'RITIRO') {
+                        purgeRitiroOrderCustomerAnagraficaOnReceipt(ord);
+                        saveTakeawayOrdersToStorage();
+                    } else {
+                        state._lastDraftCreatedCustomerId = null;
+                        delete ord._draftCreatedCustomerId;
+                        saveTakeawayOrdersToStorage();
+                        if (typeof recordCustomerHistory === 'function') recordCustomerHistory(ord, paidTotal);
+                    }
                 }
+                state._billOpenedFromAsportoOrderId = null;
                 detachActiveTakeaway(true);
+                syncAsportoSlotToCurrentClock(true);
+                renderAsportoTimeControl();
+                renderAsportoDraftCart();
+                renderTakeawayList();
+                renderCustomersList();
+                if (typeof updateAsportoBadge === 'function') updateAsportoBadge();
             }
             if (state.activeSalonId !== null && typeof salonAppointments !== 'undefined') {
                 const appt = salonAppointments.find(a => a.id === state.activeSalonId);
@@ -46588,6 +46845,9 @@
 
             // Se è l'ultima quota, emetti lo scontrino finale e chiudi il conto
             if (remainingShares <= 1) {
+                const fullCounterSnap = isPureCounterSaleActive()
+                    ? state.cart.filter(i => i && Number(i.price || 0) >= 0 && Number(i.qty || 0) > 0).map(cloneCartItem)
+                    : [];
                 const pseudoCart = [{
                     id: 'ROMANA_' + Date.now(),
                     name: `Quota Conto ${shareNumber}/${parts}`,
@@ -46614,10 +46874,12 @@
                     salesHistory.unshift(rec);
                     saveSalesHistoryToStorage();
 
-                    finalizeActiveModulesOnBillClosed(net);
-                    clearCart();
-                    closeBillManagerModal();
-                    showToast(`Ultima quota ${shareNumber}/${parts} incassata (${formatEuro(remainingAmt)} ${paymentType}) · Conto chiuso!`);
+                    return emitCounterSaleComandaIfEnabled(fullCounterSnap, `ALLA ROMANA (${paymentType})`, net).then(() => {
+                        finalizeActiveModulesOnBillClosed(net);
+                        clearCart();
+                        closeBillManagerModal();
+                        showToast(`Ultima quota ${shareNumber}/${parts} incassata (${formatEuro(remainingAmt)} ${paymentType}) · Conto chiuso!`);
+                    });
                 });
             }
 
@@ -46731,17 +46993,19 @@
 
                 // Se non restano più articoli positivi, chiudi il conto su qualsiasi modulo attivo
                 const remainingPositive = state.cart.filter(i => Number(i.price) >= 0).length;
-                if (remainingPositive === 0) {
-                    finalizeActiveModulesOnBillClosed(partialTotal);
-                    clearCart();
-                    closeBillManagerModal();
-                    showToast(`Incassati ${formatEuro(partialTotal)} (${paymentType}) · Conto completamente saldato!`);
-                } else {
-                    syncActiveTableFromCart();
-                    renderCart();
-                    renderBillManager();
-                    showToast(`Incassati ${formatEuro(partialTotal)} (${paymentType}) · Restano articoli sul conto`);
-                }
+                return emitCounterSaleComandaIfEnabled(chosenItems, `CONTO SEPARATO (${paymentType})`, partialTotal).then(() => {
+                    if (remainingPositive === 0) {
+                        finalizeActiveModulesOnBillClosed(partialTotal);
+                        clearCart();
+                        closeBillManagerModal();
+                        showToast(`Incassati ${formatEuro(partialTotal)} (${paymentType}) · Conto completamente saldato!`);
+                    } else {
+                        syncActiveTableFromCart();
+                        renderCart();
+                        renderBillManager();
+                        showToast(`Incassati ${formatEuro(partialTotal)} (${paymentType}) · Restano articoli sul conto`);
+                    }
+                });
             });
         }
 
@@ -49226,11 +49490,18 @@
                 detachActiveTable(true);
             }
             if (state.activeTakeawayId !== null) {
-                const order = takeawayOrders.find(o => o.id === state.activeTakeawayId);
+                const order = takeawayOrders.find(o => Number(o.id) === Number(state.activeTakeawayId));
                 if (order) {
                     order.status = 'PAGATO';
-                    saveTakeawayOrdersToStorage();
-                    recordCustomerHistory(order, grossTotal);
+                    if (order.fulfillmentType === 'RITIRO') {
+                        purgeRitiroOrderCustomerAnagraficaOnReceipt(order);
+                        saveTakeawayOrdersToStorage();
+                    } else {
+                        state._lastDraftCreatedCustomerId = null;
+                        delete order._draftCreatedCustomerId;
+                        saveTakeawayOrdersToStorage();
+                        recordCustomerHistory(order, grossTotal);
+                    }
                 }
                 detachActiveTakeaway(true);
             }
@@ -50897,7 +51168,7 @@
             }
             const verInfo = (typeof getInstalledAppVersion === 'function')
                 ? getInstalledAppVersion()
-                : { versionName: '1.0.212', versionCode: 213, native: false };
+                : { versionName: '1.0.216', versionCode: 217, native: false };
             const devId = (typeof getPosDeviceId === 'function') ? getPosDeviceId() : 'N/D';
             const rtLabel = (typeof getRtBrandLabel === 'function') ? getRtBrandLabel() : (state.rtConfig.protocol || '3I');
             const langMeta = (window.ScontryI18n && window.ScontryI18n.getLanguageMeta)

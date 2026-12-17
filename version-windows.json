@@ -1,9 +1,9 @@
 {
-  "versionCode": 213,
-  "versionName": "1.0.212",
-  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.212.exe",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.212.exe",
+  "versionCode": 217,
+  "versionName": "1.0.216",
+  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.216.exe",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.216.exe",
   "mandatory": false,
   "releaseDate": "2026-12-17",
-  "changelog": "• v1.0.212: Controllo Rigoroso Comanda Inviata Correttamente: una volta che la comanda Asporto è stata trasmessa con esito positivo (comandaSentOk=true), il gestionale blocca automaticamente qualsiasi ripetizione della stessa operazione di stampa (mentre in caso di errore di rete/stampante consente il reinvio con pulsante Riprova).; Seconda Stampa Consentita Solo su Inserimento Nuovi Prodotti: lo sblocco automatico della seconda stampa (Invia Aggiunta +N) avviene esclusivamente quando viene inserito almeno un nuovo prodotto o una quantità aggiuntiva sull'ordine.; Nuovo Layout Comanda Aggiunta ESC/POS & Stampante Virtuale: nella seconda stampa la comanda evidenzia in grande i PRODOTTI AGGIUNTI SECONDARIAMENTE (DA PREPARARE ORA) con dicitura esplicita e riporta sotto in modo chiaro la sezione PRODOTTI GIÀ STAMPATI (PRECEDENTI) con tutti i prodotti già inviati. · Scontrì Shield v2"
+  "changelog": "• v1.0.216: Rimozione Tasti Svuota e Aggiungi Prodotti dal Banco nel Carrello Asporto: eliminati i pulsanti Svuota e Aggiungi Prodotti dal Banco dal riquadro carrello a scomparsa in Gestione Asporto, centralizzando la gestione dei prodotti sempre dalla maschera del Banco. · Scontrì Shield v2"
 }
