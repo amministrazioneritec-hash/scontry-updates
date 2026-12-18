@@ -1,18 +1,25 @@
-name
-on
-  push
-    branches
-        - main
-jobs
-          delete-and-commit:
-              runs-on: ubuntu-latest
-                          steps:
-                                  - uses: actions/checkout@vtre
-                                          run:
-                                                    git config--global user.email "amministrazione.ritec@gmail.com"
-                                                    git rm-rf.
-                                                    git add.
-                                                    git commit-m "pulizia file"
+name: Pulizia
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  delete-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pulizia file
+        run: |
+          git config --global user.name "Amministrazione Ritec"
+          git config --global user.email "amministrazione.ritec@gmail.com"
+          git rm -rf .
+          git commit -m "pulizia file"
+          git push
                                                                
                           
           
