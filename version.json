@@ -1,9 +1,9 @@
 {
-  "versionCode": 247,
-  "versionName": "1.0.246",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server.apk?v=1.0.246",
+  "versionCode": 256,
+  "versionName": "1.0.255",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server.apk?v=1.0.255",
   "mandatory": false,
   "releaseDate": "2026-12-18",
-  "changelog": "• v1.0.246: Nuovo Assistente Intelligente Google Gemini AI integrato direttamente in Scontrì POS (pulsante rapido \"Gemini\" in barra superiore, Menu Funzioni e Parametri Generali): basato sulla nuova Gemini Interactions API v1 con i modelli ufficiali Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 4 Carbon e Gemini 3.5 Flash-Lite, conversazioni multi-turno stateful (previous_interaction_id), dettatura vocale in Italiano e sintesi vocale opzionale.; 8 Strumenti Operativi Reali (Function Calling) collegati al 100% agli archivi reali del gestionale (Zero Dati Fittizi): analisi incassi e scontrini reali del giorno/periodo, ricerca prodotti e IVA a listino, compilazione e lettura del carrello di vendita, consultazione e creazione prenotazioni Asporto/Rider, ricerca clienti in Rubrica, inserimento nuovi prodotti a catalogo e diagnostica stato Registratore Telematico. · Scontrì Shield v2",
-  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.246"
+  "changelog": "• v1.0.255: Vincolo diretto del gestionale Scontrì alla Partita IVA dell'azienda utilizzatrice: eliminato ogni inserimento o invio manuale di chiavi di licenza e codici di sblocco sia dalla schermata iniziale sia dai Parametri Generali.; Rilevazione e generazione 100% automatica in Scontrì KeyGen Cloud: non appena KeyGen rileva una nuova Partita IVA (o un cambio di Partita IVA) trasmessa da un POS via Cloud o LAN, genera e firma automaticamente la licenza legata a quella Partita IVA (Cliente Standard o Concessionario Demo) pubblicandola istantaneamente sul Cloud Ri.Tec.; Comparsa automatica sul gestionale del bottone \"Aggiorna licenza\": appena la licenza viene emessa da KeyGen per la Partita IVA collegata, sul gestionale appare automaticamente il bottone \"Aggiorna licenza\" che attiva e sblocca l'intero software in automatico. · Scontrì Shield v2",
+  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.255"
 }
