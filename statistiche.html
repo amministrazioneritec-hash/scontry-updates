@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="application-name" content="Scontrì" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Scontrì" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/png" sizes="64x64" href="scontri-icon-64.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="scontri-icon-192.png" />
+  <link rel="manifest" href="manifest-statistiche.json" />
+  <title>Scontrì — Statistiche Vendita Multi-Punto Vendita</title>
+  <script src="vendor/jsqr.min.js"></script>
+  <style>
+    :root {
+      --bg-0: #060a14;
+      --bg-1: #0f172a;
+      --bg-2: #1e293b;
+      --bg-3: #334155;
+      --border: rgba(148, 163, 184, 0.2);
+      --border-strong: rgba(99, 102, 241, 0.45);
+      --txt-0: #f8fafc;
+      --txt-1: #cbd5e1;
+      --txt-2: #94a3b8;
+      --indigo: #6366f1;
+      --indigo-dark: #4f46e5;
+      --sky: #0ea5e9;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --orange: #f97316;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 12% 0%, #172554 0%, #0b1120 42%, #050811 100%);
+      color: var(--txt-0);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; }
+
+    .app-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(12px);
+    }
+    .brand-row { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand-logo {
+      width: 48px; height: 48px; border-radius: 13px;
+      background: linear-gradient(135deg, #11183a, #1d4ed8, #0ea5e9);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 20px; color: #fff;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+      flex-shrink: 0; overflow: hidden;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; padding: 0; }
+    .brand-title { font-size: 19px; font-weight: 900; letter-spacing: -0.01em; color: #fff; }
+    .brand-sub { font-size: 12px; color: var(--txt-2); font-weight: 600; margin-top: 2px; }
+
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 800;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      color: #fff; background: var(--bg-2); border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.94; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; pointer-events: none; }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #6366f1); border-color: rgba(129, 140, 248, 0.5); box-shadow: 0 8px 20px rgba(79, 70, 229, 0.32); }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); border-color: rgba(52, 211, 153, 0.5); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28); }
+    .btn-sky { background: linear-gradient(135deg, #0284c7, #0ea5e9); border-color: rgba(125, 211, 252, 0.45); }
+    .btn-amber { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: rgba(252, 211, 77, 0.45); }
+    .btn-rose { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+    .btn-sm { padding: 6px 11px; font-size: 11.5px; border-radius: 10px; }
+
+    /* Store Chips Bar */
+    .stores-strip {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .stores-strip-hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .stores-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .store-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border-radius: 13px;
+      background: rgba(30, 41, 59, 0.85); border: 1.5px solid var(--border);
+      color: var(--txt-1); font-size: 12.5px; font-weight: 800;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .store-chip.active {
+      background: rgba(79, 70, 229, 0.26);
+      border-color: #818cf8;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.25);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-ok { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.8); }
+    .dot-warn { background: #fbbf24; }
+    .dot-err { background: #fb7185; }
+    .dot-idle { background: #64748b; }
+    .plat-tag {
+      font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 6px;
+      background: rgba(15, 23, 42, 0.75); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.35);
+      text-transform: uppercase;
+    }
+
+    /* Filter & Tabs Bar */
+    .controls-bar {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .period-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pbtn {
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800;
+      background: rgba(30, 41, 59, 0.75); color: var(--txt-1); border: 1px solid var(--border);
+    }
+    .pbtn.active { background: var(--indigo); color: #fff; border-color: #818cf8; }
+    .date-range-box { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--txt-2); font-weight: 700; }
+    .inp {
+      background: #090e1a; border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #fff; border-radius: 10px; padding: 7px 10px; font-size: 12.5px; font-weight: 600;
+    }
+    .inp:focus { outline: none; border-color: #818cf8; }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+      background: rgba(9, 14, 26, 0.75);
+      padding: 6px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 960px) {
+      .nav-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .ntab {
+      padding: 10px 10px; border-radius: 11px; font-size: 12.5px; font-weight: 800;
+      color: var(--txt-1); background: transparent; text-align: center;
+      transition: all 0.14s ease;
+    }
+    .ntab.active {
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex; flex-direction: column; gap: 5px;
+      position: relative; overflow: hidden;
+    }
+    .kpi-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+      background: var(--accent, var(--indigo));
+    }
+    .kpi-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--txt-2); }
+    .kpi-val { font-size: 25px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11.5px; color: var(--txt-1); font-weight: 600; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; }
+    .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 1024px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
+
+    .panel-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 13px;
+    }
+    .panel-hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .panel-title { font-size: 15px; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .panel-sub { font-size: 12px; color: var(--txt-2); font-weight: 600; }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: 13px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      background: rgba(2, 6, 23, 0.85); color: var(--txt-2);
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      color: var(--txt-0); font-weight: 600; vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(30, 41, 59, 0.45); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .bar-track { width: 100%; height: 7px; background: rgba(30, 41, 59, 0.9); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #10b981); }
+
+    /* Empty / Onboarding State */
+    .empty-hero {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px dashed rgba(99, 102, 241, 0.5);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      max-width: 780px; margin: 22px auto;
+    }
+    .empty-ico {
+      width: 68px; height: 68px; border-radius: 20px;
+      background: rgba(99, 102, 241, 0.18); border: 1px solid rgba(129, 140, 248, 0.45);
+      display: flex; align-items: center; justify-content: center; font-size: 30px;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-warn { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-err { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .badge-sky { background: rgba(14, 165, 233, 0.18); color: #bae6fd; border: 1px solid rgba(14, 165, 233, 0.4); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto;
+      background: #0f172a; border: 1.5px solid rgba(129, 140, 248, 0.45);
+      border-radius: 22px; padding: 20px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .modal-card.wide { max-width: 920px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--txt-2); margin-bottom: 5px; }
+    .field .inp { width: 100%; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; border: 1.5px solid #38bdf8;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6); z-index: 250;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .top-actions, .nav-tabs, .no-print { display: none !important; }
+      .topbar, .stores-strip, .controls-bar, .kpi-card, .panel-card {
+        background: #ffffff !important; color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important; box-shadow: none !important;
+      }
+      .brand-title, .kpi-val, .panel-title, td, th { color: #0f172a !important; }
+      .kpi-lbl, .panel-sub, .brand-sub { color: #475569 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-logo">
+          <img src="scontri-icon-192.png" alt="Scontrì" onerror="this.src='scontri-logo.png';" />
+        </div>
+        <div>
+          <div class="brand-title">Scontrì Cloud Analytics · Multi-Punto Vendita</div>
+          <div id="hdrGlobalSub" class="brand-sub">Statistiche fiscali sincronizzate alla Chiusura Fiscale Z (Android &amp; Windows) · Ri.Tec S.r.l.</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="btnSyncAllStores" class="btn btn-emerald" onclick="syncAllAttachedStores(false)">
+          <span>🔄</span><span id="lblSyncAllBtn">Sincronizza Tutti</span>
+        </button>
+        <button type="button" id="btnOpenAttachModal" class="btn btn-primary" onclick="openAttachStoreModal()">
+          <span>➕</span><span>Aggancia Punto Vendita</span>
+        </button>
+        <button type="button" id="btnInstallPwaApp" class="btn hidden" onclick="installPwaShortcut()">
+          <span>📲</span><span>Installa Icona App</span>
+        </button>
+        <button type="button" class="btn btn-sky" onclick="exportCurrentStatsCsv()">
+          <span>📥</span><span>Esporta CSV</span>
+        </button>
+        <button type="button" class="btn" onclick="window.print()">
+          <span>🖨️</span><span>Stampa / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ONBOARDING EMPTY STATE (ZERO DATI FITTIZI QUANDO NESSUN PUNTO VENDITA È AGGANCIATO) -->
+    <section id="emptyOnboardingSection" class="empty-hero hidden">
+      <div class="empty-ico">🏪</div>
+      <h2 style="font-size:22px;font-weight:900;">Nessun Punto Vendita Agganciato</h2>
+      <p style="font-size:14px;color:var(--txt-1);max-width:600px;line-height:1.55;">
+        Questa Web App visualizza esclusivamente i <strong>dati reali di vendita</strong> sincronizzati da <strong>Scontrì Server</strong> (su Tablet Android o PC Windows) al momento della <strong>Chiusura Fiscale Z</strong>.
+        Puoi agganciare uno o più punti vendita per consultare sia il consolidato di gruppo sia il dettaglio di ogni singola cassa.
+      </p>
+
+      <div style="width:100%;max-width:560px;background:rgba(2,6,23,0.75);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:9px;">
+        <div style="font-size:11.5px;font-weight:800;color:#a5b4fc;text-transform:uppercase;">Aggancio Rapido con Codice SCS1 (da Scontrì Server → Funzioni → Statistiche)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="quickOnboardingPairInput" class="inp" style="flex:1;min-width:210px;font-family:monospace;" placeholder="Incolla qui il codice SCS1:... oppure il link di aggancio" />
+          <button type="button" class="btn btn-emerald" onclick="attachFromQuickOnboardingInput()">⚡ Aggancia Subito</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px;">
+        <button type="button" class="btn btn-primary" onclick="openAttachStoreModal()">➕ Configura Punto Vendita (Codice / QR)</button>
+        <button type="button" class="btn" onclick="triggerImportStoresConfigJson()">📂 Importa Lista Negozi (.JSON)</button>
+      </div>
+    </section>
+
+    <!-- MULTI-STORE SELECTOR & CONTROLS (VISIBLE WHEN >= 1 STORE ATTACHED) -->
+    <div id="mainAnalyticsWorkspace" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Punti Vendita Agganciati -->
+      <section class="stores-strip">
+        <div class="stores-strip-hdr">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:11.5px;font-weight:900;text-transform:uppercase;color:#a5b4fc;letter-spacing:0.04em;">Punti Vendita Agganciati</span>
+            <span id="storesCountPill" class="badge badge-sky">0 negozi</span>
+            <span id="lastGlobalRefreshText" style="font-size:11.5px;color:var(--txt-2);font-weight:600;">—</span>
+          </div>
+          <div class="no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--txt-1);font-weight:700;cursor:pointer;">
+              <input type="checkbox" id="chkAutoRefresh60" onchange="onToggleAutoRefresh()" style="accent-color:#10b981;" />
+              <span>Auto-sync 60s</span>
+            </label>
+            <button type="button" class="btn btn-sm" onclick="exportStoresConfigJson()">💾 Salva Lista Negozi</button>
+            <button type="button" class="btn btn-sm" onclick="triggerImportStoresConfigJson()">📂 Importa Lista</button>
+          </div>
+        </div>
+        <div id="storesChipsContainer" class="stores-chips"></div>
+      </section>
+
+      <!-- Barra Periodo, Fonte Dati & Schede Navigazione -->
+      <section class="controls-bar">
+        <div class="period-row">
+          <div class="pill-group">
+            <button type="button" class="pbtn" data-period="last_z" onclick="setPeriodFilter('last_z')">Ultima Chiusura Z</button>
+            <button type="button" class="pbtn" data-period="today" onclick="setPeriodFilter('today')">Oggi</button>
+            <button type="button" class="pbtn" data-period="yesterday" onclick="setPeriodFilter('yesterday')">Ieri</button>
+            <button type="button" class="pbtn" data-period="7d" onclick="setPeriodFilter('7d')">Ultimi 7 gg</button>
+            <button type="button" class="pbtn active" data-period="30d" onclick="setPeriodFilter('30d')">Ultimi 30 gg</button>
+            <button type="button" class="pbtn" data-period="month" onclick="setPeriodFilter('month')">Mese Corrente</button>
+            <button type="button" class="pbtn" data-period="year" onclick="setPeriodFilter('year')">Anno Corrente</button>
+            <button type="button" class="pbtn" data-period="all" onclick="setPeriodFilter('all')">Tutto lo Storico</button>
+          </div>
+
+          <div class="date-range-box">
+            <span>Dal</span>
+            <input type="date" id="filterDateFrom" class="inp" onchange="onCustomDateRangeChanged()" />
+            <span>Al</span>
+            <input type="date" id="filterDateTo" class="inp" onchange="onCustomDateRangeChanged()" />
+            <select id="dataSourceModeSelect" class="inp" onchange="onChangeDataSourceMode()" title="Fonte dati statistici">
+              <option value="z_closures">Fonte: Chiusure Fiscali Z</option>
+              <option value="all_daily">Fonte: Chiusure Z + Storico Giornaliero</option>
+            </select>
+          </div>
+        </div>
+
+        <nav class="nav-tabs">
+          <button type="button" class="ntab active" data-tab="overview" onclick="setActiveTab('overview')">📊 Panoramica</button>
+          <button type="button" class="ntab" data-tab="stores" onclick="setActiveTab('stores')">🏪 Punti Vendita</button>
+          <button type="button" class="ntab" data-tab="closures" onclick="setActiveTab('closures')">🔒 Chiusure Fiscali Z</button>
+          <button type="button" class="ntab" data-tab="vat" onclick="setActiveTab('vat')">🧾 IVA &amp; Reparti</button>
+          <button type="button" class="ntab" data-tab="products" onclick="setActiveTab('products')">🍕 Prodotti &amp; Varianti</button>
+          <button type="button" class="ntab" data-tab="channels" onclick="setActiveTab('channels')">🕒 Canali &amp; Orari</button>
+        </nav>
+      </section>
+
+      <!-- BANNER AVVISI REALI DI CONNESSIONE / ERRORI PUNTI VENDITA -->
+      <div id="storeErrorsBanner" class="hidden" style="background:rgba(127,29,29,0.35);border:1px solid rgba(244,63,94,0.5);border-radius:14px;padding:10px 14px;font-size:12.5px;color:#fecdd3;display:flex;flex-direction:column;gap:4px;"></div>
+
+      <!-- 8 KPI PRINCIPALI -->
+      <section class="kpi-grid">
+        <div class="kpi-card" style="--accent:#10b981;">
+          <div class="kpi-lbl">Corrispettivi Netti</div>
+          <div id="kpiNetRevenue" class="kpi-val">€ 0,00</div>
+          <div id="kpiNetSub" class="kpi-sub">Lordo: € 0,00</div>
+        </div>
+        <div class="kpi-card" style="--accent:#38bdf8;">
+          <div class="kpi-lbl">Scontrini Emessi</div>
+          <div id="kpiReceiptsCount" class="kpi-val">0</div>
+          <div id="kpiAvgTicketSub" class="kpi-sub">Scontrino medio: € 0,00</div>
+        </div>
+        <div class="kpi-card" style="--accent:#f59e0b;">
+          <div class="kpi-lbl">Chiusure Fiscali Z</div>
+          <div id="kpiClosuresCount" class="kpi-val">0</div>
+          <div id="kpiLastClosureSub" class="kpi-sub">Ultima Z: —</div>
+        </div>
+        <div class="kpi-card" style="--accent:#a855f7;">
+          <div class="kpi-lbl">Pezzi · Resi/Annulli · Coperti</div>
+          <div id="kpiItemsQty" class="kpi-val">0 pz</div>
+          <div id="kpiAdjustmentsSub" class="kpi-sub">Resi/Annulli: € 0,00 · Coperti: 0</div>
+        </div>
+      </section>
+
+      <!-- TAB 1: PANORAMICA -->
+      <div id="tabPanel-overview" class="tab-panel" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="grid-2">
+          <div class="panel-card">
+            <div class="panel-hdr">
+              <div>
+                <div class="panel-title">📈 Andamento Giornaliero Corrispettivi Netti</div>
+                <div id="dailyChartSub" class="panel-sub">Distribuzione giornaliera nel periodo selezionato</div>
+              </div>
+            </div>
+            <div id="dailyChartSvgBox" style="width:100%;min-height:230px;"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-hdr">
+              <div>
+                <div class="panel-title">💳 Ripartizione Pagamenti</div>
+                <div class="panel-sub">Contanti, POS / Carte, Satispay e Ticket</div>
+              </div>
+            </div>
+            <div id="paymentsDonutBox" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <div class="panel-card">
+            <div class="panel-hdr">
+              <div class="panel-title">🏪 Confronto Rapido Punti Vendita</div>
+              <button type="button" class="btn btn-sm no-print" onclick="setActiveTab('stores')">Gestisci Negozi →</button>
+            </div>
+            <div id="overviewStoresCompareBox"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-hdr">
+              <div class="panel-title">🏆 Top 8 Prodotti Più Venduti</div>
+              <button type="button" class="btn btn-sm no-print" onclick="setActiveTab('products')">Elenco Completo →</button>
+            </div>
+            <div id="overviewTopProductsBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PUNTI VENDITA (MULTI-STORE) -->
+      <div id="tabPanel-stores" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="panel-card">
+          <div class="panel-hdr">
+            <div>
+              <div class="panel-title">🏪 Confronto &amp; Stato Punti Vendita Agganciati</div>
+              <div class="panel-sub">Confronta incassi, scontrini, piattaforma (Android / Windows), Matricola RT e stato reale di sincronizzazione</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm no-print" onclick="openAttachStoreModal()">➕ Aggancia Nuovo Punto Vendita</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Punto Vendita &amp; P.IVA</th>
+                  <th>Piattaforma &amp; RT</th>
+                  <th>Stato Sync Reale</th>
+                  <th>Ultima Chiusura Z</th>
+                  <th class="num">Chius. Z</th>
+                  <th class="num">Scontrini</th>
+                  <th class="num">Sc. Medio</th>
+                  <th class="num">Netto Periodo</th>
+                  <th class="num">Quota %</th>
+                  <th class="no-print">Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="storesComparisonTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: REGISTRO CHIUSURE FISCALI Z -->
+      <div id="tabPanel-closures" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="panel-card">
+          <div class="panel-hdr">
+            <div>
+              <div class="panel-title">🔒 Registro Cronologico Chiusure Fiscali Z</div>
+              <div class="panel-sub">Tutte le chiusure giornaliere ricevute dai punti vendita Scontrì Server Android e Windows</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data &amp; Ora</th>
+                  <th>Punto Vendita</th>
+                  <th>Piattaforma / RT</th>
+                  <th class="num">Prog. Z</th>
+                  <th class="num">Scontrini</th>
+                  <th class="num">Contanti</th>
+                  <th class="num">POS / Carte</th>
+                  <th class="num">Satispay</th>
+                  <th class="num">Resi / Annulli</th>
+                  <th class="num">Netto Z</th>
+                  <th class="no-print">Esploso</th>
+                </tr>
+              </thead>
+              <tbody id="zClosuresTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: ALIQUOTE IVA & REPARTI -->
+      <div id="tabPanel-vat" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="panel-card">
+          <div class="panel-hdr">
+            <div>
+              <div class="panel-title">🧾 Prospetto Fiscale Aliquote IVA</div>
+              <div class="panel-sub">Scorporo Imponibile Netto, Imposta IVA e Totale Lordo per aliquota</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aliquota IVA</th>
+                  <th class="num">Imponibile Netto</th>
+                  <th class="num">Imposta IVA</th>
+                  <th class="num">Totale Lordo</th>
+                  <th class="num">Incidenza %</th>
+                </tr>
+              </thead>
+              <tbody id="vatBreakdownTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <div class="panel-card">
+            <div class="panel-title">🏷️ Vendite per Categoria / Reparto</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Categoria / Reparto</th>
+                    <th class="num">Quantità</th>
+                    <th class="num">Incasso</th>
+                    <th class="num">%</th>
+                  </tr>
+                </thead>
+                <tbody id="categoriesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">📅 Riepilogo Giornaliero Consolidato</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th class="num">Chius. Z</th>
+                    <th class="num">Scontrini</th>
+                    <th class="num">Sc. Medio</th>
+                    <th class="num">Netto</th>
+                  </tr>
+                </thead>
+                <tbody id="dailySummaryTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: PRODOTTI & VARIANTI -->
+      <div id="tabPanel-products" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="panel-card">
+          <div class="panel-hdr">
+            <div>
+              <div class="panel-title">🍕 Classifica Completa Prodotti Venduti</div>
+              <div class="panel-sub">Articoli aggregati sui punti vendita selezionati</div>
+            </div>
+            <div class="no-print" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <input type="text" id="prodSearchInput" class="inp" placeholder="🔍 Cerca prodotto o categoria..." oninput="renderActiveAnalytics()" />
+              <select id="prodSortSelect" class="inp" onchange="renderActiveAnalytics()">
+                <option value="euro">Ordina per Incasso (€)</option>
+                <option value="qty">Ordina per Quantità (pz)</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Prodotto</th>
+                  <th>Categoria</th>
+                  <th class="num">Quantità</th>
+                  <th class="num">Prezzo Medio</th>
+                  <th class="num">Incasso Totale</th>
+                  <th class="num">Quota %</th>
+                </tr>
+              </thead>
+              <tbody id="productsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">➕ Varianti &amp; Modifiche Vendute</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variante</th>
+                  <th class="num">Utilizzi</th>
+                  <th class="num">Valore Totale</th>
+                </tr>
+              </thead>
+              <tbody id="variantsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: CANALI DI VENDITA & FASCE ORARIE -->
+      <div id="tabPanel-channels" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="grid-equal">
+          <div class="panel-card">
+            <div class="panel-hdr">
+              <div>
+                <div class="panel-title">🛵 Ripartizione per Canale di Vendita</div>
+                <div class="panel-sub">Banco, Ristorante/Sala, Asporto, Deliveroo, App Online e Domicilio</div>
+              </div>
+            </div>
+            <div id="channelsBreakdownBox"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-hdr">
+              <div>
+                <div class="panel-title">🕒 Curva Oraria delle Vendite (00:00 – 23:00)</div>
+                <div id="peakHourSub" class="panel-sub">Ora di punta: —</div>
+              </div>
+            </div>
+            <div id="hourlyChartBox"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AGGANCIO / MODIFICA PUNTO VENDITA -->
+  <div id="attachStoreModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <h3 id="attachModalTitle" style="font-size:18px;font-weight:900;">Aggancia Punto Vendita Scontrì Server</h3>
+          <div style="font-size:12px;color:var(--txt-2);margin-top:2px;">Collega un Scontrì Server Android o Windows tramite Codice Rapido SCS1, QR Code o credenziali Cloud/LAN</div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeAttachStoreModal()">✕</button>
+      </div>
+
+      <!-- Metodo 1: Codice Rapido SCS1 o Scansione QR -->
+      <div style="background:rgba(79,70,229,0.12);border:1px solid rgba(129,140,248,0.4);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:9px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11.5px;font-weight:900;color:#c7d2fe;text-transform:uppercase;">1 · Codice Rapido SCS1 o QR Code (Consigliato)</span>
+          <button type="button" class="btn btn-sm btn-sky" onclick="toggleQrCameraScanner()">📷 Scansiona QR Code</button>
+        </div>
+        <div id="qrScannerVideoBox" class="hidden" style="background:#020617;border-radius:12px;padding:10px;text-align:center;">
+          <video id="qrVideoEl" playsinline style="width:100%;max-height:220px;border-radius:10px;background:#000;"></video>
+          <div id="qrScanStatusTxt" style="font-size:11.5px;color:#7dd3fc;margin-top:6px;font-weight:700;">Inquadra il QR Code mostrato in Scontrì Server → Statistiche...</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="inpQuickPairCode" class="inp" style="flex:1;font-family:monospace;" placeholder="Incolla codice SCS1:... o link #pair=..." oninput="tryParseQuickPairCodeIntoForm(this.value)" />
+          <button type="button" class="btn btn-sm" onclick="pasteQuickPairFromClipboard()">📋 Incolla</button>
+        </div>
+      </div>
+
+      <!-- Metodo 2: Campi Credenziali Punto Vendita -->
+      <input type="hidden" id="inpEditStoreId" value="" />
+      <div class="form-grid">
+        <div class="field">
+          <label>Nome / Etichetta Punto Vendita</label>
+          <input type="text" id="inpStoreAlias" class="inp" placeholder="Es. Punto Vendita Centro (opzionale)" />
+        </div>
+        <div class="field">
+          <label>Codice Punto Vendita (STATS-...)*</label>
+          <input type="text" id="inpStoreRoomCode" class="inp" style="font-family:monospace;text-transform:uppercase;" placeholder="STATS-XXXXXXXX" />
+        </div>
+        <div class="field">
+          <label>Token Sicurezza Titolare (STOK-...)*</label>
+          <input type="text" id="inpStoreToken" class="inp" style="font-family:monospace;" placeholder="STOK-XXXX-XXXX-XXXX" />
+        </div>
+        <div class="field">
+          <label>URL Cloud Cloudflare Worker*</label>
+          <input type="text" id="inpStoreCloudUrl" class="inp" style="font-family:monospace;" value="https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev" />
+        </div>
+        <div class="field" style="grid-column:1 / -1;">
+          <label>URL Server LAN Locale Opzionale (es. http://192.168.1.50:8088 — lascia vuoto per Cloud 4G/5G)</label>
+          <input type="text" id="inpStoreLanUrl" class="inp" style="font-family:monospace;" placeholder="Opzionale: http://IP-CASSA:8088" />
+        </div>
+      </div>
+
+      <div id="attachModalErrorBox" class="hidden" style="background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.45);color:#fecdd3;padding:9px 12px;border-radius:11px;font-size:12px;font-weight:700;"></div>
+
+      <div style="display:flex;justify-content:flex-end;gap:9px;padding-top:4px;">
+        <button type="button" class="btn" onclick="closeAttachStoreModal()">Annulla</button>
+        <button type="button" id="btnConfirmSaveStore" class="btn btn-emerald" onclick="saveAndSyncAttachedStore()">✅ Salva &amp; Sincronizza Punto Vendita</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETTAGLIO SINGOLA CHIUSURA FISCALE Z -->
+  <div id="zClosureDetailModal" class="modal-backdrop">
+    <div class="modal-card wide">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <h3 id="zDetTitle" style="font-size:18px;font-weight:900;">Dettaglio Chiusura Fiscale Z</h3>
+          <div id="zDetSubtitle" style="font-size:12px;color:var(--txt-2);margin-top:2px;">—</div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeZClosureDetailModal()">✕ Chiudi</button>
+      </div>
+      <div id="zDetBody" style="display:flex;flex-direction:column;gap:13px;"></div>
+    </div>
+  </div>
+
+  <input type="file" id="importStoresFileInput" accept=".json,application/json" class="hidden" onchange="handleImportStoresFile(event)" />
+  <div id="toastEl" class="toast"></div>
+
+  <script>
+    'use strict';
+
+    const STORAGE_KEY = 'scontry_web_multistore_stats_v1';
+    const DEFAULT_CLOUD_URL = 'https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev';
+
+    const CHANNEL_LABELS = {
+      BANCO: 'Vendita al Banco',
+      RISTORANTE: 'Ristorante / Tavoli',
+      ASPORTO_CONSEGNA: 'Asporto · Consegna Domicilio',
+      ASPORTO_RITIRO: 'Asporto · Ritiro in Sede',
+      DELIVEROO: 'Deliveroo',
+      APP_ONLINE: 'App Ordini Online',
+      DOMICILIO: 'Consegne Prodotti Domicilio',
+      PARRUCCHIERI: 'Salone Parrucchieri',
+      ESTETICA: 'Centro Estetico',
+      'CAMERE B&B': 'Camere / B&B'
+    };
+
+    let appState = {
+      stores: [],              // [{ id, alias, shopCode, shopToken, cloudUrl, lanUrl, enabled, lastSnapshot, lastSyncTs, lastError, transportUsed }]
+      selectedStoreId: 'ALL',  // 'ALL' | store.id
+      period: '30d',           // 'last_z' | 'today' | 'yesterday' | '7d' | '30d' | 'month' | 'year' | 'all' | 'range'
+      dateFrom: '',
+      dateTo: '',
+      sourceMode: 'z_closures', // 'z_closures' | 'all_daily'
+      activeTab: 'overview',
+      autoRefresh: false
+    };
+
+    let autoRefreshTimer = null;
+    let qrStream = null;
+    let qrScanLoopActive = false;
+
+    function escapeHtml(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatEuro(val) {
+      const n = Number(val || 0);
+      const safe = isFinite(n) ? n : 0;
+      return '€ ' + safe.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatQty(val) {
+      const n = Number(val || 0);
+      if (!isFinite(n)) return '0';
+      return Number.isInteger(n) ? String(n) : n.toLocaleString('it-IT', { maximumFractionDigits: 3 });
+    }
+
+    function formatDateIt(isoDate) {
+      const s = String(isoDate || '').slice(0, 10);
+      const p = s.split('-');
+      if (p.length !== 3) return s || '—';
+      return p[2] + '/' + p[1] + '/' + p[0];
+    }
+
+    function formatDateTimeIt(isoStr) {
+      if (!isoStr) return '—';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return String(isoStr);
+      return d.toLocaleString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function getLocalIsoDate(d) {
+      const dt = d || new Date();
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const day = String(dt.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function loadPersistedState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (raw && typeof raw === 'object') {
+          if (Array.isArray(raw.stores)) {
+            appState.stores = raw.stores.filter(s => s && s.shopCode && s.shopToken);
+          }
+          if (raw.selectedStoreId) appState.selectedStoreId = raw.selectedStoreId;
+          if (raw.period) appState.period = raw.period;
+          if (raw.sourceMode) appState.sourceMode = raw.sourceMode;
+          if (raw.activeTab) appState.activeTab = raw.activeTab;
+          appState.autoRefresh = Boolean(raw.autoRefresh);
+        }
+      } catch (_) {}
+      if (appState.selectedStoreId !== 'ALL' && !appState.stores.some(s => s.id === appState.selectedStoreId)) {
+        appState.selectedStoreId = 'ALL';
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          stores: appState.stores,
+          selectedStoreId: appState.selectedStoreId,
+          period: appState.period,
+          sourceMode: appState.sourceMode,
+          activeTab: appState.activeTab,
+          autoRefresh: appState.autoRefresh
+        }));
+      } catch (_) {}
+    }
+
+    function base64UrlToUtf8(b64u) {
+      let b64 = String(b64u || '').replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4 !== 0) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function parsePairingString(rawStr) {
+      const s = String(rawStr || '').trim();
+      if (!s) return null;
+      let codePart = s;
+      const hashIdx = s.indexOf('pair=');
+      if (hashIdx >= 0) {
+        codePart = decodeURIComponent(s.slice(hashIdx + 5).split('&')[0]);
+      }
+      if (codePart.indexOf('SCS1:') === 0) {
+        try {
+          const obj = JSON.parse(base64UrlToUtf8(codePart.slice(5)));
+          if (obj && obj.s && obj.t) {
+            return {
+              shopCode: String(obj.s).trim().toUpperCase(),
+              shopToken: String(obj.t).trim(),
+              cloudUrl: String(obj.u || DEFAULT_CLOUD_URL).trim().replace(/\/+$/, ''),
+              lanUrl: String(obj.l || '').trim().replace(/\/+$/, ''),
+              alias: String(obj.n || '').trim()
+            };
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function upsertAttachedStore(info) {
+      const cleanCode = String(info.shopCode || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      const cleanTok = String(info.shopToken || '').trim();
+      if (!cleanCode || !cleanTok) return null;
+
+      let existing = appState.stores.find(x => x.shopCode === cleanCode);
+      if (existing) {
+        existing.shopToken = cleanTok;
+        if (info.alias) existing.alias = info.alias;
+        if (info.cloudUrl) existing.cloudUrl = info.cloudUrl.replace(/\/+$/, '');
+        if (info.lanUrl !== undefined) existing.lanUrl = String(info.lanUrl || '').replace(/\/+$/, '');
+        savePersistedState();
+        return existing;
+      }
+
+      const created = {
+        id: 'ST_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        alias: String(info.alias || '').trim(),
+        shopCode: cleanCode,
+        shopToken: cleanTok,
+        cloudUrl: String(info.cloudUrl || DEFAULT_CLOUD_URL).trim().replace(/\/+$/, '') || DEFAULT_CLOUD_URL,
+        lanUrl: String(info.lanUrl || '').trim().replace(/\/+$/, ''),
+        lastSnapshot: null,
+        lastSyncTs: 0,
+        lastError: '',
+        transportUsed: ''
+      };
+      appState.stores.push(created);
+      savePersistedState();
+      return created;
+    }
+
+    function checkAutoPairFromUrl() {
+      const candidates = [window.location.hash || '', window.location.search || ''];
+      for (const c of candidates) {
+        if (c.indexOf('pair=') >= 0) {
+          const parsed = parsePairingString(c);
+          if (parsed) {
+            const st = upsertAttachedStore(parsed);
+            try {
+              history.replaceState(null, document.title, window.location.pathname);
+            } catch (_) {}
+            if (st) {
+              showToast('✅ Punto Vendita agganciato (' + st.shopCode + ')');
+              return st;
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    async function fetchJsonWithTimeout(url, headers, timeoutMs) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 9000) : null;
+      try {
+        const resp = await fetch(url, {
+          method: 'GET',
+          headers: Object.assign({ 'Accept': 'application/json' }, headers || {}),
+          cache: 'no-store',
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        const txt = await resp.text();
+        let data = null;
+        try { data = JSON.parse(txt); } catch (_) {}
+        if (!resp.ok) {
+          return {
+            ok: false,
+            status: resp.status,
+            error: (data && data.error) ? String(data.error) : ('HTTP ' + resp.status)
+          };
+        }
+        return { ok: true, status: resp.status, data: data };
+      } catch (err) {
+        return { ok: false, status: 0, error: (err && err.name === 'AbortError') ? 'Timeout connessione' : ((err && err.message) || 'Connessione non disponibile') };
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    async function syncSingleStore(store) {
+      const headers = {
+        'X-Shop-Code': store.shopCode,
+        'X-Shop-Token': store.shopToken
+      };
+      let cloudErr = '';
+
+      // 1. Canale primario Cloud 4G/5G (Cloudflare Durable Object SQLite)
+      if (store.cloudUrl) {
+        const cloudEndpoint = store.cloudUrl.replace(/\/+$/, '') + '/api/cloud/rider/deliveries?shop=' + encodeURIComponent(store.shopCode) + '&_ts=' + Date.now();
+        const res = await fetchJsonWithTimeout(cloudEndpoint, headers, 9000);
+        if (res.ok && res.data && (res.data.schema === 'SCONTRI_STATS_V1' || Array.isArray(res.data.zClosures) || Array.isArray(res.data.dailySeries))) {
+          store.lastSnapshot = res.data;
+          store.lastSyncTs = Date.now();
+          store.lastError = '';
+          store.transportUsed = 'Cloud 4G/5G';
+          return { ok: true, store };
+        }
+        cloudErr = res.error || 'Dati non ancora presenti sul Cloud';
+      }
+
+      // 2. Canale LAN diretto opzionale (o stessa origine se aperta direttamente da Scontrì Server locale)
+      const lanCandidates = [];
+      if (store.lanUrl) lanCandidates.push(store.lanUrl.replace(/\/+$/, ''));
+      if (window.location && /^https?:$/i.test(window.location.protocol || '') && !/github\.io/i.test(window.location.host || '')) {
+        const sameOrig = window.location.origin.replace(/\/+$/, '');
+        if (lanCandidates.indexOf(sameOrig) < 0) lanCandidates.push(sameOrig);
+      }
+
+      for (const lanBase of lanCandidates) {
+        const lanEndpoint = lanBase + '/api/stats/snapshot?shop=' + encodeURIComponent(store.shopCode) + '&_ts=' + Date.now();
+        const lRes = await fetchJsonWithTimeout(lanEndpoint, headers, 4500);
+        if (lRes.ok && lRes.data && (lRes.data.schema === 'SCONTRI_STATS_V1' || Array.isArray(lRes.data.zClosures))) {
+          store.lastSnapshot = lRes.data;
+          store.lastSyncTs = Date.now();
+          store.lastError = '';
+          store.transportUsed = 'LAN Diretta';
+          return { ok: true, store };
+        }
+        if (!cloudErr && lRes.error) cloudErr = lRes.error;
+      }
+
+      store.lastError = cloudErr || 'Punto vendita non raggiungibile';
+      return { ok: false, store, error: store.lastError };
+    }
+
+    async function syncAllAttachedStores(silent) {
+      if (appState.stores.length === 0) {
+        renderWorkspaceVisibility();
+        return;
+      }
+      const btn = document.getElementById('btnSyncAllStores');
+      const lbl = document.getElementById('lblSyncAllBtn');
+      if (btn) btn.disabled = true;
+      if (lbl) lbl.textContent = 'Sincronizzazione...';
+
+      try {
+        const results = await Promise.all(appState.stores.map(s => syncSingleStore(s)));
+        savePersistedState();
+        const okCount = results.filter(r => r.ok).length;
+        const lastEl = document.getElementById('lastGlobalRefreshText');
+        if (lastEl) {
+          lastEl.textContent = 'Ultimo aggiornamento: ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' (' + okCount + '/' + appState.stores.length + ' online)';
+        }
+        renderAllUI();
+        if (!silent) {
+          if (okCount === appState.stores.length) {
+            showToast('☁️ Tutti i punti vendita (' + okCount + ') sincronizzati con successo');
+          } else {
+            showToast('Sincronizzati ' + okCount + ' su ' + appState.stores.length + ' punti vendita');
+          }
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+        if (lbl) lbl.textContent = 'Sincronizza Tutti';
+      }
+    }
+
+    function resolveStoreDisplayTitle(store) {
+      if (store.alias) return store.alias;
+      const meta = store.lastSnapshot && store.lastSnapshot.store;
+      if (meta) {
+        if (meta.storeName) return meta.storeName;
+        if (meta.insegna) return meta.insegna;
+        if (meta.ragioneSociale) return meta.ragioneSociale;
+      }
+      return store.shopCode;
+    }
+
+    function resolvePeriodDateBounds() {
+      const now = new Date();
+      const todayIso = getLocalIsoDate(now);
+      const p = appState.period;
+      if (p === 'today') return { from: todayIso, to: todayIso, lastZOnly: false };
+      if (p === 'yesterday') {
+        const y = new Date(now.getTime() - 86400000);
+        const yIso = getLocalIsoDate(y);
+        return { from: yIso, to: yIso, lastZOnly: false };
+      }
+      if (p === '7d') {
+        const d = new Date(now.getTime() - 6 * 86400000);
+        return { from: getLocalIsoDate(d), to: todayIso, lastZOnly: false };
+      }
+      if (p === '30d') {
+        const d = new Date(now.getTime() - 29 * 86400000);
+        return { from: getLocalIsoDate(d), to: todayIso, lastZOnly: false };
+      }
+      if (p === 'month') {
+        return { from: todayIso.slice(0, 8) + '01', to: todayIso, lastZOnly: false };
+      }
+      if (p === 'year') {
+        return { from: todayIso.slice(0, 4) + '-01-01', to: todayIso, lastZOnly: false };
+      }
+      if (p === 'range') {
+        return { from: appState.dateFrom || '', to: appState.dateTo || '', lastZOnly: false };
+      }
+      if (p === 'last_z') {
+        return { from: '', to: '', lastZOnly: true };
+      }
+      return { from: '', to: '', lastZOnly: false };
+    }
+
+    function isDateWithinBounds(isoDate, bounds) {
+      if (!isoDate) return false;
+      const d = String(isoDate).slice(0, 10);
+      if (bounds.from && d < bounds.from) return false;
+      if (bounds.to && d > bounds.to) return false;
+      return true;
+    }
+
+    function aggregateAnalyticsModel() {
+      const bounds = resolvePeriodDateBounds();
+      const activeStores = appState.selectedStoreId === 'ALL'
+        ? appState.stores
+        : appState.stores.filter(s => s.id === appState.selectedStoreId);
+
+      const totals = {
+        grossTotal: 0,
+        netTotal: 0,
+        refundsTotal: 0,
+        voidsTotal: 0,
+        receiptsCount: 0,
+        closuresCount: 0,
+        itemsQty: 0,
+        coversCount: 0,
+        lastClosureAt: '',
+        payments: { cash: 0, cashCount: 0, card: 0, cardCount: 0, satispay: 0, satispayCount: 0, ticket: 0, ticketCount: 0 }
+      };
+
+      const dailyMap = {};
+      const vatMap = {};
+      const catMap = {};
+      const prodMap = {};
+      const varMap = {};
+      const chanMap = {};
+      const hourly = Array.from({ length: 24 }, () => ({ receipts: 0, qty: 0, revenue: 0 }));
+      const matchedClosures = [];
+      const perStoreMetrics = [];
+
+      function mergeBatchIntoAgg(rec, storeTitle, isClosureRecord) {
+        const net = Number(rec.netTotal || 0);
+        const gross = Number(rec.grossTotal !== undefined ? rec.grossTotal : net);
+        const refs = Number(rec.refundsTotal || 0);
+        const voids = Number(rec.voidsTotal || 0);
+        const rc = Number(rec.receiptsCount || 0);
+        const iq = Number(rec.itemsQty || 0);
+        const cov = Number(rec.coversCount || 0);
+
+        totals.grossTotal += gross;
+        totals.netTotal += net;
+        totals.refundsTotal += refs;
+        totals.voidsTotal += voids;
+        totals.receiptsCount += rc;
+        totals.itemsQty += iq;
+        totals.coversCount += cov;
+
+        const dKey = String(rec.date || '').slice(0, 10);
+        if (dKey) {
+          if (!dailyMap[dKey]) dailyMap[dKey] = { date: dKey, closuresCount: 0, receiptsCount: 0, netTotal: 0, grossTotal: 0 };
+          dailyMap[dKey].receiptsCount += rc;
+          dailyMap[dKey].netTotal += net;
+          dailyMap[dKey].grossTotal += gross;
+          if (isClosureRecord) dailyMap[dKey].closuresCount += 1;
+          else dailyMap[dKey].closuresCount += Number(rec.closuresCount || 0);
+        }
+
+        const p = rec.payments || {};
+        totals.payments.cash += Number(p.cash || 0);
+        totals.payments.cashCount += Number(p.cashCount || 0);
+        totals.payments.card += Number(p.card || 0);
+        totals.payments.cardCount += Number(p.cardCount || 0);
+        totals.payments.satispay += Number(p.satispay || 0);
+        totals.payments.satispayCount += Number(p.satispayCount || 0);
+        totals.payments.ticket += Number(p.ticket || 0);
+        totals.payments.ticketCount += Number(p.ticketCount || 0);
+
+        (rec.vat || []).forEach(v => {
+          const rk = Number(v.rate || 0).toFixed(1);
+          if (!vatMap[rk]) vatMap[rk] = { rate: Number(v.rate || 0), net: 0, tax: 0, gross: 0 };
+          vatMap[rk].net += Number(v.net || 0);
+          vatMap[rk].tax += Number(v.tax || 0);
+          vatMap[rk].gross += Number(v.gross || 0);
+        });
+
+        const cats = (rec.categories && rec.categories.length) ? rec.categories : (rec.departments || []);
+        cats.forEach(c => {
+          const k = String(c.label || 'Generico');
+          if (!catMap[k]) catMap[k] = { label: k, qty: 0, revenue: 0 };
+          catMap[k].qty += Number(c.qty || 0);
+          catMap[k].revenue += Number(c.revenue || 0);
+        });
+
+        (rec.products || []).forEach(pr => {
+          const k = String(pr.name || 'Articolo');
+          if (!prodMap[k]) prodMap[k] = { name: k, cat: pr.cat || '', qty: 0, revenue: 0 };
+          prodMap[k].qty += Number(pr.qty || 0);
+          prodMap[k].revenue += Number(pr.revenue || 0);
+        });
+
+        (rec.variants || []).forEach(vr => {
+          const k = String(vr.label || '');
+          if (!k) return;
+          if (!varMap[k]) varMap[k] = { label: k, qty: 0, revenue: 0 };
+          varMap[k].qty += Number(vr.qty || 0);
+          varMap[k].revenue += Number(vr.revenue || 0);
+        });
+
+        (rec.channels || []).forEach(ch => {
+          const k = String(ch.channel || 'BANCO');
+          if (!chanMap[k]) chanMap[k] = { channel: k, receipts: 0, qty: 0, revenue: 0 };
+          chanMap[k].receipts += Number(ch.receipts || 0);
+          chanMap[k].qty += Number(ch.qty || 0);
+          chanMap[k].revenue += Number(ch.revenue || 0);
+        });
+
+        if (Array.isArray(rec.hourly)) {
+          rec.hourly.forEach((slot, hr) => {
+            if (hr < 0 || hr > 23 || !slot) return;
+            if (Array.isArray(slot)) {
+              hourly[hr].receipts += Number(slot[0] || 0);
+              hourly[hr].qty += Number(slot[1] || 0);
+              hourly[hr].revenue += Number(slot[2] || 0);
+            } else if (typeof slot === 'object') {
+              hourly[hr].receipts += Number(slot.receipts || 0);
+              hourly[hr].qty += Number(slot.qty || 0);
+              hourly[hr].revenue += Number(slot.revenue || 0);
+            }
+          });
+        }
+      }
+
+      // Calcola anche metriche per OGNI punto vendita agganciato (per la tabella comparativa Punti Vendita)
+      appState.stores.forEach(st => {
+        const snap = st.lastSnapshot;
+        const stTitle = resolveStoreDisplayTitle(st);
+        const stMeta = (snap && snap.store) || {};
+        const allZ = (snap && Array.isArray(snap.zClosures)) ? snap.zClosures : [];
+        const allDaily = (snap && Array.isArray(snap.dailySeries)) ? snap.dailySeries : [];
+
+        const filteredZ = bounds.lastZOnly
+          ? (allZ.length > 0 ? [allZ[0]] : [])
+          : allZ.filter(z => z && isDateWithinBounds(z.date, bounds));
+
+        let stNet = 0, stReceipts = 0;
+        const isSelected = activeStores.some(a => a.id === st.id);
+
+        if (appState.sourceMode === 'z_closures' || bounds.lastZOnly) {
+          filteredZ.forEach(z => {
+            stNet += Number(z.netTotal || 0);
+            stReceipts += Number(z.receiptsCount || 0);
+            if (isSelected) {
+              matchedClosures.push(Object.assign({}, z, { _storeId: st.id, _storeTitle: stTitle, _shopCode: st.shopCode }));
+              mergeBatchIntoAgg(z, stTitle, true);
+            }
+          });
+        } else {
+          // Modalità Chiusure Z + Storico Giornaliero completo: usa dailySeries per le metriche e popola comunque matchedClosures
+          filteredZ.forEach(z => {
+            if (isSelected) {
+              matchedClosures.push(Object.assign({}, z, { _storeId: st.id, _storeTitle: stTitle, _shopCode: st.shopCode }));
+            }
+          });
+          const filteredDaily = allDaily.filter(d => d && isDateWithinBounds(d.date, bounds));
+          filteredDaily.forEach(d => {
+            stNet += Number(d.netTotal || 0);
+            stReceipts += Number(d.receiptsCount || 0);
+            if (isSelected) {
+              mergeBatchIntoAgg(d, stTitle, false);
+            }
+          });
+        }
+
+        if (isSelected) {
+          totals.closuresCount += filteredZ.length;
+          if (allZ.length > 0 && allZ[0].closedAt && (!totals.lastClosureAt || allZ[0].closedAt > totals.lastClosureAt)) {
+            totals.lastClosureAt = allZ[0].closedAt;
+          }
+        }
+
+        perStoreMetrics.push({
+          store: st,
+          title: stTitle,
+          partitaIva: stMeta.partitaIva || '',
+          city: stMeta.city || '',
+          platform: stMeta.platform || '',
+          appVersion: stMeta.appVersion || '',
+          rtBrandModel: stMeta.rtBrandModel || '',
+          rtSerial: stMeta.rtSerial || '',
+          lastClosureAt: (allZ.length > 0 ? allZ[0].closedAt : (snap && snap.lastClosureAt)) || '',
+          closuresInPeriod: filteredZ.length,
+          totalClosuresEver: (snap && typeof snap.totalClosuresRecorded === 'number') ? snap.totalClosuresRecorded : allZ.length,
+          receiptsCount: stReceipts,
+          netTotal: +stNet.toFixed(2),
+          avgTicket: stReceipts > 0 ? +(stNet / stReceipts).toFixed(2) : 0,
+          openSession: (snap && snap.openSession) || null
+        });
+      });
+
+      matchedClosures.sort((a, b) => Number(b.closedTs || 0) - Number(a.closedTs || 0));
+      perStoreMetrics.sort((a, b) => b.netTotal - a.netTotal);
+
+      return {
+        totals,
+        dailyList: Object.values(dailyMap).sort((a, b) => a.date.localeCompare(b.date)),
+        vatList: Object.values(vatMap).sort((a, b) => b.rate - a.rate),
+        categoriesList: Object.values(catMap).sort((a, b) => b.revenue - a.revenue),
+        productsList: Object.values(prodMap),
+        variantsList: Object.values(varMap).sort((a, b) => b.revenue - a.revenue),
+        channelsList: Object.values(chanMap).sort((a, b) => b.revenue - a.revenue),
+        hourly,
+        matchedClosures,
+        perStoreMetrics
+      };
+    }
+
+    function renderWorkspaceVisibility() {
+      const hasStores = appState.stores.length > 0;
+      document.getElementById('emptyOnboardingSection').classList.toggle('hidden', hasStores);
+      document.getElementById('mainAnalyticsWorkspace').classList.toggle('hidden', !hasStores);
+    }
+
+    function renderStoresChips() {
+      const box = document.getElementById('storesChipsContainer');
+      const pill = document.getElementById('storesCountPill');
+      if (pill) pill.textContent = appState.stores.length + (appState.stores.length === 1 ? ' punto vendita' : ' punti vendita');
+      if (!box) return;
+
+      const allCls = appState.selectedStoreId === 'ALL' ? 'store-chip active' : 'store-chip';
+      let html = `<button type="button" class="${allCls}" onclick="selectStoreFilter('ALL')">
+        <span>🌐</span><span>Tutti i Punti Vendita (${appState.stores.length})</span>
+      </button>`;
+
+      appState.stores.forEach(st => {
+        const active = appState.selectedStoreId === st.id;
+        const cls = active ? 'store-chip active' : 'store-chip';
+        const dotCls = st.lastError ? 'dot dot-err' : (st.lastSnapshot ? 'dot dot-ok' : 'dot dot-idle');
+        const plat = (st.lastSnapshot && st.lastSnapshot.store && st.lastSnapshot.store.platform) || '';
+        const platBadge = plat ? `<span class="plat-tag">${escapeHtml(plat.replace(' Desktop', ''))}</span>` : '';
+        html += `<button type="button" class="${cls}" onclick="selectStoreFilter('${escapeHtml(st.id)}')">
+          <span class="${dotCls}"></span>
+          <span>${escapeHtml(resolveStoreDisplayTitle(st))}</span>
+          ${platBadge}
+        </button>`;
+      });
+      box.innerHTML = html;
+
+      // Banner errori reali di connessione (Zero fallback fittizi)
+      const errBanner = document.getElementById('storeErrorsBanner');
+      const errStores = appState.stores.filter(s => s.lastError);
+      if (errBanner) {
+        if (errStores.length > 0) {
+          errBanner.classList.remove('hidden');
+          errBanner.innerHTML = errStores.map(s =>
+            `<div>⚠️ <strong>${escapeHtml(resolveStoreDisplayTitle(s))} (${escapeHtml(s.shopCode)}):</strong> ${escapeHtml(s.lastError)}</div>`
+          ).join('');
+        } else {
+          errBanner.classList.add('hidden');
+          errBanner.innerHTML = '';
+        }
+      }
+    }
+
+    function renderDailyBarChartSvg(dailyList) {
+      const box = document.getElementById('dailyChartSvgBox');
+      if (!box) return;
+      if (!dailyList.length) {
+        box.innerHTML = '<div style="padding:44px 16px;text-align:center;color:var(--txt-2);font-size:13px;font-weight:700;">Nessuna chiusura fiscale sincronizzata nel periodo selezionato.</div>';
+        return;
+      }
+      const slice = dailyList.slice(-31);
+      const w = 760, h = 230, padL = 58, padR = 16, padT = 18, padB = 42;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxVal = Math.max(1, ...slice.map(d => d.netTotal));
+      const step = plotW / slice.length;
+      const barW = Math.max(8, Math.min(34, step * 0.64));
+
+      let gridHtml = '';
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + plotH - (g / 4) * plotH;
+        const v = (maxVal * g) / 4;
+        gridHtml += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4,4"/>`;
+        gridHtml += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="700">€${Math.round(v)}</text>`;
+      }
+
+      const showEvery = Math.max(1, Math.ceil(slice.length / 9));
+      let barsHtml = '';
+      slice.forEach((d, idx) => {
+        const bh = Math.max(2, (d.netTotal / maxVal) * plotH);
+        const x = padL + idx * step + (step - barW) / 2;
+        const y = padT + plotH - bh;
+        const shortDt = d.date.slice(8, 10) + '/' + d.date.slice(5, 7);
+        barsHtml += `<g>
+          <title>${formatDateIt(d.date)}: ${formatEuro(d.netTotal)} (${d.receiptsCount} scontrini)</title>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="url(#barGrad)"/>
+          ${(idx % showEvery === 0 || idx === slice.length - 1) ? `<text x="${(x + barW / 2).toFixed(1)}" y="${h - 16}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700">${shortDt}</text>` : ''}
+        </g>`;
+      });
+
+      box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+        <defs>
+          <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#4f46e5"/>
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        ${barsHtml}
+      </svg>`;
+    }
+
+    function renderPaymentsDonut(payments) {
+      const box = document.getElementById('paymentsDonutBox');
+      if (!box) return;
+      const items = [
+        { key: 'cash', label: 'Contanti', val: payments.cash, cnt: payments.cashCount, color: '#10b981' },
+        { key: 'card', label: 'POS / Carte Bancarie', val: payments.card, cnt: payments.cardCount, color: '#0ea5e9' },
+        { key: 'satispay', label: 'Satispay', val: payments.satispay, cnt: payments.satispayCount, color: '#f43f5e' },
+        { key: 'ticket', label: 'Ticket / Buoni', val: payments.ticket, cnt: payments.ticketCount, color: '#f59e0b' }
+      ];
+      const sum = items.reduce((s, x) => s + x.val, 0);
+      const r = 52, c = 2 * Math.PI * r;
+      let offset = 0;
+      const arcs = sum > 0.001 ? items.map(it => {
+        if (it.val <= 0) return '';
+        const len = (it.val / sum) * c;
+        const arc = `<circle cx="70" cy="70" r="${r}" fill="transparent" stroke="${it.color}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${(c - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
+        offset += len;
+        return arc;
+      }).join('') : `<circle cx="70" cy="70" r="${r}" fill="transparent" stroke="#1e293b" stroke-width="18"/>`;
+
+      const rows = items.map(it => {
+        const pct = sum > 0 ? ((it.val / sum) * 100).toFixed(1) : '0.0';
+        return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.1);">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="width:10px;height:10px;border-radius:3px;background:${it.color};display:inline-block;"></span>
+            <span style="font-weight:700;">${it.label}</span>
+            <span style="font-size:11px;color:var(--txt-2);">(${it.cnt})</span>
+          </div>
+          <div style="font-weight:900;font-family:monospace;">${formatEuro(it.val)} <span style="color:var(--txt-2);font-size:11px;">${pct}%</span></div>
+        </div>`;
+      }).join('');
+
+      box.innerHTML = `<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+        <svg width="140" height="140" viewBox="0 0 140 140" style="flex-shrink:0;margin:0 auto;">
+          ${arcs}
+          <text x="70" y="67" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="800">TOTALE</text>
+          <text x="70" y="82" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">${formatEuro(sum)}</text>
+        </svg>
+        <div style="flex:1;min-width:210px;">${rows}</div>
+      </div>`;
+    }
+
+    function renderActiveAnalytics() {
+      const model = aggregateAnalyticsModel();
+      window._lastAggregatedModel = model;
+      const t = model.totals;
+
+      // 8 KPI
+      document.getElementById('kpiNetRevenue').textContent = formatEuro(t.netTotal);
+      document.getElementById('kpiNetSub').textContent = 'Lordo: ' + formatEuro(t.grossTotal);
+      document.getElementById('kpiReceiptsCount').textContent = String(t.receiptsCount);
+      document.getElementById('kpiAvgTicketSub').textContent = 'Scontrino medio: ' + formatEuro(t.receiptsCount > 0 ? t.netTotal / t.receiptsCount : 0);
+      document.getElementById('kpiClosuresCount').textContent = String(t.closuresCount);
+      document.getElementById('kpiLastClosureSub').textContent = 'Ultima Z: ' + (t.lastClosureAt ? formatDateTimeIt(t.lastClosureAt) : '—');
+      document.getElementById('kpiItemsQty').textContent = formatQty(t.itemsQty) + ' pz';
+      document.getElementById('kpiAdjustmentsSub').textContent = 'Resi/Annulli: ' + formatEuro(t.refundsTotal + t.voidsTotal) + ' · Coperti: ' + t.coversCount;
+
+      // Tab 1: Overview
+      renderDailyBarChartSvg(model.dailyList);
+      renderPaymentsDonut(t.payments);
+
+      const groupTotalAllStores = model.perStoreMetrics.reduce((s, x) => s + x.netTotal, 0);
+      const ovStoresBox = document.getElementById('overviewStoresCompareBox');
+      if (ovStoresBox) {
+        ovStoresBox.innerHTML = model.perStoreMetrics.map(m => {
+          const pct = groupTotalAllStores > 0 ? ((m.netTotal / groupTotalAllStores) * 100) : 0;
+          const stBadge = m.store.lastError
+            ? `<span class="badge badge-err">Errore</span>`
+            : (m.store.lastSnapshot ? `<span class="badge badge-ok">${escapeHtml(m.store.transportUsed || 'Online')}</span>` : `<span class="badge badge-warn">In attesa</span>`);
+          return `<div style="padding:9px 0;border-bottom:1px solid rgba(148,163,184,0.12);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div style="font-weight:800;font-size:13px;">${escapeHtml(m.title)} ${m.platform ? `<span class="plat-tag">${escapeHtml(m.platform)}</span>` : ''} ${stBadge}</div>
+              <div style="font-weight:900;font-family:monospace;">${formatEuro(m.netTotal)} <span style="font-size:11px;color:var(--txt-2);">(${pct.toFixed(1)}%)</span></div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, pct).toFixed(1)}%;"></div></div>
+          </div>`;
+        }).join('') || '<div style="color:var(--txt-2);font-size:12.5px;">Nessun punto vendita</div>';
+      }
+
+      const top8 = [...model.productsList].sort((a, b) => b.revenue - a.revenue).slice(0, 8);
+      const maxTopRev = top8.length ? Math.max(1, top8[0].revenue) : 1;
+      const ovProdBox = document.getElementById('overviewTopProductsBox');
+      if (ovProdBox) {
+        ovProdBox.innerHTML = top8.length ? top8.map((p, i) => `
+          <div style="padding:7px 0;border-bottom:1px solid rgba(148,163,184,0.1);">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+              <span><strong>${i + 1}. ${escapeHtml(p.name)}</strong> <span style="color:var(--txt-2);font-size:11px;">(${formatQty(p.qty)} pz)</span></span>
+              <span style="font-weight:900;font-family:monospace;">${formatEuro(p.revenue)}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${((p.revenue / maxTopRev) * 100).toFixed(1)}%;"></div></div>
+          </div>
+        `).join('') : '<div style="padding:18px 0;color:var(--txt-2);font-size:12.5px;">Nessun prodotto venduto nel periodo selezionato.</div>';
+      }
+
+      // Tab 2: Punti Vendita Comparison Table
+      const stTbody = document.getElementById('storesComparisonTbody');
+      if (stTbody) {
+        stTbody.innerHTML = model.perStoreMetrics.map(m => {
+          const pct = groupTotalAllStores > 0 ? ((m.netTotal / groupTotalAllStores) * 100).toFixed(1) : '0.0';
+          const statusHtml = m.store.lastError
+            ? `<span class="badge badge-err" title="${escapeHtml(m.store.lastError)}">⚠️ ${escapeHtml(m.store.lastError.slice(0, 34))}</span>`
+            : (m.store.lastSnapshot
+              ? `<span class="badge badge-ok">✓ ${escapeHtml(m.store.transportUsed || 'Cloud')}</span>`
+              : `<span class="badge badge-warn">Mai sincronizzato</span>`);
+          const openInfo = (m.openSession && m.openSession.receiptsCount > 0)
+            ? `<div style="font-size:10.5px;color:#38bdf8;margin-top:2px;">Sessione aperta: ${m.openSession.receiptsCount} sc. (${formatEuro(m.openSession.netTotal)})</div>`
+            : '';
+          return `<tr>
+            <td>
+              <div style="font-weight:900;color:#fff;">${escapeHtml(m.title)}</div>
+              <div style="font-size:11px;color:var(--txt-2);font-family:monospace;">${escapeHtml(m.store.shopCode)}${m.partitaIva ? (' · P.IVA ' + escapeHtml(m.partitaIva)) : ''}${m.city ? (' · ' + escapeHtml(m.city)) : ''}</div>
+              ${openInfo}
+            </td>
+            <td>
+              <div>${m.platform ? `<span class="plat-tag">${escapeHtml(m.platform)}</span>` : '—'} ${m.appVersion ? `<span style="font-size:11px;color:var(--txt-2);">v${escapeHtml(m.appVersion)}</span>` : ''}</div>
+              <div style="font-size:11px;color:var(--txt-2);margin-top:2px;">${m.rtBrandModel ? escapeHtml(m.rtBrandModel) : 'RT: —'}${m.rtSerial ? (' · Matr. ' + escapeHtml(m.rtSerial)) : ''}</div>
+            </td>
+            <td>${statusHtml}</td>
+            <td>${m.lastClosureAt ? formatDateTimeIt(m.lastClosureAt) : '—'}</td>
+            <td class="num">${m.closuresInPeriod} <span style="color:var(--txt-2);font-size:10.5px;">/ ${m.totalClosuresEver}</span></td>
+            <td class="num">${m.receiptsCount}</td>
+            <td class="num">${formatEuro(m.avgTicket)}</td>
+            <td class="num" style="font-weight:900;color:#6ee7b7;">${formatEuro(m.netTotal)}</td>
+            <td class="num">${pct}%</td>
+            <td class="no-print">
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" onclick="selectStoreFilter('${escapeHtml(m.store.id)}');setActiveTab('overview');" title="Filtra questo negozio">🔍</button>
+                <button type="button" class="btn btn-sm" onclick="openEditStoreModal('${escapeHtml(m.store.id)}')" title="Modifica credenziali">✏️</button>
+                <button type="button" class="btn btn-sm btn-rose" onclick="detachStoreConfirm('${escapeHtml(m.store.id)}')" title="Sgancia punto vendita">🗑️</button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Tab 3: Registro Chiusure Fiscali Z
+      const zTbody = document.getElementById('zClosuresTbody');
+      if (zTbody) {
+        zTbody.innerHTML = model.matchedClosures.length ? model.matchedClosures.map((z, idx) => {
+          const p = z.payments || {};
+          const zNumLbl = z.rtZNo ? ('RT #' + z.rtZNo) : ('Z #' + (z.zSeq || (idx + 1)));
+          const adjSum = Number(z.refundsTotal || 0) + Number(z.voidsTotal || 0);
+          return `<tr>
+            <td>
+              <div style="font-weight:800;">${formatDateIt(z.date)}</div>
+              <div style="font-size:11px;color:var(--txt-2);font-family:monospace;">ore ${escapeHtml(z.time || '—')}</div>
+            </td>
+            <td>
+              <div style="font-weight:800;">${escapeHtml(z._storeTitle)}</div>
+              <div style="font-size:10.5px;color:var(--txt-2);font-family:monospace;">${escapeHtml(z._shopCode)}</div>
+            </td>
+            <td>
+              <div>${z.platform ? `<span class="plat-tag">${escapeHtml(z.platform)}</span>` : '—'}</div>
+              <div style="font-size:11px;color:var(--txt-2);margin-top:2px;">${escapeHtml(z.rtProtocol || '—')}${z.rtSerial ? (' · ' + escapeHtml(z.rtSerial)) : ''}</div>
+            </td>
+            <td class="num">${escapeHtml(zNumLbl)}</td>
+            <td class="num">${Number(z.receiptsCount || 0)}</td>
+            <td class="num">${formatEuro(p.cash || 0)}</td>
+            <td class="num">${formatEuro(p.card || 0)}</td>
+            <td class="num">${formatEuro(p.satispay || 0)}</td>
+            <td class="num" style="color:${adjSum > 0 ? '#fda4af' : 'var(--txt-2)'};">${adjSum > 0 ? ('-' + formatEuro(adjSum)) : '€ 0,00'}</td>
+            <td class="num" style="font-weight:900;color:#6ee7b7;">${formatEuro(z.netTotal || 0)}</td>
+            <td class="no-print"><button type="button" class="btn btn-sm btn-sky" onclick="openZClosureDetailModal(${idx})">Dettaglio Z</button></td>
+          </tr>`;
+        }).join('') : `<tr><td colspan="11" style="text-align:center;padding:28px;color:var(--txt-2);">Nessuna Chiusura Fiscale Z presente nel periodo selezionato. Esegui una Chiusura Fiscale Z su Scontrì Server per sincronizzarla automaticamente.</td></tr>`;
+      }
+
+      // Tab 4: IVA & Categorie & Giornaliero
+      const vatTbody = document.getElementById('vatBreakdownTbody');
+      if (vatTbody) {
+        const vatTotGross = model.vatList.reduce((s, v) => s + v.gross, 0);
+        const vatTotNet = model.vatList.reduce((s, v) => s + v.net, 0);
+        const vatTotTax = model.vatList.reduce((s, v) => s + v.tax, 0);
+        vatTbody.innerHTML = model.vatList.length ? (
+          model.vatList.map(v => {
+            const pct = vatTotGross > 0 ? ((v.gross / vatTotGross) * 100).toFixed(1) : '0.0';
+            const lbl = v.rate === 0 ? '0% (Esente / Natura)' : ('IVA ' + (Number.isInteger(v.rate) ? v.rate : v.rate.toFixed(1)) + '%');
+            return `<tr>
+              <td style="font-weight:800;">${lbl}</td>
+              <td class="num">${formatEuro(v.net)}</td>
+              <td class="num" style="color:#fde68a;">${formatEuro(v.tax)}</td>
+              <td class="num" style="font-weight:900;">${formatEuro(v.gross)}</td>
+              <td class="num">${pct}%</td>
+            </tr>`;
+          }).join('') +
+          `<tr style="background:rgba(99,102,241,0.14);font-weight:900;">
+            <td>TOTALE FISCALE</td>
+            <td class="num">${formatEuro(vatTotNet)}</td>
+            <td class="num" style="color:#fde68a;">${formatEuro(vatTotTax)}</td>
+            <td class="num" style="color:#6ee7b7;">${formatEuro(vatTotGross)}</td>
+            <td class="num">100,0%</td>
+          </tr>`
+        ) : `<tr><td colspan="5" style="text-align:center;padding:22px;color:var(--txt-2);">Nessun movimento IVA nel periodo selezionato.</td></tr>`;
+      }
+
+      const catTbody = document.getElementById('categoriesTbody');
+      if (catTbody) {
+        const catSum = model.categoriesList.reduce((s, c) => s + c.revenue, 0);
+        catTbody.innerHTML = model.categoriesList.length ? model.categoriesList.map(c => `
+          <tr>
+            <td style="font-weight:800;">${escapeHtml(c.label)}</td>
+            <td class="num">${formatQty(c.qty)}</td>
+            <td class="num" style="font-weight:800;">${formatEuro(c.revenue)}</td>
+            <td class="num">${catSum > 0 ? ((c.revenue / catSum) * 100).toFixed(1) : '0.0'}%</td>
+          </tr>
+        `).join('') : `<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--txt-2);">Nessun reparto/categoria nel periodo.</td></tr>`;
+      }
+
+      const dailyTbody = document.getElementById('dailySummaryTbody');
+      if (dailyTbody) {
+        const descDays = [...model.dailyList].sort((a, b) => b.date.localeCompare(a.date));
+        dailyTbody.innerHTML = descDays.length ? descDays.map(d => `
+          <tr>
+            <td style="font-weight:800;">${formatDateIt(d.date)}</td>
+            <td class="num">${d.closuresCount}</td>
+            <td class="num">${d.receiptsCount}</td>
+            <td class="num">${formatEuro(d.receiptsCount > 0 ? d.netTotal / d.receiptsCount : 0)}</td>
+            <td class="num" style="font-weight:900;color:#6ee7b7;">${formatEuro(d.netTotal)}</td>
+          </tr>
+        `).join('') : `<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--txt-2);">Nessuna giornata nel periodo.</td></tr>`;
+      }
+
+      // Tab 5: Prodotti & Varianti
+      const qProd = String((document.getElementById('prodSearchInput') && document.getElementById('prodSearchInput').value) || '').trim().toLowerCase();
+      const sortMode = (document.getElementById('prodSortSelect') && document.getElementById('prodSortSelect').value) || 'euro';
+      const totalProdRev = model.productsList.reduce((s, p) => s + p.revenue, 0);
+      const filteredProds = model.productsList
+        .filter(p => !qProd || p.name.toLowerCase().includes(qProd) || String(p.cat || '').toLowerCase().includes(qProd))
+        .sort((a, b) => sortMode === 'qty' ? ((b.qty - a.qty) || (b.revenue - a.revenue)) : ((b.revenue - a.revenue) || (b.qty - a.qty)));
+
+      const prodTbody = document.getElementById('productsTbody');
+      if (prodTbody) {
+        prodTbody.innerHTML = filteredProds.length ? filteredProds.map((p, idx) => {
+          const pct = totalProdRev > 0 ? ((p.revenue / totalProdRev) * 100) : 0;
+          return `<tr>
+            <td class="num">${idx + 1}</td>
+            <td>
+              <div style="font-weight:800;">${escapeHtml(p.name)}</div>
+              <div class="bar-track" style="max-width:220px;"><div class="bar-fill" style="width:${Math.min(100, pct).toFixed(1)}%;"></div></div>
+            </td>
+            <td><span class="badge badge-sky">${escapeHtml(p.cat || 'Generico')}</span></td>
+            <td class="num">${formatQty(p.qty)}</td>
+            <td class="num">${formatEuro(p.qty > 0 ? p.revenue / p.qty : 0)}</td>
+            <td class="num" style="font-weight:900;">${formatEuro(p.revenue)}</td>
+            <td class="num">${pct.toFixed(1)}%</td>
+          </tr>`;
+        }).join('') : `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--txt-2);">Nessun prodotto corrispondente nel periodo selezionato.</td></tr>`;
+      }
+
+      const varTbody = document.getElementById('variantsTbody');
+      if (varTbody) {
+        varTbody.innerHTML = model.variantsList.length ? model.variantsList.map(v => `
+          <tr>
+            <td style="font-weight:800;">${escapeHtml(v.label)}</td>
+            <td class="num">${formatQty(v.qty)}</td>
+            <td class="num" style="font-weight:800;">${formatEuro(v.revenue)}</td>
+          </tr>
+        `).join('') : `<tr><td colspan="3" style="text-align:center;padding:18px;color:var(--txt-2);">Nessuna variante registrata nel periodo.</td></tr>`;
+      }
+
+      // Tab 6: Canali & Fasce Orarie
+      const chBox = document.getElementById('channelsBreakdownBox');
+      if (chBox) {
+        const chSum = model.channelsList.reduce((s, c) => s + c.revenue, 0);
+        chBox.innerHTML = model.channelsList.length ? model.channelsList.map(c => {
+          const pct = chSum > 0 ? ((c.revenue / chSum) * 100) : 0;
+          const nice = CHANNEL_LABELS[c.channel] || c.channel;
+          return `<div style="padding:10px 0;border-bottom:1px solid rgba(148,163,184,0.12);">
+            <div style="display:flex;justify-content:space-between;font-size:13px;">
+              <span><strong>${escapeHtml(nice)}</strong> <span style="color:var(--txt-2);font-size:11.5px;">(${c.receipts} scontr. · ${formatQty(c.qty)} pz)</span></span>
+              <span style="font-weight:900;font-family:monospace;">${formatEuro(c.revenue)} (${pct.toFixed(1)}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, pct).toFixed(1)}%;"></div></div>
+          </div>`;
+        }).join('') : '<div style="padding:22px 0;color:var(--txt-2);font-size:13px;">Nessun canale attivo nel periodo selezionato.</div>';
+      }
+
+      const hrBox = document.getElementById('hourlyChartBox');
+      const peakSub = document.getElementById('peakHourSub');
+      if (hrBox) {
+        const maxHrRev = Math.max(0, ...model.hourly.map(h => h.revenue));
+        let peakIdx = -1;
+        model.hourly.forEach((h, idx) => {
+          if (h.revenue > 0 && (peakIdx < 0 || h.revenue > model.hourly[peakIdx].revenue)) peakIdx = idx;
+        });
+        if (peakSub) {
+          peakSub.textContent = peakIdx >= 0
+            ? ('Ora di punta: ' + String(peakIdx).padStart(2, '0') + ':00 – ' + String(peakIdx).padStart(2, '0') + ':59 (' + formatEuro(model.hourly[peakIdx].revenue) + ' · ' + model.hourly[peakIdx].receipts + ' scontrini)')
+            : 'Ora di punta: —';
+        }
+        const activeHours = model.hourly.map((h, idx) => ({ hour: idx, receipts: h.receipts, qty: h.qty, revenue: h.revenue })).filter(h => h.revenue > 0 || h.receipts > 0);
+        hrBox.innerHTML = activeHours.length ? activeHours.map(h => {
+          const pct = maxHrRev > 0 ? ((h.revenue / maxHrRev) * 100) : 0;
+          return `<div style="display:grid;grid-template-columns:92px 1fr 125px;align-items:center;gap:10px;padding:5px 0;font-size:12px;">
+            <span style="font-family:monospace;font-weight:800;color:#bae6fd;">${String(h.hour).padStart(2, '0')}:00 - ${String(h.hour).padStart(2, '0')}:59</span>
+            <div class="bar-track" style="margin:0;"><div class="bar-fill" style="width:${pct.toFixed(1)}%;"></div></div>
+            <span class="num" style="font-weight:800;">${formatEuro(h.revenue)} <span style="color:var(--txt-2);font-size:10.5px;">(${h.receipts})</span></span>
+          </div>`;
+        }).join('') : '<div style="padding:22px 0;color:var(--txt-2);font-size:13px;">Nessun movimento orario nel periodo selezionato.</div>';
+      }
+    }
+
+    function renderAllUI() {
+      renderWorkspaceVisibility();
+      if (appState.stores.length === 0) return;
+
+      document.querySelectorAll('.pbtn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-period') === appState.period);
+      });
+      document.querySelectorAll('.ntab').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === appState.activeTab);
+      });
+      ['overview', 'stores', 'closures', 'vat', 'products', 'channels'].forEach(t => {
+        const el = document.getElementById('tabPanel-' + t);
+        if (el) el.classList.toggle('hidden', t !== appState.activeTab);
+      });
+      const srcSel = document.getElementById('dataSourceModeSelect');
+      if (srcSel) srcSel.value = appState.sourceMode;
+      const chkAuto = document.getElementById('chkAutoRefresh60');
+      if (chkAuto) chkAuto.checked = Boolean(appState.autoRefresh);
+
+      renderStoresChips();
+      renderActiveAnalytics();
+    }
+
+    function selectStoreFilter(storeId) {
+      appState.selectedStoreId = storeId || 'ALL';
+      savePersistedState();
+      renderAllUI();
+    }
+
+    function setPeriodFilter(period) {
+      appState.period = period;
+      if (period !== 'range') {
+        document.getElementById('filterDateFrom').value = '';
+        document.getElementById('filterDateTo').value = '';
+      }
+      savePersistedState();
+      renderAllUI();
+    }
+
+    function onCustomDateRangeChanged() {
+      appState.dateFrom = document.getElementById('filterDateFrom').value || '';
+      appState.dateTo = document.getElementById('filterDateTo').value || '';
+      appState.period = 'range';
+      renderAllUI();
+    }
+
+    function onChangeDataSourceMode() {
+      appState.sourceMode = document.getElementById('dataSourceModeSelect').value || 'z_closures';
+      savePersistedState();
+      renderAllUI();
+    }
+
+    function setActiveTab(tab) {
+      appState.activeTab = tab;
+      savePersistedState();
+      renderAllUI();
+    }
+
+    function onToggleAutoRefresh() {
+      appState.autoRefresh = Boolean(document.getElementById('chkAutoRefresh60').checked);
+      savePersistedState();
+      setupAutoRefreshTimer();
+    }
+
+    function setupAutoRefreshTimer() {
+      if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
+      if (appState.autoRefresh) {
+        autoRefreshTimer = setInterval(() => syncAllAttachedStores(true), 60000);
+      }
+    }
+
+    // --- GESTIONE MODAL AGGANCIO / MODIFICA / SCANSIONE QR PUNTO VENDITA ---
+    function openAttachStoreModal() {
+      document.getElementById('attachModalTitle').textContent = 'Aggancia Punto Vendita Scontrì Server';
+      document.getElementById('inpEditStoreId').value = '';
+      document.getElementById('inpQuickPairCode').value = '';
+      document.getElementById('inpStoreAlias').value = '';
+      document.getElementById('inpStoreRoomCode').value = '';
+      document.getElementById('inpStoreToken').value = '';
+      document.getElementById('inpStoreCloudUrl').value = DEFAULT_CLOUD_URL;
+      document.getElementById('inpStoreLanUrl').value = '';
+      document.getElementById('attachModalErrorBox').classList.add('hidden');
+      document.getElementById('attachStoreModal').classList.add('open');
+    }
+
+    function openEditStoreModal(storeId) {
+      const st = appState.stores.find(s => s.id === storeId);
+      if (!st) return;
+      document.getElementById('attachModalTitle').textContent = 'Modifica Punto Vendita (' + st.shopCode + ')';
+      document.getElementById('inpEditStoreId').value = st.id;
+      document.getElementById('inpQuickPairCode').value = '';
+      document.getElementById('inpStoreAlias').value = st.alias || '';
+      document.getElementById('inpStoreRoomCode').value = st.shopCode || '';
+      document.getElementById('inpStoreToken').value = st.shopToken || '';
+      document.getElementById('inpStoreCloudUrl').value = st.cloudUrl || DEFAULT_CLOUD_URL;
+      document.getElementById('inpStoreLanUrl').value = st.lanUrl || '';
+      document.getElementById('attachModalErrorBox').classList.add('hidden');
+      document.getElementById('attachStoreModal').classList.add('open');
+    }
+
+    function closeAttachStoreModal() {
+      stopQrCameraScanner();
+      document.getElementById('attachStoreModal').classList.remove('open');
+    }
+
+    function tryParseQuickPairCodeIntoForm(val) {
+      const parsed = parsePairingString(val);
+      if (!parsed) return false;
+      document.getElementById('inpStoreRoomCode').value = parsed.shopCode;
+      document.getElementById('inpStoreToken').value = parsed.shopToken;
+      if (parsed.cloudUrl) document.getElementById('inpStoreCloudUrl').value = parsed.cloudUrl;
+      if (parsed.lanUrl) document.getElementById('inpStoreLanUrl').value = parsed.lanUrl;
+      if (parsed.alias && !document.getElementById('inpStoreAlias').value) {
+        document.getElementById('inpStoreAlias').value = parsed.alias;
+      }
+      return true;
+    }
+
+    async function pasteQuickPairFromClipboard() {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) {
+          document.getElementById('inpQuickPairCode').value = txt.trim();
+          if (tryParseQuickPairCodeIntoForm(txt)) {
+            showToast('✅ Codice SCS1 riconosciuto e compilato');
+          }
+        }
+      } catch (_) {
+        showToast('Incolla manualmente il codice nel campo di testo');
+      }
+    }
+
+    async function attachFromQuickOnboardingInput() {
+      const val = document.getElementById('quickOnboardingPairInput').value || '';
+      const parsed = parsePairingString(val);
+      if (!parsed) {
+        showToast('Codice SCS1 non valido. Aprilo da Scontrì Server → Funzioni → Statistiche');
+        return;
+      }
+      const st = upsertAttachedStore(parsed);
+      document.getElementById('quickOnboardingPairInput').value = '';
+      renderAllUI();
+      if (st) await syncAllAttachedStores(false);
+    }
+
+    async function saveAndSyncAttachedStore() {
+      const editId = document.getElementById('inpEditStoreId').value;
+      const alias = document.getElementById('inpStoreAlias').value.trim();
+      const shopCode = document.getElementById('inpStoreRoomCode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      const shopToken = document.getElementById('inpStoreToken').value.trim();
+      const cloudUrl = document.getElementById('inpStoreCloudUrl').value.trim().replace(/\/+$/, '') || DEFAULT_CLOUD_URL;
+      const lanUrl = document.getElementById('inpStoreLanUrl').value.trim().replace(/\/+$/, '');
+      const errBox = document.getElementById('attachModalErrorBox');
+
+      if (shopCode.length < 4 || shopToken.length < 4) {
+        errBox.textContent = 'Inserisci un Codice Punto Vendita (STATS-...) e un Token Sicurezza validi.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      let targetStore = null;
+      if (editId) {
+        targetStore = appState.stores.find(s => s.id === editId);
+        if (targetStore) {
+          targetStore.alias = alias;
+          targetStore.shopCode = shopCode;
+          targetStore.shopToken = shopToken;
+          targetStore.cloudUrl = cloudUrl;
+          targetStore.lanUrl = lanUrl;
+          savePersistedState();
+        }
+      } else {
+        targetStore = upsertAttachedStore({ alias, shopCode, shopToken, cloudUrl, lanUrl });
+      }
+
+      closeAttachStoreModal();
+      renderAllUI();
+      if (targetStore) {
+        const res = await syncSingleStore(targetStore);
+        savePersistedState();
+        const okCount = appState.stores.filter(s => s.lastSnapshot && !s.lastError).length;
+        const lastEl = document.getElementById('lastGlobalRefreshText');
+        if (lastEl) {
+          lastEl.textContent = 'Ultimo aggiornamento: ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' (' + okCount + '/' + appState.stores.length + ' online)';
+        }
+        renderAllUI();
+        if (res.ok) {
+          showToast('✅ Punto Vendita "' + resolveStoreDisplayTitle(targetStore) + '" sincronizzato!');
+        } else {
+          showToast('Punto vendita salvato · Stato attuale: ' + res.error);
+        }
+      }
+    }
+
+    function detachStoreConfirm(storeId) {
+      const st = appState.stores.find(s => s.id === storeId);
+      if (!st) return;
+      if (!window.confirm('Vuoi sganciare il punto vendita "' + resolveStoreDisplayTitle(st) + '" (' + st.shopCode + ') da questa Web App?')) return;
+      appState.stores = appState.stores.filter(s => s.id !== storeId);
+      if (appState.selectedStoreId === storeId) appState.selectedStoreId = 'ALL';
+      savePersistedState();
+      renderAllUI();
+      showToast('Punto vendita sganciato');
+    }
+
+    // --- SCANNER QR CODE FOTOCAMERA ---
+    let _statsQrCanvas = null;
+    function decodeStatsQrVideoFrame(videoEl) {
+      if (!videoEl || !videoEl.videoWidth || !videoEl.videoHeight || typeof window.jsQR !== 'function') return '';
+      try {
+        if (!_statsQrCanvas) _statsQrCanvas = document.createElement('canvas');
+        const maxSide = 520;
+        const scale = Math.min(1, maxSide / Math.max(videoEl.videoWidth, videoEl.videoHeight));
+        const w = Math.max(64, Math.round(videoEl.videoWidth * scale));
+        const h = Math.max(64, Math.round(videoEl.videoHeight * scale));
+        _statsQrCanvas.width = w;
+        _statsQrCanvas.height = h;
+        const ctx = _statsQrCanvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(videoEl, 0, 0, w, h);
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const res = window.jsQR(imgData.data, w, h, { inversionAttempts: 'attemptBoth' });
+        return (res && res.data) ? String(res.data).trim() : '';
+      } catch (_) {
+        return '';
+      }
+    }
+
+    async function toggleQrCameraScanner() {
+      const box = document.getElementById('qrScannerVideoBox');
+      if (!box.classList.contains('hidden')) {
+        stopQrCameraScanner();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Fotocamera non disponibile su questo browser: usa Copia/Incolla Codice SCS1');
+        return;
+      }
+      box.classList.remove('hidden');
+      const statusTxt = document.getElementById('qrScanStatusTxt');
+      try {
+        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
+          .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: false }));
+        const video = document.getElementById('qrVideoEl');
+        video.srcObject = qrStream;
+        await video.play();
+        const detector = (typeof BarcodeDetector !== 'undefined')
+          ? (function () { try { return new BarcodeDetector({ formats: ['qr_code'] }); } catch (_) { return null; } })()
+          : null;
+        if (!detector && typeof window.jsQR !== 'function') {
+          statusTxt.textContent = 'Decodificatore QR non disponibile su questo browser: incolla il codice SCS1.';
+          return;
+        }
+        statusTxt.textContent = 'Inquadra il QR Code mostrato in Scontrì Server → Statistiche...';
+        qrScanLoopActive = true;
+        const scanTick = async () => {
+          if (!qrScanLoopActive) return;
+          try {
+            const jsVal = decodeStatsQrVideoFrame(video);
+            if (jsVal && tryParseQuickPairCodeIntoForm(jsVal)) {
+              stopQrCameraScanner();
+              showToast('📷 QR Code Punto Vendita letto con successo!');
+              return;
+            }
+            if (detector) {
+              const codes = await detector.detect(video);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                if (tryParseQuickPairCodeIntoForm(codes[0].rawValue)) {
+                  stopQrCameraScanner();
+                  showToast('📷 QR Code Punto Vendita letto con successo!');
+                  return;
+                }
+              }
+            }
+          } catch (_) {}
+          if (qrScanLoopActive) setTimeout(scanTick, 200);
+        };
+        setTimeout(scanTick, 200);
+      } catch (err) {
+        statusTxt.textContent = 'Accesso fotocamera negato: ' + ((err && err.message) || 'usa il codice SCS1');
+      }
+    }
+
+    function stopQrCameraScanner() {
+      qrScanLoopActive = false;
+      if (qrStream) {
+        qrStream.getTracks().forEach(t => t.stop());
+        qrStream = null;
+      }
+      const box = document.getElementById('qrScannerVideoBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    // --- DETTAGLIO SINGOLA CHIUSURA FISCALE Z ---
+    function openZClosureDetailModal(idx) {
+      const model = window._lastAggregatedModel;
+      const z = model && model.matchedClosures && model.matchedClosures[idx];
+      if (!z) return;
+
+      document.getElementById('zDetTitle').textContent = 'Chiusura Fiscale Z · ' + z._storeTitle + ' (' + formatDateIt(z.date) + ' ore ' + (z.time || '—') + ')';
+      document.getElementById('zDetSubtitle').textContent =
+        'Piattaforma: ' + (z.platform || '—') +
+        ' · Protocollo RT: ' + (z.rtProtocol || '—') +
+        (z.rtBrandModel ? (' · ' + z.rtBrandModel) : '') +
+        (z.rtSerial ? (' · Matricola RT: ' + z.rtSerial) : '') +
+        ' · Codice Negozio: ' + z._shopCode;
+
+      const p = z.payments || {};
+      const vatRows = (z.vat || []).map(v => `
+        <tr>
+          <td>${v.rate === 0 ? '0% Esente' : ('IVA ' + v.rate + '%')}</td>
+          <td class="num">${formatEuro(v.net)}</td>
+          <td class="num">${formatEuro(v.tax)}</td>
+          <td class="num" style="font-weight:800;">${formatEuro(v.gross)}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--txt-2);">—</td></tr>';
+
+      const prodRows = (z.products || []).slice(0, 20).map(pr => `
+        <tr>
+          <td>${escapeHtml(pr.name)}</td>
+          <td>${escapeHtml(pr.cat || '')}</td>
+          <td class="num">${formatQty(pr.qty)}</td>
+          <td class="num" style="font-weight:800;">${formatEuro(pr.revenue)}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--txt-2);">Nessun articolo</td></tr>';
+
+      document.getElementById('zDetBody').innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card" style="--accent:#10b981;"><div class="kpi-lbl">Netto Chiusura Z</div><div class="kpi-val">${formatEuro(z.netTotal)}</div><div class="kpi-sub">Lordo: ${formatEuro(z.grossTotal)}</div></div>
+          <div class="kpi-card" style="--accent:#38bdf8;"><div class="kpi-lbl">Scontrini &amp; Media</div><div class="kpi-val">${z.receiptsCount || 0}</div><div class="kpi-sub">Medio: ${formatEuro(z.avgTicket || 0)}</div></div>
+          <div class="kpi-card" style="--accent:#0ea5e9;"><div class="kpi-lbl">Contanti / POS</div><div class="kpi-val" style="font-size:18px;">${formatEuro(p.cash || 0)}</div><div class="kpi-sub">POS: ${formatEuro(p.card || 0)} · Satispay: ${formatEuro(p.satispay || 0)}</div></div>
+          <div class="kpi-card" style="--accent:#f43f5e;"><div class="kpi-lbl">Resi &amp; Annulli</div><div class="kpi-val" style="font-size:18px;">${formatEuro((z.refundsTotal || 0) + (z.voidsTotal || 0))}</div><div class="kpi-sub">Resi: ${z.refundsCount || 0} · Annulli: ${z.voidsCount || 0}</div></div>
+        </div>
+        <div class="grid-equal">
+          <div>
+            <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;color:#bae6fd;">Spaccato IVA Chiusura Z</div>
+            <div class="table-wrap"><table><thead><tr><th>Aliquota</th><th class="num">Imponibile</th><th class="num">IVA</th><th class="num">Lordo</th></tr></thead><tbody>${vatRows}</tbody></table></div>
+          </div>
+          <div>
+            <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;color:#6ee7b7;">Prodotti Venduti nella Sessione Z</div>
+            <div class="table-wrap"><table><thead><tr><th>Prodotto</th><th>Cat.</th><th class="num">Q.tà</th><th class="num">Totale</th></tr></thead><tbody>${prodRows}</tbody></table></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('zClosureDetailModal').classList.add('open');
+    }
+
+    function closeZClosureDetailModal() {
+      document.getElementById('zClosureDetailModal').classList.remove('open');
+    }
+
+    // --- ESPORTAZIONE CSV / EXCEL & BACKUP LISTA PUNTI VENDITA ---
+    function csvCell(v) {
+      const s = String(v === null || v === undefined ? '' : v).replace(/"/g, '""');
+      return '"' + s + '"';
+    }
+
+    function exportCurrentStatsCsv() {
+      if (appState.stores.length === 0) {
+        showToast('Aggancia prima almeno un punto vendita');
+        return;
+      }
+      const m = window._lastAggregatedModel || aggregateAnalyticsModel();
+      const rows = [];
+      rows.push(['SCONTRI CLOUD ANALYTICS - REPORT MULTI-PUNTO VENDITA', 'Generato il', new Date().toLocaleString('it-IT')]);
+      rows.push([]);
+      rows.push(['RIEPILOGO CONSOLIDATO']);
+      rows.push(['Corrispettivi Netti', 'Totale Lordo', 'Scontrini', 'Scontrino Medio', 'Chiusure Z', 'Pezzi Venduti', 'Contanti', 'POS Carte', 'Satispay', 'Ticket', 'Resi', 'Annulli']);
+      rows.push([
+        m.totals.netTotal.toFixed(2).replace('.', ','),
+        m.totals.grossTotal.toFixed(2).replace('.', ','),
+        m.totals.receiptsCount,
+        (m.totals.receiptsCount > 0 ? (m.totals.netTotal / m.totals.receiptsCount) : 0).toFixed(2).replace('.', ','),
+        m.totals.closuresCount,
+        m.totals.itemsQty,
+        m.totals.payments.cash.toFixed(2).replace('.', ','),
+        m.totals.payments.card.toFixed(2).replace('.', ','),
+        m.totals.payments.satispay.toFixed(2).replace('.', ','),
+        m.totals.payments.ticket.toFixed(2).replace('.', ','),
+        m.totals.refundsTotal.toFixed(2).replace('.', ','),
+        m.totals.voidsTotal.toFixed(2).replace('.', ',')
+      ]);
+      rows.push([]);
+      rows.push(['CONFRONTO PUNTI VENDITA']);
+      rows.push(['Punto Vendita', 'Codice', 'P.IVA', 'Piattaforma', 'Matricola RT', 'Chiusure Z', 'Scontrini', 'Scontrino Medio', 'Netto Euro']);
+      m.perStoreMetrics.forEach(s => {
+        rows.push([s.title, s.store.shopCode, s.partitaIva, s.platform, s.rtSerial, s.closuresInPeriod, s.receiptsCount, s.avgTicket.toFixed(2).replace('.', ','), s.netTotal.toFixed(2).replace('.', ',')]);
+      });
+      rows.push([]);
+      rows.push(['PROSPETTO ALIQUOTE IVA']);
+      rows.push(['Aliquota %', 'Imponibile Netto', 'Imposta IVA', 'Totale Lordo']);
+      m.vatList.forEach(v => {
+        rows.push([v.rate + '%', v.net.toFixed(2).replace('.', ','), v.tax.toFixed(2).replace('.', ','), v.gross.toFixed(2).replace('.', ',')]);
+      });
+      rows.push([]);
+      rows.push(['REGISTRO CHIUSURE FISCALI Z']);
+      rows.push(['Data', 'Ora', 'Punto Vendita', 'Piattaforma', 'Matricola RT', 'Scontrini', 'Contanti', 'POS', 'Satispay', 'Netto Z']);
+      m.matchedClosures.forEach(z => {
+        const p = z.payments || {};
+        rows.push([z.date, z.time || '', z._storeTitle, z.platform || '', z.rtSerial || '', z.receiptsCount || 0, Number(p.cash || 0).toFixed(2).replace('.', ','), Number(p.card || 0).toFixed(2).replace('.', ','), Number(p.satispay || 0).toFixed(2).replace('.', ','), Number(z.netTotal || 0).toFixed(2).replace('.', ',')]);
+      });
+
+      const csvContent = '\uFEFF' + rows.map(r => r.map(csvCell).join(';')).join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Scontri_Statistiche_MultiPV_' + getLocalIsoDate(new Date()) + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('📥 Report CSV / Excel esportato');
+    }
+
+    function exportStoresConfigJson() {
+      const cleanStores = appState.stores.map(s => ({
+        alias: s.alias,
+        shopCode: s.shopCode,
+        shopToken: s.shopToken,
+        cloudUrl: s.cloudUrl,
+        lanUrl: s.lanUrl
+      }));
+      const blob = new Blob([JSON.stringify({ schema: 'SCONTRI_MULTISTORE_LIST_V1', exportedAt: new Date().toISOString(), stores: cleanStores }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Scontri_Punti_Vendita_Agganciati.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('💾 Configurazione Punti Vendita esportata');
+    }
+
+    function triggerImportStoresConfigJson() {
+      document.getElementById('importStoresFileInput').click();
+    }
+
+    function handleImportStoresFile(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = async function () {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.stores) ? parsed.stores : []);
+          let added = 0;
+          arr.forEach(item => {
+            if (item && item.shopCode && item.shopToken) {
+              upsertAttachedStore(item);
+              added++;
+            }
+          });
+          renderAllUI();
+          if (added > 0) {
+            showToast('✅ Importati ' + added + ' punti vendita');
+            await syncAllAttachedStores(true);
+          } else {
+            showToast('Nessun punto vendita valido trovato nel file');
+          }
+        } catch (_) {
+          showToast('File JSON non valido');
+        }
+        ev.target.value = '';
+      };
+      reader.readAsText(f);
+    }
+
+    // PWA Install Prompt ("Scontrì" icona apertura app con logo ufficiale)
+    let _deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      _deferredPwaPrompt = e;
+      const b = document.getElementById('btnInstallPwaApp');
+      if (b) b.classList.remove('hidden');
+    });
+
+    async function installPwaShortcut() {
+      if (_deferredPwaPrompt) {
+        _deferredPwaPrompt.prompt();
+        try { await _deferredPwaPrompt.userChoice; } catch (_) {}
+        _deferredPwaPrompt = null;
+        const b = document.getElementById('btnInstallPwaApp');
+        if (b) b.classList.add('hidden');
+      } else {
+        showToast('Usa "Aggiungi a schermata Home" del browser per creare l\'icona Scontrì');
+      }
+    }
+
+    // Boot & ascolto cambi hash #pair=SCS1:... anche a scheda già aperta
+    window.addEventListener('hashchange', async function () {
+      if (checkAutoPairFromUrl()) {
+        renderAllUI();
+        await syncAllAttachedStores(false);
+      }
+    });
+
+    (async function boot() {
+      loadPersistedState();
+      checkAutoPairFromUrl();
+      setupAutoRefreshTimer();
+      renderAllUI();
+      if (appState.stores.length > 0) {
+        await syncAllAttachedStores(true);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "Scontrì",
+  "short_name": "Scontrì",
+  "description": "Scontrì — Statistiche Vendita Multi-Punto Vendita",
+  "start_url": "./statistiche.html",
+  "display": "standalone",
+  "background_color": "#060a14",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "scontri-icon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "scontri-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "scontri-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

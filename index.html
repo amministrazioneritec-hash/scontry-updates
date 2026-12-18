@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="64x64" href="scontri-icon-64.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="scontri-icon-192.png">
+  <title>Ri.Tec — Portale Aggiornamenti & Download Scontrì POS v1.0.289</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%, #020617 100%);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid #334155;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .hdr {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .hdr img {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      color: #38bdf8;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #065f46;
+      border: 1px solid #10b981;
+      color: #d1fae5;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .desc {
+      margin: 0 0 16px;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+    }
+    a.btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 13px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    a.btn:hover { opacity: 0.94; transform: translateY(-1px); }
+    a.btn small { font-weight: 600; opacity: 0.85; font-size: 11.5px; }
+    .b-server { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .b-win    { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .b-rider  { background: linear-gradient(135deg, #059669, #047857); }
+    .b-dom    { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
+    .b-palm   { background: linear-gradient(135deg, #0d9488, #0f766e); }
+    .b-ordina { background: linear-gradient(135deg, #ea580c, #c2410c); }
+    .b-prt    { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .b-doc    { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+    .note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      color: #94a3b8;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    code {
+      background: #0f172a;
+      color: #7dd3fc;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hdr">
+      <img src="scontri-icon-192.png" alt="Scontrì">
+      <div>
+        <h1>Ri.Tec — Aggiornamenti Scontrì POS</h1>
+        <span class="badge">Versione Live v1.0.289 · Build 290 (2026-12-18)</span>
+      </div>
+    </div>
+    <p class="desc">Server ufficiale aggiornamenti automatici OTA e download diretto pacchetti firmati (protetti con <strong>Scontrì Shield v2</strong>).</p>
+    <div class="grid">
+      <a class="btn b-server" href="Scontry-Server.apk?v=1.0.289">
+        <span>Scontrì POS Cassa Server (Android APK)</span>
+        <small>v1.0.289</small>
+      </a>
+      <a class="btn b-win" href="Scontri-Setup.exe?v=1.0.289">
+        <span>Scontrì POS Desktop Nativo (Windows x64 .EXE)</span>
+        <small>v1.0.289</small>
+      </a>
+    </div>
+    <div class="grid-2" style="margin-top:10px;">
+      <a class="btn b-rider" href="Scontry-Rider.apk?v=1.0.289">
+        <span>Scontrì Rider Cloud</span>
+        <small>APK</small>
+      </a>
+      <a class="btn b-dom" href="Scontry-Domicilio.apk?v=1.0.289">
+        <span>Scontrì Domicilio Cloud</span>
+        <small>APK</small>
+      </a>
+      <a class="btn b-palm" href="Scontry-Palmare.apk?v=1.0.289">
+        <span>Scontrì Palmare Sala</span>
+        <small>APK</small>
+      </a>
+      <a class="btn b-ordina" href="Scontry-Ordina.apk?v=1.0.289">
+        <span>Scontrì Ordina Clienti</span>
+        <small>APK</small>
+      </a>
+      <a class="btn b-prt" href="Scontry-Stampante.apk?v=1.0.289">
+        <span>Stampante Virtuale</span>
+        <small>APK</small>
+      </a>
+      <a class="btn b-server" href="statistiche.html?v=1.0.289" target="_blank" rel="noopener">
+        <span>Statistiche Cloud Multi-PV</span>
+        <small>Web App</small>
+      </a>
+    </div>
+    <div class="grid-2" style="margin-top:10px;">
+      <a class="btn b-doc" href="MANUALE_COMPLETO_SCONTRY.pdf?v=1.0.289">
+        <span>Manuale Completo (PDF)</span>
+        <small>Guida</small>
+      </a>
+      <a class="btn b-doc" href="LOG_AGGIORNAMENTI_SCONTRY.pdf?v=1.0.289">
+        <span>Log Aggiornamenti (PDF)</span>
+        <small>Storico</small>
+      </a>
+    </div>
+    <div class="note">
+      <div><strong>Novità v1.0.289:</strong> • v1.0.289: Inserendo solo la via senza città (es. &quot;Via Roma 12&quot; o &quot;Via dei Baluardi 1&quot;), il gestionale cerca come 1ª scelta la via con quel nome nel Comune registrato nell'Anagrafica del cliente (merchantProfile.comune) e, se non presente in quel comune, si aggancia automaticamente alla via reale con quel nome più vicina alla sede (entro 50 km) calcolando i km stradali reali e la zona esatta.; Se non esiste alcuna via reale con quel nome (indirizzo errato, refuso o via inesistente), mostra in rosso &quot;Indirizzo non trovato&quot; senza assegnare alcuna zona. · Scontrì Shield v2</div>
+      <div style="margin-top:6px;">Manifest OTA: <code>version.json</code> · <code>version-windows.json</code> · <code>version-rider.json</code> · <code>version-domicilio.json</code> · <code>version-palmare.json</code> · <code>version-ordina.json</code> · <code>version-stampante.json</code></div>
+    </div>
+  </div>
+</body>
+</html>
