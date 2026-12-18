@@ -1,9 +1,9 @@
 {
-  "versionCode": 234,
-  "versionName": "1.0.233",
-  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.233.exe",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup-v1.0.233.exe",
+  "versionCode": 247,
+  "versionName": "1.0.246",
+  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.246",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.246",
   "mandatory": false,
-  "releaseDate": "2026-12-17",
-  "changelog": "• v1.0.233: Generazione Automatica Scontrino Digitale + QR Code all'Emissione: ad ogni emissione di scontrino fiscale (Banco, Tavoli, Asporto), Scontrì crea automaticamente la copia digitale completa (intestazione esercente, righe prodotti e varianti, scorporo aliquote IVA, metodo di pagamento ed eventuali riferimenti RT reali) consultabile tramite QR Code sia in Cassa sia tramite pagina web dedicata (scontrino.html).; Tasto \"Ricevi Scontrino\" con QR Code in App Scontrì Rider: sostituito il tasto \"Parti per Consegna\" con \"Ricevi Scontrino\" collegato in tempo reale via Cloud 4G/5G alla Cassa; appena la pizzeria emette lo scontrino dell'ordine a domicilio, il portapizze riceve sul telefono lo Scontrino Digitale con QR Code pronto da far inquadrare (o inviare su WhatsApp) al cliente. · Scontrì Shield v2"
+  "releaseDate": "2026-12-18",
+  "changelog": "• v1.0.246: Nuovo Assistente Intelligente Google Gemini AI integrato direttamente in Scontrì POS (pulsante rapido \"Gemini\" in barra superiore, Menu Funzioni e Parametri Generali): basato sulla nuova Gemini Interactions API v1 con i modelli ufficiali Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 4 Carbon e Gemini 3.5 Flash-Lite, conversazioni multi-turno stateful (previous_interaction_id), dettatura vocale in Italiano e sintesi vocale opzionale.; 8 Strumenti Operativi Reali (Function Calling) collegati al 100% agli archivi reali del gestionale (Zero Dati Fittizi): analisi incassi e scontrini reali del giorno/periodo, ricerca prodotti e IVA a listino, compilazione e lettura del carrello di vendita, consultazione e creazione prenotazioni Asporto/Rider, ricerca clienti in Rubrica, inserimento nuovi prodotti a catalogo e diagnostica stato Registratore Telematico. · Scontrì Shield v2"
 }

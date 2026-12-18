@@ -39,6 +39,7 @@
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         }
         .btn-primary { background: #10b981; color: #022c22; }
+        .btn-exit { background: #e11d48; color: #ffffff; flex: 0 0 auto; padding: 0 18px; }
         .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
         .paper {
             width: 100%;
@@ -128,13 +129,20 @@
     </style>
 </head>
 <body>
-    <div id="topActions" class="top-actions" style="display:none;">
-        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Salva PDF / Stampa</button>
+    <div id="topActions" class="top-actions" style="display:flex;">
+        <button type="button" id="btnPrintPdf" class="btn btn-primary" style="display:none;" onclick="window.print()">🖨️ Salva PDF / Stampa</button>
+        <button type="button" id="btnExitDigitalViewer" class="btn btn-exit" onclick="exitDigitalReceiptViewer()">✕ ESCI</button>
     </div>
     <div id="mountRoot" style="width:100%;display:flex;justify-content:center;"></div>
 
     <script>
         (function () {
+            window.exitDigitalReceiptViewer = function () {
+                try { window.close(); } catch (_) {}
+                if (window.history.length > 1) {
+                    window.history.back();
+                }
+            };
             function esc(s) {
                 return String(s || '')
                     .replace(/&/g, '&amp;')
@@ -190,7 +198,8 @@
                 return;
             }
 
-            document.getElementById('topActions').style.display = 'flex';
+            var printBtn = document.getElementById('btnPrintPdf');
+            if (printBtn) printBtn.style.display = 'inline-flex';
 
             const hdrLines = Array.isArray(rec.hdr) && rec.hdr.length
                 ? rec.hdr.filter(Boolean)
