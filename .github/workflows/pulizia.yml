@@ -5,8 +5,7 @@ on
         - main
 jobs:
           delete-and-commit:
-              runs-on:
-                    ubuntu-latest
+              runs-on: ubuntu-latest
                           steps:
                                   - uses: actions/checkout@vtre
                                           run:
