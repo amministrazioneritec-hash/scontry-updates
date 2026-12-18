@@ -1,8 +1,8 @@
 {
-  "versionCode": 256,
-  "versionName": "1.0.255",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider.apk?v=1.0.255",
+  "versionCode": 257,
+  "versionName": "1.0.256",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider.apk?v=1.0.256",
   "mandatory": false,
   "releaseDate": "2026-12-18",
-  "changelog": "• v1.0.255: Vincolo diretto del gestionale Scontrì alla Partita IVA dell'azienda utilizzatrice: eliminato ogni inserimento o invio manuale di chiavi di licenza e codici di sblocco sia dalla schermata iniziale sia dai Parametri Generali.; Rilevazione e generazione 100% automatica in Scontrì KeyGen Cloud: non appena KeyGen rileva una nuova Partita IVA (o un cambio di Partita IVA) trasmessa da un POS via Cloud o LAN, genera e firma automaticamente la licenza legata a quella Partita IVA (Cliente Standard o Concessionario Demo) pubblicandola istantaneamente sul Cloud Ri.Tec.; Comparsa automatica sul gestionale del bottone \"Aggiorna licenza\": appena la licenza viene emessa da KeyGen per la Partita IVA collegata, sul gestionale appare automaticamente il bottone \"Aggiorna licenza\" che attiva e sblocca l'intero software in automatico. · Scontrì Shield v2"
+  "changelog": "• v1.0.256: Popup automatico all'avvio del gestionale a partire da 30 giorni prima della scadenza della licenza, con QR Code vettoriale nativo (100% offline/online) e Bottone PayPal collegati direttamente all'account Ri.Tec (amministrazione.ritec@gmail.com) con causale precompilata Ragione Sociale + Partita IVA.; Schermata di scadenza licenza (0 giorni residui) dotata di QR Code per il pagamento da smartphone, Bottone PayPal diretto, configurazione dell'importo fisso di rinnovo sincronizzabile da Scontrì KeyGen Cloud e tasto rapido \"Rinnova\" in KeyGen con sblocco automatico tramite \"Aggiorna licenza\".; Attivato il controllo automatico degli aggiornamenti OTA ad ogni apertura (e al ritorno in primo piano) su Scontrì KeyGen (con nuovo manifest dedicato version-keygen.json) e su tutte le app dell'ecosistema (Scontrì Server Android/Windows, KeyGen, Rider, Consegne a Domicilio, Palmare, Stampante Comande Virtuale e Ordina Online). · Scontrì Shield v2"
 }
