@@ -1,8 +1,8 @@
 {
-  "versionCode": 275,
-  "versionName": "1.0.274",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Keygen.apk?v=1.0.274",
+  "versionCode": 280,
+  "versionName": "1.0.279",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Keygen.apk?v=1.0.279",
   "mandatory": false,
   "releaseDate": "2026-12-18",
-  "changelog": "• v1.0.274: Schermata blocco licenza Scontrì POS: su revoca licenza viene ora mostrato esclusivamente il messaggio \"LICENZA CORROTTA CHIAMARE ASSISTENZA TECNICA\" senza riferimenti a KeyGen.; Riattivazione licenza: quando la licenza viene riattivata da Keygen appare sulla schermata di blocco esclusivamente il singolo bottone \"ATTIVA LICENZA\" (nascondendo box attesa e altri pulsanti), con verifica crittografica compatibile anche con ID dispositivo legacy senza trattino intermedio. · Scontrì Shield v2"
+  "changelog": "• v1.0.279: Sidebar Menu Funzioni (#functionsSidebar) resa identica al 100% al pannello Menu Funzioni del Banco (larghezza, font, altezze tasti, colori, icone, badge e livelli Impostazioni Grafiche).; Tasto Listino nella barra superiore accorciato con visualizzazione della sola lettera (A / B / C) e rimozione dei bordi colorati sui riquadri Righe NON stampate e Righe STAMPATE nella tendina Ristorante. · Scontrì Shield v2"
 }
