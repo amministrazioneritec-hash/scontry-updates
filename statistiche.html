@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="scontri-icon-192.png" />
   <link rel="manifest" href="manifest-statistiche.json" />
   <title>Scontrì — Statistiche Vendita Multi-Punto Vendita</title>
+  <script src="vendor/jsqr.min.js"></script>
   <style>
     :root {
       --bg-0: #060a14;
@@ -1949,6 +1950,27 @@
     }
 
     // --- SCANNER QR CODE FOTOCAMERA ---
+    let _statsQrCanvas = null;
+    function decodeStatsQrVideoFrame(videoEl) {
+      if (!videoEl || !videoEl.videoWidth || !videoEl.videoHeight || typeof window.jsQR !== 'function') return '';
+      try {
+        if (!_statsQrCanvas) _statsQrCanvas = document.createElement('canvas');
+        const maxSide = 520;
+        const scale = Math.min(1, maxSide / Math.max(videoEl.videoWidth, videoEl.videoHeight));
+        const w = Math.max(64, Math.round(videoEl.videoWidth * scale));
+        const h = Math.max(64, Math.round(videoEl.videoHeight * scale));
+        _statsQrCanvas.width = w;
+        _statsQrCanvas.height = h;
+        const ctx = _statsQrCanvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(videoEl, 0, 0, w, h);
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const res = window.jsQR(imgData.data, w, h, { inversionAttempts: 'attemptBoth' });
+        return (res && res.data) ? String(res.data).trim() : '';
+      } catch (_) {
+        return '';
+      }
+    }
+
     async function toggleQrCameraScanner() {
       const box = document.getElementById('qrScannerVideoBox');
       if (!box.classList.contains('hidden')) {
@@ -1962,31 +1984,43 @@
       box.classList.remove('hidden');
       const statusTxt = document.getElementById('qrScanStatusTxt');
       try {
-        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
+          .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: false }));
         const video = document.getElementById('qrVideoEl');
         video.srcObject = qrStream;
         await video.play();
-        if (typeof BarcodeDetector === 'undefined') {
-          statusTxt.textContent = 'Scanner QR nativo non supportato da questo browser: inquadra il QR con la fotocamera del telefono o incolla il codice SCS1.';
+        const detector = (typeof BarcodeDetector !== 'undefined')
+          ? (function () { try { return new BarcodeDetector({ formats: ['qr_code'] }); } catch (_) { return null; } })()
+          : null;
+        if (!detector && typeof window.jsQR !== 'function') {
+          statusTxt.textContent = 'Decodificatore QR non disponibile su questo browser: incolla il codice SCS1.';
           return;
         }
-        const detector = new BarcodeDetector({ formats: ['qr_code'] });
+        statusTxt.textContent = 'Inquadra il QR Code mostrato in Scontrì Server → Statistiche...';
         qrScanLoopActive = true;
         const scanTick = async () => {
           if (!qrScanLoopActive) return;
           try {
-            const codes = await detector.detect(video);
-            if (codes && codes.length > 0 && codes[0].rawValue) {
-              if (tryParseQuickPairCodeIntoForm(codes[0].rawValue)) {
-                stopQrCameraScanner();
-                showToast('📷 QR Code Punto Vendita letto con successo!');
-                return;
+            const jsVal = decodeStatsQrVideoFrame(video);
+            if (jsVal && tryParseQuickPairCodeIntoForm(jsVal)) {
+              stopQrCameraScanner();
+              showToast('📷 QR Code Punto Vendita letto con successo!');
+              return;
+            }
+            if (detector) {
+              const codes = await detector.detect(video);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                if (tryParseQuickPairCodeIntoForm(codes[0].rawValue)) {
+                  stopQrCameraScanner();
+                  showToast('📷 QR Code Punto Vendita letto con successo!');
+                  return;
+                }
               }
             }
           } catch (_) {}
-          if (qrScanLoopActive) requestAnimationFrame(scanTick);
+          if (qrScanLoopActive) setTimeout(scanTick, 200);
         };
-        requestAnimationFrame(scanTick);
+        setTimeout(scanTick, 200);
       } catch (err) {
         statusTxt.textContent = 'Accesso fotocamera negato: ' + ((err && err.message) || 'usa il codice SCS1');
       }

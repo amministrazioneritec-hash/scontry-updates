@@ -1,8 +1,8 @@
 {
-  "versionCode": 258,
-  "versionName": "1.0.257",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Domicilio.apk?v=1.0.257",
+  "versionCode": 275,
+  "versionName": "1.0.274",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Domicilio.apk?v=1.0.274",
   "mandatory": false,
   "releaseDate": "2026-12-18",
-  "changelog": "• v1.0.257: Risolto l'errore \"Errore connessione Cloud KeyGen (Timeout Cloud KeyGen)\" su Android APK e Windows Desktop durante \"Invia / Sincronizza P.IVA con KeyGen\": allineato il dispatcher asincrono nativo (__onNativeCloudApiResult) sia in Scontrì Server POS sia in Scontrì KeyGen, con salvataggio automatico dei campi P.IVA digitati e timeout rapido 1.5s sulla sonda LAN locale :8088.; Riprogettata l'intera interfaccia dell'app Scontrì KeyGen a tendine richiudibili (accordions) per ottimizzare gli spazi su smartphone, tablet e desktop: barra rapida \"Apri Tutte / Chiudi Tutte\", 4 tendine principali con badge di riepilogo in tempo reale, sotto-tendina dedicata ai 15 moduli licenza, sotto-tendina Backup GitHub, dettagli compatti a scomparsa sulle schede P.IVA ricevute e apertura automatica del Generatore al clic su \"Personalizza Moduli/Giorni\".; Certificato con suite End-to-End 100% reale sul bridge nativo AndroidUpdaterBridge.callCloudApi verso Cloudflare Live (6/6 test PASS senza errori). · Scontrì Shield v2"
+  "changelog": "• v1.0.274: Schermata blocco licenza Scontrì POS: su revoca licenza viene ora mostrato esclusivamente il messaggio \"LICENZA CORROTTA CHIAMARE ASSISTENZA TECNICA\" senza riferimenti a KeyGen.; Riattivazione licenza: quando la licenza viene riattivata da Keygen appare sulla schermata di blocco esclusivamente il singolo bottone \"ATTIVA LICENZA\" (nascondendo box attesa e altri pulsanti), con verifica crittografica compatibile anche con ID dispositivo legacy senza trattino intermedio. · Scontrì Shield v2"
 }
