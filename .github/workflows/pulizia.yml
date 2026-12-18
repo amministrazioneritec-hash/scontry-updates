@@ -3,7 +3,7 @@ on
   push
     branches
         - main
-jobs:
+ jobs:
           delete-and-commit:
               runs-on: ubuntu-latest
                           steps:
