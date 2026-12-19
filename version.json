@@ -1,9 +1,9 @@
 {
-  "versionCode": 310,
-  "versionName": "1.0.309",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server.apk?v=1.0.309",
+  "versionCode": 312,
+  "versionName": "1.0.311",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server.apk?v=1.0.311",
   "mandatory": false,
   "releaseDate": "2026-12-19",
-  "changelog": "• v1.0.309: Integrato in Scontrì KeyGen ERP il motore di verifica della versione software installata per ogni singola licenza (Zero Dati Fittizi): confronto automatico con l'ultima release ufficiale OTA (version.json), pulsante \"Verifica Versioni Installate\", riepilogo live (Aggiornate / Da Aggiornare / Non Rilevate), badge versione e piattaforma su ogni scheda licenza e nella coda P.IVA, filtri dedicati, ordinamento per versione, sezione dedicata nella Scheda Cliente 360° ed esportazione CSV.; Collegata in Scontrì POS la telemetria reale della versione e build installate (getInstalledAppVersion) a tutte le sincronizzazioni P.IVA, agli accessi giornalieri e al rilevamento immediato degli aggiornamenti OTA effettuati nello stesso giorno. · Scontrì Shield v2",
-  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.309"
+  "changelog": "• v1.0.311: Ingrandita del +50% in proporzione la barra diretta Contante € & Calcolo Resto (#bmQuickChangeBar) in Gestione Conto: altezza barra portata da 43,3 px a 65 px su Tablet/POS (74 px su Desktop), campo contante e tagli rapidi (€ 5 · € 10 · € 20 · € 50 · € 100 · ✕) maggiorati a 42–48 px e riquadro RESTO / MANCANO ingrandito a 26,5–32,4 px senza tagliare né sovrapporre i pulsanti di incasso sottostanti. · Scontrì Shield v2",
+  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.311"
 }
