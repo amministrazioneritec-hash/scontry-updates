@@ -1,8 +1,8 @@
 {
-  "versionCode": 296,
-  "versionName": "1.0.295",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider.apk?v=1.0.295",
+  "versionCode": 310,
+  "versionName": "1.0.309",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider.apk?v=1.0.309",
   "mandatory": false,
   "releaseDate": "2026-12-19",
-  "changelog": "• v1.0.295: Ripristino integrale al millesimo della palette e geometria autentica \"1A · Swiss Precision Pro\" (da scontry-banco-swiss-1a.css): Top Bar e Header di tutti i 18 moduli in grafite architettonico #0B1120 con divisore 2px #020617, tasto Menu ☰ in ambra #F59E0B con 3 linee #0B1120 a filo e tasti modulo Top Bar in grafite #131C31 con filetto inferiore colorato da 3px.; Tasti Prodotto Swiss 1A su tutte le scale (incluso 7\"–8\" Mini +37%): card bianca #FFFFFF con banda colore laterale sinistra da 5px (--swiss-accent) e fascia prezzo inferiore #F8FAFC in font mono tabellare grafite #0F172A; Barra Categorie con tab attiva in grafite #0B1120 e filetto superiore ambra 3px #F59E0B (40px standard / 50px +47% su 7\"–8\" Mini); Header Carrello #0B1120 con filetto smeraldo 3px #10B981, tastiera Braun 1px (#94A3B8, € #D97706, Gestione Conto #1E3A8A, C #FEF2F2/#B91C1C) e barra pagamenti a filo #0B1120. · Scontrì Shield v2"
+  "changelog": "• v1.0.309: Integrato in Scontrì KeyGen ERP il motore di verifica della versione software installata per ogni singola licenza (Zero Dati Fittizi): confronto automatico con l'ultima release ufficiale OTA (version.json), pulsante \"Verifica Versioni Installate\", riepilogo live (Aggiornate / Da Aggiornare / Non Rilevate), badge versione e piattaforma su ogni scheda licenza e nella coda P.IVA, filtri dedicati, ordinamento per versione, sezione dedicata nella Scheda Cliente 360° ed esportazione CSV.; Collegata in Scontrì POS la telemetria reale della versione e build installate (getInstalledAppVersion) a tutte le sincronizzazioni P.IVA, agli accessi giornalieri e al rilevamento immediato degli aggiornamenti OTA effettuati nello stesso giorno. · Scontrì Shield v2"
 }
