@@ -1,9 +1,9 @@
 {
-  "versionCode": 320,
-  "versionName": "1.0.319",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server.apk?v=1.0.319",
+  "versionCode": 321,
+  "versionName": "1.0.320",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server.apk?v=1.0.320",
   "mandatory": false,
   "releaseDate": "2026-12-19",
-  "changelog": "• v1.0.319: Integrata la Tastiera POS Sovrapposta (scontri_tastiera_pos.js, accesa di default su Android e spenta di default sull'app Windows desktop): imposta inputmode=\"none\", si apre centrata sopra ogni maschera senza mai sollevare la tastiera di sistema Android (con android:windowSoftInputMode=\"stateAlwaysHidden|adjustNothing\" sul solo flavor Server), supporta QWERTY/Numerico automatico, navigazione \"CONFERMA →\" tra i campi, suggerimenti rubrica clienti Asporto con compilazione scheda su \"SELEZIONA\" e sezione dedicata in Parametri Generali › Impostazioni Grafiche con switch blu e regolazione larghezza salvata in scontri_pos_kb_cfg.; Corretta al Banco la separazione tra \"Attiva Varianti su questo Prodotto\" (variantsEnabled) e \"Varianti Obbligatorie sul Prodotto\" (variantsMandatory): con obbligatorie OFF il prodotto viene aggiunto subito al carrello senza aprire automaticamente la modale varianti (che resta apribile manualmente dalla riga del carrello); con obbligatorie ON e varianti abilitate la modale si apre automaticamente. · Scontrì Shield v2",
-  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.319"
+  "changelog": "• v1.0.320: Estesa la Tastiera POS Sovrapposta (scontri_tastiera_pos.js) da 4 a 5 livelli di grandezza: 1 · Piccola (540 px), 2 · Media (620 px), 3 · Grande (740 px), 4 · XL (880 px) e 5 · XXL Max (1040 px), con tetto larghezza a 1060 px, tasti quadrati fino a 82 px con font proporzionale e 5 preset + slider sincronizzati in Parametri Generali › Impostazioni Grafiche.; Ingrandita tutta la barra superiore della tastiera (altezza minima 52 px, badge e titoli 14–16 px) con nuovo gruppo touch − | X/5 | + (44 × 46 px, font 20 px), tasto ◀ Prec ingrandito (44 px) e tasto rosso ⌄ abbassa tastiera ben visibile (44 × 58 px), salvataggio immediato in scontri_pos_kb_cfg. · Scontrì Shield v2",
+  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.320"
 }
