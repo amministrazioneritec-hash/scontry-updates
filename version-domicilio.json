@@ -1,8 +1,8 @@
 {
-  "versionCode": 312,
-  "versionName": "1.0.311",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Domicilio.apk?v=1.0.311",
+  "versionCode": 316,
+  "versionName": "1.0.315",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Domicilio.apk?v=1.0.315",
   "mandatory": false,
   "releaseDate": "2026-12-19",
-  "changelog": "• v1.0.311: Ingrandita del +50% in proporzione la barra diretta Contante € & Calcolo Resto (#bmQuickChangeBar) in Gestione Conto: altezza barra portata da 43,3 px a 65 px su Tablet/POS (74 px su Desktop), campo contante e tagli rapidi (€ 5 · € 10 · € 20 · € 50 · € 100 · ✕) maggiorati a 42–48 px e riquadro RESTO / MANCANO ingrandito a 26,5–32,4 px senza tagliare né sovrapporre i pulsanti di incasso sottostanti. · Scontrì Shield v2"
+  "changelog": "• v1.0.315: Corretta in Gestione Asporto › Scheda Anagrafica Cliente (#asportoCustomerSheetModal) la selezione del cliente proposto durante la digitazione del nome (#aspNameSuggestions): aggiunto il gestore unificato Touch POS + Mouse (onclick + onmousedown idempotente compatibile al 100% con il motore capacitivo Sensibilità Touch), eliminata la chiusura anticipata della tendina su onblur (180 ms), esteso il riconoscimento agli ID cliente sia numerici sia alfanumerici e abilitata la selezione rapida da tastiera con Frecce Su/Giù + Invio/Tab. · Scontrì Shield v2"
 }

@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Scontrì Ordina — Ordinazione dal Tavolo QR &amp; Online</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="scontri-icon-64.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="scontri-icon-192.png">
+    <link rel="stylesheet" href="vendor/tailwind-compat.css" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';">
+    <script src="vendor/android7-polyfills.js"></script>
+    <script src="vendor/jsqr.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';document.head.appendChild(s);"></script>
+    <script>
+        /* SCONTRÌ ORDINA PERSISTENT VAULT v1 — Conserva configurazione tavolo/locale, profilo cliente e storico ordini ad ogni aggiornamento */
+        (function initOrdinaVault() {
+            var origSet = null, origRem = null;
+            try { origSet = Storage.prototype.setItem; origRem = Storage.prototype.removeItem; } catch (e) {}
+            try {
+                if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.readPersistentVaultSync === 'function') {
+                    var raw = window.AndroidUpdaterBridge.readPersistentVaultSync();
+                    if (raw && raw.indexOf('__CHUNKED__:') === 0 && typeof window.AndroidUpdaterBridge.readPersistentVaultChunk === 'function') {
+                        var tot = parseInt(raw.slice(12), 10) || 0, pts = [];
+                        for (var ci = 0; ci < tot; ci++) pts.push(window.AndroidUpdaterBridge.readPersistentVaultChunk(ci) || '');
+                        raw = pts.join('');
+                    }
+                    if (raw && raw.length > 10) {
+                        var parsed = JSON.parse(raw);
+                        if (parsed && parsed.data && typeof parsed.data === 'object') {
+                            var ks = Object.keys(parsed.data);
+                            for (var i = 0; i < ks.length; i++) {
+                                var k = ks[i];
+                                if (k && k.indexOf('scontry_') === 0 && localStorage.getItem(k) === null) {
+                                    if (origSet) origSet.call(localStorage, k, String(parsed.data[k]));
+                                    else localStorage.setItem(k, String(parsed.data[k]));
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (e) {}
+            var timer = null;
+            function flushOrdinaVault(isPreUpdate) {
+                try {
+                    if (!window.AndroidUpdaterBridge) return false;
+                    var data = {}, count = 0;
+                    for (var i = 0; i < localStorage.length; i++) {
+                        var k = localStorage.key(i);
+                        if (k && k.indexOf('scontry_') === 0) { data[k] = localStorage.getItem(k); count++; }
+                    }
+                    if (count === 0) return false;
+                    var json = JSON.stringify({ schema: 1, app: 'Scontrì Ordina', savedAt: new Date().toISOString(), isPreUpdate: Boolean(isPreUpdate), keysCount: count, data: data });
+                    if (typeof window.AndroidUpdaterBridge.savePersistentVaultSync === 'function') {
+                        return Boolean(window.AndroidUpdaterBridge.savePersistentVaultSync(json, Boolean(isPreUpdate)));
+                    }
+                } catch (e) {}
+                return false;
+            }
+            if (origSet && origRem) {
+                try {
+                    Storage.prototype.setItem = function (k, v) {
+                        origSet.call(this, k, v);
+                        if (this === window.localStorage && typeof k === 'string' && k.indexOf('scontry_') === 0) {
+                            if (timer) clearTimeout(timer);
+                            timer = setTimeout(function () { flushOrdinaVault(false); }, 900);
+                        }
+                    };
+                    Storage.prototype.removeItem = function (k) {
+                        origRem.call(this, k);
+                        if (this === window.localStorage && typeof k === 'string' && k.indexOf('scontry_') === 0) {
+                            if (timer) clearTimeout(timer);
+                            timer = setTimeout(function () { flushOrdinaVault(false); }, 900);
+                        }
+                    };
+                } catch (e) {}
+            }
+            try {
+                document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushOrdinaVault(false); });
+                window.addEventListener('pagehide', function () { flushOrdinaVault(false); });
+            } catch (e) {}
+            setTimeout(function () { flushOrdinaVault(false); }, 1800);
+            window.__scontryFlushVaultSync = flushOrdinaVault;
+        })();
+    </script>
+    <style>
+        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        #ordinaSplash {
+            background-color: #f97316 !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='186' height='186' viewBox='0 0 186 186'%3E%3Cdefs%3E%3Cg id='pz'%3E%3Cpath d='M-11-9Q0-15 11-9L9-5Q0-10-9-5Z' fill='%23FDE68A' stroke='%239A3412' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M-9-5Q0-10 9-5L0 13Z' fill='%23FEF08A' stroke='%239A3412' stroke-width='1.1' stroke-linejoin='round'/%3E%3Ccircle cx='-3' cy='-1' r='2.1' fill='%23DC2626'/%3E%3Ccircle cx='3.2' cy='-2' r='1.9' fill='%23DC2626'/%3E%3Ccircle cx='0.2' cy='4.8' r='2' fill='%23DC2626'/%3E%3Ccircle cx='-1.2' cy='2' r='1.1' fill='%2316A34A'/%3E%3C/g%3E%3Cg id='bg'%3E%3Cpath d='M-10-1.5C-10-10 10-10 10-1.5Z' fill='%23FCD34D' stroke='%239A3412' stroke-width='1.1'/%3E%3Ccircle cx='-4' cy='-5.5' r='0.9' fill='%23FFFBEB'/%3E%3Ccircle cx='0' cy='-6.8' r='0.9' fill='%23FFFBEB'/%3E%3Ccircle cx='4' cy='-5.3' r='0.9' fill='%23FFFBEB'/%3E%3Cpath d='M-11 0Q-7 2.6-3 0Q0 2.6 4 0Q8 2.6 11 0' fill='none' stroke='%2322C55E' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M-9 1.5L9 1.5L4 5.2L-5 3.4Z' fill='%23FACC15'/%3E%3Crect x='-10.5' y='2.3' width='21' height='4' rx='2' fill='%2378350F'/%3E%3Cpath d='M-9.5 6.3L9.5 6.3C9.5 10.6-9.5 10.6-9.5 6.3Z' fill='%23FBBF24' stroke='%239A3412' stroke-width='1.1'/%3E%3C/g%3E%3Cg id='fr'%3E%3Crect x='-7.5' y='-11.5' width='3' height='10.5' rx='1' transform='rotate(-8 -6 -6)' fill='%23FEF08A' stroke='%23B45309' stroke-width='0.9'/%3E%3Crect x='-4.2' y='-13' width='3' height='12' rx='1' transform='rotate(-3 -3 -7)' fill='%23FDE047' stroke='%23B45309' stroke-width='0.9'/%3E%3Crect x='-0.8' y='-13.5' width='3' height='12.5' rx='1' fill='%23FEF08A' stroke='%23B45309' stroke-width='0.9'/%3E%3Crect x='2.5' y='-12.8' width='3' height='11.8' rx='1' transform='rotate(4 4 -7)' fill='%23FDE047' stroke='%23B45309' stroke-width='0.9'/%3E%3Crect x='5.2' y='-11.2' width='3' height='10.2' rx='1' transform='rotate(9 6 -6)' fill='%23FEF08A' stroke='%23B45309' stroke-width='0.9'/%3E%3Cpath d='M-8.8-2L8.8-2L6.8 11L-6.8 11Z' fill='%23DC2626' stroke='%237F1D1D' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M-4.2 3.8Q0 0.5 4.2 3.8' fill='none' stroke='%23FDE047' stroke-width='1.5' stroke-linecap='round'/%3E%3C/g%3E%3C/defs%3E%3Cg opacity='0.62'%3E%3Cuse href='%23pz' transform='translate(28 28) rotate(-18) scale(0.95)'/%3E%3Cuse href='%23bg' transform='translate(92 32) rotate(14) scale(0.92)'/%3E%3Cuse href='%23fr' transform='translate(154 27) rotate(-14) scale(0.92)'/%3E%3Cuse href='%23bg' transform='translate(46 92) rotate(-15) scale(0.92)'/%3E%3Cuse href='%23fr' transform='translate(110 95) rotate(18) scale(0.92)'/%3E%3Cuse href='%23pz' transform='translate(168 89) rotate(22) scale(0.95)'/%3E%3Cuse href='%23fr' transform='translate(34 155) rotate(12) scale(0.92)'/%3E%3Cuse href='%23pz' transform='translate(98 152) rotate(-24) scale(0.95)'/%3E%3Cuse href='%23bg' transform='translate(158 157) rotate(16) scale(0.92)'/%3E%3C/g%3E%3C/svg%3E") !important;
+            background-repeat: repeat !important;
+            background-size: 156px 156px !important;
+        }
+        #ordinaSplashCard {
+            background: radial-gradient(ellipse at center, rgba(249, 115, 22, 0.88) 0%, rgba(249, 115, 22, 0.62) 58%, rgba(249, 115, 22, 0) 84%);
+            border-radius: 32px;
+            padding: 20px 26px;
+        }
+        .ord-var-sign-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 92px;
+            min-height: 46px;
+            height: 46px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border-width: 2px;
+            border-style: solid;
+            font-size: 14px;
+            font-weight: 900;
+            line-height: 1;
+            cursor: pointer;
+            transition: transform 120ms ease, background-color 140ms ease;
+        }
+        .ord-var-sign-btn:active { transform: scale(0.95); }
+
+        /* ============================================================================
+           SCONTRÌ ORDINA — DESIGN SYSTEM "1A · SWISS VIVID PRO"
+           Spigoli vivi 0px, header architettonico piatto #0F172A, bordi neutri 1px,
+           zero gradienti/ombre pesanti e palette ad alto contrasto Swiss Vivid Pro
+           ============================================================================ */
+        body,
+        body *:not(#ordinaSplash):not(#ordinaSplash *) {
+            border-radius: 0px !important;
+        }
+        body {
+            background-color: #eef2f6 !important;
+            color: #0f172a;
+        }
+        body *:not(#ordinaSplash):not(#ordinaSplash *)[class*="ring-"] {
+            --tw-ring-shadow: 0 0 #0000 !important;
+            --tw-ring-offset-shadow: 0 0 #0000 !important;
+        }
+        header,
+        #variantModal > div > div:first-child,
+        #dishDetailModal > div > div:first-child,
+        #checkoutModal > div:first-child,
+        #myOrdersModal > div > div:first-child,
+        #settingsModal > div > div:first-child,
+        #ordinaQrScanModal > div > div:first-child {
+            background: #0f172a !important;
+            background-image: none !important;
+            border-bottom: 1px solid #020617 !important;
+            box-shadow: none !important;
+        }
+        header > div > div:first-child > div:first-child {
+            background: #ff5a1f !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+        }
+        #liveArrivalBanner {
+            background: #059669 !important;
+            background-image: none !important;
+            border-bottom: 1px solid #047857 !important;
+            box-shadow: none !important;
+        }
+        #floatingCartBar {
+            background: none !important;
+            background-image: none !important;
+        }
+        button,
+        input,
+        select,
+        textarea,
+        .bg-white,
+        .bg-slate-50,
+        .bg-slate-100 {
+            box-shadow: none !important;
+        }
+        div[class*="border-"],
+        button.bg-white[class*="border-"],
+        button[class*="bg-orange-50"][class*="border-"],
+        button[class*="bg-amber-50"][class*="border-"],
+        button[class*="bg-emerald-50"][class*="border-"],
+        button[class*="bg-sky-50"][class*="border-"],
+        button[class*="bg-rose-50"][class*="border-"],
+        #menuProductsGrid > div,
+        #menuProductsGrid > button,
+        input,
+        select,
+        textarea {
+            border-width: 1px !important;
+            border-color: #cbd5e1 !important;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2563eb !important;
+        }
+        #variantModal > div,
+        #dishDetailModal > div,
+        #myOrdersModal > div,
+        #settingsModal > div,
+        #ordinaQrScanModal > div {
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 16px 38px rgba(2, 6, 23, 0.36) !important;
+        }
+        .bg-orange-600, .bg-orange-500 { background-color: #ff5a1f !important; border-color: #ff5a1f !important; color: #ffffff !important; }
+        .hover\:bg-orange-500:hover { background-color: #ea480e !important; }
+        .bg-emerald-600, .bg-emerald-500 { background-color: #059669 !important; border-color: #059669 !important; color: #ffffff !important; }
+        .hover\:bg-emerald-500:hover { background-color: #10b981 !important; }
+        .bg-indigo-600, .bg-blue-600 { background-color: #2563eb !important; border-color: #2563eb !important; color: #ffffff !important; }
+        .bg-sky-600 { background-color: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; }
+        .bg-rose-600 { background-color: #e11d48 !important; border-color: #e11d48 !important; color: #ffffff !important; }
+        .bg-amber-500, .bg-amber-400 { background-color: #f59e0b !important; border-color: #f59e0b !important; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 h-screen flex flex-col overflow-hidden select-none">
+
+    <!-- SPLASH SCREEN -->
+    <div id="ordinaSplash" onclick="dismissSplash()" class="fixed inset-0 z-[130] text-white flex flex-col items-center justify-center p-6 text-center transition-opacity duration-500 cursor-pointer">
+        <div id="ordinaSplashCard" class="flex flex-col items-center">
+            <img src="scontri-logo.png" alt="Scontrì" style="height:56px;width:auto;filter:drop-shadow(0 6px 16px rgba(124,45,18,0.55));" class="mb-3 select-none">
+            <h1 class="font-black text-2xl tracking-tight drop-shadow-sm">Scontrì Ordina</h1>
+            <p id="splashShopSub" class="text-xs font-extrabold text-white mt-1 uppercase tracking-wider drop-shadow-sm">Ordina dal Tavolo QR · Asporto &amp; Consegna</p>
+            <div id="ordinaSplashVersion" class="mt-4 px-4 py-1 rounded-full bg-black/25 border border-white/35 text-[11px] font-mono font-extrabold">
+                Versione v1.0.315 (Build 316)
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER SUPERIORE -->
+    <header class="text-white px-3.5 py-3 shadow-md shrink-0">
+        <div class="flex items-center justify-between gap-2 max-w-2xl mx-auto">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div id="hdrBrandIconBox" class="w-10 h-10 bg-white text-orange-600 flex items-center justify-center text-lg shrink-0">
+                    <i id="hdrBrandIcon" class="fa-solid fa-utensils"></i>
+                </div>
+                <div class="min-w-0">
+                    <h2 id="hdrShopName" class="font-black text-base leading-tight truncate">Scontrì Ordina</h2>
+                    <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
+                        <span id="hdrConnDot" class="w-2 h-2 bg-amber-300 shrink-0"></span>
+                        <span id="hdrShopSub" class="truncate">Inquadra il QR Code sul tavolo...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="btnHdrScanTableQr" onclick="openOrdinaQrScanner()" title="Inquadra il QR Code del Tavolo" class="bg-orange-600 hover:bg-orange-500 text-white font-extrabold px-2.5 py-2 text-xs flex items-center gap-1.5 active:scale-95 transition">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span class="hidden sm:inline">QR Tavolo</span>
+                </button>
+                <button type="button" id="btnHdrMyOrders" onclick="openMyOrdersModal()" class="relative bg-white/15 hover:bg-white/25 border border-white/30 text-white font-extrabold px-3 py-2 text-xs flex items-center gap-1.5 active:scale-95 transition">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span class="hidden sm:inline">Ordini</span>
+                    <span id="myOrdersBadge" class="hidden bg-amber-400 text-slate-950 font-black text-[10px] px-1.5 py-0.5 leading-none">0</span>
+                </button>
+                <button type="button" onclick="openSettingsModal()" title="Impostazioni Locale / Tavolo" class="bg-slate-800 hover:bg-slate-700 border border-white/25 text-white font-bold px-2.5 py-2 text-xs active:scale-95 transition">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BARRA DOWNLOAD APP ANDROID DAL QR CODE DEL TAVOLO (VISIBILE DA BROWSER SMARTPHONE QUANDO SI INQUADRA IL QR AL TAVOLO) -->
+    <div id="tableDownloadApkBar" class="hidden bg-blue-600 text-white px-3 py-2 border-b border-blue-800 shrink-0">
+        <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <i class="fa-brands fa-android text-lg text-emerald-300 shrink-0"></i>
+                <div class="min-w-0">
+                    <div class="font-black text-xs leading-tight">Scarica l'App Scontrì Ordina sul tuo Smartphone</div>
+                    <div class="text-[10.5px] text-blue-100 truncate">Installa dal QR del tavolo oppure ordina subito qui sotto</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+                <a id="btnOpenInInstalledApp" href="#" class="bg-white/15 hover:bg-white/25 border border-white/40 text-white font-extrabold px-2.5 py-1.5 text-[11px] flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Apri App</span>
+                </a>
+                <a id="btnDownloadOrdinaApk" href="https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina.apk" download="Scontry-Ordina.apk" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3 py-1.5 text-[11px] flex items-center gap-1">
+                    <i class="fa-solid fa-download"></i><span>Scarica App</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER MENÙ DIGITALE RISTORANTE (CONSULTAZIONE CON IMMAGINI E PREZZI) -->
+    <div id="digitalMenuHeroBanner" class="hidden bg-white border-b-2 border-emerald-600 px-3 py-2.5 shrink-0">
+        <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="px-3 py-1.5 bg-emerald-600 text-white font-black text-xs sm:text-sm flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>MENÙ DIGITALE</span>
+                </div>
+                <div class="min-w-0">
+                    <div id="digitalMenuHeroSubtitle" class="text-xs font-extrabold text-slate-900 leading-tight truncate">Piatti, ingredienti e prezzi aggiornati in tempo reale</div>
+                    <div id="digitalMenuHeroAddress" class="hidden text-[11px] font-semibold text-slate-500 truncate"></div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+                <span id="digitalMenuCoverBadge" class="hidden bg-amber-50 border border-amber-400 text-amber-950 font-mono font-black text-[11px] px-2.5 py-1">Coperto € 0,00</span>
+                <span id="digitalMenuDishesCountBadge" class="bg-emerald-50 border border-emerald-300 text-emerald-900 font-extrabold text-[11px] px-2.5 py-1">0 piatti</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER ATTIVO TAVOLO RISTORANTE (QUANDO IL CLIENTE HA INQUADRATO IL QR SUL TAVOLO) -->
+    <div id="activeTableQrBanner" class="hidden bg-white border-b-2 border-orange-500 px-3 py-2.5 shrink-0">
+        <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="px-3 py-1.5 bg-orange-600 text-white font-black text-sm flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-chair"></i>
+                    <span id="activeTableQrNameBadge">TAVOLO 1</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-xs font-black text-slate-900 leading-tight">Ordine Diretto dal Tavolo</div>
+                    <div id="activeTableQrSubInfo" class="text-[11px] font-semibold text-slate-600 truncate">Scegli dal menù e invia direttamente in cucina</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+                <label class="flex items-center gap-1 bg-slate-100 border border-slate-300 px-2 py-1 text-[11px] font-extrabold text-slate-800">
+                    <i class="fa-solid fa-user-group text-orange-600"></i>
+                    <span>Coperti:</span>
+                    <select id="tableBannerGuestsSelect" onchange="onTableGuestsChanged(this.value)" class="bg-white border border-slate-300 px-1.5 py-0.5 font-mono font-black text-xs text-slate-900">
+                        <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
+                        <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+                        <option value="10">10</option><option value="12">12</option>
+                    </select>
+                </label>
+                <button type="button" id="btnRequestTablePreconto" onclick="requestTableBillFromQr()" class="min-h-[34px] bg-indigo-600 hover:bg-indigo-500 text-white font-black px-2.5 py-1.5 text-[11px] flex items-center gap-1 active:scale-95 transition">
+                    <i class="fa-solid fa-receipt"></i><span>Chiedi Conto</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER LIVE ARRIVO / STATO CUCINA -->
+    <div id="liveArrivalBanner" onclick="openMyOrdersModal()" class="hidden px-3.5 py-3 text-white shrink-0 cursor-pointer">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 bg-white text-emerald-700 flex items-center justify-center text-lg shrink-0">
+                    <i id="liveArrivalIcon" class="fa-solid fa-utensils"></i>
+                </div>
+                <div class="min-w-0">
+                    <div id="liveArrivalTitle" class="font-black text-sm leading-tight">Ordine preso in carico!</div>
+                    <div id="liveArrivalSub" class="text-[11px] font-bold text-emerald-100 truncate">Tocca per vedere lo stato aggiornato</div>
+                </div>
+            </div>
+            <span class="bg-white/20 border border-white/40 text-white text-[10px] font-black px-2.5 py-1 shrink-0">DETTAGLI</span>
+        </div>
+    </div>
+
+    <!-- BARRA MODALITÀ (TAVOLO / CONSEGNA / RITIRO) + RICERCA + CATEGORIE -->
+    <div class="bg-white border-b border-slate-200 px-3 py-2.5 shrink-0">
+        <div class="max-w-2xl mx-auto space-y-2">
+            <div id="fulfillmentModesGrid" class="grid grid-cols-2 gap-2">
+                <button type="button" id="modeBtn-TAVOLO" onclick="setFulfillmentMode('TAVOLO')" class="hidden min-h-[42px] bg-orange-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95">
+                    <i class="fa-solid fa-chair"></i><span id="modeBtnTavoloLbl">Al Tavolo</span>
+                </button>
+                <button type="button" id="modeBtn-CONSEGNA" onclick="setFulfillmentMode('CONSEGNA')" class="min-h-[42px] bg-orange-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95">
+                    <i class="fa-solid fa-motorcycle"></i><span>Consegna a Domicilio</span>
+                </button>
+                <button type="button" id="modeBtn-RITIRO" onclick="setFulfillmentMode('RITIRO')" class="min-h-[42px] bg-slate-100 text-slate-700 border border-slate-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95">
+                    <i class="fa-solid fa-bag-shopping"></i><span>Ritiro al Locale</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="menuSearchInput" oninput="renderMenuProducts()" placeholder="Cerca piatto, pizza, bevanda..." class="w-full border border-slate-300 pl-8 pr-3 py-2 text-xs font-semibold bg-slate-50 focus:bg-white focus:outline-none">
+                </div>
+                <button type="button" onclick="loadMenuFromServer(true)" title="Aggiorna Menù" class="min-h-[36px] bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold px-3 text-xs active:scale-95 transition">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </button>
+            </div>
+
+            <div id="categoryChipsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+    </div>
+
+    <!-- CORPO PRINCIPALE: MENU PRODOTTI -->
+    <main class="flex-1 overflow-y-auto px-3 py-3 pb-28">
+        <div class="max-w-2xl mx-auto space-y-2.5">
+            <div id="shopClosedBanner" class="hidden bg-rose-50 border border-rose-300 text-rose-900 p-3 text-xs font-bold flex items-center gap-2">
+                <i class="fa-solid fa-store-slash text-rose-600 text-base shrink-0"></i>
+                <span id="shopClosedBannerText">Le ordinazioni sono momentaneamente sospese dal locale. Rivolgiti al personale di sala.</span>
+            </div>
+            <div id="unpairedServerBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-950 p-3 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-solid fa-qrcode text-orange-600 text-base shrink-0"></i>
+                    <span id="unpairedServerBannerText">Inquadra il QR Code presente sul tavolo del ristorante per caricare il menù reale e ordinare.</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="openOrdinaQrScanner()" class="bg-orange-600 text-white font-black px-3 py-1.5 text-[11px] flex items-center gap-1">
+                        <i class="fa-solid fa-camera"></i><span>Inquadra QR Tavolo</span>
+                    </button>
+                    <button type="button" onclick="openSettingsModal()" class="bg-slate-900 text-white font-extrabold px-2.5 py-1.5 text-[11px]">Imposta</button>
+                </div>
+            </div>
+            <div id="menuProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+    </main>
+
+    <!-- BARRA FLOTTANTE CARRELLO IN BASSO -->
+    <div id="floatingCartBar" class="hidden fixed bottom-0 inset-x-0 z-40 p-3 pointer-events-none">
+        <div class="max-w-2xl mx-auto pointer-events-auto">
+            <button type="button" onclick="openCheckoutModal()" class="w-full min-h-[56px] bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-black px-4 py-3 flex items-center justify-between gap-3 transition">
+                <div class="flex items-center gap-2.5">
+                    <span id="cartBarCount" class="bg-white text-emerald-800 font-mono font-black text-xs px-2.5 py-1">0</span>
+                    <span id="cartBarActionLbl" class="text-sm sm:text-base">Vedi Ordine &amp; Invia</span>
+                </div>
+                <span id="cartBarTotal" class="font-mono font-black text-base sm:text-lg">€ 0,00</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODALE DETTAGLIO PIATTO & FOTO INGRANDITA (MENÙ DIGITALE) -->
+    <div id="dishDetailModal" onclick="if(event.target===this){closeDishDetailModal();}" class="hidden fixed inset-0 bg-slate-950/80 z-[55] flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-lg overflow-hidden max-h-[88vh] flex flex-col">
+            <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
+                <div class="min-w-0">
+                    <div id="dishDetailCat" class="text-[10px] uppercase font-extrabold text-emerald-300">MENÙ</div>
+                    <h4 id="dishDetailTitle" class="font-black text-base truncate">Piatto</h4>
+                </div>
+                <button type="button" onclick="closeDishDetailModal()" class="bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1 text-xs shrink-0">✕</button>
+            </div>
+            <div class="flex-1 overflow-y-auto">
+                <div id="dishDetailImgWrap" class="hidden w-full bg-slate-900 border-b border-slate-200">
+                    <img id="dishDetailImg" src="" alt="" class="w-full max-h-72 object-cover block">
+                </div>
+                <div class="p-4 space-y-3 text-xs">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+                        <span class="font-extrabold text-slate-600 uppercase text-[11px]">Prezzo</span>
+                        <span id="dishDetailPrice" class="font-mono font-black text-xl text-emerald-700">€ 0,00</span>
+                    </div>
+                    <div id="dishDetailDescWrap" class="hidden space-y-1">
+                        <div class="text-[10.5px] font-extrabold uppercase text-slate-500">Ingredienti &amp; Descrizione</div>
+                        <p id="dishDetailDesc" class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed"></p>
+                    </div>
+                    <div id="dishDetailVariantsWrap" class="hidden space-y-1.5 pt-1">
+                        <div class="text-[10.5px] font-extrabold uppercase text-slate-500">Varianti / Aggiunte Disponibili</div>
+                        <div id="dishDetailVariantsList" class="divide-y divide-slate-100 border border-slate-200 bg-slate-50"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="dishDetailOrderFooter" class="hidden p-3 border-t border-slate-200 bg-slate-50 shrink-0">
+                <button type="button" id="btnDishDetailAdd" class="w-full min-h-[46px] bg-blue-600 hover:bg-blue-500 text-white font-black text-sm transition active:scale-95">
+                    <i class="fa-solid fa-plus mr-1.5"></i>Aggiungi all'Ordine
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE VARIANTI PRODOTTO -->
+    <div id="variantModal" class="hidden fixed inset-0 bg-slate-950/75 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-md overflow-hidden max-h-[85vh] flex flex-col">
+            <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+                <div class="min-w-0">
+                    <div class="text-[10px] uppercase font-bold text-orange-300">Personalizza Piatto</div>
+                    <h4 id="varModalProdName" class="font-black text-base truncate">Prodotto</h4>
+                </div>
+                <button type="button" onclick="closeVariantModal()" class="bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1 text-xs">✕</button>
+            </div>
+            <div id="varModalList" class="flex-1 overflow-y-auto p-4 space-y-2 text-xs"></div>
+            <div class="p-3 border-t border-slate-200 bg-slate-50">
+                <button type="button" onclick="confirmVariantAdd()" class="w-full min-h-[48px] bg-orange-600 hover:bg-orange-500 text-white font-black text-sm transition active:scale-95">
+                    <i class="fa-solid fa-cart-plus mr-1.5"></i>Aggiungi (<span id="varModalPriceLbl">€ 0,00</span>)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE CHECKOUT & INVIO ORDINE (AL TAVOLO OPPURE ASPORTO/CONSEGNA) -->
+    <div id="checkoutModal" class="hidden fixed inset-0 bg-slate-100 z-[60] flex flex-col overflow-hidden">
+        <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="closeCheckoutModal()" class="min-h-[40px] bg-white/15 hover:bg-white/25 text-white font-extrabold px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left"></i><span>Menù</span>
+                </button>
+                <h3 id="checkoutModalTitle" class="font-black text-base">Conferma Ordine</h3>
+            </div>
+            <button type="button" onclick="clearOnlineCart()" class="text-xs font-bold text-rose-300 hover:text-rose-200 px-2 py-1">Svuota</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-3 sm:p-4">
+            <div class="max-w-xl mx-auto space-y-3.5 text-xs">
+                <!-- Box Identificativo Tavolo (visibile in modalità TAVOLO) -->
+                <div id="chkTableSummaryCard" class="hidden bg-white border-2 border-orange-500 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 bg-orange-600 text-white font-black text-sm"><i class="fa-solid fa-chair mr-1"></i><span id="chkTableBadgeName">TAVOLO 1</span></span>
+                            <span class="font-extrabold text-slate-800">Servizio al Tavolo</span>
+                        </div>
+                        <span class="text-[10.5px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-300 px-2 py-0.5">Invio diretto in Cucina</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1" for="chkTableGuests">Numero Persone / Coperti</label>
+                            <input type="number" id="chkTableGuests" min="1" max="40" value="2" onchange="onTableGuestsChanged(this.value)" class="w-full border border-slate-300 px-3 py-2 font-mono font-black bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1" for="chkTableCustomerName">Il tuo Nome (opzionale)</label>
+                            <input type="text" id="chkTableCustomerName" placeholder="Es. Marco" class="w-full border border-slate-300 px-3 py-2 font-bold bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Riepilogo Carrello -->
+                <div class="bg-white border border-slate-200 p-3.5 space-y-2">
+                    <div class="font-extrabold text-sm text-slate-900 border-b border-slate-100 pb-1.5"><i class="fa-solid fa-basket-shopping text-orange-600 mr-1.5"></i>Riepilogo Piatti &amp; Bevande</div>
+                    <div id="checkoutItemsList" class="divide-y divide-slate-100"></div>
+                    <div class="pt-2 border-t border-slate-200 space-y-1 text-xs">
+                        <div id="checkoutFeeRow" class="flex justify-between font-bold text-slate-600">
+                            <span>Costo consegna</span>
+                            <span id="checkoutFeeVal" class="font-mono">€ 0,00</span>
+                        </div>
+                        <div class="flex justify-between font-black text-base text-slate-950">
+                            <span>TOTALE ORDINE</span>
+                            <span id="checkoutGrandTotal" class="font-mono text-emerald-700">€ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data & Fascia Oraria (solo per Asporto / Consegna, nascosto al Tavolo!) -->
+                <div id="chkScheduleCard" class="bg-white border border-slate-200 p-3.5 space-y-2.5">
+                    <div class="font-extrabold text-sm text-slate-900"><i class="fa-regular fa-clock text-orange-600 mr-1.5"></i>Quando lo desideri?</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1" for="chkDate">Data Consegna / Ritiro*</label>
+                            <input type="date" id="chkDate" class="w-full border border-slate-300 px-2.5 py-2 font-mono font-bold bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1" for="chkPayment">Pagamento*</label>
+                            <select id="chkPayment" class="w-full border border-slate-300 px-2.5 py-2 font-bold bg-slate-50">
+                                <option value="CONTANTI">Contanti</option>
+                                <option value="POS / CARTA">POS / Carta</option>
+                                <option value="SATISPAY">Satispay</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Scegli Fascia Oraria*</label>
+                        <div id="chkSlotsGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-h-40 overflow-y-auto p-1"></div>
+                    </div>
+                </div>
+
+                <!-- Dati Cliente & Indirizzo (solo per Asporto / Consegna, nascosto al Tavolo!) -->
+                <div id="chkCustomerCard" class="bg-white border border-slate-200 p-3.5 space-y-2.5">
+                    <div class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-user text-orange-600 mr-1.5"></i>I tuoi Dati</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1" for="chkName">Nome e Cognome*</label>
+                            <input type="text" id="chkName" placeholder="Es. Mario Rossi" class="w-full border border-slate-300 px-3 py-2 font-bold bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1" for="chkPhone">Cellulare*</label>
+                            <input type="tel" id="chkPhone" placeholder="Es. 333 1234567" class="w-full border border-slate-300 px-3 py-2 font-mono font-bold bg-white">
+                        </div>
+                    </div>
+                    <div id="chkDeliveryFields" class="space-y-2">
+                        <div id="chkZoneWrap" class="hidden">
+                            <label class="block font-bold text-slate-600 mb-1" for="chkZoneSelect">Zona di Consegna</label>
+                            <select id="chkZoneSelect" onchange="onCheckoutZoneChange()" class="w-full border border-slate-300 px-3 py-2 font-bold bg-emerald-50 text-emerald-950"></select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <div class="sm:col-span-2">
+                                <label class="block font-bold text-slate-600 mb-1" for="chkAddress">Indirizzo di consegna*</label>
+                                <input type="text" id="chkAddress" placeholder="Via, numero civico, città" class="w-full border border-slate-300 px-3 py-2 font-semibold bg-white">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1" for="chkIntercom">Citofono</label>
+                                <input type="text" id="chkIntercom" placeholder="Interno" class="w-full border border-slate-300 px-3 py-2 bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Note Cucina (sempre visibile sia al Tavolo sia per Asporto) -->
+                <div class="bg-white border border-slate-200 p-3.5 space-y-1.5">
+                    <label class="block font-extrabold text-slate-800" for="chkNotes"><i class="fa-solid fa-comment-dots text-orange-600 mr-1"></i>Note per la cucina / intolleranze</label>
+                    <input type="text" id="chkNotes" placeholder="Es. ben cotta, senza lattosio, portare subito le bevande..." class="w-full border border-slate-300 px-3 py-2 bg-white">
+                </div>
+            </div>
+        </div>
+
+        <div class="p-3 bg-white border-t border-slate-200 shrink-0">
+            <div class="max-w-xl mx-auto">
+                <button type="button" id="btnSubmitOnlineOrder" onclick="submitOnlineOrder()" class="w-full min-h-[54px] bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-base flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span id="btnSubmitOnlineOrderLbl">INVIA ORDINE</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE I MIEI ORDINI & TRACCIAMENTO STATO LIVE -->
+    <div id="myOrdersModal" class="hidden fixed inset-0 bg-slate-100 z-[70] flex flex-col overflow-hidden">
+        <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="closeMyOrdersModal()" class="min-h-[40px] bg-white/15 hover:bg-white/25 text-white font-extrabold px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left"></i><span>Menù</span>
+                </button>
+                <h3 id="myOrdersModalTitle" class="font-black text-base">I Miei Ordini</h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button type="button" id="btnMyOrdersAskBill" onclick="requestTableBillFromQr()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white font-black px-3 py-1.5 text-xs">
+                    <i class="fa-solid fa-receipt mr-1"></i>Chiedi Conto
+                </button>
+                <button type="button" onclick="refreshAllOrderStatuses(true)" class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-3 py-1.5 text-xs">
+                    <i class="fa-solid fa-arrows-rotate mr-1"></i>Aggiorna
+                </button>
+            </div>
+        </div>
+        <div class="flex-1 overflow-y-auto p-3 sm:p-4">
+            <div id="myOrdersList" class="max-w-xl mx-auto space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- MODALE SCANNER FOTOCAMERA QR CODE TAVOLO -->
+    <div id="ordinaQrScanModal" class="hidden fixed inset-0 bg-slate-950/85 z-[95] flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md overflow-hidden flex flex-col">
+            <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+                <h4 class="font-black text-sm"><i class="fa-solid fa-qrcode text-orange-400 mr-1.5"></i>Inquadra il QR Code sul Tavolo</h4>
+                <button type="button" onclick="closeOrdinaQrScanner()" class="bg-white/15 text-white font-bold px-2.5 py-1 text-xs">✕</button>
+            </div>
+            <div class="p-4 space-y-3 text-xs">
+                <div class="bg-slate-950 aspect-video w-full overflow-hidden flex items-center justify-center relative border border-slate-300">
+                    <video id="ordinaQrVideo" class="w-full h-full object-cover" muted playsinline></video>
+                </div>
+                <div id="ordinaQrScanStatus" class="text-center font-bold text-slate-700 bg-slate-100 border border-slate-200 p-2">
+                    Punta la fotocamera sul QR Code del tuo tavolo...
+                </div>
+                <label class="w-full min-h-[42px] bg-orange-600 hover:bg-orange-500 text-white font-black flex items-center justify-center gap-2 cursor-pointer py-2.5">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Scatta / Carica Foto del QR Tavolo</span>
+                    <input type="file" accept="image/*" capture="environment" class="hidden" onchange="onOrdinaQrPhotoSelected(this)">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE IMPOSTAZIONI LOCALE / TAVOLO & AGGIORNAMENTI APP -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-slate-950/80 z-[80] flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md overflow-hidden">
+            <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+                <h4 class="font-black text-sm"><i class="fa-solid fa-store text-orange-400 mr-1.5"></i>Collegamento Ristorante &amp; Tavolo</h4>
+                <button type="button" onclick="closeSettingsModal()" class="bg-white/15 text-white font-bold px-2.5 py-1 text-xs">✕</button>
+            </div>
+            <div class="p-4 space-y-3 text-xs">
+                <button type="button" onclick="closeSettingsModal(); openOrdinaQrScanner();" class="w-full min-h-[44px] bg-orange-600 hover:bg-orange-500 text-white font-black px-3 py-2 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-qrcode"></i><span>Scansiona QR Code del Tavolo</span>
+                </button>
+                <div id="settingsActiveTableBox" class="hidden bg-orange-50 border border-orange-300 p-2.5 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[10px] font-extrabold uppercase text-orange-800">Tavolo Associato</div>
+                        <div id="settingsActiveTableLbl" class="font-black text-sm text-slate-900">—</div>
+                    </div>
+                    <button type="button" onclick="disconnectActiveTableSession()" class="bg-rose-600 text-white font-extrabold px-2.5 py-1.5 text-[11px]">Scollega Tavolo</button>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1" for="cfgServerUrl">Indirizzo Server Locale (opzionale se usi QR Cloud 4G/5G)</label>
+                    <input type="text" id="cfgServerUrl" placeholder="es. http://192.168.0.100:8088" class="w-full font-mono font-bold border border-slate-300 px-3 py-2 bg-slate-50">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="saveServerSettings()" class="min-h-[42px] bg-blue-600 hover:bg-blue-500 text-white font-extrabold px-3 py-2 transition">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i>Salva &amp; Collega
+                    </button>
+                    <button type="button" onclick="loadMenuFromServer(true)" class="min-h-[42px] bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-3 py-2 transition">
+                        <i class="fa-solid fa-wifi mr-1"></i>Aggiorna Menù
+                    </button>
+                </div>
+                <div class="pt-2 border-t border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-slate-800">App Scontrì Ordina</span>
+                        <span id="ordinaVerBadge" class="font-mono text-[10px] font-bold bg-slate-900 text-orange-300 px-2.5 py-0.5">v1.0.315</span>
+                    </div>
+                    <button type="button" onclick="checkOrdinaRemoteUpdate(false)" class="w-full min-h-[38px] bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition">
+                        <i class="fa-solid fa-cloud-arrow-down mr-1"></i>Verifica Aggiornamenti App
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 text-xs font-bold z-[140] pointer-events-none opacity-0 transition-opacity duration-200 max-w-[92%] text-center">
+        Pronto
+    </div>
+
+    <script>
+        const ORDINA_CFG_KEY = 'scontry_ordina_cfg_v1';
+        const ORDINA_PROFILE_KEY = 'scontry_ordina_profile_v1';
+        const ORDINA_HISTORY_KEY = 'scontry_ordina_orders_v1';
+        const ORDINA_UPDATE_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/version-ordina.json';
+        const ORDINA_APK_DOWNLOAD_URL = 'https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Ordina.apk';
+        const DEFAULT_CLOUD_WORKER_URL = 'https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev';
+
+        const isHttpOrigin = Boolean(window.location && /^https?:$/i.test(window.location.protocol || ''));
+        const isNativeOrdinaApk = Boolean(window.AndroidSyncBridge || window.AndroidUpdaterBridge || String((window.location && window.location.hostname) || '').toLowerCase() === 'app.scontri.native');
+        const isGithubPagesHost = Boolean(isHttpOrigin && /github\.io$/i.test(window.location.hostname || ''));
+
+        let ordinaCfg = Object.assign({
+            serverUrl: (isHttpOrigin && !isGithubPagesHost && !isNativeOrdinaApk) ? window.location.origin : '',
+            cloudUrl: '',
+            shopCode: '',
+            token: '',
+            tableId: 0,
+            tableName: '',
+            tableGuests: 2,
+            mode: ''
+        }, (function () {
+            try { return JSON.parse(localStorage.getItem(ORDINA_CFG_KEY) || 'null') || {}; } catch (_) { return {}; }
+        })());
+
+        let customerProfile = Object.assign({
+            name: '', phone: '', address: '', intercom: '', notes: '', payment: 'CONTANTI'
+        }, (function () {
+            try { return JSON.parse(localStorage.getItem(ORDINA_PROFILE_KEY) || 'null') || {}; } catch (_) { return {}; }
+        })());
+
+        let myOrders = (function () {
+            try {
+                const arr = JSON.parse(localStorage.getItem(ORDINA_HISTORY_KEY) || '[]');
+                return Array.isArray(arr) ? arr : [];
+            } catch (_) { return []; }
+        })();
+
+        // REGOLA ZERO DATI FITTIZI: nessun prodotto o variante inventata; il menù proviene solo dal locale reale (Cloud 4G/5G o Wi-Fi LAN)
+        let menuState = {
+            online: false,
+            onlineEnabled: true,
+            tableQrEnabled: true,
+            tableQrAllowPreconto: true,
+            digitalMenuEnabled: true,
+            digitalMenu: { enabled: true, priceList: 'A', coverChargeEur: 0, subtitle: '' },
+            imageShardRooms: [],
+            shop: { name: '', address: '', phone: '' },
+            openTime: '18:00',
+            closeTime: '23:30',
+            deliveryFee: 0,
+            acceptDelivery: true,
+            acceptPickup: true,
+            products: [],
+            variants: [],
+            tables: [],
+            zones: [],
+            orderStatuses: {}
+        };
+
+        let _loadedImageShardsCache = {};
+
+        function isDigitalMenuConsultationMode() {
+            return String(ordinaCfg.mode || '').toUpperCase() === 'MENU';
+        }
+
+        let fulfillmentMode = (ordinaCfg.mode === 'TAVOLO' && Number(ordinaCfg.tableId) > 0) ? 'TAVOLO' : 'CONSEGNA';
+        let activeCategory = 'TUTTI';
+        let cart = [];
+        let selectedSlot = '';
+        let selectedZoneId = '';
+        let variantCtx = null;
+        let nativeHttpCbs = {};
+        let nativeHttpSeq = 1;
+        let toastTimer = null;
+        let qrStream = null;
+        let qrScanTimer = null;
+
+        function saveOrdinaCfg() {
+            localStorage.setItem(ORDINA_CFG_KEY, JSON.stringify(ordinaCfg));
+        }
+
+        function decodeBase64UrlJson(b64) {
+            try {
+                let norm = String(b64 || '').replace(/-/g, '+').replace(/_/g, '/');
+                while (norm.length % 4) norm += '=';
+                const bin = atob(norm);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                const str = (typeof TextDecoder !== 'undefined')
+                    ? new TextDecoder('utf-8').decode(bytes)
+                    : decodeURIComponent(escape(bin));
+                return JSON.parse(str);
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function applyIncomingQrParamsObject(pObj, showFeedback) {
+            if (!pObj || typeof pObj !== 'object') return false;
+            let changed = false;
+            if (pObj.server) {
+                ordinaCfg.serverUrl = String(pObj.server).trim().replace(/\/+$/, '');
+                changed = true;
+            }
+            if (pObj.cloud) {
+                ordinaCfg.cloudUrl = String(pObj.cloud).trim().replace(/\/+$/, '');
+                changed = true;
+            }
+            if (pObj.shop) {
+                ordinaCfg.shopCode = String(pObj.shop).trim();
+                if (!ordinaCfg.cloudUrl) ordinaCfg.cloudUrl = DEFAULT_CLOUD_WORKER_URL;
+                changed = true;
+            }
+            if (pObj.token) {
+                ordinaCfg.token = String(pObj.token).trim();
+                changed = true;
+            }
+            const tId = parseInt(pObj.tableId || pObj.table || '0', 10) || 0;
+            const incomingMode = String(pObj.mode || '').toUpperCase();
+            if (incomingMode === 'MENU') {
+                ordinaCfg.tableId = 0;
+                ordinaCfg.tableName = '';
+                ordinaCfg.mode = 'MENU';
+                cart = [];
+                changed = true;
+            } else if (tId > 0) {
+                ordinaCfg.tableId = tId;
+                ordinaCfg.tableName = String(pObj.tableName || ('Tavolo ' + tId)).trim();
+                ordinaCfg.mode = 'TAVOLO';
+                fulfillmentMode = 'TAVOLO';
+                changed = true;
+            } else if (incomingMode === 'ONLINE') {
+                ordinaCfg.tableId = 0;
+                ordinaCfg.tableName = '';
+                ordinaCfg.mode = 'ONLINE';
+                if (fulfillmentMode === 'TAVOLO') fulfillmentMode = 'CONSEGNA';
+                changed = true;
+            }
+            if (!changed) return false;
+            saveOrdinaCfg();
+            syncDeepLinkAndDownloadBanner();
+            renderHeaderAndBanners();
+            loadMenuFromServer(Boolean(showFeedback));
+            if (showFeedback) {
+                showToast(ordinaCfg.tableId > 0
+                    ? ('Collegato a ' + (ordinaCfg.tableName || ('Tavolo ' + ordinaCfg.tableId)) + '!')
+                    : 'Locale collegato con successo!');
+            }
+            return true;
+        }
+
+        function applyOrdinaPairingString(rawStr, showFeedback) {
+            const s = String(rawStr || '').trim();
+            if (!s) return false;
+            if (s.indexOf('SCTBL1:') === 0) {
+                const dec = decodeBase64UrlJson(s.slice(7));
+                if (dec) {
+                    return applyIncomingQrParamsObject({
+                        tableId: dec.tid,
+                        tableName: dec.tn,
+                        cloud: dec.u,
+                        shop: dec.s,
+                        token: dec.t,
+                        server: dec.srv,
+                        mode: dec.tid ? 'TAVOLO' : 'ONLINE'
+                    }, showFeedback);
+                }
+            }
+            try {
+                const qIdx = s.indexOf('?');
+                if (qIdx >= 0 && (/^https?:\/\//i.test(s) || /^scontriordina:\/\//i.test(s) || s.indexOf('ordina.html?') >= 0)) {
+                    const sp = new URLSearchParams(s.slice(qIdx + 1));
+                    return applyIncomingQrParamsObject({
+                        mode: sp.get('mode') || '',
+                        tableId: sp.get('tableId') || sp.get('table') || '',
+                        tableName: sp.get('tableName') || '',
+                        cloud: sp.get('cloud') || '',
+                        shop: sp.get('shop') || '',
+                        token: sp.get('token') || '',
+                        server: sp.get('server') || sp.get('url') || ''
+                    }, showFeedback);
+                }
+            } catch (_) {}
+            if (/^https?:\/\//i.test(s)) {
+                ordinaCfg.serverUrl = s.replace(/\/+$/, '');
+                saveOrdinaCfg();
+                loadMenuFromServer(Boolean(showFeedback));
+                return true;
+            }
+            return false;
+        }
+
+        // Parsing iniziale parametri URL del QR Code Tavolo o Menù Digitale
+        (function parseInitialUrlQuery() {
+            try {
+                const sp = new URLSearchParams(window.location.search || '');
+                if (sp.has('server') || sp.has('url') || sp.has('tableId') || sp.has('table') || sp.has('shop') || sp.has('mode')) {
+                    const srv = (sp.get('server') || sp.get('url') || '').trim();
+                    if (srv) ordinaCfg.serverUrl = srv.replace(/\/+$/, '');
+                    const cld = (sp.get('cloud') || '').trim();
+                    if (cld) ordinaCfg.cloudUrl = cld.replace(/\/+$/, '');
+                    const shp = (sp.get('shop') || '').trim();
+                    if (shp) {
+                        ordinaCfg.shopCode = shp;
+                        if (!ordinaCfg.cloudUrl) ordinaCfg.cloudUrl = DEFAULT_CLOUD_WORKER_URL;
+                    }
+                    const tok = (sp.get('token') || '').trim();
+                    if (tok) ordinaCfg.token = tok;
+                    const qMode = String(sp.get('mode') || '').trim().toUpperCase();
+                    const tId = parseInt(sp.get('tableId') || sp.get('table') || '0', 10) || 0;
+                    if (qMode === 'MENU') {
+                        ordinaCfg.tableId = 0;
+                        ordinaCfg.tableName = '';
+                        ordinaCfg.mode = 'MENU';
+                        cart = [];
+                    } else if (tId > 0) {
+                        ordinaCfg.tableId = tId;
+                        ordinaCfg.tableName = String(sp.get('tableName') || ('Tavolo ' + tId)).trim();
+                        ordinaCfg.mode = 'TAVOLO';
+                        fulfillmentMode = 'TAVOLO';
+                    } else if (qMode === 'ONLINE') {
+                        ordinaCfg.tableId = 0;
+                        ordinaCfg.tableName = '';
+                        ordinaCfg.mode = 'ONLINE';
+                    }
+                    saveOrdinaCfg();
+                } else if (isHttpOrigin && !isGithubPagesHost && !isNativeOrdinaApk && !ordinaCfg.serverUrl) {
+                    ordinaCfg.serverUrl = window.location.origin;
+                }
+            } catch (_) {}
+        })();
+
+        function buildCurrentDeepLinkUri() {
+            const p = new URLSearchParams();
+            if (ordinaCfg.tableId > 0) {
+                p.set('mode', 'TAVOLO');
+                p.set('tableId', String(ordinaCfg.tableId));
+                p.set('tableName', ordinaCfg.tableName || ('Tavolo ' + ordinaCfg.tableId));
+            }
+            if (ordinaCfg.cloudUrl) p.set('cloud', ordinaCfg.cloudUrl);
+            if (ordinaCfg.shopCode) p.set('shop', ordinaCfg.shopCode);
+            if (ordinaCfg.token) p.set('token', ordinaCfg.token);
+            if (ordinaCfg.serverUrl) p.set('server', ordinaCfg.serverUrl);
+            return 'scontriordina://table?' + p.toString();
+        }
+
+        function syncDeepLinkAndDownloadBanner() {
+            const dlBar = document.getElementById('tableDownloadApkBar');
+            const openBtn = document.getElementById('btnOpenInInstalledApp');
+            const apkBtn = document.getElementById('btnDownloadOrdinaApk');
+            if (apkBtn) apkBtn.href = ORDINA_APK_DOWNLOAD_URL;
+            if (openBtn) openBtn.href = buildCurrentDeepLinkUri();
+            if (dlBar) {
+                const showDownload = !isNativeOrdinaApk && Number(ordinaCfg.tableId) > 0;
+                dlBar.classList.toggle('hidden', !showDownload);
+            }
+        }
+
+        function disconnectActiveTableSession() {
+            ordinaCfg.tableId = 0;
+            ordinaCfg.tableName = '';
+            ordinaCfg.mode = '';
+            fulfillmentMode = menuState.acceptDelivery ? 'CONSEGNA' : 'RITIRO';
+            saveOrdinaCfg();
+            syncDeepLinkAndDownloadBanner();
+            renderHeaderAndBanners();
+            closeSettingsModal();
+            showToast('Sessione tavolo scollegata');
+        }
+
+        function onTableGuestsChanged(val) {
+            const g = Math.max(1, Math.min(40, parseInt(val, 10) || 2));
+            ordinaCfg.tableGuests = g;
+            saveOrdinaCfg();
+            const bSel = document.getElementById('tableBannerGuestsSelect');
+            if (bSel && String(bSel.value) !== String(g)) bSel.value = String(g);
+            const cInp = document.getElementById('chkTableGuests');
+            if (cInp && String(cInp.value) !== String(g)) cInp.value = String(g);
+        }
+
+        function roundHalfUpCents(v) {
+            const n = Number(v || 0);
+            if (!isFinite(n) || n === 0) return 0;
+            return (n < 0 ? -1 : 1) * Math.round(Math.abs(n) * 100 + 1e-7);
+        }
+        function calcLineCents(price, qty) {
+            const p = Number(price || 0);
+            const q = Number(qty === undefined || qty === null ? 1 : qty);
+            if (!isFinite(p) || !isFinite(q) || p === 0 || q === 0) return 0;
+            const sign = (p * q) < 0 ? -1 : 1;
+            const absP = Math.abs(p), absQ = Math.abs(q);
+            const pCents = Math.round(absP * 100);
+            const qMilli = Math.round(absQ * 1000);
+            if (Math.abs(absP * 100 - pCents) < 1e-5 && Math.abs(absQ * 1000 - qMilli) < 1e-5) {
+                return sign * Math.floor((pCents * qMilli + 500) / 1000);
+            }
+            return sign * Math.round(absP * absQ * 100 + 1e-7);
+        }
+        function roundCentsTo5(cents) {
+            const c = Math.round(Number(cents) || 0);
+            if (c === 0) return 0;
+            const sign = c < 0 ? -1 : 1;
+            return sign * (Math.round(Math.abs(c) / 5) * 5);
+        }
+        function roundEuroTo5Cents(v) { return roundCentsTo5(roundHalfUpCents(v)) / 100; }
+        function calcLineTotal(price, qty) { return calcLineCents(price, qty) / 100; }
+        function sumItemsRawCents(items) {
+            if (!Array.isArray(items) || items.length === 0) return 0;
+            let c = 0;
+            for (let i = 0; i < items.length; i++) {
+                const it = items[i];
+                if (it) c += calcLineCents(it.price, it.qty === undefined ? 1 : it.qty);
+            }
+            return c;
+        }
+        function sumItemsTotal(items) {
+            return roundCentsTo5(sumItemsRawCents(items)) / 100;
+        }
+        function formatEuro(v) { return '€ ' + (roundHalfUpCents(v) / 100).toFixed(2).replace('.', ','); }
+        function escapeHtml(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function getTodayIso() {
+            const d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            el.classList.add('opacity-100');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100');
+                el.classList.add('opacity-0');
+            }, 2800);
+        }
+
+        function dismissSplash() {
+            const sp = document.getElementById('ordinaSplash');
+            if (!sp || sp.dataset.hidden === '1') return;
+            sp.dataset.hidden = '1';
+            sp.style.pointerEvents = 'none';
+            sp.style.opacity = '0';
+            setTimeout(() => { sp.style.display = 'none'; }, 420);
+        }
+
+        function getServerBaseUrl() {
+            let raw = String(ordinaCfg.serverUrl || '').trim().replace(/\/+$/, '');
+            if (!raw) return '';
+            if (!/^https?:\/\//i.test(raw)) raw = 'http://' + raw;
+            return raw;
+        }
+
+        function hasCloudTableCredentials() {
+            return Boolean(ordinaCfg.cloudUrl && ordinaCfg.shopCode && ordinaCfg.token);
+        }
+
+        window.__onNativeSyncHttpResult = function (callbackId, jsonRes) {
+            const cb = nativeHttpCbs[callbackId];
+            if (!cb) return;
+            delete nativeHttpCbs[callbackId];
+            try { cb(JSON.parse(jsonRes)); } catch (_) { cb({ ok: false, error: 'Risposta non valida' }); }
+        };
+
+        function rawHttpRequest(method, fullUrl, payloadObj, timeoutMs) {
+            const bodyStr = payloadObj ? JSON.stringify(payloadObj) : '';
+            if (window.AndroidSyncBridge && typeof window.AndroidSyncBridge.httpRequest === 'function') {
+                return new Promise(resolve => {
+                    const id = 'ord_' + (nativeHttpSeq++);
+                    nativeHttpCbs[id] = resolve;
+                    window.AndroidSyncBridge.httpRequest(method, fullUrl, bodyStr, id);
+                });
+            }
+            const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+            const tId = (ctrl && timeoutMs > 0) ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, timeoutMs) : null;
+            const opts = { method, cache: 'no-store', headers: {} };
+            if (ctrl) opts.signal = ctrl.signal;
+            if (method === 'POST') {
+                opts.headers['Content-Type'] = 'application/json';
+                opts.body = bodyStr;
+            }
+            return fetch(fullUrl, opts)
+                .then(r => r.text().then(body => {
+                    if (tId) clearTimeout(tId);
+                    return { ok: r.ok, status: r.status, body };
+                }))
+                .catch(err => {
+                    if (tId) clearTimeout(tId);
+                    return { ok: false, status: 0, error: (err && err.message) ? err.message : 'Server non raggiungibile' };
+                });
+        }
+
+        function apiLanRequest(method, path, payloadObj, timeoutMs) {
+            const base = getServerBaseUrl();
+            if (!base) return Promise.resolve({ ok: false, status: 0, error: 'Indirizzo server locale non configurato' });
+            return rawHttpRequest(method, base + path, payloadObj, timeoutMs || 4500);
+        }
+
+        function applyLoadedMenuObject(data) {
+            if (!data || typeof data !== 'object') return false;
+            menuState.online = true;
+            menuState.onlineEnabled = data.onlineEnabled !== false;
+            menuState.tableQrEnabled = data.tableQrEnabled !== false;
+            menuState.tableQrAllowPreconto = data.tableQrAllowPreconto !== false;
+            menuState.digitalMenuEnabled = data.digitalMenuEnabled !== false && (!data.digitalMenu || data.digitalMenu.enabled !== false);
+            if (data.digitalMenu && typeof data.digitalMenu === 'object') {
+                menuState.digitalMenu = Object.assign({}, menuState.digitalMenu, data.digitalMenu);
+            }
+            menuState.imageShardRooms = Array.isArray(data.imageShardRooms) ? data.imageShardRooms : [];
+            if (data.shop && typeof data.shop === 'object') {
+                menuState.shop = Object.assign({}, menuState.shop, data.shop);
+            } else if (data.shopName) {
+                menuState.shop.name = String(data.shopName);
+            }
+            if (data.openTime) menuState.openTime = data.openTime;
+            if (data.closeTime) menuState.closeTime = data.closeTime;
+            if (data.deliveryFee !== undefined) menuState.deliveryFee = Math.max(0, Number(data.deliveryFee || 0));
+            menuState.acceptDelivery = data.acceptDelivery !== false;
+            menuState.acceptPickup = data.acceptPickup !== false;
+            const prods = (data.catalog && Array.isArray(data.catalog.products))
+                ? data.catalog.products
+                : (Array.isArray(data.products) ? data.products : []);
+            menuState.products = prods.map(p => {
+                if (!p) return p;
+                if (!p.image && p.imageShardRoom && _loadedImageShardsCache[p.imageShardRoom] && _loadedImageShardsCache[p.imageShardRoom][String(p.id)]) {
+                    return Object.assign({}, p, { image: _loadedImageShardsCache[p.imageShardRoom][String(p.id)] });
+                }
+                return p;
+            });
+            const vars = (data.catalog && Array.isArray(data.catalog.variants))
+                ? data.catalog.variants
+                : (Array.isArray(data.variants) ? data.variants : []);
+            menuState.variants = vars;
+            if (data.catalog && data.catalog.categoryVariantsMandatory && typeof data.catalog.categoryVariantsMandatory === 'object') {
+                menuState.categoryVariantsMandatory = data.catalog.categoryVariantsMandatory;
+            }
+            if (Array.isArray(data.tables)) {
+                menuState.tables = data.tables;
+                if (Number(ordinaCfg.tableId) > 0) {
+                    const matchedTbl = data.tables.find(t => Number(t.id) === Number(ordinaCfg.tableId));
+                    if (matchedTbl && matchedTbl.name) {
+                        ordinaCfg.tableName = matchedTbl.name;
+                        saveOrdinaCfg();
+                    }
+                }
+            }
+            if (Array.isArray(data.zones)) menuState.zones = data.zones.filter(z => z && z.active !== false);
+            if (data.orderStatuses && typeof data.orderStatuses === 'object') {
+                menuState.orderStatuses = data.orderStatuses;
+            }
+            loadMissingCloudImageShardsIfNeeded();
+            return true;
+        }
+
+        function loadMissingCloudImageShardsIfNeeded() {
+            if (!hasCloudTableCredentials() || !Array.isArray(menuState.imageShardRooms) || !menuState.imageShardRooms.length) return;
+            const missingRooms = menuState.imageShardRooms.filter(r => r && !_loadedImageShardsCache[r]);
+            if (!missingRooms.length) return;
+            const baseCloud = String(ordinaCfg.cloudUrl).replace(/\/+$/, '');
+            Promise.all(missingRooms.map(room => {
+                const url = baseCloud + '/api/cloud/rider/deliveries?shop=' + encodeURIComponent(room)
+                    + '&token=' + encodeURIComponent(ordinaCfg.token)
+                    + '&rider=MenuImg';
+                return rawHttpRequest('GET', url, null, 7000)
+                    .then(res => {
+                        if (res && res.ok && res.body) {
+                            const parsed = JSON.parse(res.body);
+                            if (parsed && parsed.images && typeof parsed.images === 'object') {
+                                _loadedImageShardsCache[room] = parsed.images;
+                            }
+                        }
+                    })
+                    .catch(() => {});
+            })).then(() => {
+                let anyInjected = false;
+                menuState.products = (menuState.products || []).map(p => {
+                    if (p && !p.image && p.imageShardRoom && _loadedImageShardsCache[p.imageShardRoom] && _loadedImageShardsCache[p.imageShardRoom][String(p.id)]) {
+                        anyInjected = true;
+                        return Object.assign({}, p, { image: _loadedImageShardsCache[p.imageShardRoom][String(p.id)] });
+                    }
+                    return p;
+                });
+                if (anyInjected) renderMenuProducts();
+            });
+        }
+
+        function loadMenuFromServer(showFeedback) {
+            const tryLan = () => apiLanRequest('GET', '/api/ordina/menu', null, 3200).then(res => {
+                if (res && res.ok && res.body) {
+                    const parsed = JSON.parse(res.body);
+                    if (parsed && parsed.ok !== false) return parsed;
+                }
+                throw new Error((res && res.error) || 'LAN non raggiungibile');
+            });
+
+            const tryCloud = () => {
+                if (!hasCloudTableCredentials()) return Promise.reject(new Error('Cloud non configurato'));
+                const url = String(ordinaCfg.cloudUrl).replace(/\/+$/, '')
+                    + '/api/cloud/rider/deliveries?shop=' + encodeURIComponent(ordinaCfg.shopCode)
+                    + '&token=' + encodeURIComponent(ordinaCfg.token)
+                    + '&rider=' + encodeURIComponent(ordinaCfg.tableId > 0 ? ('Tavolo ' + ordinaCfg.tableId) : 'Cliente QR');
+                return rawHttpRequest('GET', url, null, 6000).then(res => {
+                    if (res && res.ok && res.body) {
+                        const parsed = JSON.parse(res.body);
+                        if (parsed && parsed.ok && (parsed.catalog || parsed.products || parsed.shopName || parsed.shop)) {
+                            return parsed;
+                        }
+                    }
+                    throw new Error((res && res.error) || 'Cloud non raggiungibile');
+                });
+            };
+
+            // Se siamo su HTTPS pubblico (es. GitHub Pages su 4G/5G) diamo priorità al Cloud evitando blocchi Mixed-Content HTTP LAN; in LAN locale proviamo LAN e in fallback Cloud
+            const preferCloudFirst = hasCloudTableCredentials() && (!getServerBaseUrl() || (window.location && window.location.protocol === 'https:' && /^http:\/\//i.test(getServerBaseUrl())));
+            const chain = preferCloudFirst
+                ? tryCloud().catch(() => tryLan())
+                : (getServerBaseUrl() ? tryLan().catch(() => tryCloud()) : tryCloud());
+
+            return chain.then(data => {
+                applyLoadedMenuObject(data);
+                syncOrderStatusesFromSnapshot();
+                if (showFeedback) showToast('Menù aggiornato dal locale (' + menuState.products.length + ' prodotti)');
+            }).catch(err => {
+                menuState.online = false;
+                if (showFeedback) showToast('Impossibile contattare il ristorante: inquadra il QR Code sul tavolo');
+            }).then(() => {
+                renderHeaderAndBanners();
+                renderCategoryChips();
+                renderMenuProducts();
+            });
+        }
+
+        function renderHeaderAndBanners() {
+            const isMenuOnly = isDigitalMenuConsultationMode();
+            const isTableMode = !isMenuOnly && Number(ordinaCfg.tableId) > 0;
+            if (isTableMode) fulfillmentMode = 'TAVOLO';
+
+            const nameEl = document.getElementById('hdrShopName');
+            const subEl = document.getElementById('hdrShopSub');
+            const dotEl = document.getElementById('hdrConnDot');
+            const spSub = document.getElementById('splashShopSub');
+            const brandIcon = document.getElementById('hdrBrandIcon');
+            const myOrdBtn = document.getElementById('btnHdrMyOrders');
+            const shopTitle = (menuState.shop && menuState.shop.name) ? menuState.shop.name : (isMenuOnly ? 'Menù Digitale' : 'Scontrì Ordina');
+            const tLabel = ordinaCfg.tableName || ('Tavolo ' + ordinaCfg.tableId);
+
+            if (brandIcon) brandIcon.className = isMenuOnly ? 'fa-solid fa-book-open' : 'fa-solid fa-utensils';
+            if (myOrdBtn) myOrdBtn.classList.toggle('hidden', isMenuOnly);
+            if (nameEl) nameEl.textContent = shopTitle;
+            if (spSub) {
+                spSub.textContent = isMenuOnly
+                    ? (shopTitle + ' · MENÙ DIGITALE')
+                    : (isTableMode ? (shopTitle + ' · ' + tLabel.toUpperCase()) : (shopTitle + ' · Ordina Online'));
+            }
+            if (dotEl) dotEl.className = 'w-2 h-2 shrink-0 ' + (menuState.online ? 'bg-emerald-400' : 'bg-amber-400');
+            if (subEl) {
+                if (menuState.online) {
+                    subEl.textContent = isMenuOnly
+                        ? ('Menù Digitale aggiornato' + (menuState.shop.phone ? (' · Tel. ' + menuState.shop.phone) : ''))
+                        : (isTableMode
+                            ? (tLabel + ' collegato · Menù attivo in tempo reale')
+                            : ((menuState.shop.address || ('Orario ' + menuState.openTime + ' - ' + menuState.closeTime)) + ' · Online'));
+                } else {
+                    subEl.textContent = isMenuOnly
+                        ? 'Caricamento Menù Digitale del ristorante...'
+                        : (isTableMode
+                            ? (tLabel + ' · Connessione al ristorante...')
+                            : 'Inquadra il QR Code sul tavolo per iniziare');
+                }
+            }
+
+            // Banner Menù Digitale Ristorante (attivo in modalità consultazione MENU)
+            const dmHero = document.getElementById('digitalMenuHeroBanner');
+            if (dmHero) dmHero.classList.toggle('hidden', !isMenuOnly);
+            if (isMenuOnly) {
+                const dmSubEl = document.getElementById('digitalMenuHeroSubtitle');
+                const customSub = (menuState.digitalMenu && menuState.digitalMenu.subtitle) ? String(menuState.digitalMenu.subtitle).trim() : '';
+                if (dmSubEl) dmSubEl.textContent = customSub || 'Piatti, immagini, ingredienti e prezzi aggiornati dal ristorante';
+                const dmAddrEl = document.getElementById('digitalMenuHeroAddress');
+                const addrLine = [menuState.shop && menuState.shop.address, menuState.shop && menuState.shop.phone ? ('Tel. ' + menuState.shop.phone) : ''].filter(Boolean).join(' · ');
+                if (dmAddrEl) {
+                    dmAddrEl.textContent = addrLine;
+                    dmAddrEl.classList.toggle('hidden', !addrLine);
+                }
+                const covVal = Number((menuState.digitalMenu && menuState.digitalMenu.coverChargeEur) || 0);
+                const covEl = document.getElementById('digitalMenuCoverBadge');
+                if (covEl) {
+                    covEl.textContent = 'Coperto ' + formatEuro(covVal);
+                    covEl.classList.toggle('hidden', !(covVal > 0));
+                }
+                const cntEl = document.getElementById('digitalMenuDishesCountBadge');
+                const visCnt = (menuState.products || []).filter(p => p && p.enabledForSale !== false).length;
+                if (cntEl) cntEl.textContent = visCnt + (visCnt === 1 ? ' piatto' : ' piatti');
+            }
+
+            const tblBan = document.getElementById('activeTableQrBanner');
+            if (tblBan) tblBan.classList.toggle('hidden', !isTableMode);
+            const tblNameBadge = document.getElementById('activeTableQrNameBadge');
+            if (tblNameBadge && isTableMode) tblNameBadge.textContent = tLabel.toUpperCase();
+            const gSel = document.getElementById('tableBannerGuestsSelect');
+            if (gSel) gSel.value = String(ordinaCfg.tableGuests || 2);
+            const preBtn = document.getElementById('btnRequestTablePreconto');
+            if (preBtn) preBtn.classList.toggle('hidden', !isTableMode || menuState.tableQrAllowPreconto === false);
+            const myOrdPreBtn = document.getElementById('btnMyOrdersAskBill');
+            if (myOrdPreBtn) myOrdPreBtn.classList.toggle('hidden', !isTableMode || menuState.tableQrAllowPreconto === false);
+
+            const isServiceSuspended = isMenuOnly
+                ? (menuState.digitalMenuEnabled === false)
+                : (isTableMode ? (menuState.tableQrEnabled === false) : (menuState.onlineEnabled === false));
+            const closedBan = document.getElementById('shopClosedBanner');
+            const closedTxt = document.getElementById('shopClosedBannerText');
+            if (closedBan) closedBan.classList.toggle('hidden', !menuState.online || !isServiceSuspended);
+            if (closedTxt) {
+                closedTxt.textContent = isMenuOnly
+                    ? 'Il Menù Digitale è momentaneamente in aggiornamento dal ristorante.'
+                    : (isTableMode
+                        ? 'Le ordinazioni autonome dal tavolo con QR Code sono attualmente disattivate dal ristorante. Rivolgiti al cameriere.'
+                        : 'Le ordinazioni online sono momentaneamente sospese dal locale. Riprova più tardi.');
+            }
+
+            const unpBan = document.getElementById('unpairedServerBanner');
+            if (unpBan) unpBan.classList.toggle('hidden', menuState.online);
+
+            const modesGrid = document.getElementById('fulfillmentModesGrid');
+            const mTbl = document.getElementById('modeBtn-TAVOLO');
+            const mTblLbl = document.getElementById('modeBtnTavoloLbl');
+            const mDel = document.getElementById('modeBtn-CONSEGNA');
+            const mPic = document.getElementById('modeBtn-RITIRO');
+            if (isMenuOnly || isTableMode) {
+                if (modesGrid) modesGrid.className = 'hidden';
+                if (mTbl) mTbl.classList.toggle('hidden', !isTableMode);
+                if (mTblLbl && isTableMode) mTblLbl.textContent = 'Ordine al ' + tLabel;
+            } else {
+                if (modesGrid) modesGrid.className = 'grid grid-cols-2 gap-2';
+                if (mTbl) mTbl.classList.add('hidden');
+                if (mDel) mDel.classList.toggle('hidden', !menuState.acceptDelivery);
+                if (mPic) mPic.classList.toggle('hidden', !menuState.acceptPickup);
+                if (!menuState.acceptDelivery && menuState.acceptPickup) fulfillmentMode = 'RITIRO';
+                if (menuState.acceptDelivery && !menuState.acceptPickup) fulfillmentMode = 'CONSEGNA';
+            }
+
+            const actBarLbl = document.getElementById('cartBarActionLbl');
+            if (actBarLbl) {
+                actBarLbl.textContent = isTableMode ? ('Ordina al ' + tLabel) : 'Vedi Carrello & Ordina';
+            }
+
+            syncDeepLinkAndDownloadBanner();
+            updateFulfillmentButtonsUI();
+            updateCartBarUI();
+            updateMyOrdersBadge();
+        }
+
+        function setFulfillmentMode(mode) {
+            if (mode === 'TAVOLO' && Number(ordinaCfg.tableId) > 0) fulfillmentMode = 'TAVOLO';
+            else fulfillmentMode = (mode === 'RITIRO') ? 'RITIRO' : 'CONSEGNA';
+            updateFulfillmentButtonsUI();
+            updateCartBarUI();
+        }
+
+        function updateFulfillmentButtonsUI() {
+            const bT = document.getElementById('modeBtn-TAVOLO');
+            const bC = document.getElementById('modeBtn-CONSEGNA');
+            const bR = document.getElementById('modeBtn-RITIRO');
+            const onC = 'min-h-[42px] bg-orange-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95';
+            const offC = 'min-h-[42px] bg-slate-100 text-slate-700 border border-slate-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95';
+            if (bT && !bT.classList.contains('hidden')) bT.className = fulfillmentMode === 'TAVOLO' ? onC : offC;
+            if (bC && !bC.classList.contains('hidden')) bC.className = fulfillmentMode === 'CONSEGNA' ? onC : offC;
+            if (bR && !bR.classList.contains('hidden')) bR.className = fulfillmentMode === 'RITIRO' ? 'min-h-[42px] bg-sky-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95' : offC;
+        }
+
+        function renderCategoryChips() {
+            const bar = document.getElementById('categoryChipsBar');
+            if (!bar) return;
+            if (!menuState.products || menuState.products.length === 0) {
+                bar.innerHTML = '';
+                return;
+            }
+            const set = new Set(['TUTTI']);
+            (menuState.products || []).forEach(p => {
+                const c = String(p.cat || p.category || 'MENU').trim().toUpperCase();
+                if (c) set.add(c);
+            });
+            bar.innerHTML = Array.from(set).map(c => {
+                const active = activeCategory === c;
+                const safeC = c.replace(/'/g, "\\'");
+                return `<button type="button" onclick="selectCategory('${safeC}')" class="px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition ${active ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-300'}">${escapeHtml(c)}</button>`;
+            }).join('');
+        }
+
+        function selectCategory(c) {
+            activeCategory = c || 'TUTTI';
+            renderCategoryChips();
+            renderMenuProducts();
+        }
+
+        function getVariantsForProduct(prodOrId) {
+            const p = (prodOrId && typeof prodOrId === 'object')
+                ? prodOrId
+                : (menuState.products || []).find(x => String(x.id) === String(prodOrId));
+            const pid = p ? p.id : prodOrId;
+            if (p && p.variantsEnabled === false) return [];
+            const excluded = new Set((p && Array.isArray(p.excludedVariantIds)) ? p.excludedVariantIds.map(x => Number(x)) : []);
+            const catKey = p ? String(p.cat || p.category || '').trim().toLowerCase() : '';
+            return (menuState.variants || []).filter(v => {
+                if (!v || excluded.has(Number(v.id))) return false;
+                const byProd = Array.isArray(v.productIds) && v.productIds.some(id => String(id) === String(pid));
+                const byCat = Boolean(catKey && Array.isArray(v.categories) && v.categories.some(c => String(c || '').trim().toLowerCase() === catKey));
+                return byProd || byCat;
+            });
+        }
+
+        function isOnlineProductVariantMandatory(p) {
+            if (!p || p.variantsEnabled === false) return false;
+            const catKey = String(p.cat || p.category || '').trim().toLowerCase();
+            const catMand = Boolean(catKey && menuState.categoryVariantsMandatory && menuState.categoryVariantsMandatory[catKey] === true);
+            return Boolean(p.variantsMandatory) || catMand;
+        }
+
+        function formatDishUnitSuffix(p) {
+            const u = String((p && p.unitOfMeasure) || 'PZ').toUpperCase();
+            if (u === 'KG') return ' / kg';
+            if (u === 'LT') return ' / lt';
+            return '';
+        }
+
+        function openDishDetailModal(prodId) {
+            const p = (menuState.products || []).find(x => String(x.id) === String(prodId));
+            if (!p) return;
+            const isMenuOnly = isDigitalMenuConsultationMode();
+            const catEl = document.getElementById('dishDetailCat');
+            const ttlEl = document.getElementById('dishDetailTitle');
+            const imgWrap = document.getElementById('dishDetailImgWrap');
+            const imgEl = document.getElementById('dishDetailImg');
+            const prEl = document.getElementById('dishDetailPrice');
+            const descWrap = document.getElementById('dishDetailDescWrap');
+            const descEl = document.getElementById('dishDetailDesc');
+            const varWrap = document.getElementById('dishDetailVariantsWrap');
+            const varList = document.getElementById('dishDetailVariantsList');
+            const ordFoot = document.getElementById('dishDetailOrderFooter');
+            const btnAdd = document.getElementById('btnDishDetailAdd');
+
+            if (catEl) catEl.textContent = String(p.cat || p.category || 'MENÙ').toUpperCase();
+            if (ttlEl) ttlEl.textContent = String(p.name || '').toUpperCase();
+            if (prEl) prEl.textContent = formatEuro(p.price) + formatDishUnitSuffix(p);
+
+            const imgSrc = String(p.image || '').trim();
+            if (imgWrap && imgEl) {
+                if (imgSrc) {
+                    imgEl.src = imgSrc;
+                    imgEl.alt = String(p.name || '');
+                    imgWrap.classList.remove('hidden');
+                } else {
+                    imgEl.removeAttribute('src');
+                    imgWrap.classList.add('hidden');
+                }
+            }
+
+            const descTxt = String(p.description || '').trim();
+            if (descWrap && descEl) {
+                descEl.textContent = descTxt;
+                descWrap.classList.toggle('hidden', !descTxt);
+            }
+
+            const pVars = getVariantsForProduct(p);
+            if (varWrap && varList) {
+                if (pVars.length > 0) {
+                    varList.innerHTML = pVars.map(v => {
+                        const vp = Number(v.price || 0);
+                        return `
+                            <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                                <span class="font-bold text-slate-800">${escapeHtml(v.name)}</span>
+                                <span class="font-mono font-extrabold ${vp > 0 ? 'text-emerald-700' : 'text-slate-500'}">${vp > 0 ? ('+ ' + formatEuro(vp)) : 'Senza supplemento'}</span>
+                            </div>
+                        `;
+                    }).join('');
+                    varWrap.classList.remove('hidden');
+                } else {
+                    varList.innerHTML = '';
+                    varWrap.classList.add('hidden');
+                }
+            }
+
+            if (ordFoot && btnAdd) {
+                ordFoot.classList.toggle('hidden', isMenuOnly);
+                btnAdd.onclick = function () {
+                    closeDishDetailModal();
+                    addSimpleProduct(p.id);
+                };
+            }
+
+            const m = document.getElementById('dishDetailModal');
+            if (m) m.classList.remove('hidden');
+        }
+
+        function closeDishDetailModal() {
+            const m = document.getElementById('dishDetailModal');
+            if (m) m.classList.add('hidden');
+        }
+
+        function renderMenuProducts() {
+            const grid = document.getElementById('menuProductsGrid');
+            if (!grid) return;
+            const isMenuOnly = isDigitalMenuConsultationMode();
+            if (menuState.online && isMenuOnly && menuState.digitalMenuEnabled === false) {
+                grid.innerHTML = '<div class="col-span-full bg-white border border-slate-300 p-8 text-center text-xs text-slate-500 font-bold">Menù Digitale in aggiornamento dal ristorante.</div>';
+                return;
+            }
+            if (!menuState.online && (!menuState.products || menuState.products.length === 0)) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white border border-slate-300 p-6 text-center space-y-3">
+                        <div class="w-12 h-12 mx-auto bg-orange-600 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <div class="font-black text-sm text-slate-900">Nessun Menù Collegato</div>
+                        <p class="text-xs text-slate-600 max-w-sm mx-auto">Inquadra il QR Code del ristorante per visualizzare il Menù Digitale aggiornato con foto e prezzi.</p>
+                        <button type="button" onclick="openOrdinaQrScanner()" class="min-h-[44px] bg-orange-600 hover:bg-orange-500 text-white font-black px-5 py-2.5 text-xs inline-flex items-center gap-2">
+                            <i class="fa-solid fa-camera"></i><span>INQUADRA QR CODE</span>
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            const q = String((document.getElementById('menuSearchInput') && document.getElementById('menuSearchInput').value) || '').trim().toLowerCase();
+            const list = (menuState.products || []).filter(p => {
+                if (!p || p.enabledForSale === false) return false;
+                const cat = String(p.cat || p.category || 'MENU').trim().toUpperCase();
+                if (activeCategory !== 'TUTTI' && cat !== activeCategory) return false;
+                if (q && String(p.name || '').toLowerCase().indexOf(q) < 0 && cat.toLowerCase().indexOf(q) < 0 && String(p.description || '').toLowerCase().indexOf(q) < 0) return false;
+                return true;
+            });
+            if (!list.length) {
+                grid.innerHTML = '<div class="col-span-full bg-white border border-slate-300 p-8 text-center text-xs text-slate-500 font-bold">Nessun piatto trovato in questa categoria.</div>';
+                return;
+            }
+            grid.innerHTML = list.map(p => {
+                const safeId = String(p.id).replace(/'/g, '');
+                const inCartQty = isMenuOnly ? 0 : cart.filter(i => String(i.id) === String(p.id) && (!i.variants || !i.variants.length)).reduce((s, i) => s + Number(i.qty || 1), 0);
+                const pVars = getVariantsForProduct(p);
+                const imgSrc = String(p.image || '').trim();
+                const descTxt = String(p.description || '').trim();
+                const unitSfx = formatDishUnitSuffix(p);
+                return `
+                    <div class="bg-white border border-slate-300 flex flex-col justify-between overflow-hidden ${isMenuOnly ? 'cursor-pointer hover:border-emerald-500 transition' : ''}" ${isMenuOnly ? `onclick="openDishDetailModal('${safeId}')"` : ''}>
+                        <div>
+                            ${imgSrc ? `
+                                <div class="w-full h-44 bg-slate-100 border-b border-slate-200 overflow-hidden relative cursor-pointer" onclick="event.stopPropagation(); openDishDetailModal('${safeId}')">
+                                    <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name || '')}" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover block">
+                                </div>
+                            ` : ''}
+                            <div class="p-3 space-y-1.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="text-[10px] font-extrabold uppercase tracking-wide text-slate-500">${escapeHtml(String(p.cat || p.category || 'MENU').toUpperCase())}</div>
+                                        <div class="font-black text-sm sm:text-base text-slate-900 leading-snug">${escapeHtml(String(p.name || '').toUpperCase())}</div>
+                                    </div>
+                                    <div class="font-mono font-black text-base text-emerald-700 shrink-0">${formatEuro(p.price)}${escapeHtml(unitSfx)}</div>
+                                </div>
+                                ${descTxt ? `<p class="text-xs font-medium text-slate-600 leading-snug">${escapeHtml(descTxt)}</p>` : ''}
+                            </div>
+                        </div>
+                        ${isMenuOnly ? (pVars.length ? `
+                            <div class="px-3 pb-3 pt-0.5 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 px-2 py-1"><i class="fa-solid fa-list-ul mr-1"></i>${pVars.length} varianti / aggiunte</span>
+                                <span class="text-[11px] font-extrabold text-blue-700">Dettagli →</span>
+                            </div>
+                        ` : '') : `
+                            <div class="px-3 pb-3 pt-1 flex items-center justify-between gap-2">
+                                ${pVars.length ? `<button type="button" onclick="openVariantModal('${safeId}')" class="text-[11px] font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1.5 transition">+ Varianti</button>` : '<span></span>'}
+                                ${inCartQty > 0 ? `
+                                    <div class="flex items-center gap-1.5 bg-slate-900 text-white p-1">
+                                        <button type="button" onclick="changeSimpleProductQty('${safeId}', -1)" class="w-7 h-7 bg-white/15 font-black text-sm">−</button>
+                                        <span class="font-mono font-black text-xs px-1.5">${inCartQty}</span>
+                                        <button type="button" onclick="changeSimpleProductQty('${safeId}', 1)" class="w-7 h-7 bg-orange-500 font-black text-sm">+</button>
+                                    </div>
+                                ` : `
+                                    <button type="button" onclick="addSimpleProduct('${safeId}')" class="min-h-[36px] bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-extrabold px-3.5 py-1.5 text-xs transition">
+                                        <i class="fa-solid fa-plus mr-1"></i>Aggiungi
+                                    </button>
+                                `}
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addSimpleProduct(prodId) {
+            const p = (menuState.products || []).find(x => String(x.id) === String(prodId));
+            if (!p) return;
+            if (isOnlineProductVariantMandatory(p) && ((menuState.variants || []).length > 0)) {
+                openVariantModal(p.id);
+                return;
+            }
+            const ex = cart.find(i => String(i.id) === String(p.id) && (!i.variants || !i.variants.length));
+            if (ex) ex.qty += 1;
+            else cart.push({ id: p.id, name: p.name, price: Number(p.price || 0), cat: p.cat || p.category || '', vat: Number(p.vat || 2), qty: 1, variants: [] });
+            updateCartBarUI();
+            renderMenuProducts();
+        }
+
+        function changeSimpleProductQty(prodId, delta) {
+            const idx = cart.findIndex(i => String(i.id) === String(prodId) && (!i.variants || !i.variants.length));
+            if (idx < 0) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartBarUI();
+            renderMenuProducts();
+        }
+
+        function openVariantModal(prodId) {
+            const p = (menuState.products || []).find(x => String(x.id) === String(prodId));
+            if (!p) return;
+            variantCtx = { product: p, selected: {} };
+            document.getElementById('varModalProdName').textContent = String(p.name || '').toUpperCase();
+            renderVariantModalRows();
+            document.getElementById('variantModal').classList.remove('hidden');
+        }
+
+        function closeVariantModal() {
+            variantCtx = null;
+            document.getElementById('variantModal').classList.add('hidden');
+        }
+
+        function toggleVariantPick(varId, sign) {
+            if (!variantCtx) return;
+            if (variantCtx.selected[varId] === sign) delete variantCtx.selected[varId];
+            else variantCtx.selected[varId] = sign;
+            renderVariantModalRows();
+        }
+
+        function renderVariantModalRows() {
+            if (!variantCtx) return;
+            const linked = getVariantsForProduct(variantCtx.product);
+            const vars = linked.length > 0 ? linked : (menuState.variants || []);
+            let extra = 0;
+            const listEl = document.getElementById('varModalList');
+            listEl.innerHTML = vars.map(v => {
+                const sel = variantCtx.selected[v.id] || '';
+                const pAdd = Number(v.price || 0);
+                if (sel === '+') extra += pAdd;
+                return `
+                    <div class="bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2.5">
+                        <div>
+                            <div class="font-extrabold text-sm text-slate-900">${escapeHtml(v.name)}</div>
+                            <div class="text-[11px] text-slate-500 font-mono">${pAdd > 0 ? ('+' + formatEuro(pAdd)) : 'Gratis'}</div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${v.allowMinus !== false ? `<button type="button" onclick="toggleVariantPick('${String(v.id).replace(/'/g, '')}', '-')" class="ord-var-sign-btn ${sel === '-' ? 'bg-rose-600 text-white border-rose-700' : 'bg-rose-50 text-rose-700 border-rose-300'}">− Senza</button>` : ''}
+                            ${v.allowPlus !== false ? `<button type="button" onclick="toggleVariantPick('${String(v.id).replace(/'/g, '')}', '+')" class="ord-var-sign-btn ${sel === '+' ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-emerald-50 text-emerald-700 border-emerald-300'}">+ Con</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('varModalPriceLbl').textContent = formatEuro(Number(variantCtx.product.price || 0) + extra);
+        }
+
+        function confirmVariantAdd() {
+            if (!variantCtx) return;
+            const p = variantCtx.product;
+            const linked = getVariantsForProduct(p);
+            const vars = linked.length > 0 ? linked : (menuState.variants || []);
+            const chosen = [];
+            let extra = 0;
+            vars.forEach(v => {
+                const s = variantCtx.selected[v.id];
+                if (s) {
+                    const pr = s === '+' ? Number(v.price || 0) : 0;
+                    extra += pr;
+                    chosen.push({ id: v.id, name: v.name, sign: s, price: pr });
+                }
+            });
+            if (isOnlineProductVariantMandatory(p) && chosen.length === 0) {
+                showToast('Seleziona almeno una variante obbligatoria per ' + p.name);
+                return;
+            }
+            cart.push({
+                id: p.id,
+                name: p.name,
+                price: Number((Number(p.price || 0) + extra).toFixed(2)),
+                cat: p.cat || p.category || '',
+                vat: Number(p.vat || 2),
+                qty: 1,
+                variants: chosen
+            });
+            closeVariantModal();
+            updateCartBarUI();
+            renderMenuProducts();
+            showToast(p.name + ' aggiunto all\'ordine');
+        }
+
+        function getActiveDeliveryFee() {
+            if (fulfillmentMode === 'TAVOLO' || fulfillmentMode === 'RITIRO') return 0;
+            if (selectedZoneId && Array.isArray(menuState.zones)) {
+                const z = menuState.zones.find(x => String(x.id) === String(selectedZoneId));
+                if (z) return Math.max(0, Number(z.fee || 0));
+            }
+            return Math.max(0, Number(menuState.deliveryFee || 0));
+        }
+
+        function updateCartBarUI() {
+            const bar = document.getElementById('floatingCartBar');
+            if (isDigitalMenuConsultationMode()) {
+                if (bar) bar.classList.add('hidden');
+                return;
+            }
+            const totalQty = cart.reduce((s, i) => s + Number(i.qty || 1), 0);
+            const rawSub = sumItemsRawCents(cart) / 100;
+            const grand = roundEuroTo5Cents(rawSub + (totalQty > 0 ? getActiveDeliveryFee() : 0));
+            if (bar) bar.classList.toggle('hidden', totalQty === 0);
+            const cEl = document.getElementById('cartBarCount');
+            const tEl = document.getElementById('cartBarTotal');
+            if (cEl) cEl.textContent = String(totalQty);
+            if (tEl) tEl.textContent = formatEuro(grand);
+        }
+
+        function generateTimeSlots(openStr, closeStr) {
+            const toMin = (s, def) => {
+                const m = String(s || '').match(/^(\d{1,2}):(\d{2})$/);
+                return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : def;
+            };
+            let start = toMin(openStr, 18 * 60);
+            let end = toMin(closeStr, 23 * 60 + 30);
+            if (end <= start) end += 24 * 60;
+            const slots = [];
+            for (let t = start; t <= end - 15 && slots.length < 40; t += 15) {
+                const fmt = (mins) => {
+                    const m = mins % (24 * 60);
+                    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+                };
+                slots.push(fmt(t) + '/' + fmt(t + 15));
+            }
+            return slots;
+        }
+
+        function openCheckoutModal() {
+            if (!cart.length) return showToast('Il carrello è vuoto');
+            const isTable = (fulfillmentMode === 'TAVOLO' && Number(ordinaCfg.tableId) > 0);
+            const tLabel = ordinaCfg.tableName || ('Tavolo ' + ordinaCfg.tableId);
+
+            const ttl = document.getElementById('checkoutModalTitle');
+            if (ttl) ttl.textContent = isTable ? ('Conferma Ordine · ' + tLabel) : 'Conferma Ordine Online';
+
+            const tblCard = document.getElementById('chkTableSummaryCard');
+            const schedCard = document.getElementById('chkScheduleCard');
+            const custCard = document.getElementById('chkCustomerCard');
+            if (tblCard) tblCard.classList.toggle('hidden', !isTable);
+            if (schedCard) schedCard.classList.toggle('hidden', isTable);
+            if (custCard) custCard.classList.toggle('hidden', isTable);
+
+            if (isTable) {
+                const bName = document.getElementById('chkTableBadgeName');
+                if (bName) bName.textContent = tLabel.toUpperCase();
+                document.getElementById('chkTableGuests').value = String(ordinaCfg.tableGuests || 2);
+                document.getElementById('chkTableCustomerName').value = customerProfile.name || '';
+            } else {
+                const dateInp = document.getElementById('chkDate');
+                if (dateInp && !dateInp.value) dateInp.value = getTodayIso();
+                document.getElementById('chkName').value = customerProfile.name || '';
+                document.getElementById('chkPhone').value = customerProfile.phone || '';
+                document.getElementById('chkAddress').value = customerProfile.address || '';
+                document.getElementById('chkIntercom').value = customerProfile.intercom || '';
+                document.getElementById('chkPayment').value = customerProfile.payment || 'CONTANTI';
+                const delivFields = document.getElementById('chkDeliveryFields');
+                if (delivFields) delivFields.classList.toggle('hidden', fulfillmentMode === 'RITIRO');
+                const zWrap = document.getElementById('chkZoneWrap');
+                const zSel = document.getElementById('chkZoneSelect');
+                if (zWrap && zSel && fulfillmentMode === 'CONSEGNA' && menuState.zones && menuState.zones.length > 0) {
+                    zWrap.classList.remove('hidden');
+                    zSel.innerHTML = '<option value="">-- Seleziona Zona (' + formatEuro(menuState.deliveryFee) + ') --</option>'
+                        + menuState.zones.map(z => `<option value="${escapeHtml(z.id)}" ${String(selectedZoneId) === String(z.id) ? 'selected' : ''}>${escapeHtml(z.name)} · Consegna ${formatEuro(z.fee)}${Number(z.minOrder || 0) > 0 ? (' (Min. ' + formatEuro(z.minOrder) + ')') : ''}</option>`).join('');
+                } else if (zWrap) {
+                    zWrap.classList.add('hidden');
+                }
+                const slots = generateTimeSlots(menuState.openTime, menuState.closeTime);
+                if (!selectedSlot || slots.indexOf(selectedSlot) < 0) selectedSlot = slots[0] || '19:30/19:45';
+                renderCheckoutSlots(slots);
+            }
+
+            document.getElementById('chkNotes').value = '';
+            const btnLbl = document.getElementById('btnSubmitOnlineOrderLbl');
+            if (btnLbl) {
+                btnLbl.textContent = isTable ? ('INVIA ORDINE AL ' + tLabel.toUpperCase()) : 'INVIA ORDINE ONLINE';
+            }
+
+            renderCheckoutItems();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        function onCheckoutZoneChange() {
+            const zSel = document.getElementById('chkZoneSelect');
+            selectedZoneId = zSel ? zSel.value : '';
+            renderCheckoutItems();
+            updateCartBarUI();
+        }
+
+        function renderCheckoutSlots(slots) {
+            const grid = document.getElementById('chkSlotsGrid');
+            if (!grid) return;
+            grid.innerHTML = slots.map(s => {
+                const active = selectedSlot === s;
+                return `<button type="button" onclick="pickCheckoutSlot('${escapeHtml(s)}')" class="py-2 px-1.5 font-mono font-extrabold text-[11px] border transition ${active ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-50 text-slate-800 border-slate-200'}">${escapeHtml(s)}</button>`;
+            }).join('');
+        }
+
+        function pickCheckoutSlot(s) {
+            selectedSlot = s;
+            renderCheckoutSlots(generateTimeSlots(menuState.openTime, menuState.closeTime));
+        }
+
+        function renderCheckoutItems() {
+            const list = document.getElementById('checkoutItemsList');
+            if (!list) return;
+            list.innerHTML = cart.map((it, idx) => {
+                const mods = (Array.isArray(it.variants) && it.variants.length)
+                    ? `<div class="text-[10px] text-orange-700 font-semibold">${it.variants.map(v => (v.sign === '-' ? '− ' : '+ ') + escapeHtml(v.name)).join(', ')}</div>`
+                    : '';
+                return `
+                    <div class="py-2 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-extrabold text-slate-900 truncate">${escapeHtml(String(it.name || '').toUpperCase())}</div>
+                            ${mods}
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="font-mono font-bold text-slate-700">${formatEuro(calcLineTotal(it.price, it.qty === undefined ? 1 : it.qty))}</span>
+                            <div class="flex items-center gap-1 bg-slate-100 p-0.5">
+                                <button type="button" onclick="changeCartIdxQty(${idx}, -1)" class="w-6 h-6 bg-white border border-slate-300 font-black">−</button>
+                                <span class="font-mono font-black px-1">${it.qty}</span>
+                                <button type="button" onclick="changeCartIdxQty(${idx}, 1)" class="w-6 h-6 bg-white border border-slate-300 font-black">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            const rawSub = sumItemsRawCents(cart) / 100;
+            const fee = getActiveDeliveryFee();
+            document.getElementById('checkoutFeeRow').classList.toggle('hidden', fulfillmentMode === 'TAVOLO' || fulfillmentMode === 'RITIRO');
+            document.getElementById('checkoutFeeVal').textContent = formatEuro(fee);
+            document.getElementById('checkoutGrandTotal').textContent = formatEuro(roundEuroTo5Cents(rawSub + fee));
+        }
+
+        function changeCartIdxQty(idx, delta) {
+            if (!cart[idx]) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartBarUI();
+            renderMenuProducts();
+            if (!cart.length) closeCheckoutModal();
+            else renderCheckoutItems();
+        }
+
+        function clearOnlineCart() {
+            cart = [];
+            updateCartBarUI();
+            renderMenuProducts();
+            closeCheckoutModal();
+        }
+
+        function transmitOrderPayload(payload, cloudPrefix) {
+            const sendLan = () => apiLanRequest('POST', '/api/ordina/order', payload, 3500).then(res => {
+                let ack = null;
+                try { ack = res && res.body ? JSON.parse(res.body) : null; } catch (_) {}
+                if (res && res.ok && ack && ack.ok) return ack;
+                throw new Error((ack && ack.error) || (res && res.error) || 'LAN non disponibile');
+            });
+
+            const sendCloud = () => {
+                if (!hasCloudTableCredentials()) return Promise.reject(new Error('Cloud non configurato'));
+                const url = String(ordinaCfg.cloudUrl).replace(/\/+$/, '') + '/api/cloud/rider/status';
+                const encodedEvent = (cloudPrefix || 'TBL_ORD::') + JSON.stringify(payload);
+                return rawHttpRequest('POST', url, {
+                    shopCode: ordinaCfg.shopCode,
+                    shopToken: ordinaCfg.token,
+                    orderId: encodedEvent,
+                    deliveryStatus: 'IN_CONSEGNA',
+                    riderName: payload.tableName || ('Tavolo ' + (payload.tableId || ''))
+                }, 6500).then(res => {
+                    let ack = null;
+                    try { ack = res && res.body ? JSON.parse(res.body) : null; } catch (_) {}
+                    if (res && res.ok && ack && ack.ok) {
+                        return { ok: true, orderId: payload.clientOrderId, orderCode: payload.orderCode, status: 'IN CUCINA', cloud: true };
+                    }
+                    throw new Error((ack && ack.error) || (res && res.error) || 'Cloud non raggiungibile');
+                });
+            };
+
+            const preferCloudFirst = hasCloudTableCredentials() && (!getServerBaseUrl() || (window.location && window.location.protocol === 'https:' && /^http:\/\//i.test(getServerBaseUrl())));
+            return preferCloudFirst
+                ? sendCloud().catch(() => sendLan())
+                : (getServerBaseUrl() ? sendLan().catch(() => sendCloud()) : sendCloud());
+        }
+
+        function submitOnlineOrder() {
+            if (!cart.length) return showToast('Seleziona almeno un prodotto');
+            const isTable = (fulfillmentMode === 'TAVOLO' && Number(ordinaCfg.tableId) > 0);
+            if (isTable && menuState.tableQrEnabled === false) {
+                return showToast('Ordinazioni dal tavolo con QR Code disattivate dal locale');
+            }
+            if (!isTable && menuState.onlineEnabled === false) {
+                return showToast('Ordinazioni online momentaneamente sospese dal locale');
+            }
+
+            const notes = document.getElementById('chkNotes').value.trim();
+            const date = getTodayIso();
+            const nowTime = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+            const sub = sumItemsTotal(cart);
+            const fee = getActiveDeliveryFee();
+
+            let payload = null;
+            const clientOrderId = (isTable ? 'TBL_' : 'ORD_') + Date.now() + '_' + Math.floor(Math.random() * 1000);
+            const orderCode = String(1000 + Math.floor(Math.random() * 9000));
+
+            if (isTable) {
+                const tLabel = ordinaCfg.tableName || ('Tavolo ' + ordinaCfg.tableId);
+                const guests = Math.max(1, parseInt(document.getElementById('chkTableGuests').value, 10) || ordinaCfg.tableGuests || 2);
+                const guestName = document.getElementById('chkTableCustomerName').value.trim();
+                ordinaCfg.tableGuests = guests;
+                saveOrdinaCfg();
+                if (guestName) {
+                    customerProfile.name = guestName;
+                    localStorage.setItem(ORDINA_PROFILE_KEY, JSON.stringify(customerProfile));
+                }
+                payload = {
+                    clientOrderId,
+                    orderCode,
+                    fulfillmentType: 'TAVOLO',
+                    tableId: Number(ordinaCfg.tableId),
+                    tableName: tLabel,
+                    guests,
+                    customerName: guestName || ('Cliente ' + tLabel),
+                    phone: '',
+                    address: '',
+                    intercom: '',
+                    deliveryFee: 0,
+                    paymentMethod: 'AL TAVOLO',
+                    date,
+                    time: nowTime,
+                    notes,
+                    items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty, cat: i.cat, vat: i.vat, variants: i.variants || [] }))
+                };
+            } else {
+                const name = document.getElementById('chkName').value.trim();
+                const phone = document.getElementById('chkPhone').value.trim();
+                const address = document.getElementById('chkAddress').value.trim();
+                const intercom = document.getElementById('chkIntercom').value.trim();
+                const reqDate = document.getElementById('chkDate').value || date;
+                const payment = document.getElementById('chkPayment').value || 'CONTANTI';
+
+                if (!name) return showToast('Inserisci il tuo Nome e Cognome');
+                if (phone.replace(/\D/g, '').length < 6) return showToast('Inserisci un numero di cellulare valido');
+                if (fulfillmentMode === 'CONSEGNA' && !address) return showToast('Inserisci l\'indirizzo di consegna');
+
+                const zObj = (fulfillmentMode === 'CONSEGNA' && selectedZoneId)
+                    ? (menuState.zones || []).find(z => String(z.id) === String(selectedZoneId))
+                    : null;
+                if (zObj && Number(zObj.minOrder || 0) > 0 && sub < Number(zObj.minOrder)) {
+                    return showToast('Ordine minimo per ' + zObj.name + ': ' + formatEuro(zObj.minOrder));
+                }
+                customerProfile = { name, phone, address, intercom, notes, payment };
+                localStorage.setItem(ORDINA_PROFILE_KEY, JSON.stringify(customerProfile));
+
+                payload = {
+                    clientOrderId,
+                    orderCode,
+                    customerName: name,
+                    phone,
+                    address: fulfillmentMode === 'RITIRO' ? '' : address,
+                    intercom: fulfillmentMode === 'RITIRO' ? '' : intercom,
+                    fulfillmentType: fulfillmentMode,
+                    zoneId: zObj ? zObj.id : null,
+                    zoneName: zObj ? zObj.name : '',
+                    deliveryFee: fee,
+                    paymentMethod: payment,
+                    date: reqDate,
+                    time: selectedSlot || '19:30/19:45',
+                    notes,
+                    items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty, cat: i.cat, vat: i.vat, variants: i.variants || [] }))
+                };
+            }
+
+            const btn = document.getElementById('btnSubmitOnlineOrder');
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Invio in cucina...'; }
+
+            transmitOrderPayload(payload, 'TBL_ORD::').then(ack => {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span id="btnSubmitOnlineOrderLbl">' + (isTable ? ('INVIA ORDINE AL ' + (payload.tableName || 'TAVOLO').toUpperCase()) : 'INVIA ORDINE ONLINE') + '</span>';
+                }
+                myOrders.unshift({
+                    id: ack.orderId || clientOrderId,
+                    orderCode: ack.orderCode || orderCode,
+                    date: payload.date,
+                    time: payload.time,
+                    fulfillmentType: payload.fulfillmentType,
+                    tableId: payload.tableId || 0,
+                    tableName: payload.tableName || '',
+                    total: roundEuroTo5Cents(sub + fee),
+                    status: ack.status || (isTable ? 'IN CUCINA' : 'IN ATTESA'),
+                    items: payload.items,
+                    createdAt: new Date().toISOString()
+                });
+                if (myOrders.length > 25) myOrders = myOrders.slice(0, 25);
+                localStorage.setItem(ORDINA_HISTORY_KEY, JSON.stringify(myOrders));
+                cart = [];
+                updateCartBarUI();
+                renderMenuProducts();
+                updateMyOrdersBadge();
+                renderLiveArrivalBanner();
+                closeCheckoutModal();
+                openMyOrdersModal();
+                showToast(isTable
+                    ? ('Ordine #' + (ack.orderCode || orderCode) + ' inviato per ' + payload.tableName + '!')
+                    : ('Ordine #' + (ack.orderCode || orderCode) + ' inviato al locale!'));
+            }).catch(err => {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span id="btnSubmitOnlineOrderLbl">' + (isTable ? 'INVIA ORDINE AL TAVOLO' : 'INVIA ORDINE ONLINE') + '</span>';
+                }
+                showToast('Invio non riuscito: ' + ((err && err.message) || 'Verifica connessione'));
+            });
+        }
+
+        function requestTableBillFromQr() {
+            if (!(Number(ordinaCfg.tableId) > 0)) return;
+            if (menuState.tableQrAllowPreconto === false) {
+                return showToast('Chiedi il conto direttamente al personale di sala');
+            }
+            const tLabel = ordinaCfg.tableName || ('Tavolo ' + ordinaCfg.tableId);
+            const billPayload = {
+                clientOrderId: 'BILL_' + ordinaCfg.tableId + '_' + Date.now(),
+                orderCode: 'CONTO',
+                action: 'TABLE_PRECONTO',
+                fulfillmentType: 'TAVOLO',
+                tableId: Number(ordinaCfg.tableId),
+                tableName: tLabel,
+                customerName: customerProfile.name || ('Cliente ' + tLabel),
+                items: [{ id: '_PRECONTO_', name: 'RICHIESTA CONTO', price: 0, qty: 1 }]
+            };
+            transmitOrderPayload(billPayload, 'TBL_BILL::').then(() => {
+                showToast('Richiesta conto inviata alla cassa per ' + tLabel + '!');
+            }).catch(() => {
+                showToast('Impossibile inviare la richiesta conto: rivolgiti al personale');
+            });
+        }
+
+        function syncOrderStatusesFromSnapshot() {
+            if (!menuState.orderStatuses || typeof menuState.orderStatuses !== 'object') return;
+            let changed = false;
+            (myOrders || []).forEach(o => {
+                const st = o && menuState.orderStatuses[o.id];
+                if (st && st.status && st.status !== o.status) {
+                    o.status = st.status;
+                    if (st.arrivalMessage !== undefined) o.arrivalMessage = st.arrivalMessage;
+                    changed = true;
+                }
+            });
+            if (changed) {
+                localStorage.setItem(ORDINA_HISTORY_KEY, JSON.stringify(myOrders));
+                updateMyOrdersBadge();
+                renderLiveArrivalBanner();
+            }
+        }
+
+        function updateMyOrdersBadge() {
+            const active = (myOrders || []).filter(o => o && o.status !== 'PAGATO' && o.status !== 'CHIUSO' && o.status !== 'CONSEGNATA' && o.status !== 'SERVITO').length;
+            const b = document.getElementById('myOrdersBadge');
+            if (!b) return;
+            b.textContent = String(active);
+            b.classList.toggle('hidden', active === 0);
+        }
+
+        function openMyOrdersModal() {
+            const ttl = document.getElementById('myOrdersModalTitle');
+            if (ttl) {
+                ttl.textContent = Number(ordinaCfg.tableId) > 0
+                    ? ('Ordini · ' + (ordinaCfg.tableName || ('Tavolo ' + ordinaCfg.tableId)))
+                    : 'I Miei Ordini';
+            }
+            renderMyOrdersList();
+            document.getElementById('myOrdersModal').classList.remove('hidden');
+            refreshAllOrderStatuses(false);
+        }
+
+        function closeMyOrdersModal() {
+            document.getElementById('myOrdersModal').classList.add('hidden');
+        }
+
+        function refreshAllOrderStatuses(showFeedback) {
+            const active = (myOrders || []).filter(o => o && o.status !== 'PAGATO' && o.status !== 'CHIUSO' && o.status !== 'CONSEGNATA').slice(0, 6);
+            if (!active.length) {
+                renderLiveArrivalBanner();
+                if (showFeedback) showToast('Nessun ordine attivo da aggiornare');
+                return;
+            }
+            if (hasCloudTableCredentials()) {
+                loadMenuFromServer(false).then(() => {
+                    renderMyOrdersList();
+                    if (showFeedback) showToast('Stato ordini aggiornato');
+                });
+                return;
+            }
+            if (!getServerBaseUrl()) return;
+            Promise.all(active.map(o => apiLanRequest('GET', '/api/ordina/order-status?id=' + encodeURIComponent(o.id), null, 3000).then(r => {
+                if (r && r.ok && r.body) {
+                    try {
+                        const d = JSON.parse(r.body);
+                        if (d && d.found) {
+                            if (d.status) o.status = d.status;
+                            if (d.deliveryStatus !== undefined) o.deliveryStatus = d.deliveryStatus;
+                            if (d.riderName !== undefined) o.riderName = d.riderName;
+                            if (d.arrivalMessage !== undefined) o.arrivalMessage = d.arrivalMessage;
+                        }
+                    } catch (_) {}
+                }
+            }))).then(() => {
+                localStorage.setItem(ORDINA_HISTORY_KEY, JSON.stringify(myOrders));
+                updateMyOrdersBadge();
+                renderLiveArrivalBanner();
+                renderMyOrdersList();
+                if (showFeedback) showToast('Stato ordini aggiornato');
+            });
+        }
+
+        function renderLiveArrivalBanner() {
+            const banner = document.getElementById('liveArrivalBanner');
+            if (!banner) return;
+            const tableReady = (myOrders || []).find(o => o && o.fulfillmentType === 'TAVOLO' && (String(o.status || '').toUpperCase() === 'IN CUCINA' || String(o.status || '').toUpperCase() === 'IN PREPARAZIONE' || String(o.status || '').toUpperCase() === 'PRONTO'));
+            if (tableReady) {
+                const ttl = document.getElementById('liveArrivalTitle');
+                const sub = document.getElementById('liveArrivalSub');
+                if (ttl) ttl.textContent = (tableReady.tableName || 'Tavolo') + ' · ' + String(tableReady.status || 'IN CUCINA').toUpperCase();
+                if (sub) sub.textContent = 'Ordine #' + (tableReady.orderCode || '') + ' trasmesso in cucina · Tocca per dettagli o altre ordinazioni';
+                banner.classList.remove('hidden');
+                return;
+            }
+            const arriving = (myOrders || []).find(o => o && (
+                o.deliveryStatus === 'IN_CONSEGNA'
+                || String(o.status || '').toUpperCase() === 'IN CONSEGNA'
+                || (String(o.status || '').toUpperCase() === 'PRONTO' && o.fulfillmentType !== 'RITIRO' && o.fulfillmentType !== 'TAVOLO')
+            ));
+            if (arriving) {
+                const ttl = document.getElementById('liveArrivalTitle');
+                const sub = document.getElementById('liveArrivalSub');
+                if (ttl) ttl.textContent = arriving.arrivalMessage || 'Ci siamo quasi! Il tuo ordine è in arrivo!';
+                if (sub) sub.textContent = (arriving.riderName ? ('Rider ' + arriving.riderName + ' · ') : '') + 'Ordine #' + (arriving.orderCode || '');
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function reorderPastOrder(idx) {
+            const o = myOrders[idx];
+            if (!o || !Array.isArray(o.items)) return;
+            cart = o.items.map(i => Object.assign({}, i, { variants: Array.isArray(i.variants) ? i.variants.map(v => Object.assign({}, v)) : [] }));
+            closeMyOrdersModal();
+            updateCartBarUI();
+            renderMenuProducts();
+            openCheckoutModal();
+            showToast('Prodotti aggiunti al carrello!');
+        }
+
+        function renderMyOrdersList() {
+            const box = document.getElementById('myOrdersList');
+            if (!box) return;
+            if (!myOrders.length) {
+                box.innerHTML = '<div class="bg-white border border-slate-300 p-8 text-center text-xs text-slate-500 font-bold">Non hai ancora inviato ordini.</div>';
+                return;
+            }
+            box.innerHTML = myOrders.map((o, idx) => {
+                const st = String(o.status || 'IN ATTESA').toUpperCase();
+                const isTbl = (o.fulfillmentType === 'TAVOLO');
+                let step = 1;
+                if (st === 'IN CUCINA' || st === 'IN PREPARAZIONE') step = 2;
+                else if (st === 'PRONTO' || st === 'IN CONSEGNA') step = 3;
+                else if (st === 'SERVITO' || st === 'CONSEGNATA' || st === 'PAGATO' || st === 'CHIUSO') step = 4;
+                const badgeCls = step >= 3 ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-amber-100 text-amber-900 border-amber-300';
+                const summary = (o.items || []).map(i => `${i.qty}x ${i.name}`).join(', ');
+                return `
+                    <div class="bg-white border border-slate-300 p-4 space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-mono font-black text-sm text-orange-700">#${escapeHtml(o.orderCode || String(o.id).slice(-4))}</span>
+                                ${isTbl && o.tableName ? `<span class="ml-1.5 px-2 py-0.5 bg-orange-600 text-white font-black text-[10.5px]">${escapeHtml(o.tableName)}</span>` : ''}
+                                <span class="ml-1.5 text-[11px] font-bold text-slate-500">${escapeHtml(o.time || '')}</span>
+                            </div>
+                            <span class="text-[10px] font-black px-2.5 py-0.5 border ${badgeCls}">${escapeHtml(st)}</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1 text-center text-[10px] font-extrabold">
+                            <div class="py-1 ${step >= 1 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-400'}">1. Inviato</div>
+                            <div class="py-1 ${step >= 2 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-400'}">2. Cucina</div>
+                            <div class="py-1 ${step >= 3 ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-400'}">${isTbl ? '3. Pronto' : '3. In Arrivo'}</div>
+                            <div class="py-1 ${step >= 4 ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-400'}">${isTbl ? '4. Servito' : '4. Consegnato'}</div>
+                        </div>
+                        <div class="text-slate-700 bg-slate-50 border border-slate-200 p-2">${escapeHtml(summary)}</div>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="font-mono font-black text-sm text-slate-900">${formatEuro(o.total)}</span>
+                            <button type="button" onclick="reorderPastOrder(${idx})" class="bg-blue-600 hover:bg-blue-500 text-white font-extrabold px-3 py-1.5 text-[11px] transition active:scale-95">
+                                <i class="fa-solid fa-plus mr-1"></i>Ordina Altro Uguale
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- SCANNER FOTOCAMERA QR CODE TAVOLO (CAMERA2 NATIVA ANDROID + WEB JSQR / BARCODEDETECTOR) ---
+        function decodeQrFromDrawable(source, w, h) {
+            if (typeof jsQR !== 'function' || w <= 0 || h <= 0) return '';
+            try {
+                const c = document.createElement('canvas');
+                const scale = Math.min(1, 720 / Math.max(w, h));
+                const cw = Math.max(64, Math.round(w * scale));
+                const ch = Math.max(64, Math.round(h * scale));
+                c.width = cw;
+                c.height = ch;
+                const ctx = c.getContext('2d');
+                ctx.drawImage(source, 0, 0, cw, ch);
+                const img = ctx.getImageData(0, 0, cw, ch);
+                const code = jsQR(img.data, cw, ch, { inversionAttempts: 'attemptBoth' });
+                return (code && code.data) ? String(code.data).trim() : '';
+            } catch (_) {
+                return '';
+            }
+        }
+
+        window.__onNativeQrCameraResult = function (rawQr) {
+            if (rawQr && applyOrdinaPairingString(rawQr, true)) {
+                closeOrdinaQrScanner();
+            }
+        };
+
+        window.__onNativeDeepLinkPair = function (uriStr) {
+            if (uriStr) {
+                dismissSplash();
+                applyOrdinaPairingString(uriStr, true);
+            }
+        };
+
+        function openOrdinaQrScanner() {
+            if (window.AndroidSyncBridge && typeof window.AndroidSyncBridge.startNativeQrCamera === 'function') {
+                const hasCam = (typeof window.AndroidSyncBridge.hasNativeQrCamera !== 'function') || window.AndroidSyncBridge.hasNativeQrCamera();
+                if (hasCam) {
+                    window.AndroidSyncBridge.startNativeQrCamera('Inquadra il QR Code sul Tavolo', '__onNativeQrCameraResult');
+                    return;
+                }
+            }
+            const modal = document.getElementById('ordinaQrScanModal');
+            const video = document.getElementById('ordinaQrVideo');
+            const status = document.getElementById('ordinaQrScanStatus');
+            if (!modal || !video) return;
+            modal.classList.remove('hidden');
+            if (status) status.textContent = 'Avvio fotocamera per scansione QR del tavolo...';
+
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+                if (status) status.textContent = 'Tocca "Scatta / Carica Foto del QR Tavolo" qui sotto per leggere il QR Code.';
+                return;
+            }
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
+                .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: false }))
+                .then(stream => {
+                    qrStream = stream;
+                    video.srcObject = stream;
+                    video.play().catch(() => {});
+                    if (status) status.textContent = 'Inquadra il QR Code presente sul tavolo...';
+                    const nativeDetector = ('BarcodeDetector' in window)
+                        ? (function () { try { return new BarcodeDetector({ formats: ['qr_code'] }); } catch (_) { return null; } })()
+                        : null;
+                    if (qrScanTimer) clearInterval(qrScanTimer);
+                    qrScanTimer = setInterval(() => {
+                        if (!video || video.readyState < 2) return;
+                        const vw = video.videoWidth || 0;
+                        const vh = video.videoHeight || 0;
+                        if (vw > 0 && vh > 0) {
+                            const val = decodeQrFromDrawable(video, vw, vh);
+                            if (val && applyOrdinaPairingString(val, true)) {
+                                closeOrdinaQrScanner();
+                                return;
+                            }
+                        }
+                        if (nativeDetector) {
+                            nativeDetector.detect(video).then(codes => {
+                                if (codes && codes.length > 0 && codes[0].rawValue && applyOrdinaPairingString(codes[0].rawValue, true)) {
+                                    closeOrdinaQrScanner();
+                                }
+                            }).catch(() => {});
+                        }
+                    }, 220);
+                })
+                .catch(() => {
+                    if (status) status.textContent = 'Permesso fotocamera live non attivo: usa "Scatta / Carica Foto del QR Tavolo".';
+                });
+        }
+
+        function closeOrdinaQrScanner() {
+            if (window.AndroidSyncBridge && typeof window.AndroidSyncBridge.stopNativeQrCamera === 'function') {
+                try { window.AndroidSyncBridge.stopNativeQrCamera(); } catch (_) {}
+            }
+            if (qrScanTimer) { clearInterval(qrScanTimer); qrScanTimer = null; }
+            if (qrStream) { try { qrStream.getTracks().forEach(t => t.stop()); } catch (_) {} qrStream = null; }
+            const video = document.getElementById('ordinaQrVideo');
+            if (video) video.srcObject = null;
+            const modal = document.getElementById('ordinaQrScanModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function onOrdinaQrPhotoSelected(inp) {
+            const file = inp && inp.files && inp.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const img = new Image();
+                img.onload = function () {
+                    const decoded = decodeQrFromDrawable(img, img.naturalWidth || img.width, img.naturalHeight || img.height);
+                    if (decoded && applyOrdinaPairingString(decoded, true)) {
+                        closeOrdinaQrScanner();
+                    } else {
+                        showToast('QR Code non riconosciuto nella foto: avvicinati al QR del tavolo e riprova');
+                    }
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            inp.value = '';
+        }
+
+        function openSettingsModal() {
+            document.getElementById('cfgServerUrl').value = ordinaCfg.serverUrl || '';
+            const tBox = document.getElementById('settingsActiveTableBox');
+            const tLbl = document.getElementById('settingsActiveTableLbl');
+            const hasTbl = Number(ordinaCfg.tableId) > 0;
+            if (tBox) tBox.classList.toggle('hidden', !hasTbl);
+            if (tLbl && hasTbl) tLbl.textContent = (ordinaCfg.tableName || ('Tavolo ' + ordinaCfg.tableId)) + (ordinaCfg.shopCode ? (' · Cloud ' + ordinaCfg.shopCode) : '');
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function saveServerSettings() {
+            const val = document.getElementById('cfgServerUrl').value.trim().replace(/\/+$/, '');
+            ordinaCfg.serverUrl = val;
+            saveOrdinaCfg();
+            closeSettingsModal();
+            loadMenuFromServer(true);
+        }
+
+        window.__onNativeUpdateDownloadResult = function (jsonStr) {
+            try {
+                const res = JSON.parse(jsonStr || '{}');
+                if (res && res.ok) {
+                    showToast('Conferma Aggiorna nella finestra Android per completare');
+                } else {
+                    const errMsg = (res && res.error) ? res.error : 'Errore durante il download dell\'aggiornamento';
+                    showToast(errMsg);
+                    alert(errMsg);
+                }
+            } catch (_) {}
+        };
+
+        let _ordinaOtaSilent = true;
+        let _ordinaLastAutoOtaTs = 0;
+
+        window.__onNativeUpdateCheckResult = function (jsonStr) {
+            try {
+                const res = typeof jsonStr === 'string' ? JSON.parse(jsonStr || '{}') : (jsonStr || {});
+                window.__lastOtaCheckResult = res;
+                if (res.ok && res.hasUpdate && res.apkUrl) {
+                    if (confirm('Nuova versione Scontrì Ordina v' + res.remoteVersionName + ' disponibile!\n\n' + (res.changelog || '') + '\n\nAggiornare ora?')) {
+                        if (typeof window.__scontryFlushVaultSync === 'function') window.__scontryFlushVaultSync(true);
+                        if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.downloadAndInstallApk === 'function') {
+                            window.AndroidUpdaterBridge.downloadAndInstallApk(res.apkUrl);
+                        } else {
+                            window.open(res.apkUrl, '_blank', 'noopener');
+                        }
+                    }
+                } else if (!_ordinaOtaSilent) {
+                    if (res.ok) {
+                        showToast('App Scontrì Ordina già aggiornata (v' + (res.currentVersionName || '1.0.315') + ')');
+                    } else {
+                        showToast(res.error || 'Server aggiornamenti non raggiungibile');
+                    }
+                }
+            } catch (_) {}
+        };
+
+        function checkOrdinaRemoteUpdate(silent, customUrl) {
+            _ordinaOtaSilent = Boolean(silent);
+            _ordinaLastAutoOtaTs = Date.now();
+            const targetUrl = String(customUrl || ORDINA_UPDATE_URL).trim();
+            if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.checkForUpdate === 'function' && !customUrl) {
+                if (!_ordinaOtaSilent) showToast('Verifica aggiornamenti...');
+                window.AndroidUpdaterBridge.checkForUpdate(targetUrl + (targetUrl.includes('?') ? '&' : '?') + '_ts=' + Date.now());
+                return;
+            }
+            const curCode = 314;
+            const curName = '1.0.315';
+            fetch(targetUrl + (targetUrl.includes('?') ? '&' : '?') + '_ts=' + Date.now(), { cache: 'no-store' })
+                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(rem => {
+                    const remCode = Number(rem && rem.versionCode) || 0;
+                    window.__onNativeUpdateCheckResult({
+                        ok: true,
+                        hasUpdate: remCode > curCode,
+                        currentVersionName: curName,
+                        currentVersionCode: curCode,
+                        remoteVersionName: (rem && rem.versionName) || ('Build ' + remCode),
+                        remoteVersionCode: remCode,
+                        apkUrl: (rem && rem.apkUrl) || '',
+                        changelog: (rem && rem.changelog) || ''
+                    });
+                })
+                .catch(e => window.__onNativeUpdateCheckResult({ ok: false, error: (e && e.message) || 'Offline' }));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.AndroidUpdaterBridge && typeof window.AndroidUpdaterBridge.getCurrentVersion === 'function') {
+                try {
+                    const v = JSON.parse(window.AndroidUpdaterBridge.getCurrentVersion());
+                    if (v && v.versionName) {
+                        const b = document.getElementById('ordinaVerBadge');
+                        const sp = document.getElementById('ordinaSplashVersion');
+                        if (b) b.textContent = 'v' + v.versionName + ' · Build ' + v.versionCode;
+                        if (sp) sp.textContent = 'Versione v' + v.versionName + ' (Build ' + v.versionCode + ')';
+                    }
+                } catch (_) {}
+            }
+            setTimeout(dismissSplash, 1100);
+            setTimeout(() => checkOrdinaRemoteUpdate(true), 1700);
+            renderHeaderAndBanners();
+            renderCategoryChips();
+            renderMenuProducts();
+            if (getServerBaseUrl() || hasCloudTableCredentials()) {
+                loadMenuFromServer(false);
+            }
+            renderLiveArrivalBanner();
+            refreshAllOrderStatuses(false);
+            setInterval(() => {
+                if (!document.hidden) refreshAllOrderStatuses(false);
+            }, 8000);
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && (Date.now() - _ordinaLastAutoOtaTs) > 60000) {
+                checkOrdinaRemoteUpdate(true);
+            }
+        });
+    </script>
+</body>
+</html>
