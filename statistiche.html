@@ -1135,10 +1135,10 @@
       };
       let cloudErr = '';
 
-      // 1. Canale primario Cloud 4G/5G (Cloudflare Durable Object SQLite)
+      // 1. Canale primario Cloud 4G/5G (Cloudflare Durable Object SQLite · CORS Simple Request 0 OPTIONS)
       if (store.cloudUrl) {
-        const cloudEndpoint = store.cloudUrl.replace(/\/+$/, '') + '/api/cloud/rider/deliveries?shop=' + encodeURIComponent(store.shopCode) + '&_ts=' + Date.now();
-        const res = await fetchJsonWithTimeout(cloudEndpoint, headers, 9000);
+        const cloudEndpoint = store.cloudUrl.replace(/\/+$/, '') + '/api/cloud/rider/deliveries?shop=' + encodeURIComponent(store.shopCode) + '&token=' + encodeURIComponent(store.shopToken || '') + '&_ts=' + Date.now();
+        const res = await fetchJsonWithTimeout(cloudEndpoint, {}, 9000);
         if (res.ok && res.data && (res.data.schema === 'SCONTRI_STATS_V1' || Array.isArray(res.data.zClosures) || Array.isArray(res.data.dailySeries))) {
           store.lastSnapshot = res.data;
           store.lastSyncTs = Date.now();

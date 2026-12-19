@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="64x64" href="scontri-icon-64.png">
   <link rel="apple-touch-icon" sizes="192x192" href="scontri-icon-192.png">
-  <title>Ri.Tec — Portale Aggiornamenti & Download Scontrì POS v1.0.315</title>
+  <title>Ri.Tec — Portale Aggiornamenti & Download Scontrì POS v1.0.316</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -167,58 +167,58 @@
       <img src="scontri-icon-192.png" alt="Scontrì">
       <div>
         <h1>Ri.Tec — Aggiornamenti Scontrì POS</h1>
-        <span class="badge">Versione Live v1.0.315 · Build 316 (2026-12-19)</span>
+        <span class="badge">Versione Live v1.0.316 · Build 317 (2026-12-19)</span>
       </div>
     </div>
     <p class="desc">Server ufficiale aggiornamenti automatici OTA e download diretto pacchetti firmati (protetti con <strong>Scontrì Shield v2</strong>).</p>
     <div class="grid">
-      <a class="btn b-server" href="Scontry-Server.apk?v=1.0.315">
+      <a class="btn b-server" href="Scontry-Server.apk?v=1.0.316">
         <span>Scontrì POS Cassa Server (Android APK)</span>
-        <small>v1.0.315</small>
+        <small>v1.0.316</small>
       </a>
-      <a class="btn b-win" href="Scontri-Setup.exe?v=1.0.315">
+      <a class="btn b-win" href="Scontri-Setup.exe?v=1.0.316">
         <span>Scontrì POS Desktop Nativo (Windows x64 .EXE)</span>
-        <small>v1.0.315</small>
+        <small>v1.0.316</small>
       </a>
     </div>
     <div class="grid-2" style="margin-top:10px;">
-      <a class="btn b-rider" href="Scontry-Rider.apk?v=1.0.315">
+      <a class="btn b-rider" href="Scontry-Rider.apk?v=1.0.316">
         <span>Scontrì Rider Cloud</span>
         <small>APK</small>
       </a>
-      <a class="btn b-dom" href="Scontry-Domicilio.apk?v=1.0.315">
+      <a class="btn b-dom" href="Scontry-Domicilio.apk?v=1.0.316">
         <span>Scontrì Domicilio Cloud</span>
         <small>APK</small>
       </a>
-      <a class="btn b-palm" href="Scontry-Palmare.apk?v=1.0.315">
+      <a class="btn b-palm" href="Scontry-Palmare.apk?v=1.0.316">
         <span>Scontrì Palmare Sala</span>
         <small>APK</small>
       </a>
-      <a class="btn b-ordina" href="Scontry-Ordina.apk?v=1.0.315">
+      <a class="btn b-ordina" href="Scontry-Ordina.apk?v=1.0.316">
         <span>Scontrì Ordina (Tavolo QR &amp; Online)</span>
         <small>APK</small>
       </a>
-      <a class="btn b-prt" href="Scontry-Stampante.apk?v=1.0.315">
+      <a class="btn b-prt" href="Scontry-Stampante.apk?v=1.0.316">
         <span>Stampante Virtuale</span>
         <small>APK</small>
       </a>
-      <a class="btn b-server" href="statistiche.html?v=1.0.315" target="_blank" rel="noopener">
+      <a class="btn b-server" href="statistiche.html?v=1.0.316" target="_blank" rel="noopener">
         <span>Statistiche Cloud Multi-PV</span>
         <small>Web App</small>
       </a>
     </div>
     <div class="grid-2" style="margin-top:10px;">
-      <a class="btn b-doc" href="MANUALE_COMPLETO_SCONTRY.pdf?v=1.0.315">
+      <a class="btn b-doc" href="MANUALE_COMPLETO_SCONTRY.pdf?v=1.0.316">
         <span>Manuale Completo (PDF)</span>
         <small>Guida</small>
       </a>
-      <a class="btn b-doc" href="LOG_AGGIORNAMENTI_SCONTRY.pdf?v=1.0.315">
+      <a class="btn b-doc" href="LOG_AGGIORNAMENTI_SCONTRY.pdf?v=1.0.316">
         <span>Log Aggiornamenti (PDF)</span>
         <small>Storico</small>
       </a>
     </div>
     <div class="note">
-      <div><strong>Novità v1.0.315:</strong> • v1.0.315: Corretta in Gestione Asporto › Scheda Anagrafica Cliente (#asportoCustomerSheetModal) la selezione del cliente proposto durante la digitazione del nome (#aspNameSuggestions): aggiunto il gestore unificato Touch POS + Mouse (onclick + onmousedown idempotente compatibile al 100% con il motore capacitivo Sensibilità Touch), eliminata la chiusura anticipata della tendina su onblur (180 ms), esteso il riconoscimento agli ID cliente sia numerici sia alfanumerici e abilitata la selezione rapida da tastiera con Frecce Su/Giù + Invio/Tab. · Scontrì Shield v2</div>
+      <div><strong>Novità v1.0.316:</strong> • v1.0.316: Mantenuto il Worker Cloudflare classico (worker.js v1.0.0) senza WebSocket (rimosse anche tutte le connessioni WebSocket client in index.html, rider.html e domicilio.html), con header CORS 'Access-Control-Max-Age': '86400' per azzerare i preflight OPTIONS ripetuti e copia Base64 incorporata SCONTRI_CF_WORKER_B64 riallineata.; Estesa la validità della presenza Rider sul Worker a 4 ore e la soglia di cassa attiva a 18 ore (sia nel Worker sia nell'avviso stale in rider.html).; Eliminati gli header custom X-Shop-* nelle chiamate browser su keygen.html, statistiche.html e ordina.html (richieste CORS-simple compatibili con il Worker classico senza errori né OPTIONS).; Tavoli QR: polling in initOnlineAppIntegration limitato a 20 secondi solo quando modulo Ristorante e Tavoli QR sono entrambi attivi (senza WebSocket).; Ottimizzata la sincronizzazione Rider/Domicilio in cassa: deduplica degli snapshot POST identici (lastCloudSentSig), flag riderCloudConfig.enabled e domicilioCloudConfig.enabled spenti di default e collegati ai toggle nei Moduli, ordine di invio scontrino post-emissione, sync automatico all'apertura della Chiusura Fiscale se ci sono importi da incassare e watcher a 30 secondi attivo solo con consegne aperte e schermo acceso.; Watcher licenza KeyGen in index.html portato a 1 sola GET all'avvio + controllo ogni 6 ore a schermo acceso (60 s se licenza bloccata) e nuovo pulsante &quot;Verifica sblocco ora&quot; nella schermata di blocco.; Calcolo dinamico automatico di curCode in rider.html, domicilio.html, ordina.html e palmare.html per evitare falsi popup &quot;Aggiorna ora&quot;.; Fix selezione suggerimento cliente in Gestione Asporto (Scheda Anagrafica Cliente) su tablet/touchscreen con pointerdown/mousedown/click, z-index 9999, touch-action: manipulation e guardia anti-doppio-tocco 700 ms.; App Rider (rider.html): modale &quot;Richiedi Scontrino&quot; reso non bloccante con pulsante &quot;CONTINUA IN ATTESA&quot;, attesa silenziosa in background per massimo 30 secondi, badge &quot;In attesa scontrino...&quot; nella card della prenotazione e pulsante QR cliccabile solo all'arrivo dello scontrino. · Scontrì Shield v2</div>
       <div style="margin-top:6px;">Manifest OTA: <code>version.json</code> · <code>version-windows.json</code> · <code>version-rider.json</code> · <code>version-domicilio.json</code> · <code>version-palmare.json</code> · <code>version-ordina.json</code> · <code>version-stampante.json</code></div>
     </div>
   </div>
