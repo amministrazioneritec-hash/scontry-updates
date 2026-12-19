@@ -1,9 +1,9 @@
 {
-  "versionCode": 290,
-  "versionName": "1.0.289",
-  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.289",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.289",
+  "versionCode": 296,
+  "versionName": "1.0.295",
+  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.295",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.295",
   "mandatory": false,
-  "releaseDate": "2026-12-18",
-  "changelog": "• v1.0.289: Inserendo solo la via senza città (es. \"Via Roma 12\" o \"Via dei Baluardi 1\"), il gestionale cerca come 1ª scelta la via con quel nome nel Comune registrato nell'Anagrafica del cliente (merchantProfile.comune) e, se non presente in quel comune, si aggancia automaticamente alla via reale con quel nome più vicina alla sede (entro 50 km) calcolando i km stradali reali e la zona esatta.; Se non esiste alcuna via reale con quel nome (indirizzo errato, refuso o via inesistente), mostra in rosso \"Indirizzo non trovato\" senza assegnare alcuna zona. · Scontrì Shield v2"
+  "releaseDate": "2026-12-19",
+  "changelog": "• v1.0.295: Ripristino integrale al millesimo della palette e geometria autentica \"1A · Swiss Precision Pro\" (da scontry-banco-swiss-1a.css): Top Bar e Header di tutti i 18 moduli in grafite architettonico #0B1120 con divisore 2px #020617, tasto Menu ☰ in ambra #F59E0B con 3 linee #0B1120 a filo e tasti modulo Top Bar in grafite #131C31 con filetto inferiore colorato da 3px.; Tasti Prodotto Swiss 1A su tutte le scale (incluso 7\"–8\" Mini +37%): card bianca #FFFFFF con banda colore laterale sinistra da 5px (--swiss-accent) e fascia prezzo inferiore #F8FAFC in font mono tabellare grafite #0F172A; Barra Categorie con tab attiva in grafite #0B1120 e filetto superiore ambra 3px #F59E0B (40px standard / 50px +47% su 7\"–8\" Mini); Header Carrello #0B1120 con filetto smeraldo 3px #10B981, tastiera Braun 1px (#94A3B8, € #D97706, Gestione Conto #1E3A8A, C #FEF2F2/#B91C1C) e barra pagamenti a filo #0B1120. · Scontrì Shield v2"
 }
