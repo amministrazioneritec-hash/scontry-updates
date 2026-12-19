@@ -215,7 +215,7 @@
             <h1 class="font-black text-2xl tracking-tight drop-shadow-sm">Scontrì Ordina</h1>
             <p id="splashShopSub" class="text-xs font-extrabold text-white mt-1 uppercase tracking-wider drop-shadow-sm">Ordina dal Tavolo QR · Asporto &amp; Consegna</p>
             <div id="ordinaSplashVersion" class="mt-4 px-4 py-1 rounded-full bg-black/25 border border-white/35 text-[11px] font-mono font-extrabold">
-                Versione v1.0.316 (Build 317)
+                Versione v1.0.318 (Build 319)
             </div>
         </div>
     </div>
@@ -662,7 +662,7 @@
                 <div class="pt-2 border-t border-slate-200 space-y-2">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-slate-800">App Scontrì Ordina</span>
-                        <span id="ordinaVerBadge" class="font-mono text-[10px] font-bold bg-slate-900 text-orange-300 px-2.5 py-0.5">v1.0.316</span>
+                        <span id="ordinaVerBadge" class="font-mono text-[10px] font-bold bg-slate-900 text-orange-300 px-2.5 py-0.5">v1.0.318</span>
                     </div>
                     <button type="button" onclick="checkOrdinaRemoteUpdate(false)" class="w-full min-h-[38px] bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition">
                         <i class="fa-solid fa-cloud-arrow-down mr-1"></i>Verifica Aggiornamenti App
@@ -2365,7 +2365,7 @@
                     }
                 } else if (!_ordinaOtaSilent) {
                     if (res.ok) {
-                        showToast('App Scontrì Ordina già aggiornata (v' + (res.currentVersionName || '1.0.316') + ')');
+                        showToast('App Scontrì Ordina già aggiornata (v' + (res.currentVersionName || '1.0.318') + ')');
                     } else {
                         showToast(res.error || 'Server aggiornamenti non raggiungibile');
                     }
@@ -2382,8 +2382,8 @@
                 window.AndroidUpdaterBridge.checkForUpdate(targetUrl + (targetUrl.includes('?') ? '&' : '?') + '_ts=' + Date.now());
                 return;
             }
-            const curName = '1.0.316';
-            const curCode = (parseInt(String(curName).split('.')[2] || '0', 10) + 1) || 317;
+            const curName = '1.0.318';
+            const curCode = (parseInt(String(curName).split('.')[2] || '0', 10) + 1) || 319;
             fetch(targetUrl + (targetUrl.includes('?') ? '&' : '?') + '_ts=' + Date.now(), { cache: 'no-store' })
                 .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
                 .then(rem => {
