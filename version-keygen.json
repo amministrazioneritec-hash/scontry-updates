@@ -1,8 +1,0 @@
-{
-  "versionCode": 321,
-  "versionName": "1.0.320",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Keygen.apk?v=1.0.320",
-  "mandatory": false,
-  "releaseDate": "2026-12-19",
-  "changelog": "• v1.0.320: Estesa la Tastiera POS Sovrapposta (scontri_tastiera_pos.js) da 4 a 5 livelli di grandezza: 1 · Piccola (540 px), 2 · Media (620 px), 3 · Grande (740 px), 4 · XL (880 px) e 5 · XXL Max (1040 px), con tetto larghezza a 1060 px, tasti quadrati fino a 82 px con font proporzionale e 5 preset + slider sincronizzati in Parametri Generali › Impostazioni Grafiche.; Ingrandita tutta la barra superiore della tastiera (altezza minima 52 px, badge e titoli 14–16 px) con nuovo gruppo touch − | X/5 | + (44 × 46 px, font 20 px), tasto ◀ Prec ingrandito (44 px) e tasto rosso ⌄ abbassa tastiera ben visibile (44 × 58 px), salvataggio immediato in scontri_pos_kb_cfg. · Scontrì Shield v2"
-}
