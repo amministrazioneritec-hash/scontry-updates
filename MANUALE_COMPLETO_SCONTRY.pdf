@@ -62,7 +62,7 @@ BT
 /F2 11.0 Tf
 1.000 1.000 1.000 rg
 56.00 566.89 Td
-(Versione v1.0.323 · Build 324 · 20/12/2026) Tj
+(Versione v1.0.326 · Build 327 · 21/12/2026) Tj
 ET
 q
 1.000 1.000 1.000 rg
@@ -176,7 +176,7 @@ BT
 /F1 8.5 Tf
 0.729 0.902 0.992 rg
 56.00 781.89 Td
-(Sommario completo dei capitoli e delle sezioni operative \(v1.0.323\)) Tj
+(Sommario completo dei capitoli e delle sezioni operative \(v1.0.326\)) Tj
 ET
 q
 0.945 0.961 0.976 rg
@@ -985,7 +985,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -1000,7 +1000,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 10 0 obj
-<< /Length 4458 >>
+<< /Length 4461 >>
 stream
 BT
 /F2 9.0 Tf
@@ -1069,13 +1069,13 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 742.89 Td
-(v1.0.323 Build 324 \(20/12/2026\) — undefined: Compatibilità grafica Chrome 71 \(WyCash 1300\): spaziature flex, pulsanti e...) Tj
+(v1.0.326 Build 327 \(21/12/2026\) — undefined: Asporto: fascia confermata a Invia Comanda e chiusura dopo lo scontrino; ...) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-528.31 742.89 Td
-(...) Tj
+524.23 742.89 Td
+(.....) Tj
 ET
 BT
 /F2 8.5 Tf
@@ -1087,12 +1087,12 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 730.39 Td
-(v1.0.322 Build 323 \(20/12/2026\) — undefined: Bridge stampante fiscale WyCash \(TCP 9101\), tema Swiss Vivid Pro su We...) Tj
+(v1.0.325 Build 326 \(20/12/2026\) — undefined: Codice della tastiera POS e del backup protetto, pagine web pubblicate prot...) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-528.99 730.39 Td
+529.42 730.39 Td
 (...) Tj
 ET
 BT
@@ -1105,12 +1105,12 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 717.89 Td
-(v1.0.321 Build 322 \(20/12/2026\) — undefined: Compatibilità Android 7.1.2 \(WebView 52\) e Android 9 \(Chrome 71\), Tastier...) Tj
+(v1.0.324 Build 325 \(20/12/2026\) — undefined: Asporto su Chrome 71 identico al moderno, aggiornamenti proposti solo se ...) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-527.80 717.89 Td
+527.04 717.89 Td
 (....) Tj
 ET
 BT
@@ -1123,12 +1123,12 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 705.39 Td
-(v1.0.320 Build 321 \(19/12/2026\) — undefined: Tastiera POS Sovrapposta: 5 Livelli di Grandezza \(fino a 1040 px XXL Max...) Tj
+(v1.0.323 Build 324 \(20/12/2026\) — undefined: Compatibilità grafica Chrome 71 \(WyCash 1300\): spaziature flex, pulsanti e...) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-528.65 705.39 Td
+528.31 705.39 Td
 (...) Tj
 ET
 BT
@@ -1141,12 +1141,12 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 692.89 Td
-(v1.0.319 Build 320 \(19/12/2026\) — undefined: Tastiera POS Sovrapposta Anti-Tastiera Android & Fix Varianti Obbligatorie...) Tj
+(v1.0.322 Build 323 \(20/12/2026\) — undefined: Bridge stampante fiscale WyCash \(TCP 9101\), tema Swiss Vivid Pro su We...) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-529.76 692.89 Td
+528.99 692.89 Td
 (...) Tj
 ET
 BT
@@ -1159,12 +1159,12 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 680.39 Td
-(v1.0.318 Build 319 \(19/12/2026\) — undefined: Asporto: Chiusura Automatica su 'Consegna avvenuta' Rider & Protocollo 1...) Tj
+(v1.0.321 Build 322 \(20/12/2026\) — undefined: Compatibilità Android 7.1.2 \(WebView 52\) e Android 9 \(Chrome 71\), Tastier...) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-526.36 680.39 Td
+527.80 680.39 Td
 (....) Tj
 ET
 BT
@@ -1177,13 +1177,13 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 667.89 Td
-(v1.0.317 Build 318 \(19/12/2026\) — undefined: Fix Critico Moduli: Mai Più Riattivati da Aggiornamenti/Licenza & Nuovi Int...) Tj
+(v1.0.320 Build 321 \(19/12/2026\) — undefined: Tastiera POS Sovrapposta: 5 Livelli di Grandezza \(fino a 1040 px XXL Max...) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-526.19 667.89 Td
-(....) Tj
+528.65 667.89 Td
+(...) Tj
 ET
 BT
 /F2 8.5 Tf
@@ -1195,13 +1195,13 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 655.39 Td
-(v1.0.316 Build 317 \(19/12/2026\) — undefined: Ottimizzazione Cloudflare Workers \(Zero Polling a Riposo, CORS Max-Age ...) Tj
+(v1.0.319 Build 320 \(19/12/2026\) — undefined: Tastiera POS Sovrapposta Anti-Tastiera Android & Fix Varianti Obbligatorie...) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-526.36 655.39 Td
-(....) Tj
+529.76 655.39 Td
+(...) Tj
 ET
 BT
 /F2 8.5 Tf
@@ -1213,13 +1213,13 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 642.89 Td
-(v1.0.315 Build 316 \(19/12/2026\) — undefined: Gestione Asporto › Scheda Anagrafica Cliente: Fix Selezione Cliente Propo...) Tj
+(v1.0.318 Build 319 \(19/12/2026\) — undefined: Asporto: Chiusura Automatica su 'Consegna avvenuta' Rider & Protocollo 1...) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-528.99 642.89 Td
-(...) Tj
+526.36 642.89 Td
+(....) Tj
 ET
 BT
 /F2 8.5 Tf
@@ -1231,13 +1231,13 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 630.39 Td
-(v1.0.314 Build 315 \(19/12/2026\) — undefined: Modulo Ristorante: Menù Digitale con Immagini e Prezzi gestito da Server ...) Tj
+(v1.0.317 Build 318 \(19/12/2026\) — undefined: Fix Critico Moduli: Mai Più Riattivati da Aggiornamenti/Licenza & Nuovi Int...) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-524.66 630.39 Td
-(.....) Tj
+526.19 630.39 Td
+(....) Tj
 ET
 BT
 /F2 8.5 Tf
@@ -1254,7 +1254,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -1275,7 +1275,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -1467,7 +1467,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -1488,7 +1488,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -1910,7 +1910,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -1931,7 +1931,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -2025,7 +2025,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -2046,7 +2046,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -2266,7 +2266,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -2287,7 +2287,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -2483,7 +2483,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -2504,7 +2504,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -2908,7 +2908,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -2929,7 +2929,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -3284,7 +3284,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -3305,7 +3305,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -3430,7 +3430,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -3451,7 +3451,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -3719,7 +3719,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -3740,7 +3740,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -3841,7 +3841,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -3862,7 +3862,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -4136,7 +4136,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -4157,7 +4157,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -4317,7 +4317,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -4338,7 +4338,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -4499,7 +4499,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -4520,7 +4520,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -4674,7 +4674,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -4695,7 +4695,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -4905,7 +4905,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -4926,7 +4926,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -5063,7 +5063,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -5084,7 +5084,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -5348,7 +5348,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -5363,13 +5363,13 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 46 0 R >>
 endobj
 46 0 obj
-<< /Length 4365 >>
+<< /Length 4292 >>
 stream
 BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.323\)) Tj
+(SCONTRÌ POS — MANUALE OPERATIVO COMPLETO \(v1.0.326\)) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -5400,19 +5400,19 @@ BT
 /F1 9.0 Tf
 0.278 0.333 0.412 rg
 56.00 748.89 Td
-(Riepilogo automatico delle ultime 10 release pubblicate \(aggiornato da changelog_history.json fino alla v1.0.323\).) Tj
+(Riepilogo automatico delle ultime 10 release pubblicate \(aggiornato da changelog_history.json fino alla v1.0.326\).) Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 715.89 Td
-(v1.0.323 Build 324 \(20/12/2026\) — undefined: Compatibilità grafica Chrome 71 \(WyCash 1300\):) Tj
+(v1.0.326 Build 327 \(21/12/2026\) — undefined: Asporto: fascia confermata a Invia Comanda e chiusura) Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 702.39 Td
-(spaziature flex, pulsanti e barra pagamento) Tj
+(dopo lo scontrino; KeyGen più sicuro) Tj
 ET
 q
 0.80 w
@@ -5423,13 +5423,13 @@ BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 674.89 Td
-(v1.0.322 Build 323 \(20/12/2026\) — undefined: Bridge stampante fiscale WyCash \(TCP 9101\), tema) Tj
+(v1.0.325 Build 326 \(20/12/2026\) — undefined: Codice della tastiera POS e del backup protetto, pagine) Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 661.39 Td
-(Swiss Vivid Pro su WebView datate, Gestione Infornate opzionale) Tj
+(web pubblicate protette) Tj
 ET
 q
 0.80 w
@@ -5440,13 +5440,13 @@ BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 633.89 Td
-(v1.0.321 Build 322 \(20/12/2026\) — undefined: Compatibilità Android 7.1.2 \(WebView 52\) e Android 9) Tj
+(v1.0.324 Build 325 \(20/12/2026\) — undefined: Asporto su Chrome 71 identico al moderno,) Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 620.39 Td
-(\(Chrome 71\), Tastiera POS ??, Layout Comande, Fidelity Cloud, Backup USB/Cloud) Tj
+(aggiornamenti proposti solo se davvero più recenti) Tj
 ET
 q
 0.80 w
@@ -5457,13 +5457,13 @@ BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 592.89 Td
-(v1.0.320 Build 321 \(19/12/2026\) — undefined: Tastiera POS Sovrapposta: 5 Livelli di Grandezza \(fino) Tj
+(v1.0.323 Build 324 \(20/12/2026\) — undefined: Compatibilità grafica Chrome 71 \(WyCash 1300\):) Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 579.39 Td
-(a 1040 px XXL Max\) & Barra Superiore Maggiorata) Tj
+(spaziature flex, pulsanti e barra pagamento) Tj
 ET
 q
 0.80 w
@@ -5474,13 +5474,13 @@ BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 551.89 Td
-(v1.0.319 Build 320 \(19/12/2026\) — undefined: Tastiera POS Sovrapposta Anti-Tastiera Android & Fix) Tj
+(v1.0.322 Build 323 \(20/12/2026\) — undefined: Bridge stampante fiscale WyCash \(TCP 9101\), tema) Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 538.39 Td
-(Varianti Obbligatorie al Banco) Tj
+(Swiss Vivid Pro su WebView datate, Gestione Infornate opzionale) Tj
 ET
 q
 0.80 w
@@ -5491,13 +5491,13 @@ BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 510.89 Td
-(v1.0.318 Build 319 \(19/12/2026\) — undefined: Asporto: Chiusura Automatica su 'Consegna avvenuta') Tj
+(v1.0.321 Build 322 \(20/12/2026\) — undefined: Compatibilità Android 7.1.2 \(WebView 52\) e Android 9) Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 497.39 Td
-(Rider & Protocollo 17: Pulsante 'Continua senza POS \(Pagamento Elettronico\)') Tj
+(\(Chrome 71\), Tastiera POS ??, Layout Comande, Fidelity Cloud, Backup USB/Cloud) Tj
 ET
 q
 0.80 w
@@ -5508,13 +5508,13 @@ BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 469.89 Td
-(v1.0.317 Build 318 \(19/12/2026\) — undefined: Fix Critico Moduli: Mai Più Riattivati da) Tj
+(v1.0.320 Build 321 \(19/12/2026\) — undefined: Tastiera POS Sovrapposta: 5 Livelli di Grandezza \(fino) Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 456.39 Td
-(Aggiornamenti/Licenza & Nuovi Interruttori Attivo/Disattivo Blu) Tj
+(a 1040 px XXL Max\) & Barra Superiore Maggiorata) Tj
 ET
 q
 0.80 w
@@ -5525,13 +5525,13 @@ BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 428.89 Td
-(v1.0.316 Build 317 \(19/12/2026\) — undefined: Ottimizzazione Cloudflare Workers \(Zero Polling a) Tj
+(v1.0.319 Build 320 \(19/12/2026\) — undefined: Tastiera POS Sovrapposta Anti-Tastiera Android & Fix) Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 415.39 Td
-(Riposo, CORS Max-Age 86400\), Fix Touch Selezione Cliente & Modale Scontrino Rider Non Bloccante) Tj
+(Varianti Obbligatorie al Banco) Tj
 ET
 q
 0.80 w
@@ -5542,13 +5542,13 @@ BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 387.89 Td
-(v1.0.315 Build 316 \(19/12/2026\) — undefined: Gestione Asporto › Scheda Anagrafica Cliente: Fix) Tj
+(v1.0.318 Build 319 \(19/12/2026\) — undefined: Asporto: Chiusura Automatica su 'Consegna avvenuta') Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 374.39 Td
-(Selezione Cliente Proposto su Touch POS, Mouse e Tastiera) Tj
+(Rider & Protocollo 17: Pulsante 'Continua senza POS \(Pagamento Elettronico\)') Tj
 ET
 q
 0.80 w
@@ -5559,13 +5559,13 @@ BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 346.89 Td
-(v1.0.314 Build 315 \(19/12/2026\) — undefined: Modulo Ristorante: Menù Digitale con Immagini e Prezzi) Tj
+(v1.0.317 Build 318 \(19/12/2026\) — undefined: Fix Critico Moduli: Mai Più Riattivati da) Tj
 ET
 BT
 /F2 10.5 Tf
 0.118 0.227 0.541 rg
 42.00 333.39 Td
-(gestito da Server Scontrì) Tj
+(Aggiornamenti/Licenza & Nuovi Interruttori Attivo/Disattivo Blu) Tj
 ET
 q
 0.80 w
@@ -5581,7 +5581,7 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 24.00 Td
-(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.323\)) Tj
+(Ri.Tec S.r.l. — Manuale Completo Scontrì POS \(v1.0.326\)) Tj
 ET
 BT
 /F2 8.0 Tf
@@ -5605,44 +5605,44 @@ xref
 0000003355 00000 n 
 0000018552 00000 n 
 0000018695 00000 n 
-0000023206 00000 n 
-0000023350 00000 n 
-0000027517 00000 n 
-0000027661 00000 n 
-0000036665 00000 n 
-0000036809 00000 n 
-0000038989 00000 n 
-0000039133 00000 n 
-0000043701 00000 n 
-0000043845 00000 n 
-0000047964 00000 n 
-0000048108 00000 n 
-0000057047 00000 n 
-0000057191 00000 n 
-0000065359 00000 n 
-0000065503 00000 n 
-0000068014 00000 n 
-0000068158 00000 n 
-0000074292 00000 n 
-0000074436 00000 n 
-0000076633 00000 n 
-0000076777 00000 n 
-0000082542 00000 n 
-0000082686 00000 n 
-0000085977 00000 n 
-0000086121 00000 n 
-0000089224 00000 n 
-0000089368 00000 n 
-0000092608 00000 n 
-0000092752 00000 n 
-0000097539 00000 n 
-0000097683 00000 n 
-0000100567 00000 n 
-0000100711 00000 n 
-0000106507 00000 n 
-0000106651 00000 n 
+0000023209 00000 n 
+0000023353 00000 n 
+0000027520 00000 n 
+0000027664 00000 n 
+0000036668 00000 n 
+0000036812 00000 n 
+0000038992 00000 n 
+0000039136 00000 n 
+0000043704 00000 n 
+0000043848 00000 n 
+0000047967 00000 n 
+0000048111 00000 n 
+0000057050 00000 n 
+0000057194 00000 n 
+0000065362 00000 n 
+0000065506 00000 n 
+0000068017 00000 n 
+0000068161 00000 n 
+0000074295 00000 n 
+0000074439 00000 n 
+0000076636 00000 n 
+0000076780 00000 n 
+0000082545 00000 n 
+0000082689 00000 n 
+0000085980 00000 n 
+0000086124 00000 n 
+0000089227 00000 n 
+0000089371 00000 n 
+0000092611 00000 n 
+0000092755 00000 n 
+0000097542 00000 n 
+0000097686 00000 n 
+0000100570 00000 n 
+0000100714 00000 n 
+0000106510 00000 n 
+0000106654 00000 n 
 trailer
 << /Size 47 /Root 1 0 R >>
 startxref
-111069
+110999
 %%EOF
