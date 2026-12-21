@@ -1,9 +1,9 @@
 {
-  "versionCode": 321,
-  "versionName": "1.0.320",
-  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.320",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.320",
+  "versionCode": 327,
+  "versionName": "1.0.326",
+  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.326",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.326",
   "mandatory": false,
-  "releaseDate": "2026-12-19",
-  "changelog": "• v1.0.320: Estesa la Tastiera POS Sovrapposta (scontri_tastiera_pos.js) da 4 a 5 livelli di grandezza: 1 · Piccola (540 px), 2 · Media (620 px), 3 · Grande (740 px), 4 · XL (880 px) e 5 · XXL Max (1040 px), con tetto larghezza a 1060 px, tasti quadrati fino a 82 px con font proporzionale e 5 preset + slider sincronizzati in Parametri Generali › Impostazioni Grafiche.; Ingrandita tutta la barra superiore della tastiera (altezza minima 52 px, badge e titoli 14–16 px) con nuovo gruppo touch − | X/5 | + (44 × 46 px, font 20 px), tasto ◀ Prec ingrandito (44 px) e tasto rosso ⌄ abbassa tastiera ben visibile (44 × 58 px), salvataggio immediato in scontri_pos_kb_cfg. · Scontrì Shield v2"
+  "releaseDate": "2026-12-21",
+  "changelog": "• v1.0.326: Asporto: \"Invia Comanda\" chiede di scegliere e confermare la fascia (nessuna fascia proposta); la fascia scelta non viene più riportata all'orologio.; Asporto: con scontrino emesso e comanda inviata la prenotazione passa tra le CHIUSE (le consegne a consegna avvenuta); impostabile in Parametri di Vendita.; Gestione Conto: se lo scontrino non riesce si resta nella Gestione Conto con il conto intatto; dopo il conto del tavolo si torna al BANCO o alla Mappa Tavoli (impostabile).; Carrello: pulsante \"± VARIANTI\" più grande. Tasti prodotto: la grandezza vale per tutta la categoria.; Barra \"Scontrino digitale creato\" spenta di serie (attivabile in Parametri di Vendita).; Terminali Android 7: accelerazione grafica automatica con ritorno sicuro se lo schermo non risponde; selettore in Parametri.; Asporto: tastiera virtuale della scheda cliente disattivabile in Parametri Asporto.; KeyGen: PIN con blocco dopo 5 tentativi, codice di recupero e azzeramento via USB; modulo Cloud Analytics nelle licenze.; Statistiche in cloud: nuovi tentativi con attesa crescente quando la rete non risponde. · Scontrì Shield v2"
 }
