@@ -1,8 +1,8 @@
 {
-  "versionCode": 327,
-  "versionName": "1.0.326",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider.apk?v=1.0.326",
+  "versionCode": 329,
+  "versionName": "1.0.328",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Rider.apk?v=1.0.328",
   "mandatory": false,
   "releaseDate": "2026-12-21",
-  "changelog": "• v1.0.326: Asporto: \"Invia Comanda\" chiede di scegliere e confermare la fascia (nessuna fascia proposta); la fascia scelta non viene più riportata all'orologio.; Asporto: con scontrino emesso e comanda inviata la prenotazione passa tra le CHIUSE (le consegne a consegna avvenuta); impostabile in Parametri di Vendita.; Gestione Conto: se lo scontrino non riesce si resta nella Gestione Conto con il conto intatto; dopo il conto del tavolo si torna al BANCO o alla Mappa Tavoli (impostabile).; Carrello: pulsante \"± VARIANTI\" più grande. Tasti prodotto: la grandezza vale per tutta la categoria.; Barra \"Scontrino digitale creato\" spenta di serie (attivabile in Parametri di Vendita).; Terminali Android 7: accelerazione grafica automatica con ritorno sicuro se lo schermo non risponde; selettore in Parametri.; Asporto: tastiera virtuale della scheda cliente disattivabile in Parametri Asporto.; KeyGen: PIN con blocco dopo 5 tentativi, codice di recupero e azzeramento via USB; modulo Cloud Analytics nelle licenze.; Statistiche in cloud: nuovi tentativi con attesa crescente quando la rete non risponde. · Scontrì Shield v2"
+  "changelog": "• v1.0.328: Scontrino \"NON confermato\": se l'RT non conferma l'esito il carrello resta intatto e al nuovo tentativo si controlla l'ultimo documento sull'RT prima di riemettere.; Nuova Tastiera POS a tutto schermo con tutte le funzioni della precedente (campi numerici, prezzi, PIN, passaggio al campo successivo).; App Windows: nuova interfaccia \"Vendita Pro\" per mouse, tastiera e lettore di codici a barre (Parametri > Grafica), con lo stesso carrello, gli stessi sconti e lo stesso scontrino della vendita Touch. Non presente nelle app Android. · Scontrì Shield v2"
 }
