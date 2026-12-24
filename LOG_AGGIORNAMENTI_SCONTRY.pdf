@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R 39 0 R 41 0 R 43 0 R 45 0 R 47 0 R 49 0 R 51 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R 65 0 R 67 0 R 69 0 R 71 0 R 73 0 R 75 0 R 77 0 R 79 0 R 81 0 R 83 0 R 85 0 R 87 0 R 89 0 R 91 0 R 93 0 R 95 0 R 97 0 R 99 0 R 101 0 R 103 0 R 105 0 R 107 0 R 109 0 R 111 0 R 113 0 R 115 0 R 117 0 R 119 0 R 121 0 R 123 0 R 125 0 R 127 0 R 129 0 R 131 0 R 133 0 R 135 0 R 137 0 R 139 0 R 141 0 R 143 0 R 145 0 R 147 0 R 149 0 R 151 0 R 153 0 R 155 0 R 157 0 R 159 0 R 161 0 R 163 0 R 165 0 R 167 0 R 169 0 R 171 0 R 173 0 R 175 0 R 177 0 R 179 0 R 181 0 R 183 0 R 185 0 R 187 0 R ] /Count 92 >>
+<< /Type /Pages /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R 39 0 R 41 0 R 43 0 R 45 0 R 47 0 R 49 0 R 51 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R 65 0 R 67 0 R 69 0 R 71 0 R 73 0 R 75 0 R 77 0 R 79 0 R 81 0 R 83 0 R 85 0 R 87 0 R 89 0 R 91 0 R 93 0 R 95 0 R 97 0 R 99 0 R 101 0 R 103 0 R 105 0 R 107 0 R 109 0 R 111 0 R 113 0 R 115 0 R 117 0 R 119 0 R 121 0 R 123 0 R 125 0 R 127 0 R 129 0 R 131 0 R 133 0 R 135 0 R 137 0 R 139 0 R 141 0 R 143 0 R 145 0 R 147 0 R 149 0 R 151 0 R 153 0 R 155 0 R 157 0 R 159 0 R 161 0 R 163 0 R 165 0 R 167 0 R 169 0 R 171 0 R 173 0 R 175 0 R 177 0 R 179 0 R 181 0 R 183 0 R 185 0 R 187 0 R 189 0 R 191 0 R ] /Count 94 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -36,13 +36,13 @@ BT
 /F1 10.5 Tf
 0.729 0.902 0.992 rg
 56.00 764.89 Td
-(Ri.Tec S.r.l. · Registro cronologico dalla v1.0.0 alla v1.0.349 \(Build 350\)) Tj
+(Ri.Tec S.r.l. · Registro cronologico dalla v1.0.0 alla v1.0.350 \(Build 351\)) Tj
 ET
 BT
 /F1 9.0 Tf
 0.580 0.639 0.722 rg
 56.00 744.89 Td
-(Totale rilasci: 350 versioni · App Server, Palmare, Keygen Cloud · Generato il 24/12/2026) Tj
+(Totale rilasci: 351 versioni · App Server, Palmare, Keygen Cloud · Generato il 24/12/2026) Tj
 ET
 q
 0.008 0.518 0.780 rg
@@ -441,13 +441,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 1 di 92) Tj
+(Pagina 1 di 94) Tj
 ET
 
 endstream
@@ -462,7 +462,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -915,13 +915,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 2 di 92) Tj
+(Pagina 2 di 94) Tj
 ET
 
 endstream
@@ -936,7 +936,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -1383,13 +1383,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 3 di 92) Tj
+(Pagina 3 di 94) Tj
 ET
 
 endstream
@@ -1404,7 +1404,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -1869,13 +1869,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 4 di 92) Tj
+(Pagina 4 di 94) Tj
 ET
 
 endstream
@@ -1890,7 +1890,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -2355,13 +2355,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 5 di 92) Tj
+(Pagina 5 di 94) Tj
 ET
 
 endstream
@@ -2376,7 +2376,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -2829,13 +2829,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 6 di 92) Tj
+(Pagina 6 di 94) Tj
 ET
 
 endstream
@@ -2850,7 +2850,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -3297,13 +3297,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 7 di 92) Tj
+(Pagina 7 di 94) Tj
 ET
 
 endstream
@@ -3318,7 +3318,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -3763,13 +3763,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 8 di 92) Tj
+(Pagina 8 di 94) Tj
 ET
 
 endstream
@@ -3784,7 +3784,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -4234,13 +4234,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 9 di 92) Tj
+(Pagina 9 di 94) Tj
 ET
 
 endstream
@@ -4255,7 +4255,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -4705,13 +4705,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 10 di 92) Tj
+(Pagina 10 di 94) Tj
 ET
 
 endstream
@@ -4726,7 +4726,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -5152,13 +5152,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 11 di 92) Tj
+(Pagina 11 di 94) Tj
 ET
 
 endstream
@@ -5173,7 +5173,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -5617,13 +5617,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 12 di 92) Tj
+(Pagina 12 di 94) Tj
 ET
 
 endstream
@@ -5638,7 +5638,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -6082,13 +6082,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 13 di 92) Tj
+(Pagina 13 di 94) Tj
 ET
 
 endstream
@@ -6103,7 +6103,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -6536,13 +6536,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 14 di 92) Tj
+(Pagina 14 di 94) Tj
 ET
 
 endstream
@@ -6557,7 +6557,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -6940,13 +6940,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 15 di 92) Tj
+(Pagina 15 di 94) Tj
 ET
 
 endstream
@@ -6961,7 +6961,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -7384,13 +7384,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 16 di 92) Tj
+(Pagina 16 di 94) Tj
 ET
 
 endstream
@@ -7405,7 +7405,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -7782,13 +7782,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 17 di 92) Tj
+(Pagina 17 di 94) Tj
 ET
 
 endstream
@@ -7803,7 +7803,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -8233,13 +8233,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 18 di 92) Tj
+(Pagina 18 di 94) Tj
 ET
 
 endstream
@@ -8254,7 +8254,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -8675,13 +8675,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 19 di 92) Tj
+(Pagina 19 di 94) Tj
 ET
 
 endstream
@@ -8696,7 +8696,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -9139,13 +9139,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 20 di 92) Tj
+(Pagina 20 di 94) Tj
 ET
 
 endstream
@@ -9160,7 +9160,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -9591,13 +9591,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 21 di 92) Tj
+(Pagina 21 di 94) Tj
 ET
 
 endstream
@@ -9612,7 +9612,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -10042,13 +10042,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 22 di 92) Tj
+(Pagina 22 di 94) Tj
 ET
 
 endstream
@@ -10063,7 +10063,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -10464,13 +10464,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 23 di 92) Tj
+(Pagina 23 di 94) Tj
 ET
 
 endstream
@@ -10485,7 +10485,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -10914,13 +10914,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 24 di 92) Tj
+(Pagina 24 di 94) Tj
 ET
 
 endstream
@@ -10935,7 +10935,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -11371,13 +11371,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 25 di 92) Tj
+(Pagina 25 di 94) Tj
 ET
 
 endstream
@@ -11392,7 +11392,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -11791,13 +11791,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 26 di 92) Tj
+(Pagina 26 di 94) Tj
 ET
 
 endstream
@@ -11812,7 +11812,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -12223,13 +12223,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 27 di 92) Tj
+(Pagina 27 di 94) Tj
 ET
 
 endstream
@@ -12244,7 +12244,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -12681,13 +12681,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 28 di 92) Tj
+(Pagina 28 di 94) Tj
 ET
 
 endstream
@@ -12702,7 +12702,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -13140,13 +13140,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 29 di 92) Tj
+(Pagina 29 di 94) Tj
 ET
 
 endstream
@@ -13161,7 +13161,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -13597,13 +13597,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 30 di 92) Tj
+(Pagina 30 di 94) Tj
 ET
 
 endstream
@@ -13618,7 +13618,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -14026,13 +14026,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 31 di 92) Tj
+(Pagina 31 di 94) Tj
 ET
 
 endstream
@@ -14047,7 +14047,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -14477,13 +14477,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 32 di 92) Tj
+(Pagina 32 di 94) Tj
 ET
 
 endstream
@@ -14498,7 +14498,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -14905,13 +14905,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 33 di 92) Tj
+(Pagina 33 di 94) Tj
 ET
 
 endstream
@@ -14926,7 +14926,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -15349,13 +15349,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 34 di 92) Tj
+(Pagina 34 di 94) Tj
 ET
 
 endstream
@@ -15370,7 +15370,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -15769,13 +15769,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 35 di 92) Tj
+(Pagina 35 di 94) Tj
 ET
 
 endstream
@@ -15790,7 +15790,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -16164,13 +16164,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 36 di 92) Tj
+(Pagina 36 di 94) Tj
 ET
 
 endstream
@@ -16185,7 +16185,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -16578,13 +16578,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 37 di 92) Tj
+(Pagina 37 di 94) Tj
 ET
 
 endstream
@@ -16599,7 +16599,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -16986,13 +16986,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 38 di 92) Tj
+(Pagina 38 di 94) Tj
 ET
 
 endstream
@@ -17007,7 +17007,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -17430,13 +17430,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 39 di 92) Tj
+(Pagina 39 di 94) Tj
 ET
 
 endstream
@@ -17451,7 +17451,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -17843,13 +17843,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 40 di 92) Tj
+(Pagina 40 di 94) Tj
 ET
 
 endstream
@@ -17864,7 +17864,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -18270,13 +18270,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 41 di 92) Tj
+(Pagina 41 di 94) Tj
 ET
 
 endstream
@@ -18291,7 +18291,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -18721,13 +18721,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 42 di 92) Tj
+(Pagina 42 di 94) Tj
 ET
 
 endstream
@@ -18742,7 +18742,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -19172,13 +19172,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 43 di 92) Tj
+(Pagina 43 di 94) Tj
 ET
 
 endstream
@@ -19193,7 +19193,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -19599,13 +19599,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 44 di 92) Tj
+(Pagina 44 di 94) Tj
 ET
 
 endstream
@@ -19620,7 +19620,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -20025,13 +20025,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 45 di 92) Tj
+(Pagina 45 di 94) Tj
 ET
 
 endstream
@@ -20046,7 +20046,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -20488,13 +20488,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 46 di 92) Tj
+(Pagina 46 di 94) Tj
 ET
 
 endstream
@@ -20509,7 +20509,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -20895,13 +20895,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 47 di 92) Tj
+(Pagina 47 di 94) Tj
 ET
 
 endstream
@@ -20916,7 +20916,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -21339,13 +21339,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 48 di 92) Tj
+(Pagina 48 di 94) Tj
 ET
 
 endstream
@@ -21360,7 +21360,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -21809,13 +21809,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 49 di 92) Tj
+(Pagina 49 di 94) Tj
 ET
 
 endstream
@@ -21830,7 +21830,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -22242,13 +22242,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 50 di 92) Tj
+(Pagina 50 di 94) Tj
 ET
 
 endstream
@@ -22263,7 +22263,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -22660,13 +22660,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 51 di 92) Tj
+(Pagina 51 di 94) Tj
 ET
 
 endstream
@@ -22681,7 +22681,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -23111,13 +23111,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 52 di 92) Tj
+(Pagina 52 di 94) Tj
 ET
 
 endstream
@@ -23132,7 +23132,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -23544,13 +23544,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 53 di 92) Tj
+(Pagina 53 di 94) Tj
 ET
 
 endstream
@@ -23565,7 +23565,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -23970,13 +23970,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 54 di 92) Tj
+(Pagina 54 di 94) Tj
 ET
 
 endstream
@@ -23991,7 +23991,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -24403,13 +24403,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 55 di 92) Tj
+(Pagina 55 di 94) Tj
 ET
 
 endstream
@@ -24424,7 +24424,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -24829,13 +24829,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 56 di 92) Tj
+(Pagina 56 di 94) Tj
 ET
 
 endstream
@@ -24850,7 +24850,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -25248,13 +25248,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 57 di 92) Tj
+(Pagina 57 di 94) Tj
 ET
 
 endstream
@@ -25269,7 +25269,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -25674,13 +25674,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 58 di 92) Tj
+(Pagina 58 di 94) Tj
 ET
 
 endstream
@@ -25695,7 +25695,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -26092,13 +26092,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 59 di 92) Tj
+(Pagina 59 di 94) Tj
 ET
 
 endstream
@@ -26113,7 +26113,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -26521,13 +26521,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 60 di 92) Tj
+(Pagina 60 di 94) Tj
 ET
 
 endstream
@@ -26542,7 +26542,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -26940,13 +26940,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 61 di 92) Tj
+(Pagina 61 di 94) Tj
 ET
 
 endstream
@@ -26961,7 +26961,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -27328,13 +27328,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 62 di 92) Tj
+(Pagina 62 di 94) Tj
 ET
 
 endstream
@@ -27349,7 +27349,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -27757,13 +27757,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 63 di 92) Tj
+(Pagina 63 di 94) Tj
 ET
 
 endstream
@@ -27778,7 +27778,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -28183,13 +28183,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 64 di 92) Tj
+(Pagina 64 di 94) Tj
 ET
 
 endstream
@@ -28204,7 +28204,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -28609,13 +28609,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 65 di 92) Tj
+(Pagina 65 di 94) Tj
 ET
 
 endstream
@@ -28630,7 +28630,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -29028,13 +29028,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 66 di 92) Tj
+(Pagina 66 di 94) Tj
 ET
 
 endstream
@@ -29049,7 +29049,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -29461,13 +29461,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 67 di 92) Tj
+(Pagina 67 di 94) Tj
 ET
 
 endstream
@@ -29482,7 +29482,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -29831,13 +29831,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 68 di 92) Tj
+(Pagina 68 di 94) Tj
 ET
 
 endstream
@@ -29852,7 +29852,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -30260,13 +30260,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 69 di 92) Tj
+(Pagina 69 di 94) Tj
 ET
 
 endstream
@@ -30281,7 +30281,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -30679,13 +30679,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 70 di 92) Tj
+(Pagina 70 di 94) Tj
 ET
 
 endstream
@@ -30700,7 +30700,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -31105,13 +31105,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 71 di 92) Tj
+(Pagina 71 di 94) Tj
 ET
 
 endstream
@@ -31126,7 +31126,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -31524,13 +31524,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 72 di 92) Tj
+(Pagina 72 di 94) Tj
 ET
 
 endstream
@@ -31545,7 +31545,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -31943,13 +31943,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 73 di 92) Tj
+(Pagina 73 di 94) Tj
 ET
 
 endstream
@@ -31964,7 +31964,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -32362,13 +32362,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 74 di 92) Tj
+(Pagina 74 di 94) Tj
 ET
 
 endstream
@@ -32383,7 +32383,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -32780,13 +32780,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 75 di 92) Tj
+(Pagina 75 di 94) Tj
 ET
 
 endstream
@@ -32801,7 +32801,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -33209,13 +33209,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 76 di 92) Tj
+(Pagina 76 di 94) Tj
 ET
 
 endstream
@@ -33230,7 +33230,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -33628,13 +33628,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 77 di 92) Tj
+(Pagina 77 di 94) Tj
 ET
 
 endstream
@@ -33649,7 +33649,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -34034,13 +34034,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 78 di 92) Tj
+(Pagina 78 di 94) Tj
 ET
 
 endstream
@@ -34055,7 +34055,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -34463,13 +34463,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 79 di 92) Tj
+(Pagina 79 di 94) Tj
 ET
 
 endstream
@@ -34484,7 +34484,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -34889,13 +34889,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 80 di 92) Tj
+(Pagina 80 di 94) Tj
 ET
 
 endstream
@@ -34910,7 +34910,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -35315,13 +35315,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 81 di 92) Tj
+(Pagina 81 di 94) Tj
 ET
 
 endstream
@@ -35336,7 +35336,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -35734,13 +35734,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 82 di 92) Tj
+(Pagina 82 di 94) Tj
 ET
 
 endstream
@@ -35755,7 +35755,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -36160,13 +36160,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 83 di 92) Tj
+(Pagina 83 di 94) Tj
 ET
 
 endstream
@@ -36181,7 +36181,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -36586,13 +36586,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 84 di 92) Tj
+(Pagina 84 di 94) Tj
 ET
 
 endstream
@@ -36607,7 +36607,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -37012,13 +37012,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 85 di 92) Tj
+(Pagina 85 di 94) Tj
 ET
 
 endstream
@@ -37033,7 +37033,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -37438,13 +37438,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 86 di 92) Tj
+(Pagina 86 di 94) Tj
 ET
 
 endstream
@@ -37459,7 +37459,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -37832,13 +37832,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 87 di 92) Tj
+(Pagina 87 di 94) Tj
 ET
 
 endstream
@@ -37853,7 +37853,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -38261,13 +38261,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 88 di 92) Tj
+(Pagina 88 di 94) Tj
 ET
 
 endstream
@@ -38282,7 +38282,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -38680,13 +38680,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 89 di 92) Tj
+(Pagina 89 di 94) Tj
 ET
 
 endstream
@@ -38701,7 +38701,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -39106,13 +39106,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 90 di 92) Tj
+(Pagina 90 di 94) Tj
 ET
 
 endstream
@@ -39127,7 +39127,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -39342,7 +39342,7 @@ q
 48.00 401.89 m 557.28 401.89 l S
 Q
 q
-0.063 0.725 0.506 rg
+0.118 0.161 0.231 rg
 48.00 381.89 98.00 14.00 re f
 Q
 BT
@@ -39520,7 +39520,7 @@ BT
 (scontrini annullati non contano.) Tj
 ET
 q
-0.063 0.725 0.506 rg
+0.310 0.275 0.898 rg
 38.00 64.89 3.00 329.00 re f
 Q
 q
@@ -39532,13 +39532,13 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 91 di 92) Tj
+(Pagina 91 di 94) Tj
 ET
 
 endstream
@@ -39553,7 +39553,7 @@ BT
 /F2 8.5 Tf
 0.392 0.455 0.545 rg
 38.00 813.89 Td
-(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.349\)) Tj
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
 ET
 q
 0.60 w
@@ -39921,7 +39921,7 @@ BT
 (Chromium 71 \(WyCash\) e Chrome moderno: 17 controlli su 17 per ciascuno, nessun errore.) Tj
 ET
 q
-0.063 0.725 0.506 rg
+0.310 0.275 0.898 rg
 38.00 95.39 3.00 696.50 re f
 Q
 q
@@ -39938,210 +39938,863 @@ BT
 /F1 8.0 Tf
 0.392 0.455 0.545 rg
 38.00 24.00 Td
-(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.349\)) Tj
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
 ET
 BT
 /F2 8.0 Tf
 0.278 0.333 0.412 rg
 491.28 24.00 Td
-(Pagina 92 di 92) Tj
+(Pagina 92 di 94) Tj
+ET
+
+endstream
+endobj
+189 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 190 0 R >>
+endobj
+190 0 obj
+<< /Length 10376 >>
+stream
+BT
+/F2 8.5 Tf
+0.392 0.455 0.545 rg
+38.00 813.89 Td
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
+ET
+q
+0.60 w
+0.796 0.835 0.882 RG
+38.00 807.89 m 557.28 807.89 l S
+Q
+q
+0.063 0.725 0.506 rg
+48.00 779.89 98.00 14.00 re f
+Q
+BT
+/F2 8.2 Tf
+1.000 1.000 1.000 rg
+53.00 783.39 Td
+(v1.0.350 · Build 351) Tj
+ET
+BT
+/F2 8.2 Tf
+0.392 0.455 0.545 rg
+154.00 783.39 Td
+(24/12/2026 | Cassa e Server) Tj
+ET
+BT
+/F2 10.2 Tf
+0.059 0.090 0.165 rg
+48.00 766.89 Td
+(Fondo cassa obbligatorio, punti cassa che seguono il Server, ordini ai fornitori, Dashboard, Scatola) Tj
+ET
+BT
+/F2 10.2 Tf
+0.059 0.090 0.165 rg
+48.00 753.89 Td
+(Nera, menu dal web) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 740.89 Td
+(• [CORRETTO] [app: Server, Windows] — Modifica dei prodotti bloccata o lentissima con molti articoli, soprattutto sui) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 729.39 Td
+(punti cassa che ricevono il catalogo dal Server. Causa: a ogni salvataggio la cassa ridisegnava tutti i tasti e tutto l'elenco,) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 717.89 Td
+(e per ogni riga scorreva di nuovo l'intero catalogo. Ora si disegnano i primi 200 articoli e gli altri mentre si scorre. Con) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 706.39 Td
+(2.000 articoli e processore rallentato il salvataggio passa da circa 2 secondi a 0,2. Nessun prodotto cambia.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 694.89 Td
+(• [MODIFICATO] [app: Server, Windows] — Punto cassa collegato: di serie non può modificare prodotti, categorie e) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 683.39 Td
+(varianti. Per consentirlo: sul Server, Parametri di vendita › Server / Punto cassa › "Cosa possono fare i punti cassa", Sì a) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 671.89 Td
+("modificare i prodotti". Dopo l'aggiornamento la risposta torna su No e va scelta di nuovo; vale dalla sincronizzazione) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 660.39 Td
+(successiva. Gli altri quattro permessi restano come sono. I Preferiti restano liberi.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 648.89 Td
+(• [MODIFICATO] [app: Server, Windows] — Punto cassa scollegato dal Server: tutti i prodotti ricevuti restano, con prezzi) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 637.39 Td
+(e categorie. Prima si perdevano taglie, colori e codici a barre delle varianti: ora restano anche quelli. Dopo lo) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 625.89 Td
+(scollegamento i prodotti si modificano sulla cassa.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 614.39 Td
+(• [NUOVO] [app: Server, Windows] — Punto cassa collegato: usa i moduli del Server \(settore, numero di palmari, moduli) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 602.89 Td
+(aggiuntivi, Cialde, Spiaggia\). Sulla cassa gli interruttori dei moduli non si toccano. Con una vendita o un conto aperto il) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 591.39 Td
+(cambio aspetta. Scollegando la cassa tornano i suoi moduli di prima; al KeyGen arrivano sempre quelli della sua licenza.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 579.89 Td
+(Serve la 1.0.350 su Server e casse.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 568.39 Td
+(• [NUOVO] [app: Server, Windows] — Fondo cassa: si accende in Parametri di vendita › Fondo cassa \(spento di serie\).) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 556.89 Td
+(Una volta al giorno la cassa chiede quanti soldi ci sono nel cassetto; la giornata comincia alle 5. Zero è valido.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 545.39 Td
+(• [NUOVO] [app: Server, Windows] — Fondo cassa obbligatorio: finché manca l'importo non si vende. Toccando un) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 533.89 Td
+(prodotto, leggendo un codice a barre o incassando appare la richiesta. Da lì si può aprire il Menu Funzioni, per esempio per) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 522.39 Td
+(la chiusura. Un conto già aperto si può finire.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 510.89 Td
+(• [NUOVO] [app: Server, Windows] — Fondo cassa nella Chiusura: riquadro grande con fondo di oggi, incassato in) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 499.39 Td
+(contanti, resi e soldi in cassa ora, e tasto grande per cambiare l'importo. Gli importi si vedono solo se la cassa può vedere) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 487.89 Td
+(le statistiche. È una guida: non cambia scontrini né chiusura Z.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 476.39 Td
+(• [NUOVO] [app: Server, Windows] — Maschera all'avvio, in Parametri di vendita: si sceglie cosa vedere per primo tra) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 464.89 Td
+(Automatica \(di serie, come prima\), Vendita, Prenotazioni asporto, Consegne a domicilio, Tavoli e Agenda. Compaiono solo) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 453.39 Td
+(le maschere dei moduli accesi.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 441.89 Td
+(• [MODIFICATO] [app: Server, Windows] — La scelta "Apri prima la Dashboard" sta ora in Parametri di vendita, sotto) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 430.39 Td
+(Maschera all'avvio, e non più dentro la Dashboard.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 418.89 Td
+(• [NUOVO] [app: Server, Windows] — Dashboard: tasto nel menu laterale, visibile con il Magazzino acceso. Mostra) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 407.39 Td
+(prenotazioni, promemoria, incassato di oggi, incassi e pagamenti in scadenza.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 395.89 Td
+(• [MODIFICATO] [app: Server, Windows] — Nella Dashboard, a sinistra, c'è il menu classico della cassa con Parametri e) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 384.39 Td
+(tutte le funzioni, al posto del menu del Magazzino.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 372.89 Td
+(• [NUOVO] [app: Server, Windows] — Ordini ai fornitori: Magazzino › Documenti › Ordini. Si crea l'ordine con gli articoli) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 361.39 Td
+(del listino, anche con "Aggiungi quelli sotto scorta". Con "Merce arrivata" si spunta ciò che è arrivato: entra in magazzino) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 349.89 Td
+(e l'ordine cala fino a chiudersi.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 338.39 Td
+(• [NUOVO] [app: Server, Windows] — Ordini e fatture: aprendo una fattura ricevuta l'ordine del fornitore si spunta nel) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 326.89 Td
+(carico. La stessa fattura o lo stesso DDT non si carica due volte.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 315.39 Td
+(• [NUOVO] [app: Server, Windows] — Sotto scorta alla vendita: quando un articolo scende sotto la soglia la cassa avvisa) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 303.89 Td
+(e lo mette in un ordine "Riordino automatico da sottoscorta" in Documenti › Ordini. L'ordine non parte da solo: lo controlla) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 292.39 Td
+(e lo manda il titolare.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 280.89 Td
+(• [MODIFICATO] [app: Server, Windows] — Menu Funzioni: "Documenti" e "Strumenti" sono tendine; dentro Magazzino) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 269.39 Td
+(restano solo le voci del Magazzino.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 257.89 Td
+(• [MODIFICATO] [app: Server, Windows] — Chiedimi è fisso nella barra in alto e la voce Ristorante appare solo con il) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 246.39 Td
+(modulo acceso.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 234.89 Td
+(• [NUOVO] [app: Server, Windows] — Training guidato: alla prima installazione Chiedimi presenta le funzioni e poi elenca) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 223.39 Td
+(tutto ciò che sa spiegare, passo passo. Si salta con un tocco. Per rifarlo: ingranaggio di Chiedimi › "Riavvia training".) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 211.89 Td
+(• [MODIFICATO] [app: Server, Windows] — Voce di Chiedimi più fluida: frasi registrate di nuovo, numeri, importi e date) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 200.39 Td
+(letti per esteso. Tutto sul dispositivo, senza internet.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 188.89 Td
+(• [MODIFICATO] [app: Server, Windows] — Area Amministratore › Report azioni: vendite e altre azioni stanno in due) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 177.39 Td
+(riquadri che scorrono al loro interno, raggruppate per giorno con numero e totale. Prima l'elenco allungava la pagina senza) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 165.89 Td
+(fine. Filtri ed esportazione in Excel restano uguali.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 154.39 Td
+(• [NUOVO] [app: Server, Windows] — Scatola Nera: Modulo Sicurezza › Audit. Registra errori, cambi di operatore,) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 142.89 Td
+(collegamento con il Server e, a ogni chiusura, un riepilogo della giornata. Ora locale e tasto per esportare in CSV.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 131.39 Td
+(• [NUOVO] [app: Server, Windows] — Collegamento al Server: tasto "Prova connessione" nella maschera del punto) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 119.89 Td
+(cassa. Dice se il Server risponde, senza salvare nulla e senza cancellare ciò che è scritto.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 108.39 Td
+(• [NUOVO] [app: Server, Windows] — Se il punto cassa perde il Server compare un avviso, l'etichetta "SERVER NON) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 96.89 Td
+(COLLEGATO" in Parametri di vendita e una riga nella Scatola Nera. Un altro avviso dice quando torna. Le vendite restano) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 85.39 Td
+(in coda e non si perdono.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 73.89 Td
+(• [CORRETTO] [app: Server, Windows] — Server: se la porta 8088 è occupata da un altro programma, prima Scontrì ne) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 62.39 Td
+(usava un'altra senza dirlo e le casse ricevevano "Not Found". Ora compare un avviso rosso nel pannello Server centrale e) Tj
+ET
+q
+0.063 0.725 0.506 rg
+38.00 58.89 3.00 733.00 re f
+Q
+q
+0.60 w
+0.796 0.835 0.882 RG
+38.00 38.00 m 557.28 38.00 l S
+Q
+BT
+/F1 8.0 Tf
+0.392 0.455 0.545 rg
+38.00 24.00 Td
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
+ET
+BT
+/F2 8.0 Tf
+0.278 0.333 0.412 rg
+491.28 24.00 Td
+(Pagina 93 di 94) Tj
+ET
+
+endstream
+endobj
+191 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 192 0 R >>
+endobj
+192 0 obj
+<< /Length 4914 >>
+stream
+BT
+/F2 8.5 Tf
+0.392 0.455 0.545 rg
+38.00 813.89 Td
+(SCONTRÌ POS - Log Aggiornamenti \(v1.0.0 -> v1.0.350\)) Tj
+ET
+q
+0.60 w
+0.796 0.835 0.882 RG
+38.00 807.89 m 557.28 807.89 l S
+Q
+BT
+/F2 8.2 Tf
+0.392 0.455 0.545 rg
+48.00 783.39 Td
+(v1.0.350 \(segue\)) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 769.89 Td
+(un messaggio all'avvio.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 758.39 Td
+(• [CORRETTO] [app: Server, Windows] — Scontrino di cortesia della Vendita Pro: segue il Registratore Telematico scelto) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 746.89 Td
+(nei Parametri \(3i documento non fiscale, Axon tasto regalo\) invece della stampante Preconto.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 735.39 Td
+(• [NUOVO] [app: Server, Windows, Statistiche web] — Menu digitale dal web: foto, nomi, descrizioni, prezzi e visibilità si) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 723.89 Td
+(cambiano da telefono o computer con Partita IVA e password delle Statistiche Cloud. Ogni attività vede solo il suo menu.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 712.39 Td
+(Spento di serie; si accende nella maschera del Menu digitale, "Modifica il menu dal web". La cassa controlla ogni 30) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 700.89 Td
+(minuti. Se lo stesso dato cambia da due parti vale quello scritto online.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 689.39 Td
+(• [NUOVO] [app: Statistiche web] — Intervallo di sincronizzazione libero, in minuti, ore o giorni, fino a 24 giorni.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 677.89 Td
+(• [MODIFICATO] [app: Statistiche web] — Senza modulo Ristorante spariscono coperti, varianti e le altre voci della) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 666.39 Td
+(ristorazione.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 654.89 Td
+(• [RIMOSSO] [app: Windows] — Vendita Pro: tolti i tasti Ordini web, Visualizza foto e Consegna prenotazioni. Le) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 643.39 Td
+(prenotazioni e gli ordini online restano nel modulo Asporto.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 631.89 Td
+(• [NUOVO] [app: Windows] — Vendita Pro: tasti Fondo cassa \(chiede il PIN dell'operatore, se c'è\) e Ordine da banco;) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 620.39 Td
+(intestazione "Carrello" e caratteri più grandi nel riquadro dei totali.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 608.89 Td
+(• [NUOVO] [app: Windows] — Vendita Pro: in alto le tre lineette aprono il Menu Funzioni, come nella vendita touch.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 597.39 Td
+(• [CORRETTO] [app: Windows] — Avvio: l'app poteva restare ferma sulla scritta "Avvio Scontri POS Nativo Windows...".) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 585.89 Td
+(Ora la pagina si vede subito e la scritta non c'è più. Se la parte grafica si interrompe la pagina si ricarica da sola.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 574.39 Td
+(• [TEST] [app: Server, Windows] — Prove dedicate con registratore simulato e nessuno scontrino reale: punto cassa e) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 562.89 Td
+(Server, moduli e permessi, fondo cassa, ordini, avvio, Scatola Nera, statistiche, menu dal web, Vendita Pro e Magazzino.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 551.39 Td
+(Tutte superate.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 539.89 Td
+(• [TEST] [app: tutte] — Serie completa 15 prove su 15 superate. Pagine delle app provate su Chromium 52 \(Android 7\),) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 528.39 Td
+(Chromium 71 \(WyCash\) e Chrome moderno senza errori.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 516.89 Td
+(• [NOTE] [app: Server, Windows] — Il menu digitale dal web richiede il nuovo servizio Cloud di Ri.Tec, non ancora) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 505.39 Td
+(pubblicato: fino ad allora la cassa avvisa e il menu si gestisce sulla cassa come prima.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 493.89 Td
+(• [NOTE] [app: Server, Windows] — Cialde e Spiaggia: il punto cassa segue l'accensione del Server, ma riparazioni e) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 482.39 Td
+(prenotazioni restano sul dispositivo dove sono scritte.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 470.89 Td
+(• [NOTE] [app: Server, Windows] — Da provare su terminali veri: scontrino di cortesia su 3i e Axon, avviso della porta) Tj
+ET
+BT
+/F1 8.8 Tf
+0.200 0.255 0.333 rg
+52.00 459.39 Td
+(8088 occupata, moduli e permessi tra un Server e una cassa reali.) Tj
+ET
+q
+0.063 0.725 0.506 rg
+38.00 451.89 3.00 340.00 re f
+Q
+q
+0.40 w
+0.886 0.910 0.941 RG
+48.00 447.89 m 557.28 447.89 l S
+Q
+q
+0.60 w
+0.796 0.835 0.882 RG
+38.00 38.00 m 557.28 38.00 l S
+Q
+BT
+/F1 8.0 Tf
+0.392 0.455 0.545 rg
+38.00 24.00 Td
+(Ri.Tec S.r.l. — Scontrì POS Changelog Completo \(v1.0.0 - v1.0.350\)) Tj
+ET
+BT
+/F2 8.0 Tf
+0.278 0.333 0.412 rg
+491.28 24.00 Td
+(Pagina 94 di 94) Tj
 ET
 
 endstream
 endobj
 xref
-0 189
+0 193
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
-0000000803 00000 n 
-0000000900 00000 n 
-0000001002 00000 n 
-0000001144 00000 n 
-0000008185 00000 n 
-0000008327 00000 n 
-0000015942 00000 n 
-0000016085 00000 n 
-0000023657 00000 n 
-0000023801 00000 n 
-0000031936 00000 n 
-0000032080 00000 n 
-0000040264 00000 n 
-0000040408 00000 n 
-0000048270 00000 n 
-0000048414 00000 n 
-0000056043 00000 n 
-0000056187 00000 n 
-0000064475 00000 n 
-0000064619 00000 n 
-0000073699 00000 n 
-0000073843 00000 n 
-0000082672 00000 n 
-0000082816 00000 n 
-0000091110 00000 n 
-0000091254 00000 n 
-0000100020 00000 n 
-0000100164 00000 n 
-0000109492 00000 n 
-0000109636 00000 n 
-0000119282 00000 n 
-0000119426 00000 n 
-0000128092 00000 n 
-0000128236 00000 n 
-0000138344 00000 n 
-0000138488 00000 n 
-0000147161 00000 n 
-0000147305 00000 n 
-0000156779 00000 n 
-0000156923 00000 n 
-0000165702 00000 n 
-0000165846 00000 n 
-0000174758 00000 n 
-0000174902 00000 n 
-0000183629 00000 n 
-0000183773 00000 n 
-0000193007 00000 n 
-0000193151 00000 n 
-0000201801 00000 n 
-0000201945 00000 n 
-0000211364 00000 n 
-0000211508 00000 n 
-0000221082 00000 n 
-0000221226 00000 n 
-0000229794 00000 n 
-0000229938 00000 n 
-0000238923 00000 n 
-0000239067 00000 n 
-0000248421 00000 n 
-0000248565 00000 n 
-0000258069 00000 n 
-0000258213 00000 n 
-0000268504 00000 n 
-0000268648 00000 n 
-0000277536 00000 n 
-0000277680 00000 n 
-0000287412 00000 n 
-0000287556 00000 n 
-0000296862 00000 n 
-0000297006 00000 n 
-0000306605 00000 n 
-0000306749 00000 n 
-0000315736 00000 n 
-0000315880 00000 n 
-0000324316 00000 n 
-0000324460 00000 n 
-0000333070 00000 n 
-0000333214 00000 n 
-0000341643 00000 n 
-0000341787 00000 n 
-0000351300 00000 n 
-0000351444 00000 n 
-0000360529 00000 n 
-0000360673 00000 n 
-0000369179 00000 n 
-0000369323 00000 n 
-0000378242 00000 n 
-0000378386 00000 n 
-0000387513 00000 n 
-0000387657 00000 n 
-0000396272 00000 n 
-0000396416 00000 n 
-0000405538 00000 n 
-0000405682 00000 n 
-0000415383 00000 n 
-0000415527 00000 n 
-0000424432 00000 n 
-0000424577 00000 n 
-0000434005 00000 n 
-0000434151 00000 n 
-0000443791 00000 n 
-0000443937 00000 n 
-0000452984 00000 n 
-0000453130 00000 n 
-0000462551 00000 n 
-0000462697 00000 n 
-0000472557 00000 n 
-0000472703 00000 n 
-0000483322 00000 n 
-0000483468 00000 n 
-0000493763 00000 n 
-0000493909 00000 n 
-0000504247 00000 n 
-0000504393 00000 n 
-0000514945 00000 n 
-0000515091 00000 n 
-0000525916 00000 n 
-0000526062 00000 n 
-0000536444 00000 n 
-0000536590 00000 n 
-0000547461 00000 n 
-0000547607 00000 n 
-0000558830 00000 n 
-0000558976 00000 n 
-0000569953 00000 n 
-0000570099 00000 n 
-0000579983 00000 n 
-0000580129 00000 n 
-0000591446 00000 n 
-0000591592 00000 n 
-0000602518 00000 n 
-0000602664 00000 n 
-0000613433 00000 n 
-0000613579 00000 n 
-0000624786 00000 n 
-0000624932 00000 n 
-0000635528 00000 n 
-0000635674 00000 n 
-0000645218 00000 n 
-0000645364 00000 n 
-0000656602 00000 n 
-0000656748 00000 n 
-0000667844 00000 n 
-0000667990 00000 n 
-0000678947 00000 n 
-0000679093 00000 n 
-0000690253 00000 n 
-0000690399 00000 n 
-0000701321 00000 n 
-0000701467 00000 n 
-0000712533 00000 n 
-0000712679 00000 n 
-0000722984 00000 n 
-0000723130 00000 n 
-0000734159 00000 n 
-0000734305 00000 n 
-0000744812 00000 n 
-0000744958 00000 n 
-0000755154 00000 n 
-0000755300 00000 n 
-0000766413 00000 n 
-0000766559 00000 n 
-0000777128 00000 n 
-0000777274 00000 n 
-0000787590 00000 n 
-0000787736 00000 n 
-0000798575 00000 n 
-0000798721 00000 n 
-0000808922 00000 n 
-0000809068 00000 n 
-0000819640 00000 n 
-0000819786 00000 n 
-0000830341 00000 n 
-0000830487 00000 n 
-0000840992 00000 n 
-0000841138 00000 n 
-0000850725 00000 n 
-0000850871 00000 n 
-0000861544 00000 n 
-0000861690 00000 n 
-0000872015 00000 n 
-0000872161 00000 n 
-0000882726 00000 n 
-0000882872 00000 n 
-0000893116 00000 n 
-0000893262 00000 n 
+0000000819 00000 n 
+0000000916 00000 n 
+0000001018 00000 n 
+0000001160 00000 n 
+0000008201 00000 n 
+0000008343 00000 n 
+0000015958 00000 n 
+0000016101 00000 n 
+0000023673 00000 n 
+0000023817 00000 n 
+0000031952 00000 n 
+0000032096 00000 n 
+0000040280 00000 n 
+0000040424 00000 n 
+0000048286 00000 n 
+0000048430 00000 n 
+0000056059 00000 n 
+0000056203 00000 n 
+0000064491 00000 n 
+0000064635 00000 n 
+0000073715 00000 n 
+0000073859 00000 n 
+0000082688 00000 n 
+0000082832 00000 n 
+0000091126 00000 n 
+0000091270 00000 n 
+0000100036 00000 n 
+0000100180 00000 n 
+0000109508 00000 n 
+0000109652 00000 n 
+0000119298 00000 n 
+0000119442 00000 n 
+0000128108 00000 n 
+0000128252 00000 n 
+0000138360 00000 n 
+0000138504 00000 n 
+0000147177 00000 n 
+0000147321 00000 n 
+0000156795 00000 n 
+0000156939 00000 n 
+0000165718 00000 n 
+0000165862 00000 n 
+0000174774 00000 n 
+0000174918 00000 n 
+0000183645 00000 n 
+0000183789 00000 n 
+0000193023 00000 n 
+0000193167 00000 n 
+0000201817 00000 n 
+0000201961 00000 n 
+0000211380 00000 n 
+0000211524 00000 n 
+0000221098 00000 n 
+0000221242 00000 n 
+0000229810 00000 n 
+0000229954 00000 n 
+0000238939 00000 n 
+0000239083 00000 n 
+0000248437 00000 n 
+0000248581 00000 n 
+0000258085 00000 n 
+0000258229 00000 n 
+0000268520 00000 n 
+0000268664 00000 n 
+0000277552 00000 n 
+0000277696 00000 n 
+0000287428 00000 n 
+0000287572 00000 n 
+0000296878 00000 n 
+0000297022 00000 n 
+0000306621 00000 n 
+0000306765 00000 n 
+0000315752 00000 n 
+0000315896 00000 n 
+0000324332 00000 n 
+0000324476 00000 n 
+0000333086 00000 n 
+0000333230 00000 n 
+0000341659 00000 n 
+0000341803 00000 n 
+0000351316 00000 n 
+0000351460 00000 n 
+0000360545 00000 n 
+0000360689 00000 n 
+0000369195 00000 n 
+0000369339 00000 n 
+0000378258 00000 n 
+0000378402 00000 n 
+0000387529 00000 n 
+0000387673 00000 n 
+0000396288 00000 n 
+0000396432 00000 n 
+0000405554 00000 n 
+0000405698 00000 n 
+0000415399 00000 n 
+0000415543 00000 n 
+0000424448 00000 n 
+0000424593 00000 n 
+0000434021 00000 n 
+0000434167 00000 n 
+0000443807 00000 n 
+0000443953 00000 n 
+0000453000 00000 n 
+0000453146 00000 n 
+0000462567 00000 n 
+0000462713 00000 n 
+0000472573 00000 n 
+0000472719 00000 n 
+0000483338 00000 n 
+0000483484 00000 n 
+0000493779 00000 n 
+0000493925 00000 n 
+0000504263 00000 n 
+0000504409 00000 n 
+0000514961 00000 n 
+0000515107 00000 n 
+0000525932 00000 n 
+0000526078 00000 n 
+0000536460 00000 n 
+0000536606 00000 n 
+0000547477 00000 n 
+0000547623 00000 n 
+0000558846 00000 n 
+0000558992 00000 n 
+0000569969 00000 n 
+0000570115 00000 n 
+0000579999 00000 n 
+0000580145 00000 n 
+0000591462 00000 n 
+0000591608 00000 n 
+0000602534 00000 n 
+0000602680 00000 n 
+0000613449 00000 n 
+0000613595 00000 n 
+0000624802 00000 n 
+0000624948 00000 n 
+0000635544 00000 n 
+0000635690 00000 n 
+0000645234 00000 n 
+0000645380 00000 n 
+0000656618 00000 n 
+0000656764 00000 n 
+0000667860 00000 n 
+0000668006 00000 n 
+0000678963 00000 n 
+0000679109 00000 n 
+0000690269 00000 n 
+0000690415 00000 n 
+0000701337 00000 n 
+0000701483 00000 n 
+0000712549 00000 n 
+0000712695 00000 n 
+0000723000 00000 n 
+0000723146 00000 n 
+0000734175 00000 n 
+0000734321 00000 n 
+0000744828 00000 n 
+0000744974 00000 n 
+0000755170 00000 n 
+0000755316 00000 n 
+0000766429 00000 n 
+0000766575 00000 n 
+0000777144 00000 n 
+0000777290 00000 n 
+0000787606 00000 n 
+0000787752 00000 n 
+0000798591 00000 n 
+0000798737 00000 n 
+0000808938 00000 n 
+0000809084 00000 n 
+0000819656 00000 n 
+0000819802 00000 n 
+0000830357 00000 n 
+0000830503 00000 n 
+0000841008 00000 n 
+0000841154 00000 n 
+0000850741 00000 n 
+0000850887 00000 n 
+0000861560 00000 n 
+0000861706 00000 n 
+0000872031 00000 n 
+0000872177 00000 n 
+0000882742 00000 n 
+0000882888 00000 n 
+0000893132 00000 n 
+0000893278 00000 n 
+0000903123 00000 n 
+0000903269 00000 n 
+0000913700 00000 n 
+0000913846 00000 n 
 trailer
-<< /Size 189 /Root 1 0 R >>
+<< /Size 193 /Root 1 0 R >>
 startxref
-903107
+918814
 %%EOF
