@@ -1,8 +1,8 @@
 {
-  "versionCode": 350,
-  "versionName": "1.0.349",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Stampante.apk?v=1.0.349",
+  "versionCode": 351,
+  "versionName": "1.0.350",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Stampante.apk?v=1.0.350",
   "mandatory": false,
   "releaseDate": "2026-12-24",
-  "changelog": "• App Tablet Android Scontrì Stampante Comande Virtuale v1.0.349 (Build 350) · Server TCP 9100 ESC/POS configurabile con Shield v2"
+  "changelog": "• App Tablet Android Scontrì Stampante Comande Virtuale v1.0.350 (Build 351) · Server TCP 9100 ESC/POS configurabile con Shield v2"
 }
