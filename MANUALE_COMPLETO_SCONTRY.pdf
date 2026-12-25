@@ -62,7 +62,7 @@ BT
 /F2 11.0 Tf
 1.000 1.000 1.000 rg
 56.00 566.89 Td
-(Versione 1.0.357 · Build 358 · 25/12/2026) Tj
+(Versione 1.0.358 · Build 359 · 25/12/2026) Tj
 ET
 q
 1.000 1.000 1.000 rg
@@ -2177,7 +2177,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
 endobj
 12 0 obj
-<< /Length 18951 >>
+<< /Length 18947 >>
 stream
 BT
 /F2 9.0 Tf
@@ -2936,51 +2936,51 @@ BT
 539.76 237.89 Td
 (62) Tj
 ET
+BT
+/F1 8.5 Tf
+0.200 0.255 0.333 rg
+58.00 225.39 Td
+(17.6 Importare gli archivi da Euroazienda o Magis) Tj
+ET
+BT
+/F1 8.5 Tf
+0.580 0.639 0.722 rg
+249.26 225.39 Td
+(.........................................................................................................................) Tj
+ET
+BT
+/F2 8.5 Tf
+0.278 0.333 0.412 rg
+539.76 225.39 Td
+(62) Tj
+ET
 q
 0.945 0.961 0.976 rg
-42.00 218.39 511.28 16.00 re f
+42.00 205.89 511.28 16.00 re f
 Q
 BT
 /F2 9.5 Tf
 0.059 0.090 0.165 rg
-48.00 222.39 Td
+48.00 209.89 Td
 (Capitolo 18 — Vendita Pro \(solo Windows\)) Tj
 ET
 BT
 /F2 9.5 Tf
 0.200 0.255 0.333 rg
-538.11 222.39 Td
-(63) Tj
-ET
-BT
-/F1 8.5 Tf
-0.200 0.255 0.333 rg
-58.00 205.39 Td
-(18.1 Accendere la Vendita Pro) Tj
-ET
-BT
-/F1 8.5 Tf
-0.580 0.639 0.722 rg
-177.00 205.39 Td
-(.......................................................................................................................................................) Tj
-ET
-BT
-/F2 8.5 Tf
-0.278 0.333 0.412 rg
-539.76 205.39 Td
+538.11 209.89 Td
 (63) Tj
 ET
 BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 192.89 Td
-(18.2 Come è fatto lo schermo) Tj
+(18.1 Accendere la Vendita Pro) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-173.26 192.89 Td
-(.........................................................................................................................................................) Tj
+177.00 192.89 Td
+(.......................................................................................................................................................) Tj
 ET
 BT
 /F2 8.5 Tf
@@ -2992,31 +2992,31 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 180.39 Td
-(18.3 Tasti funzione e lettore barcode) Tj
+(18.2 Come è fatto lo schermo) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-201.74 180.39 Td
-(.............................................................................................................................................) Tj
+173.26 180.39 Td
+(.........................................................................................................................................................) Tj
 ET
 BT
 /F2 8.5 Tf
 0.278 0.333 0.412 rg
 539.76 180.39 Td
-(64) Tj
+(63) Tj
 ET
 BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 167.89 Td
-(18.4 Incasso, reso e fattura) Tj
+(18.3 Tasti funzione e lettore barcode) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-165.95 167.89 Td
-(............................................................................................................................................................) Tj
+201.74 167.89 Td
+(.............................................................................................................................................) Tj
 ET
 BT
 /F2 8.5 Tf
@@ -3028,13 +3028,13 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 155.39 Td
-(18.5 Operatore, conti sospesi e carico da banco) Tj
+(18.4 Incasso, reso e fattura) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-242.03 155.39 Td
-(............................................................................................................................) Tj
+165.95 155.39 Td
+(............................................................................................................................................................) Tj
 ET
 BT
 /F2 8.5 Tf
@@ -3046,31 +3046,31 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 142.89 Td
-(18.6 Crea documento: fatture, note, DDT e preventivo) Tj
+(18.5 Operatore, conti sospesi e carico da banco) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-263.71 142.89 Td
-(...................................................................................................................) Tj
+242.03 142.89 Td
+(............................................................................................................................) Tj
 ET
 BT
 /F2 8.5 Tf
 0.278 0.333 0.412 rg
 539.76 142.89 Td
-(65) Tj
+(64) Tj
 ET
 BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 130.39 Td
-(18.7 Visite del cliente, costi e margini) Tj
+(18.6 Crea documento: fatture, note, DDT e preventivo) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-205.90 130.39 Td
-(...........................................................................................................................................) Tj
+263.71 130.39 Td
+(...................................................................................................................) Tj
 ET
 BT
 /F2 8.5 Tf
@@ -3082,13 +3082,13 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 117.89 Td
-(18.8 Che cosa non si può fare) Tj
+(18.7 Visite del cliente, costi e margini) Tj
 ET
 BT
 /F1 8.5 Tf
 0.580 0.639 0.722 rg
-174.28 117.89 Td
-(........................................................................................................................................................) Tj
+205.90 117.89 Td
+(...........................................................................................................................................) Tj
 ET
 BT
 /F2 8.5 Tf
@@ -3096,45 +3096,45 @@ BT
 539.76 117.89 Td
 (65) Tj
 ET
+BT
+/F1 8.5 Tf
+0.200 0.255 0.333 rg
+58.00 105.39 Td
+(18.8 Che cosa non si può fare) Tj
+ET
+BT
+/F1 8.5 Tf
+0.580 0.639 0.722 rg
+174.28 105.39 Td
+(........................................................................................................................................................) Tj
+ET
+BT
+/F2 8.5 Tf
+0.278 0.333 0.412 rg
+539.76 105.39 Td
+(65) Tj
+ET
 q
 0.945 0.961 0.976 rg
-42.00 98.39 511.28 16.00 re f
+42.00 85.89 511.28 16.00 re f
 Q
 BT
 /F2 9.5 Tf
 0.059 0.090 0.165 rg
-48.00 102.39 Td
+48.00 89.89 Td
 (Capitolo 19 — Ultime versioni) Tj
 ET
 BT
 /F2 9.5 Tf
 0.200 0.255 0.333 rg
-538.11 102.39 Td
-(67) Tj
-ET
-BT
-/F1 8.5 Tf
-0.200 0.255 0.333 rg
-58.00 85.39 Td
-(19.1 Versione 1.0.357 del 25/12/2026) Tj
-ET
-BT
-/F1 8.5 Tf
-0.580 0.639 0.722 rg
-205.40 85.39 Td
-(...........................................................................................................................................) Tj
-ET
-BT
-/F2 8.5 Tf
-0.278 0.333 0.412 rg
-539.76 85.39 Td
+538.11 89.89 Td
 (67) Tj
 ET
 BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 72.89 Td
-(19.2 Versione 1.0.356 del 25/12/2026) Tj
+(19.1 Versione 1.0.358 del 25/12/2026) Tj
 ET
 BT
 /F1 8.5 Tf
@@ -3172,7 +3172,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
 endobj
 14 0 obj
-<< /Length 1474 >>
+<< /Length 1833 >>
 stream
 BT
 /F2 9.0 Tf
@@ -3189,7 +3189,7 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 787.89 Td
-(19.3 Versione 1.0.355 del 25/12/2026) Tj
+(19.2 Versione 1.0.357 del 25/12/2026) Tj
 ET
 BT
 /F1 8.5 Tf
@@ -3207,7 +3207,7 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 775.39 Td
-(19.4 Versione 1.0.354 del 25/12/2026) Tj
+(19.3 Versione 1.0.356 del 25/12/2026) Tj
 ET
 BT
 /F1 8.5 Tf
@@ -3225,7 +3225,7 @@ BT
 /F1 8.5 Tf
 0.200 0.255 0.333 rg
 58.00 762.89 Td
-(19.5 Versione 1.0.353 del 24/12/2026) Tj
+(19.4 Versione 1.0.355 del 25/12/2026) Tj
 ET
 BT
 /F1 8.5 Tf
@@ -3237,6 +3237,24 @@ BT
 /F2 8.5 Tf
 0.278 0.333 0.412 rg
 539.76 762.89 Td
+(67) Tj
+ET
+BT
+/F1 8.5 Tf
+0.200 0.255 0.333 rg
+58.00 750.39 Td
+(19.5 Versione 1.0.354 del 25/12/2026) Tj
+ET
+BT
+/F1 8.5 Tf
+0.580 0.639 0.722 rg
+205.40 750.39 Td
+(...........................................................................................................................................) Tj
+ET
+BT
+/F2 8.5 Tf
+0.278 0.333 0.412 rg
+539.76 750.39 Td
 (67) Tj
 ET
 q
@@ -3269,7 +3287,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -3624,7 +3642,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -3999,7 +4017,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -4140,7 +4158,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -4531,7 +4549,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -4942,7 +4960,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -4999,7 +5017,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -5390,7 +5408,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -5765,7 +5783,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -6172,7 +6190,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -6555,7 +6573,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -6702,7 +6720,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -7067,7 +7085,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -7298,7 +7316,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -7687,7 +7705,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -8082,7 +8100,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -8479,13 +8497,13 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 48 0 R >>
 endobj
 48 0 obj
-<< /Length 8338 >>
+<< /Length 8311 >>
 stream
 BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -8636,13 +8654,13 @@ BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
 58.00 505.39 Td
-(App Windows: con la maschera Consegne aperta il pulsante "Vendita Pro" in alto è visibile; chiudendo la) Tj
+(App Windows con la Vendita Pro: sotto la maschera Consegne c'è già la Vendita Pro. Chiudendo le) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
 58.00 491.39 Td
-(maschera parte la Vendita Pro, se è l'interfaccia scelta \(lo è di serie\).) Tj
+(Consegne si vende da lì, e la vendita touch non compare.) Tj
 ET
 BT
 /F2 9.5 Tf
@@ -8890,7 +8908,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -9245,7 +9263,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -9488,7 +9506,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -9859,7 +9877,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -10000,7 +10018,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -10385,7 +10403,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -10732,7 +10750,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -10953,7 +10971,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -11306,7 +11324,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -11711,7 +11729,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -12118,7 +12136,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -12503,7 +12521,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -12698,7 +12716,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -13069,7 +13087,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -13480,7 +13498,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -13885,7 +13903,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -14290,7 +14308,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -14683,7 +14701,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -15078,7 +15096,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -15489,7 +15507,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -15866,7 +15884,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -16257,7 +16275,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -16584,7 +16602,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -16955,7 +16973,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -17326,7 +17344,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -17741,7 +17759,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -18158,7 +18176,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -18251,7 +18269,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -18626,7 +18644,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -19033,7 +19051,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -19430,7 +19448,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -19571,7 +19589,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -19954,7 +19972,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -20377,7 +20395,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -20772,7 +20790,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -20913,7 +20931,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -21268,7 +21286,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -21655,7 +21673,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -21974,7 +21992,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -22337,13 +22355,13 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 128 0 R >>
 endobj
 128 0 obj
-<< /Length 3202 >>
+<< /Length 6612 >>
 stream
 BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -22504,6 +22522,194 @@ BT
 52.00 514.39 Td
 (Consiglio. Crea il file subito dopo il problema: gli ultimi errori sono i più utili.) Tj
 ET
+BT
+/F2 12.5 Tf
+0.059 0.090 0.165 rg
+42.00 481.39 Td
+(17.6 Importare gli archivi da Euroazienda o Magis) Tj
+ET
+BT
+/F1 10.5 Tf
+0.118 0.161 0.231 rg
+42.00 459.89 Td
+(Se prima usavi Euroazienda o Magis puoi portare in Scontrì clienti, articoli, fornitori, giacenze, fatture dei) Tj
+ET
+BT
+/F1 10.5 Tf
+0.118 0.161 0.231 rg
+42.00 445.39 Td
+(fornitori, pagamenti, incassi e vendite per punto cassa. Si fa solo dall'app Windows. Il database originale non) Tj
+ET
+BT
+/F1 10.5 Tf
+0.118 0.161 0.231 rg
+42.00 430.89 Td
+(viene modificato.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 413.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 413.39 Td
+(Prima accendi il modulo Retail: senza, entrano solo clienti e articoli.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 396.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 396.39 Td
+(Controlla che il registratore abbia un reparto per ogni aliquota IVA. Gli articoli con un'aliquota senza reparto) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 382.39 Td
+(restano fuori.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 365.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 365.39 Td
+(Apri Menu Funzioni › Importa e premi "Scegli il file". Il file si chiama Azienda.mdb e sta nella cartella del) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 351.39 Td
+(vecchio programma.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 334.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 334.39 Td
+(Scrivi la password del database. La dà chi segue il vecchio programma; Scontrì non la salva.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 317.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 317.39 Td
+(Guarda l'anteprima: per ogni archivio leggi quanti elementi entrano e quali no. Spegni quello che non vuoi.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 300.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 300.39 Td
+(Controlla gli esempi dei prezzi: devono essere quelli che paga il cliente. Se sono senza IVA, spegni "I prezzi) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 286.39 Td
+(di vendita sono già con IVA".) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 269.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 269.39 Td
+(Premi "Importa". Scontrì salva prima una copia di tutti i tuoi dati, poi scrive.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 252.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 252.39 Td
+(Alla fine scrivi il saldo iniziale dei conti in Magazzino, Prima nota: i saldi partono da oggi.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 235.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 235.39 Td
+(Puoi ripetere l'importazione: entra solo ciò che manca, quello che c'è già non cambia.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 218.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 218.39 Td
+(Le vendite del vecchio programma si leggono da Importa, "Vendite importate per punto cassa". Non entrano) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 204.39 Td
+(nelle statistiche.) Tj
+ET
+q
+0.945 0.961 0.976 rg
+42.00 151.39 511.28 36.00 re f
+Q
+q
+0.200 0.255 0.333 rg
+42.00 151.39 3.50 36.00 re f
+Q
+BT
+/F1 10.0 Tf
+0.118 0.161 0.231 rg
+52.00 175.39 Td
+(Consiglio. Prima di vendere controlla qualche prezzo e l'IVA. I consensi alla pubblicità non vengono portati:) Tj
+ET
+BT
+/F1 10.0 Tf
+0.118 0.161 0.231 rg
+52.00 162.39 Td
+(chiedili di nuovo ai clienti.) Tj
+ET
 q
 0.60 w
 0.796 0.835 0.882 RG
@@ -22528,13 +22734,13 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 130 0 R >>
 endobj
 130 0 obj
-<< /Length 7053 >>
+<< /Length 7410 >>
 stream
 BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -22655,109 +22861,109 @@ BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
 58.00 532.39 Td
-(Passando da una interfaccia all'altra carrello, conto, cliente e codice fiscale restano.) Tj
-ET
-BT
-/F2 9.5 Tf
-0.200 0.255 0.333 rg
-48.00 515.39 Td
-(•) Tj
+(Con la Vendita Pro scelta la vendita touch non si vede mai: né all'avvio, né sotto Consegne, Asporto, Agenda) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
-58.00 515.39 Td
-(Tema chiaro di serie, tema scuro con il pulsante "Tema" in basso \("2A · SWISS COUNTER WIN"\); tema e) Tj
+58.00 518.39 Td
+(e Tavoli, né quando li chiudi. Vale finché il modulo Retail è acceso.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 501.39 Td
+(•) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
 58.00 501.39 Td
+(Passando da una interfaccia all'altra carrello, conto, cliente e codice fiscale restano.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 484.39 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 484.39 Td
+(Tema chiaro di serie, tema scuro con il pulsante "Tema" in basso \("2A · SWISS COUNTER WIN"\); tema e) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 470.39 Td
 (interfaccia scelta restano al riavvio.) Tj
 ET
 BT
 /F2 12.5 Tf
 0.059 0.090 0.165 rg
-42.00 470.39 Td
+42.00 439.39 Td
 (18.2 Come è fatto lo schermo) Tj
 ET
 BT
 /F1 10.5 Tf
 0.118 0.161 0.231 rg
-42.00 448.89 Td
+42.00 417.89 Td
 (Vendita Pro ha il disegno dello schermo originale: barra del titolo scura, campi di inserimento in alto, carrello) Tj
 ET
 BT
 /F1 10.5 Tf
 0.118 0.161 0.231 rg
-42.00 434.39 Td
+42.00 403.39 Td
 (al centro, pulsanti a destra, sconti e dati dell'articolo in basso.) Tj
 ET
 BT
 /F2 9.5 Tf
 0.200 0.255 0.333 rg
-48.00 416.89 Td
+48.00 385.89 Td
 (•) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
-58.00 416.89 Td
+58.00 385.89 Td
 (In alto: "Inserimento [*] — Cod. articolo", tasto con il fulmine "Reparti liberi", "Con codice a barre", riquadri) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
-58.00 402.89 Td
+58.00 371.89 Td
 (Conto \(Conti sospesi\) e Operatore, totalizzatore con Importo, Sconto, Righe, Tot. qtà e "Da pagare €" in) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
-58.00 388.89 Td
+58.00 357.89 Td
 (caratteri grandi.) Tj
 ET
 BT
 /F2 9.5 Tf
 0.200 0.255 0.333 rg
-48.00 371.89 Td
+48.00 340.89 Td
 (•) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
-58.00 371.89 Td
+58.00 340.89 Td
 (Carrello della spesa: Codice, Descrizione, Quantità \(con - e +\), Prezzo €, Importo €, Sconto %, IVA %, Giac.,) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
-58.00 357.89 Td
+58.00 326.89 Td
 (Causale \(Vendita, Sconto, Omaggio\), List. A carrello vuoto al centro il tasto "Catalogo articoli [F4]". Le) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
-58.00 343.89 Td
-(righe vendute sotto costo sono rosse.) Tj
-ET
-BT
-/F2 9.5 Tf
-0.200 0.255 0.333 rg
-48.00 326.89 Td
-(•) Tj
-ET
-BT
-/F1 10.2 Tf
-0.118 0.161 0.231 rg
-58.00 326.89 Td
-(Con un cliente scelto, sotto il carrello: pannello delle ultime 3 visite con spesa dell'anno, punti fidelity e) Tj
-ET
-BT
-/F1 10.2 Tf
-0.118 0.161 0.231 rg
 58.00 312.89 Td
-(pulsante "Scheda" \(vedi "Visite del cliente, costi e margini"\).) Tj
+(righe vendute sotto costo sono rosse.) Tj
 ET
 BT
 /F2 9.5 Tf
@@ -22769,37 +22975,37 @@ BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
 58.00 295.89 Td
-(In basso a sinistra: Listino, Data vendita, Sconto rapido 5% / 10% / 20% / 30%, campo Sconto % con) Tj
+(Con un cliente scelto, sotto il carrello: pannello delle ultime 3 visite con spesa dell'anno, punti fidelity e) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
 58.00 281.89 Td
-("Applica a tutto il carrello" \(o "Applica alla riga" se una riga è selezionata\), "Togli sconti"; barra "Dati) Tj
-ET
-BT
-/F1 10.2 Tf
-0.118 0.161 0.231 rg
-58.00 267.89 Td
-(articolo" con Dispo, Tipo, IVA / Reparto, Ult. vendita €; riga dei costi \(nascosta di serie, F8\).) Tj
+(pulsante "Scheda" \(vedi "Visite del cliente, costi e margini"\).) Tj
 ET
 BT
 /F2 9.5 Tf
 0.200 0.255 0.333 rg
-48.00 250.89 Td
+48.00 264.89 Td
 (•) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
+58.00 264.89 Td
+(In basso a sinistra: Listino, Data vendita, Sconto rapido 5% / 10% / 20% / 30%, campo Sconto % con) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
 58.00 250.89 Td
-(In basso a destra: Vendita [F5], Scontrino cortesia \(sul Registratore Telematico scelto nei Parametri\), Apri) Tj
+("Applica a tutto il carrello" \(o "Applica alla riga" se una riga è selezionata\), "Togli sconti"; barra "Dati) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
 58.00 236.89 Td
-(cass. Le prenotazioni si aprono dal modulo Asporto.) Tj
+(articolo" con Dispo, Tipo, IVA / Reparto, Ult. vendita €; riga dei costi \(nascosta di serie, F8\).) Tj
 ET
 BT
 /F2 9.5 Tf
@@ -22811,56 +23017,74 @@ BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
 58.00 219.89 Td
-(A destra: Elimina riga, Elimina tutto, Cliente, Rapporto [F9], Crea doc. [F7], Carica merce [F12]. Sotto:) Tj
+(In basso a destra: Vendita [F5], Scontrino cortesia \(sul Registratore Telematico scelto nei Parametri\), Apri) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
 58.00 205.89 Td
-(Reso vendita [F2], Incasso giornata [F3], Elenco vendite [F10], Costi [F8] con l'ingranaggio delle) Tj
-ET
-BT
-/F1 10.2 Tf
-0.118 0.161 0.231 rg
-58.00 191.89 Td
-(impostazioni, Tema. Ci sono Fondo cassa \(chiede il PIN dell'operatore\) e Ordine da banco; in alto le tre) Tj
-ET
-BT
-/F1 10.2 Tf
-0.118 0.161 0.231 rg
-58.00 177.89 Td
-(lineette aprono il Menu Funzioni.) Tj
+(cass. Le prenotazioni si aprono dal modulo Asporto.) Tj
 ET
 BT
 /F2 9.5 Tf
 0.200 0.255 0.333 rg
-48.00 160.89 Td
+48.00 188.89 Td
 (•) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
+58.00 188.89 Td
+(A destra: Elimina riga, Elimina tutto, Cliente, Rapporto [F9], Crea doc. [F7], Carica merce [F12]. Sotto:) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 174.89 Td
+(Reso vendita [F2], Incasso giornata [F3], Elenco vendite [F10], Costi [F8] con l'ingranaggio delle) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
 58.00 160.89 Td
-(I pulsanti di un modulo non attivo restano al loro posto ma sono grigi; passando sopra con il mouse si legge) Tj
+(impostazioni, Tema. Ci sono Fondo cassa \(chiede il PIN dell'operatore\) e Ordine da banco; in alto le tre) Tj
 ET
 BT
 /F1 10.2 Tf
 0.118 0.161 0.231 rg
 58.00 146.89 Td
+(lineette aprono il Menu Funzioni.) Tj
+ET
+BT
+/F2 9.5 Tf
+0.200 0.255 0.333 rg
+48.00 129.89 Td
+(•) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 129.89 Td
+(I pulsanti di un modulo non attivo restano al loro posto ma sono grigi; passando sopra con il mouse si legge) Tj
+ET
+BT
+/F1 10.2 Tf
+0.118 0.161 0.231 rg
+58.00 115.89 Td
 (il motivo. Tutti i testi sono leggibili anche con il mouse sopra e premuti, in tema chiaro e scuro.) Tj
 ET
 q
 0.945 0.961 0.976 rg
-42.00 106.89 511.28 23.00 re f
+42.00 75.89 511.28 23.00 re f
 Q
 q
 0.200 0.255 0.333 rg
-42.00 106.89 3.50 23.00 re f
+42.00 75.89 3.50 23.00 re f
 Q
 BT
 /F1 10.0 Tf
 0.118 0.161 0.231 rg
-52.00 117.89 Td
+52.00 86.89 Td
 (Consiglio. Giacenza e costo compaiono solo se l'articolo ha questi dati; altrimenti si vede "—".) Tj
 ET
 q
@@ -22893,7 +23117,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -23284,7 +23508,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -23687,7 +23911,7 @@ BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -23730,13 +23954,13 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 138 0 R >>
 endobj
 138 0 obj
-<< /Length 1982 >>
+<< /Length 1983 >>
 stream
 BT
 /F2 8.0 Tf
 0.392 0.455 0.545 rg
 42.00 813.89 Td
-(Scontrì · Manuale utente · versione 1.0.357) Tj
+(Scontrì · Manuale utente · versione 1.0.358) Tj
 ET
 BT
 /F1 8.0 Tf
@@ -23773,61 +23997,61 @@ BT
 /F2 12.5 Tf
 0.059 0.090 0.165 rg
 42.00 705.89 Td
-(19.1 Versione 1.0.357 del 25/12/2026) Tj
+(19.1 Versione 1.0.358 del 25/12/2026) Tj
 ET
 BT
 /F1 10.5 Tf
 0.118 0.161 0.231 rg
 42.00 684.39 Td
-(Magazzino: informazioni del prodotto a destra, quattro categorie, promozioni) Tj
+(Con la Vendita Pro mai più la vendita touch; importa da Euroazienda e Magis) Tj
 ET
 BT
 /F2 12.5 Tf
 0.059 0.090 0.165 rg
 42.00 652.89 Td
-(19.2 Versione 1.0.356 del 25/12/2026) Tj
+(19.2 Versione 1.0.357 del 25/12/2026) Tj
 ET
 BT
 /F1 10.5 Tf
 0.118 0.161 0.231 rg
 42.00 631.39 Td
-(Turni, ferie, note spese e comunicazioni in Presenze. Manuale dentro il programma) Tj
+(Magazzino: informazioni del prodotto a destra, quattro categorie, promozioni) Tj
 ET
 BT
 /F2 12.5 Tf
 0.059 0.090 0.165 rg
 42.00 599.89 Td
-(19.3 Versione 1.0.355 del 25/12/2026) Tj
+(19.3 Versione 1.0.356 del 25/12/2026) Tj
 ET
 BT
 /F1 10.5 Tf
 0.118 0.161 0.231 rg
 42.00 578.39 Td
-(Presenze dei dipendenti dal cellulare) Tj
+(Turni, ferie, note spese e comunicazioni in Presenze. Manuale dentro il programma) Tj
 ET
 BT
 /F2 12.5 Tf
 0.059 0.090 0.165 rg
 42.00 546.89 Td
-(19.4 Versione 1.0.354 del 25/12/2026) Tj
+(19.4 Versione 1.0.355 del 25/12/2026) Tj
 ET
 BT
 /F1 10.5 Tf
 0.118 0.161 0.231 rg
 42.00 525.39 Td
-(Assistenza con file protetto, secondo schermo con conto e pubblicità, dati del cliente nei Parametri) Tj
+(Presenze dei dipendenti dal cellulare) Tj
 ET
 BT
 /F2 12.5 Tf
 0.059 0.090 0.165 rg
 42.00 493.89 Td
-(19.5 Versione 1.0.353 del 24/12/2026) Tj
+(19.5 Versione 1.0.354 del 25/12/2026) Tj
 ET
 BT
 /F1 10.5 Tf
 0.118 0.161 0.231 rg
 42.00 472.39 Td
-(Negozio online WooCommerce, cialderia completa, statistiche per ogni cassa) Tj
+(Assistenza con file protetto, secondo schermo con conto e pubblicità, dati del cliente nei Parametri) Tj
 ET
 q
 0.60 w
@@ -23864,134 +24088,134 @@ xref
 0000022491 00000 n 
 0000041563 00000 n 
 0000041707 00000 n 
-0000060712 00000 n 
-0000060856 00000 n 
-0000062383 00000 n 
-0000062527 00000 n 
-0000068858 00000 n 
-0000069002 00000 n 
-0000075540 00000 n 
-0000075684 00000 n 
-0000077886 00000 n 
-0000078030 00000 n 
-0000084577 00000 n 
-0000084721 00000 n 
-0000092117 00000 n 
-0000092261 00000 n 
-0000093048 00000 n 
-0000093192 00000 n 
-0000099747 00000 n 
-0000099891 00000 n 
-0000106824 00000 n 
-0000106968 00000 n 
-0000114466 00000 n 
-0000114610 00000 n 
-0000121529 00000 n 
-0000121673 00000 n 
-0000124088 00000 n 
-0000124232 00000 n 
-0000130523 00000 n 
-0000130667 00000 n 
-0000134674 00000 n 
-0000134818 00000 n 
-0000141798 00000 n 
-0000141942 00000 n 
-0000149801 00000 n 
-0000149945 00000 n 
-0000156837 00000 n 
-0000156981 00000 n 
-0000165372 00000 n 
-0000165516 00000 n 
-0000172317 00000 n 
-0000172461 00000 n 
-0000176513 00000 n 
-0000176657 00000 n 
-0000184051 00000 n 
-0000184195 00000 n 
-0000186598 00000 n 
-0000186742 00000 n 
-0000193689 00000 n 
-0000193833 00000 n 
-0000200939 00000 n 
-0000201083 00000 n 
-0000204820 00000 n 
-0000204964 00000 n 
-0000211595 00000 n 
-0000211739 00000 n 
-0000219713 00000 n 
-0000219857 00000 n 
-0000227759 00000 n 
-0000227903 00000 n 
-0000235248 00000 n 
-0000235392 00000 n 
-0000239000 00000 n 
-0000239144 00000 n 
-0000245967 00000 n 
-0000246111 00000 n 
-0000253377 00000 n 
-0000253521 00000 n 
-0000260886 00000 n 
-0000261030 00000 n 
-0000268726 00000 n 
-0000268870 00000 n 
-0000276121 00000 n 
-0000276265 00000 n 
-0000283597 00000 n 
-0000283741 00000 n 
-0000291251 00000 n 
-0000291395 00000 n 
-0000298504 00000 n 
-0000298648 00000 n 
-0000306096 00000 n 
-0000306240 00000 n 
-0000312151 00000 n 
-0000312295 00000 n 
-0000318873 00000 n 
-0000319017 00000 n 
-0000326131 00000 n 
-0000326275 00000 n 
-0000333269 00000 n 
-0000333414 00000 n 
-0000340788 00000 n 
-0000340934 00000 n 
-0000342409 00000 n 
-0000342555 00000 n 
-0000349473 00000 n 
-0000349619 00000 n 
-0000357362 00000 n 
-0000357508 00000 n 
-0000364611 00000 n 
-0000364757 00000 n 
-0000367229 00000 n 
-0000367375 00000 n 
-0000374877 00000 n 
-0000375023 00000 n 
-0000383032 00000 n 
-0000383178 00000 n 
-0000390652 00000 n 
-0000390798 00000 n 
-0000393380 00000 n 
-0000393526 00000 n 
-0000399561 00000 n 
-0000399707 00000 n 
-0000406127 00000 n 
-0000406273 00000 n 
-0000412183 00000 n 
-0000412329 00000 n 
-0000418483 00000 n 
-0000418629 00000 n 
-0000421885 00000 n 
-0000422031 00000 n 
-0000429138 00000 n 
-0000429284 00000 n 
-0000437416 00000 n 
-0000437562 00000 n 
-0000445379 00000 n 
-0000445525 00000 n 
-0000446228 00000 n 
-0000446374 00000 n 
+0000060708 00000 n 
+0000060852 00000 n 
+0000062738 00000 n 
+0000062882 00000 n 
+0000069213 00000 n 
+0000069357 00000 n 
+0000075895 00000 n 
+0000076039 00000 n 
+0000078241 00000 n 
+0000078385 00000 n 
+0000084932 00000 n 
+0000085076 00000 n 
+0000092472 00000 n 
+0000092616 00000 n 
+0000093403 00000 n 
+0000093547 00000 n 
+0000100102 00000 n 
+0000100246 00000 n 
+0000107179 00000 n 
+0000107323 00000 n 
+0000114821 00000 n 
+0000114965 00000 n 
+0000121884 00000 n 
+0000122028 00000 n 
+0000124443 00000 n 
+0000124587 00000 n 
+0000130878 00000 n 
+0000131022 00000 n 
+0000135029 00000 n 
+0000135173 00000 n 
+0000142153 00000 n 
+0000142297 00000 n 
+0000150156 00000 n 
+0000150300 00000 n 
+0000157192 00000 n 
+0000157336 00000 n 
+0000165700 00000 n 
+0000165844 00000 n 
+0000172645 00000 n 
+0000172789 00000 n 
+0000176841 00000 n 
+0000176985 00000 n 
+0000184379 00000 n 
+0000184523 00000 n 
+0000186926 00000 n 
+0000187070 00000 n 
+0000194017 00000 n 
+0000194161 00000 n 
+0000201267 00000 n 
+0000201411 00000 n 
+0000205148 00000 n 
+0000205292 00000 n 
+0000211923 00000 n 
+0000212067 00000 n 
+0000220041 00000 n 
+0000220185 00000 n 
+0000228087 00000 n 
+0000228231 00000 n 
+0000235576 00000 n 
+0000235720 00000 n 
+0000239328 00000 n 
+0000239472 00000 n 
+0000246295 00000 n 
+0000246439 00000 n 
+0000253705 00000 n 
+0000253849 00000 n 
+0000261214 00000 n 
+0000261358 00000 n 
+0000269054 00000 n 
+0000269198 00000 n 
+0000276449 00000 n 
+0000276593 00000 n 
+0000283925 00000 n 
+0000284069 00000 n 
+0000291579 00000 n 
+0000291723 00000 n 
+0000298832 00000 n 
+0000298976 00000 n 
+0000306424 00000 n 
+0000306568 00000 n 
+0000312479 00000 n 
+0000312623 00000 n 
+0000319201 00000 n 
+0000319345 00000 n 
+0000326459 00000 n 
+0000326603 00000 n 
+0000333597 00000 n 
+0000333742 00000 n 
+0000341116 00000 n 
+0000341262 00000 n 
+0000342737 00000 n 
+0000342883 00000 n 
+0000349801 00000 n 
+0000349947 00000 n 
+0000357690 00000 n 
+0000357836 00000 n 
+0000364939 00000 n 
+0000365085 00000 n 
+0000367557 00000 n 
+0000367703 00000 n 
+0000375205 00000 n 
+0000375351 00000 n 
+0000383360 00000 n 
+0000383506 00000 n 
+0000390980 00000 n 
+0000391126 00000 n 
+0000393708 00000 n 
+0000393854 00000 n 
+0000399889 00000 n 
+0000400035 00000 n 
+0000406455 00000 n 
+0000406601 00000 n 
+0000412511 00000 n 
+0000412657 00000 n 
+0000418811 00000 n 
+0000418957 00000 n 
+0000425623 00000 n 
+0000425769 00000 n 
+0000433233 00000 n 
+0000433379 00000 n 
+0000441511 00000 n 
+0000441657 00000 n 
+0000449474 00000 n 
+0000449620 00000 n 
+0000450323 00000 n 
+0000450469 00000 n 
 trailer
 << /Size 139 /Root 1 0 R >>
 startxref
-448410
+452506
 %%EOF
