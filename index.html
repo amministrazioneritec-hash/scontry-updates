@@ -1,226 +1,76 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" sizes="64x64" href="scontri-icon-64.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="scontri-icon-192.png">
-  <title>Ri.Tec — Portale Aggiornamenti & Download Scontrì POS v1.0.368</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%, #020617 100%);
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-    .card {
-      width: 100%;
-      max-width: 640px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid #334155;
-      border-radius: 22px;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-    .hdr {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .hdr img {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 1px solid rgba(255,255,255,0.22);
-    }
-    h1 {
-      margin: 0;
-      font-size: 21px;
-      color: #38bdf8;
-      letter-spacing: -0.01em;
-    }
-    .badge {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #065f46;
-      border: 1px solid #10b981;
-      color: #d1fae5;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .desc {
-      margin: 0 0 16px;
-      color: #cbd5e1;
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 560px) {
-      .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-    }
-    a.btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 13px 16px;
-      border-radius: 13px;
-      text-decoration: none;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 13.5px;
-      border: 1px solid rgba(255,255,255,0.12);
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-    a.btn:hover { opacity: 0.94; transform: translateY(-1px); }
-    a.btn small { font-weight: 600; opacity: 0.85; font-size: 11.5px; }
-    .b-server { background: linear-gradient(135deg, #0284c7, #0369a1); }
-    .b-win    { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-    .b-rider  { background: linear-gradient(135deg, #059669, #047857); }
-    .b-dom    { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
-    .b-palm   { background: linear-gradient(135deg, #0d9488, #0f766e); }
-    .b-ordina { background: linear-gradient(135deg, #ea580c, #c2410c); }
-    .b-prt    { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
-    .b-doc    { background: #1e293b; border-color: #475569; color: #e2e8f0; }
-    .note {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #020617;
-      border: 1px solid #1e293b;
-      color: #94a3b8;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    code {
-      background: #0f172a;
-      color: #7dd3fc;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 11.5px;
-    }
-
-    /* ============================================================================
-       PORTALE OTA SCONTRÌ — DESIGN SYSTEM "1A · SWISS VIVID PRO"
-       ============================================================================ */
-    *,
-    *::before,
-    *::after {
-      border-radius: 0px !important;
-    }
-    body {
-      background: #0b1120 !important;
-      background-image: none !important;
-    }
-    .card {
-      background: #0f172a !important;
-      border: 1px solid #334155 !important;
-      box-shadow: none !important;
-    }
-    .badge {
-      background: #059669 !important;
-      border: none !important;
-      color: #ffffff !important;
-    }
-    a.btn {
-      background-image: none !important;
-      box-shadow: none !important;
-      border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    }
-    a.btn:hover {
-      transform: none !important;
-    }
-    .b-server { background: #0284c7 !important; }
-    .b-win    { background: #2563eb !important; }
-    .b-rider  { background: #059669 !important; }
-    .b-dom    { background: #1d4ed8 !important; }
-    .b-palm   { background: #0d9488 !important; }
-    .b-ordina { background: #ff5a1f !important; }
-    .b-prt    { background: #7c3aed !important; }
-    .b-doc    { background: #1e293b !important; border-color: #334155 !important; }
-    .note {
-      border: 1px solid #334155 !important;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" sizes="64x64" href="scontri-icon-64.png">
+<link rel="apple-touch-icon" sizes="192x192" href="scontri-icon-192.png">
+<title>Scontrì</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f2f2f7; color: #1c1c1e; font: 400 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 18px 60px; }
+header { display: flex; align-items: center; margin-bottom: 26px; }
+header img { width: 64px; height: 64px; border-radius: 16px; margin-right: 16px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0; }
+header p { margin: 4px 0 0; color: #636366; }
+h2 { font-size: 15px; font-weight: 600; color: #636366; margin: 24px 4px 8px; }
+.c { background: #fff; border-radius: 18px; padding: 4px 18px; }
+.r { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 12px 0; border-top: 1px solid #e5e5ea; color: #1c1c1e; text-decoration: none; }
+.r:first-child { border-top: 0; }
+.r span { min-width: 0; margin-right: 14px; }
+.r b { display: block; font-weight: 600; }
+.r small { display: block; font-size: 15px; color: #636366; }
+.r i, .r button { flex-shrink: 0; min-height: 44px; line-height: 44px; border: 0; border-radius: 12px; background: #e5e5ea; color: #1c1c1e; font: 600 15px/44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 0 16px; cursor: pointer; }
+.p i { background: #334155; color: #fff; }
+a:focus, button:focus { outline: 3px solid #94a3b8; outline-offset: 2px; border-radius: 12px; }
+footer { margin: 28px 4px 0; font-size: 14px; color: #636366; }
+footer p { margin: 0 0 8px; word-wrap: break-word; }
+</style>
 </head>
 <body>
-  <div class="card">
-    <div class="hdr">
-      <img src="scontri-icon-192.png" alt="Scontrì">
-      <div>
-        <h1>Ri.Tec — Aggiornamenti Scontrì POS</h1>
-        <span class="badge">Versione Live v1.0.368 · Build 369 (2026-12-26)</span>
-      </div>
-    </div>
-    <p class="desc">Server ufficiale aggiornamenti automatici OTA e download diretto pacchetti firmati (protetti con <strong>Scontrì Shield v2</strong>).</p>
-    <div class="grid">
-      <a class="btn b-server" href="Scontry-Server.apk?v=1.0.368">
-        <span>Scontrì POS Cassa Server (Android APK)</span>
-        <small>v1.0.368</small>
-      </a>
-      <a class="btn b-win" href="Scontri-Setup.exe?v=1.0.368">
-        <span>Scontrì POS Desktop Nativo (Windows x64 .EXE)</span>
-        <small>v1.0.368</small>
-      </a>
-    </div>
-    <div class="grid-2" style="margin-top:10px;">
-      <a class="btn b-rider" href="Scontry-Rider.apk?v=1.0.368">
-        <span>Scontrì Rider Cloud</span>
-        <small>APK</small>
-      </a>
-      <a class="btn b-dom" href="Scontry-Domicilio.apk?v=1.0.368">
-        <span>Scontrì Domicilio Cloud</span>
-        <small>APK</small>
-      </a>
-      <a class="btn b-palm" href="Scontry-Palmare.apk?v=1.0.368">
-        <span>Scontrì Palmare Sala</span>
-        <small>APK</small>
-      </a>
-      <a class="btn b-ordina" href="Scontry-Ordina.apk?v=1.0.368">
-        <span>Scontrì Ordina (Tavolo QR &amp; Online)</span>
-        <small>APK</small>
-      </a>
-      <a class="btn b-prt" href="Scontry-Stampante.apk?v=1.0.368">
-        <span>Stampante Virtuale</span>
-        <small>APK</small>
-      </a>
-      <a class="btn b-server" href="statistiche.html?v=1.0.368" target="_blank" rel="noopener">
-        <span>Statistiche Cloud Multi-PV</span>
-        <small>Web App</small>
-      </a>
-    </div>
-    <div class="grid-2" style="margin-top:10px;">
-      <a class="btn b-doc" href="MANUALE_COMPLETO_SCONTRY.pdf?v=1.0.368">
-        <span>Manuale Completo (PDF)</span>
-        <small>Guida</small>
-      </a>
-      <a class="btn b-doc" href="LOG_AGGIORNAMENTI_SCONTRY.pdf?v=1.0.368">
-        <span>Log Aggiornamenti (PDF)</span>
-        <small>Storico</small>
-      </a>
-    </div>
-    <div class="note">
-      <div><strong>Novità v1.0.368:</strong> • v1.0.368: [NUOVO] [app: Server, Windows] — Fattura alla Pubblica Amministrazione (Fatturazione mensile › Nuova fattura, oppure Gestione Conto › Fattura): scrivendo nel Codice Destinatario un codice ufficio di 6 caratteri il formato diventa da solo FPA12 e si apre il riquadro &quot;Pubblica Amministrazione&quot;. Con un codice di 7 caratteri torna il formato normale. Per i clienti normali la maschera non cambia.; [NUOVO] [app: Server, Windows] — CIG, CUP, Ordine, Contratto o Convenzione con numero e data, codice commessa e riferimento dell'ente. Il CIG è obbligatorio, salvo accendere &quot;CIG non previsto&quot; (spento di serie). I dati restano ricordati per ogni ente, solo su quella cassa.; [NUOVO] [app: Server, Windows] — Scissione dei pagamenti (split payment), accesa di serie solo per gli uffici pubblici: nel file l'esigibilità dell'IVA è &quot;S&quot; e l'importo da pagare è il solo imponibile. La maschera scrive quanto paga l'ente. Le righe senza IVA restano fuori. Con il regime forfettario la scelta non compare.; [NUOVO] [app: Server, Windows] — Con la scissione anche le rate, la divisione degli incassi in chiusura, il Registro e, nel Magazzino, lo scadenziario usano quanto paga davvero l'ente. L'IVA versata dall'ente finisce tra le somme non riscosse.; [NUOVO] [app: Server, Windows] — Imposta di bollo virtuale di 2 euro, per tutte le fatture elettroniche: se le righe esenti, escluse o fuori campo superano € 77,47 la cassa la propone già accesa e la scrive nel file. Si può spegnere prima di emettere. Nella Fatturazione mensile viene messa da sola. Il totale non cambia: il bollo lo paga chi emette. Prima non veniva indicata.; [NUOVO] [app: Server, Windows] — Nota di debito (TD05) tra i tipi di documento, con numero e data della fattura a cui si riferisce. Conta come vendita e non impedisce di fare poi la nota di credito.; [MODIFICATO] [app: Server, Windows] — Nota di credito parziale (TD04 dalla maschera): si possono scrivere numero e data della fattura che corregge, e il collegamento finisce nel file. Per gli uffici pubblici sono obbligatori. Dopo una nota collegata il tipo di documento torna su Fattura.; [NUOVO] [app: Server, Windows] — Controlli prima di usare un numero di fattura: codice ufficio, lunghezza di CIG e CUP, numero e data dell'ordine, codice fiscale, partita IVA, CAP, somme e IVA. Se qualcosa non va la cassa dice che cosa e la fattura non si crea.; [NUOVO] [app: Server, Windows] — Firma: le fatture alla Pubblica Amministrazione vanno firmate con la firma digitale, quindi non partono da sole. Nel Registro il tasto &quot;Firma e invia&quot; spiega i quattro passi e scarica il file. Con un servizio di invio proprio già configurato non cambia niente.; [NUOVO] [app: Server, Windows] — Esiti dell'ente nel Registro: Accettata, Rifiutata e Termini decorsi, solo per gli uffici pubblici e anche nei filtri. Per queste fatture lo stato scritto a mano aggiorna anche il conteggio di quelle da inviare.; [NUOVO] [app: Server, Windows] — &quot;Correggi e rimanda&quot; per una fattura PA scartata dallo SdI: stesso numero, stessa data e stessi importi, file nuovo da firmare. Se invece l'ente l'ha rifiutata, la cassa chiede nota di credito e fattura nuova, perché lo stesso numero non si può riusare.; [NUOVO] [app: Server, Windows] — Fatturazione mensile: per un ufficio pubblico la riga &quot;Dati dell'ente&quot; chiede CIG e ordine prima di emettere. La fattura differita porta anche i numeri degli scontrini.; [MODIFICATO] [app: Server, Windows] — Copia leggibile: riquadro &quot;Riferimenti&quot; con ordine, contratto, CIG, CUP, fattura collegata, bollo e scissione, solo quando ci sono. Il pagamento PagoPA è scritto per esteso. L'esportazione CSV ha in fondo le colonne CIG, CUP e DaPagare. Tra i filtri per tipo ci sono anche TD05 e TD24.; [CORRETTO] [app: Server, Windows] — Motivo dell'IVA a zero nelle fatture elettroniche: la cassa leggeva male i codici del registratore. Con l'aliquota &quot;Esente&quot; di serie la fattura usciva come N3.2 (cessione intracomunitaria) invece che N4 (esente); allo stesso modo N1, N2, N3, N5 e N6 scivolavano di un posto. Ora i codici corrispondono a quelli scritti nella programmazione del registratore. Le fatture già emesse non cambiano: se ne hai fatte con righe a IVA zero, falle vedere al commercialista. Scontrini e registratore non erano toccati.; [TEST] Prova dedicata nuova con 64 controlli, tra cui 150 fatture PA a caso e l'ordine dei campi secondo lo schema ufficiale dell'Agenzia delle Entrate. Nessuna fattura inviata: solo simulatori.; [NOTE] Non provato: firma vera, invio vero allo SdI ed esito vero di un ente. L'esito degli uffici pubblici per ora si segna a mano. Il servizio Cloud non cambia.; [NOTE] Palmare, Rider, Domicilio, Ordina, Stampante, Inventario, KeyGen e Caller: solo il numero di versione. · Scontrì Shield v2</div>
-      <div style="margin-top:6px;">Manifest OTA: <code>version.json</code> · <code>version-windows.json</code> · <code>version-rider.json</code> · <code>version-domicilio.json</code> · <code>version-palmare.json</code> · <code>version-ordina.json</code> · <code>version-stampante.json</code></div>
-    </div>
-  </div>
+<main>
+<header><img src="scontri-icon-192.png" alt=""><div><h1>Scontrì</h1><p>Entra o scarica le app.</p></div></header>
+<h2>Entra</h2>
+<nav class="c p">
+<a class="r" href="statistiche.html?v=1.0.369"><span><b>Titolare</b><small>Incassi e statistiche dei tuoi negozi</small></span><i>Entra</i></a>
+<a class="r" href="area.html"><span><b>Commercialista</b><small>Corrispettivi, fatture e F24</small></span><i>Entra</i></a>
+<a class="r" href="area.html"><span><b>Consulente del lavoro e dipendenti</b><small>Presenze, buste paga e rimborsi</small></span><i>Entra</i></a>
+</nav>
+<footer><p>Commercialista, consulente e dipendenti: la prima volta apri il collegamento dell'invito ricevuto dall'azienda.</p></footer>
+<h2>Scarica</h2>
+<nav class="c">
+<a class="r" href="Scontry-Server.apk?v=1.0.369"><span><b>Scontrì per Android</b><small>La cassa</small></span><i>Scarica</i></a>
+<a class="r" href="Scontri-Setup.exe?v=1.0.369"><span><b>Scontrì per Windows</b><small>La cassa sul computer</small></span><i>Scarica</i></a>
+<a class="r" href="Scontry-Palmare.apk?v=1.0.369"><span><b>Palmare</b><small>Ordini ai tavoli</small></span><i>Scarica</i></a>
+<a class="r" href="Scontry-Rider.apk?v=1.0.369"><span><b>Rider</b><small>Per chi consegna</small></span><i>Scarica</i></a>
+<a class="r" href="Scontry-Domicilio.apk?v=1.0.369"><span><b>Domicilio</b><small>Ordini da casa</small></span><i>Scarica</i></a>
+<a class="r" href="Scontry-Ordina.apk?v=1.0.369"><span><b>Ordina</b><small>Ordini dal tavolo e online</small></span><i>Scarica</i></a>
+<a class="r" href="Scontry-Inventario.apk?v=1.0.369"><span><b>Inventario</b><small>Contare la merce con il telefono</small></span><i>Scarica</i></a>
+<a class="r" href="Scontry-Stampante.apk?v=1.0.369"><span><b>Stampante</b><small>Stampante virtuale</small></span><i>Scarica</i></a>
+</nav>
+<h2>Aiuto</h2>
+<div class="c">
+<a class="r" href="MANUALE_COMPLETO_SCONTRY.pdf?v=1.0.369"><span><b>Manuale</b><small>Come si usa, passo per passo</small></span><i>Apri</i></a>
+<a class="r" href="LOG_AGGIORNAMENTI_SCONTRY.pdf?v=1.0.369"><span><b>Novità</b><small>Che cosa cambia in ogni versione</small></span><i>Apri</i></a>
+<div class="r"><span><b>Servizio Cloud</b><small id="stato" role="status">Lo usano tutte le app di Scontrì</small></span><button type="button" id="controlla">Controlla</button></div>
+</div>
+<footer><p>Versione 1.0.369 del 2026-12-26</p><p>Ri.Tec s.r.l. · via Eridania 240, 45030 Occhiobello · P.IVA 00305260291</p></footer>
+</main>
+<script>
+(function () {
+  var b = document.getElementById('controlla'), s = document.getElementById('stato');
+  function dici(t) { s.textContent = t; b.disabled = false; }
+  b.onclick = function () {
+    var x = new XMLHttpRequest(); b.disabled = true; s.textContent = 'Controllo…';
+    x.open('GET', 'https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev/api/cloud/health'); x.timeout = 15000;
+    x.onload = function () { var r = null; try { r = JSON.parse(x.responseText); } catch (e) { r = null; } dici(r && r.ok === true ? 'Funziona' : 'Non risponde come dovrebbe. Riprova tra poco.'); };
+    x.onerror = x.ontimeout = function () { dici('Non raggiunto. Controlla Internet e riprova.'); };
+    x.send();
+  };
+})();
+</script>
 </body>
 </html>
