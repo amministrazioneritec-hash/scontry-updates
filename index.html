@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/png" sizes="64x64" href="scontri-icon-64.png">
 <link rel="apple-touch-icon" sizes="192x192" href="scontri-icon-192.png">
 <title>Scontrì</title>
@@ -46,7 +46,6 @@ body footer { max-width: 720px; margin: 26px auto 0; text-align: center; color: 
 .gx b { display: block; font-size: 25px; line-height: 1.2; }
 .gx small { display: block; margin-top: 8px; font-size: 17px; line-height: 1.35; color: #57575c; }
 .gx:active { transform: scale(.97); }
-.nuvola { max-width: 520px; margin: 8px auto 0; }
 #negozio h2 { color: #fff; }
 @media (hover: hover) { .gx:hover { transform: translateY(-5px); } }
 @media (max-width: 420px) { .gx { padding: 26px 16px 24px; border-radius: 34px; } .gx .gi, .gx svg { width: 140px; height: 140px; } .gx .gi { border-radius: 38px; margin-bottom: 16px; } .gx svg { padding: 32px; } .gx b { font-size: 22px; } }
@@ -112,7 +111,6 @@ footer p { margin: 0 0 8px; word-wrap: break-word; }
 <section class="riq"><h2>Programmi</h2><nav><a class="ik" href="#store"><em style="background-image:linear-gradient(135deg,#475569,#1e293b)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7v22M14 20l10 10 10-10M9 33v7h30v-7"/></svg></em><b>Scarica app</b><small>Android e Windows</small></a><a class="ik" href="Scontri-Setup.exe?v=1.0.374"><em style="background-image:linear-gradient(135deg,#60a5fa,#4338ca)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="24" rx="4"/><path d="M24 33v7M15 40h18M24 15v9M20 21l4 4 4-4"/></svg></em><b>Per computer</b><small>La cassa su Windows</small></a></nav></section>
 <section class="riq"><h2>Guide</h2><nav><a class="ik" href="MANUALE_COMPLETO_SCONTRY.pdf?v=1.0.374"><em style="background-image:linear-gradient(135deg,#fb7185,#be123c)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13c-4-4-10-5-17-5v29c7 0 13 1 17 5 4-4 10-5 17-5V8c-7 0-13 1-17 5zM24 13v29"/></svg></em><b>Manuale</b><small>Come si usa</small></a><a class="ik" href="LOG_AGGIORNAMENTI_SCONTRY.pdf?v=1.0.374"><em style="background-image:linear-gradient(135deg,#22d3ee,#0369a1)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l5 12 13 1-10 9 3 13-11-7-11 7 3-13L6 19l13-1z"/></svg></em><b>Novità</b><small>Che cosa cambia</small></a></nav></section>
 </div>
-<div class="c nuvola"><div class="r"><span><b>Servizio Cloud</b><small id="stato" role="status">Lo usano tutte le app di Scontrì</small></span><button type="button" id="controlla">Controlla</button></div></div>
 <footer><p>Menù digitale e prenotazioni: entri con la Partita IVA e la password scelta sulla cassa. Le statistiche si collegano la prima volta dalla cassa. Commercialista, consulente e dipendenti aprono la prima volta il collegamento dell'invito.</p></footer>
 </div>
 <div id="registratori">
@@ -151,15 +149,6 @@ footer p { margin: 0 0 8px; word-wrap: break-word; }
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', mostra); mostra();
-  var b = document.getElementById('controlla'), s = document.getElementById('stato');
-  function dici(t) { s.textContent = t; b.disabled = false; }
-  b.onclick = function () {
-    var x = new XMLHttpRequest(); b.disabled = true; s.textContent = 'Controllo…';
-    x.open('GET', 'https://scontri-rider-cloud.ritec-scontri-a1496e.workers.dev/api/cloud/health'); x.timeout = 15000;
-    x.onload = function () { var r = null; try { r = JSON.parse(x.responseText); } catch (e) { r = null; } dici(r && r.ok === true ? 'Funziona' : 'Non risponde come dovrebbe. Riprova tra poco.'); };
-    x.onerror = x.ontimeout = function () { dici('Non raggiunto. Controlla Internet e riprova.'); };
-    x.send();
-  };
 })();
 </script>
 </body>
