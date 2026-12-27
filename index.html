@@ -28,6 +28,11 @@ body main { max-width: 980px; padding-top: 22px; }
 .v-scontri .torna, .v-registratori .torna { display: inline-block; background: rgba(255,255,255,.18); color: #fff; }
 body header { display: block; margin: 14px 0 34px; text-align: center; color: #fff; }
 body header img { display: block; width: 92px; height: 92px; margin: 0 auto 16px; border-radius: 24px; box-shadow: 0 14px 34px rgba(2,12,48,.38); }
+body header .marchio { width: 560px; max-width: 92%; height: auto; margin: 6px auto 20px; border-radius: 0; box-shadow: none; }
+body.v-scontri header img.marchio, body.v-registratori header img.marchio { display: none; }
+body:not(.v-scontri):not(.v-registratori):not(.dentro) #tit { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+body:not(.v-scontri):not(.v-registratori) header img.marchio { display: block; }
+body.dentro header img.marchio { display: none; }
 body h1 { font-size: 40px; font-weight: 800; letter-spacing: -.02em; }
 body header p { font-size: 20px; color: #dbeafe; }
 body footer { max-width: 720px; margin: 26px auto 0; text-align: center; color: #dbeafe; }
@@ -92,7 +97,7 @@ footer p { margin: 0 0 8px; word-wrap: break-word; }
 <body>
 <main>
 <a class="ind torna" href="#">Indietro</a>
-<header><img src="scontri-icon-192.png" alt=""><div><h1 id="tit">Scontrì Web</h1><p id="sot">Scegli che cosa aprire.</p></div></header>
+<header><img class="marchio" src="scontri-logo.png" alt="Scontrì" width="795" height="246"><img src="scontri-icon-192.png" alt=""><div><h1 id="tit">Scontrì Web</h1><p id="sot">Scegli che cosa aprire.</p></div></header>
 <div id="casa">
 <nav class="due">
 <a class="gx" href="#scontri"><span class="gi logo"><i></i></span><b>Scontrì</b><small>Menù, prenotazioni, statistiche, app e manuale</small></a>
