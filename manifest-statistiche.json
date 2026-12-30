@@ -1,7 +1,7 @@
 {
-  "name": "Scontrì",
-  "short_name": "Scontrì",
-  "description": "Scontrì — Statistiche Vendita Multi-Punto Vendita",
+  "name": "RI.TEC",
+  "short_name": "RI.TEC",
+  "description": "RI.TEC — Statistiche Vendita",
   "start_url": "./statistiche.html",
   "display": "standalone",
   "background_color": "#060a14",
