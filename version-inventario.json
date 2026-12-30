@@ -1,8 +1,8 @@
 {
-  "versionCode": 376,
-  "versionName": "1.0.375",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Inventario.apk?v=1.0.375",
+  "versionCode": 378,
+  "versionName": "1.0.377",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Inventario.apk?v=1.0.377",
   "mandatory": false,
-  "releaseDate": "2026-12-28",
-  "changelog": "• Scontrì Inventario v1.0.375 (Build 376): inventario del Magazzino Windows dal cellulare con la fotocamera"
+  "releaseDate": "2026-12-29",
+  "changelog": "• Scontrì Inventario v1.0.377 (Build 378): inventario del Magazzino Windows dal cellulare con la fotocamera"
 }
