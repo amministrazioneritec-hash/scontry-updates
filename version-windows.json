@@ -1,8 +1,10 @@
 {
-  "versionCode": 383,
-  "versionName": "1.0.380",
-  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.380",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.380",
+  "versionCode": 384,
+  "versionName": "1.0.381",
+  "exeUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.381",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.381",
+  "sha256": "adc984b75bf7396fdd0b6131cfcd965afb7bcd5c2caa51132d4dbbf632897780",
+  "size": 14556025,
   "mandatory": false,
   "releaseDate": "2027-01-01",
   "changelog": "Le novità si aprono dopo l'aggiornamento."

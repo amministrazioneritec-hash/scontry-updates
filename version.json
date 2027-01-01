@@ -1,9 +1,9 @@
 {
-  "versionCode": 383,
-  "versionName": "1.0.380",
-  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server.apk?v=1.0.380",
+  "versionCode": 384,
+  "versionName": "1.0.381",
+  "apkUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontry-Server.apk?v=1.0.381",
   "mandatory": false,
   "releaseDate": "2027-01-01",
   "changelog": "Le novità si aprono dopo l'aggiornamento.",
-  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.380"
+  "windowsUrl": "https://amministrazioneritec-hash.github.io/scontry-updates/Scontri-Setup.exe?v=1.0.381"
 }
